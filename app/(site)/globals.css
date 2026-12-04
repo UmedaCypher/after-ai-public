@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  --color-paper: #f7f4ee;
+  --color-paper-deep: #efeae0;
+  --color-ink: #14231f;
+  --color-ink-soft: #4a5752;
+  --color-forest: #1f4d3f;
+  --color-forest-deep: #163a2f;
+  --color-mist: #e3ede7;
+  --color-sun: #e2702f;
+  --color-sun-deep: #c95f22;
+  --color-sun-soft: #fbe6d8;
+  --color-line: #ddd6c9;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-sun-soft; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-sun; }
+}
+
+@utility container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-forest; }
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors duration-150;
+}
+@utility btn-primary { @apply btn bg-forest text-paper hover:bg-forest-deep; }
+@utility btn-accent { @apply btn bg-sun text-white hover:bg-sun-deep; }
+@utility btn-ghost { @apply btn border border-line bg-white/60 text-ink hover:border-ink/40; }
+@utility card { @apply rounded-2xl border border-line bg-white/70 p-6; }
+@utility tag { @apply inline-flex items-center rounded-full bg-mist px-3 py-1 text-xs font-medium text-forest; }
+@utility field { @apply mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3; }
+
+.prose-aa { @apply text-[1.0625rem] leading-relaxed text-ink; }
+.prose-aa h2 { @apply mt-12 mb-4 text-2xl sm:text-3xl; }
+.prose-aa h3 { @apply mt-8 mb-3 text-xl; }
+.prose-aa p { @apply my-5; }
+.prose-aa ul { @apply my-5 list-disc pl-6 space-y-2; }
+.prose-aa ol { @apply my-5 list-decimal pl-6 space-y-2; }
+.prose-aa a { @apply text-forest underline decoration-sun/60 underline-offset-4 hover:decoration-sun; }
+.prose-aa blockquote { @apply my-8 border-l-4 border-sun pl-5 font-display text-xl italic text-ink-soft; }
+.prose-aa strong { @apply font-semibold; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

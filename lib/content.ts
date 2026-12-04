@@ -1,0 +1,35 @@
+import data from './generated/content.json';
+
+export type Exposure = 'forte' | 'moyenne' | 'modérée';
+
+export interface Metier {
+  slug: string;
+  title: string;
+  family: string;
+  exposure: Exposure;
+  summary: string;
+  exposed: string[];
+  preserved: string[];
+  skills: string[];
+  bridges: string[];
+}
+
+export interface Article {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  category: string;
+  readingTime: number;
+  html: string;
+}
+
+// Source provisoire : fichiers Markdown de /content (voir scripts/build-content.mjs).
+// À remplacer par des requêtes Payload CMS.
+export const getMetiers = () => data.metiers as Metier[];
+export const getMetier = (slug: string) => getMetiers().find((m) => m.slug === slug);
+export const getArticles = () => data.articles as Article[];
+export const getArticle = (slug: string) => getArticles().find((a) => a.slug === slug);
+
+export const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
