@@ -25,44 +25,44 @@ const atouts = [
 export default function Academie() {
   return (
     <>
-      <PageHero eyebrow="Académie After ai" title="Apprenez l'IA par votre métier, pas par la technique."
+      <PageHero label="Académie After ai" title="Apprenez l'IA par votre métier, pas par la technique."
         lead="Des parcours courts, en vidéo et en exercices, pensés pour des non-spécialistes. Le premier est gratuit.">
-        <a href="#parcours" className="btn-accent">Voir les parcours</a>
-        <Link href="/tarifs/" className="btn-ghost">Tarifs</Link>
+        <a href="#parcours" className="btn-primary">Voir les parcours</a>
+        <Link href="/tarifs/" className="btn-secondary">Tarifs</Link>
       </PageHero>
 
-      <section className="container-page py-14">
+      <section className="wrap section-y">
         <div className="grid gap-5 sm:grid-cols-3">
           {atouts.map(([t, x]) => (
-            <div key={t} className="border-l-2 border-sun pl-5">
+            <div key={t} className="border-l-2 border-blue pl-5">
               <h2 className="font-sans text-base font-semibold">{t}</h2>
-              <p className="mt-2 text-sm text-ink-soft">{x}</p>
+              <p className="mt-2 text-sm text-ink-2">{x}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="parcours" className="container-page scroll-mt-24">
-        <h2 className="text-3xl sm:text-4xl">Les parcours</h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <section id="parcours" className="wrap scroll-mt-24">
+        <h2 className="t-h2">Les parcours</h2>
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {parcours.map((p) => (
             <article key={p.title} className="card flex flex-col">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="tag">{p.level}</span>
-                <span className="text-ink-soft">{p.duration}</span>
+                <span className="chip">{p.level}</span>
+                <span className="text-ink-2">{p.duration}</span>
                 {p.free
-                  ? <span className="ml-auto rounded-full bg-sun px-2.5 py-1 font-semibold text-white">Gratuit</span>
-                  : <span className="ml-auto text-ink-soft">After ai+</span>}
+                  ? <span className="ml-auto rounded-full bg-blue px-2.5 py-1 font-semibold text-white">Gratuit</span>
+                  : <span className="ml-auto text-ink-2">After ai+</span>}
               </div>
               <h3 className="mt-4 text-xl">{p.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{p.text}</p>
-              <Link href="/contact/?sujet=academie" className="mt-6 text-sm font-semibold text-forest hover:underline">
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-2">{p.text}</p>
+              <Link href="/contact/?sujet=academie" className="mt-6 text-sm font-semibold text-ink hover:underline">
                 {p.free ? 'Commencer →' : 'Être prévenu de l’ouverture →'}
               </Link>
             </article>
           ))}
         </div>
-        <p className="mt-6 text-sm text-ink-soft">L&apos;Académie ouvre progressivement. Les parcours marqués After ai+ sont en cours de production.</p>
+        <p className="mt-6 text-sm text-ink-2">L&apos;Académie ouvre progressivement. Les parcours marqués After ai+ sont en cours de production.</p>
       </section>
 
       <CtaBand title="Former toute une équipe ?" text="Licences Académie avec suivi de progression pour le manager, à partir de quelques salariés."

@@ -22,19 +22,19 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <article>
-        <header className="border-b border-line/70">
-          <div className="container-page max-w-3xl py-14 sm:py-16">
-            <Link href="/articles/" className="text-sm text-ink-soft hover:text-ink">← Tous les articles</Link>
-            <div className="mt-6 flex items-center gap-3 text-sm text-ink-soft">
-              <span className="tag">{a.category}</span>
+        <header className="border-b border-line">
+          <div className="wrap max-w-3xl py-14 sm:py-16">
+            <Link href="/articles/" className="text-sm text-ink-2 hover:text-ink">← Tous les articles</Link>
+            <div className="mt-6 flex items-center gap-3 text-sm text-ink-2">
+              <span className="chip">{a.category}</span>
               <time dateTime={a.date}>{formatDate(a.date)}</time>
               <span>· {a.readingTime} min</span>
             </div>
-            <h1 className="mt-5 text-4xl leading-[1.1] sm:text-5xl">{a.title}</h1>
-            <p className="mt-5 text-lg leading-relaxed text-ink-soft">{a.description}</p>
+            <h1 className="mt-6 text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] leading-[1.08]">{a.title}</h1>
+            <p className="mt-5 text-lg leading-relaxed text-ink-2">{a.description}</p>
           </div>
         </header>
-        <div className="container-page max-w-3xl py-10">
+        <div className="wrap max-w-3xl py-10">
           <div className="prose-aa" dangerouslySetInnerHTML={{ __html: a.html }} />
         </div>
       </article>

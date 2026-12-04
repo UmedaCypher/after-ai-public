@@ -21,22 +21,22 @@ const formations: Formation[] = [
 export default function FormationsCpf() {
   return (
     <>
-      <PageHero eyebrow="Annuaire des formations CPF" title="Trouvez la formation IA financée par votre CPF."
+      <PageHero label="Annuaire des formations CPF" title="Trouvez la formation IA financée par votre CPF."
         lead="Nous sélectionnons et comparons les formations à l'IA proposées par des organismes certifiés. Gratuit pour vous, sans engagement." />
-      <section className="container-page py-12">
-        <div role="note" className="mb-8 rounded-xl border border-dashed border-sun bg-sun-soft/50 px-5 py-4 text-sm">
+      <section className="wrap section-y">
+        <div role="note" className="mb-8 rounded-xl border border-dashed border-blue bg-blue-soft px-5 py-4 text-sm">
           <strong>Aperçu.</strong> Les formations ci-dessous sont des exemples fictifs pour montrer le fonctionnement de l&apos;annuaire, qui ouvrira prochainement.
         </div>
         <CpfDirectory formations={formations} />
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           <div className="card">
             <h2 className="text-xl">Comment nous sélectionnons</h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">Organisme certifié Qualiopi, formation inscrite à un répertoire national, programme orienté métier, avis vérifiés. Les formations mises en avant contre rémunération seront toujours signalées.</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-2">Organisme certifié Qualiopi, formation inscrite à un répertoire national, programme orienté métier, avis vérifiés. Les formations mises en avant contre rémunération seront toujours signalées.</p>
           </div>
           <div className="card">
             <h2 className="text-xl">Vous êtes un organisme de formation ?</h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">Référencez vos formations IA auprès d&apos;un public qualifié de salariés et de personnes en reconversion.</p>
-            <Link href="/contact/?sujet=organisme" className="mt-4 inline-block text-sm font-semibold text-forest hover:underline">Nous contacter →</Link>
+            <p className="mt-3 text-sm leading-relaxed text-ink-2">Référencez vos formations IA auprès d&apos;un public qualifié de salariés et de personnes en reconversion.</p>
+            <Link href="/contact/?sujet=organisme" className="mt-4 inline-block text-sm font-semibold text-ink hover:underline">Nous contacter →</Link>
           </div>
         </div>
       </section>

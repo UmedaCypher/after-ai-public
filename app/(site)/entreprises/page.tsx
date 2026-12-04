@@ -29,40 +29,41 @@ const atouts = [
 export default function Entreprises() {
   return (
     <>
-      <section className="bg-ink text-paper">
-        <div className="container-page grid gap-12 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      <section className="relative overflow-hidden bg-ground-dark text-white">
+        <div aria-hidden="true" className="absolute -right-40 top-0 h-[560px] w-[560px] rounded-full bg-blue/25 blur-[140px]" />
+        <div className="wrap enter relative grid gap-14 py-24 sm:py-32 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sun">Espace entreprises</p>
-            <h1 className="mt-5 text-4xl leading-[1.05] text-paper sm:text-6xl">L&apos;IA dans votre entreprise, sans équipe data.</h1>
-            <p className="mt-6 max-w-xl text-lg text-paper/75">Pour les dirigeants de TPE et PME, managers et RH : savoir quoi faire avec l&apos;IA, former l&apos;équipe et éviter les erreurs.</p>
+            <p className="font-mono text-[12.5px] text-steel-500">Espace entreprises</p>
+            <h1 className="mt-5 t-h1 text-white">L&apos;IA dans votre entreprise, sans équipe data.</h1>
+            <p className="t-lead mt-7 max-w-xl text-steel-300">Pour les dirigeants de TPE et PME, managers et RH : savoir quoi faire avec l&apos;IA, former l&apos;équipe et éviter les erreurs.</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/contact/?sujet=entreprise" className="btn-accent">Réserver un appel de 20 min</Link>
-              <a href="#offres" className="btn border border-paper/30 text-paper hover:border-paper">Voir les offres</a>
+              <Link href="/contact/?sujet=entreprise" className="btn-inverse">Réserver un appel de 20 min</Link>
+              <a href="#offres" className="btn border border-white/20 text-white hover:border-white">Voir les offres</a>
             </div>
           </div>
-          <ul className="grid gap-px overflow-hidden rounded-2xl bg-paper/15">
+          <ul className="grid gap-px overflow-hidden rounded-2xl bg-steel-50/15">
             {chemin.map(([t, x], i) => (
               <li key={t} className="flex items-baseline gap-4 bg-ink px-6 py-4">
-                <span className="font-display text-sun">0{i + 1}</span>
-                <span><strong className="text-paper">{t}</strong> <span className="text-paper/60">· {x}</span></span>
+                <span className=" text-blue">0{i + 1}</span>
+                <span><strong className="text-white">{t}</strong> <span className="text-steel-500">· {x}</span></span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="offres" className="container-page scroll-mt-24 py-20">
-        <p className="eyebrow">Nos offres</p>
-        <h2 className="mt-4 text-3xl sm:text-4xl">Chaque étape se commande seule.</h2>
-        <p className="mt-3 max-w-2xl text-ink-soft">Commencez petit, mesurez, puis allez plus loin. Les prix sont indicatifs et ajustés à la taille de votre équipe.</p>
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {offres.map((o) => (
-            <article key={o.id} id={o.id} className="card flex scroll-mt-24 flex-col">
-              <span className="text-xs font-semibold uppercase tracking-wider text-sun">{o.step}</span>
+      <section id="offres" className="wrap scroll-mt-24 py-20">
+        <p className="label-mono">Nos offres</p>
+        <h2 className="mt-4 t-h2">Chaque étape se commande seule.</h2>
+        <p className="mt-3 max-w-2xl text-ink-2">Commencez petit, mesurez, puis allez plus loin. Les prix sont indicatifs et ajustés à la taille de votre équipe.</p>
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          {offres.map((o, i) => (
+            <article key={o.id} id={o.id} className={`card flex scroll-mt-24 flex-col ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
+              <span className="font-mono text-[12.5px] text-blue">{o.step}</span>
               <h3 className="mt-3 text-xl">{o.t}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{o.x}</p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-2">{o.x}</p>
               <div className="mt-6 flex items-end justify-between gap-3 border-t border-line pt-4 text-sm">
-                <span className="text-ink-soft">{o.f}</span>
+                <span className="text-ink-2">{o.f}</span>
                 <span className="text-right font-semibold">{o.p}</span>
               </div>
             </article>
@@ -70,12 +71,12 @@ export default function Entreprises() {
         </div>
       </section>
 
-      <section className="border-y border-line/70 bg-white/50">
-        <div className="container-page grid gap-10 py-16 md:grid-cols-3">
+      <section className="border-y border-line bg-ground-alt">
+        <div className="wrap grid gap-10 py-16 md:grid-cols-3">
           {atouts.map(([t, x]) => (
             <div key={t}>
               <h2 className="font-sans text-base font-semibold">{t}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{x}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-2">{x}</p>
             </div>
           ))}
         </div>

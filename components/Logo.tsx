@@ -1,14 +1,12 @@
-export function Logo({ light = false, className = '' }: { light?: boolean; className?: string }) {
+export function Logo({ inverse = false, className = '' }: { inverse?: boolean; className?: string }) {
+  const ink = inverse ? '#ffffff' : '#0b0e14';
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="15" fill={light ? '#f7f4ee' : '#1f4d3f'} />
-        <path d="M7 20.5a9 9 0 0 1 18 0" fill="none" stroke="#e2702f" strokeWidth="3" strokeLinecap="round" />
-        <path d="M5.5 24h21" stroke={light ? '#1f4d3f' : '#f7f4ee'} strokeWidth="2" strokeLinecap="round" />
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" fill={ink} />
+        <path d="M6.5 15.5a6 6 0 0 1 11 0" fill="none" stroke="#2f6bff" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
-      <span className={`font-display text-xl font-semibold tracking-tight ${light ? 'text-paper' : 'text-ink'}`}>
-        After <span className="text-sun">ai</span>
-      </span>
+      <span className={`text-[19px] font-semibold tracking-[-0.03em] ${inverse ? 'text-white' : 'text-ink'}`}>After ai</span>
     </span>
   );
 }

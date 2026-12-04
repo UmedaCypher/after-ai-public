@@ -2,64 +2,80 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
 import { nav } from '@/lib/site';
 
 export function Header() {
   const pathname = usePathname();
-  const menu = useRef<HTMLDetailsElement>(null);
+  const [open, setOpen] = useState(false);
   const isActive = (href: string) => pathname.startsWith(href);
 
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    if (menu.current) menu.current.open = false;
-  }, [pathname]);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between gap-6">
-        <Link href="/" aria-label="After ai, accueil"><Logo /></Link>
+    <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-line bg-white lg:h-[72px]">
+      <div className="wrap flex h-full items-center justify-between gap-8">
+        <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+          Aller au contenu
+        </a>
+        <Link href="/" aria-label="After ai, accueil" className="shrink-0"><Logo /></Link>
 
         <nav className="hidden lg:block" aria-label="Navigation principale">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-8">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive(item.href) ? 'bg-mist text-forest' : 'text-ink-soft hover:text-ink'
-                  }`}
+                  className={`relative py-2 text-[15px] font-medium transition-colors ${isActive(item.href) ? 'text-ink' : 'text-muted hover:text-ink'}`}
                 >
                   {item.label}
+                  {isActive(item.href) && <span className="absolute inset-x-0 -bottom-[23px] h-px bg-ink" aria-hidden="true" />}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/tarifs/" className="px-3 py-2 text-sm font-medium text-ink-soft hover:text-ink">Tarifs</Link>
-          <Link href="/mon-metier/#diagnostic" className="btn-accent !py-2.5">Faire le diagnostic</Link>
+        <div className="hidden items-center gap-6 lg:flex">
+          <Link href="/tarifs/" className="text-[15px] font-medium text-muted transition-colors hover:text-ink">Tarifs</Link>
+          <Link href="/mon-metier/#diagnostic" className="btn-primary">Faire le diagnostic</Link>
         </div>
 
-        <details ref={menu} className="group relative lg:hidden">
-          <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">Menu</span>
-            <span className="hidden group-open:inline">Fermer</span>
-          </summary>
-          <div className="absolute right-0 mt-3 w-72 rounded-2xl border border-line bg-paper p-3 shadow-xl shadow-ink/10">
-            <ul className="flex flex-col">
-              {[...nav, { href: '/tarifs/', label: 'Tarifs' }].map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="block rounded-xl px-4 py-3 text-base hover:bg-mist">{item.label}</Link>
-                </li>
-              ))}
-            </ul>
-            <Link href="/mon-metier/#diagnostic" className="btn-accent mt-2 w-full">Faire le diagnostic</Link>
-          </div>
-        </details>
+        <button
+          type="button"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-line lg:hidden"
+          aria-expanded={open}
+          aria-controls="menu-mobile"
+          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            {open
+              ? <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              : <path d="M2 6h14M2 12h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />}
+          </svg>
+        </button>
       </div>
+
+      {open && (
+        <div id="menu-mobile" className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-white px-6 pb-8 pt-6 lg:hidden">
+          <ul className="flex flex-col">
+            {[...nav, { href: '/tarifs/', label: 'Tarifs' }].map((item) => (
+              <li key={item.href} className="border-b border-line">
+                <Link href={item.href} className="flex h-14 items-center justify-between text-2xl font-medium tracking-tight">
+                  {item.label}<span className="text-steel-300" aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/mon-metier/#diagnostic" className="btn-primary mt-auto w-full">Faire le diagnostic</Link>
+        </div>
+      )}
     </header>
   );
 }

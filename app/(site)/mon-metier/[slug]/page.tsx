@@ -20,39 +20,39 @@ export default async function FicheMetier({ params }: Props) {
   const d = getMetier((await params).slug);
   if (!d) notFound();
   const blocks = [
-    { title: "Tâches que l'IA transforme", items: d.exposed, dot: 'bg-sun' },
-    { title: 'Tâches qui restent humaines', items: d.preserved, dot: 'bg-forest' },
-    { title: 'Compétences à développer', items: d.skills, dot: 'bg-[#d9b44a]' },
+    { title: "Tâches que l'IA transforme", items: d.exposed, dot: 'bg-blue' },
+    { title: 'Tâches qui restent humaines', items: d.preserved, dot: 'bg-ink' },
+    { title: 'Compétences à développer', items: d.skills, dot: 'bg-blue' },
     { title: 'Passerelles possibles', items: d.bridges, dot: 'bg-ink' },
   ];
   return (
     <>
-      <section className="border-b border-line/70">
-        <div className="container-page py-14 sm:py-16">
-          <Link href="/mon-metier/#fiches" className="text-sm text-ink-soft hover:text-ink">← Toutes les fiches métier</Link>
+      <section className="border-b border-line">
+        <div className="wrap section-y sm:py-16">
+          <Link href="/mon-metier/#fiches" className="text-sm text-ink-2 hover:text-ink">← Toutes les fiches métier</Link>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="text-sm text-ink-soft">{d.family}</span>
+            <span className="text-sm text-ink-2">{d.family}</span>
             <ExposureBadge level={d.exposure} />
           </div>
-          <h1 className="mt-4 text-4xl sm:text-5xl">{d.title}</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">{d.summary}</p>
+          <h1 className="mt-4 t-h1">{d.title}</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">{d.summary}</p>
         </div>
       </section>
 
-      <section className="container-page py-14">
+      <section className="wrap section-y">
         <div className="grid gap-5 md:grid-cols-2">
           {blocks.map((b) => (
             <div key={b.title} className="card !p-7">
               <h2 className="text-xl">{b.title}</h2>
               <ul className="mt-5 space-y-3">
                 {b.items.map((it) => (
-                  <li key={it} className="flex gap-3 text-ink-soft"><span className={`mt-2 h-2 w-2 shrink-0 rounded-full ${b.dot}`} />{it}</li>
+                  <li key={it} className="flex gap-3 text-ink-2"><span className={`mt-2 h-2 w-2 shrink-0 rounded-full ${b.dot}`} />{it}</li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        <p className="mt-6 text-xs text-ink-soft">Fiche éditoriale indicative, rédigée par After ai à partir de l&apos;état des outils fin 2026. Elle sera mise à jour régulièrement.</p>
+        <p className="mt-6 text-xs text-ink-2">Fiche éditoriale indicative, rédigée par After ai à partir de l&apos;état des outils fin 2026. Elle sera mise à jour régulièrement.</p>
       </section>
 
       <CtaBand

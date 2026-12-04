@@ -1,62 +1,133 @@
 @import "tailwindcss";
-@import "@fontsource-variable/fraunces";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
+/* After ai — système visuel v2 : monochrome, gris bleutés, un seul accent bleu. */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
-  --color-paper: #f7f4ee;
-  --color-paper-deep: #efeae0;
-  --color-ink: #14231f;
-  --color-ink-soft: #4a5752;
-  --color-forest: #1f4d3f;
-  --color-forest-deep: #163a2f;
-  --color-mist: #e3ede7;
-  --color-sun: #e2702f;
-  --color-sun-deep: #c95f22;
-  --color-sun-soft: #fbe6d8;
-  --color-line: #ddd6c9;
+  --color-white: #ffffff;
+  --color-ground: #ffffff;
+  --color-ground-alt: #f4f6f9;
+  --color-ground-dark: #0a0c10;
+  --color-ink: #0b0e14;
+  --color-ink-2: #3d4658;      /* texte courant secondaire, 9:1 sur blanc */
+  --color-muted: #646d80;      /* labels et méta, 5:1 sur blanc */
+  --color-line: #e3e7ee;
+  --color-line-strong: #cfd5df;
+  --color-steel-50: #f6f8fb;
+  --color-steel-100: #eceff5;
+  --color-steel-200: #dce2ec;
+  --color-steel-300: #c2cbd9;
+  --color-steel-500: #7d889c;
+  --color-steel-700: #39424f;
+  --color-blue: #2f6bff;
+  --color-blue-deep: #1d4fd6;
+  --color-blue-soft: #eaf0ff;
+  --color-blue-ice: #cfdcff;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-ground text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
   h1, h2, h3 {
-    @apply font-display text-ink;
-    letter-spacing: -0.015em;
+    @apply text-ink font-semibold;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
+  h1 { line-height: 1.02; }
+  h2 { line-height: 1.08; }
   p { text-wrap: pretty; }
-  ::selection { @apply bg-sun-soft; }
-  :focus-visible { @apply outline-2 outline-offset-2 outline-sun; }
+  ::selection { background: var(--color-blue-ice); }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; border-radius: 6px; }
 }
 
-@utility container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-@utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-forest; }
+/* Mise en page */
+@utility wrap { @apply mx-auto w-full max-w-[1280px] px-6 sm:px-12 lg:px-20; }
+@utility section-y { @apply py-24 sm:py-32; }
+@utility label { @apply text-[13px] font-medium text-muted; }
+@utility label-mono { @apply font-mono text-[12.5px] font-medium tracking-tight text-muted; }
+@utility measure { max-width: 62ch; }
+
+/* Titres */
+@utility t-h1 { font-size: clamp(2.625rem, 1.6rem + 4vw, 5rem); }
+@utility t-h2 { font-size: clamp(2rem, 1.35rem + 2.2vw, 3.25rem); }
+@utility t-h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
+@utility t-lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.6; }
+
+/* Boutons : un seul style plein (noir), un seul secondaire */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors duration-150;
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium whitespace-nowrap;
+  transition: transform 160ms var(--ease-out-soft), background-color 160ms, border-color 160ms, color 160ms;
+  &:active { transform: scale(0.97); }
 }
-@utility btn-primary { @apply btn bg-forest text-paper hover:bg-forest-deep; }
-@utility btn-accent { @apply btn bg-sun text-white hover:bg-sun-deep; }
-@utility btn-ghost { @apply btn border border-line bg-white/60 text-ink hover:border-ink/40; }
-@utility card { @apply rounded-2xl border border-line bg-white/70 p-6; }
-@utility tag { @apply inline-flex items-center rounded-full bg-mist px-3 py-1 text-xs font-medium text-forest; }
-@utility field { @apply mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3; }
+@utility btn-primary { @apply btn bg-ink text-white hover:bg-steel-700; }
+@utility btn-secondary { @apply btn border border-line-strong bg-white text-ink hover:border-ink; }
+@utility btn-inverse { @apply btn bg-white text-ink hover:bg-steel-100; }
 
-.prose-aa { @apply text-[1.0625rem] leading-relaxed text-ink; }
-.prose-aa h2 { @apply mt-12 mb-4 text-2xl sm:text-3xl; }
-.prose-aa h3 { @apply mt-8 mb-3 text-xl; }
+/* Lien avec soulignement qui se dessine */
+@utility link {
+  @apply font-medium text-ink;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 220ms var(--ease-out-soft);
+  &:hover { background-size: 100% 1px; }
+}
+
+/* Carte unique */
+@utility card {
+  @apply rounded-2xl border border-line bg-white p-7;
+  transition: transform 200ms var(--ease-out-soft), border-color 200ms, box-shadow 200ms;
+}
+@utility card-link {
+  @apply card;
+  &:hover { transform: translateY(-2px); border-color: var(--color-line-strong); box-shadow: 0 12px 32px -16px rgb(11 14 20 / 0.18); }
+}
+@utility chip { @apply inline-flex h-7 items-center rounded-full border border-line bg-white px-3 text-[13px] font-medium text-ink-2; }
+@utility field {
+  @apply mt-2 block h-12 w-full rounded-xl border border-line-strong bg-white px-4 text-base text-ink;
+  transition: border-color 160ms, box-shadow 160ms;
+  &:focus { outline: none; border-color: var(--color-blue); box-shadow: 0 0 0 4px var(--color-blue-soft); }
+}
+
+/* Fond « reflet » : grille fine + halo bleu (suivi du curseur dans le héros) */
+.grid-ground {
+  background-image:
+    linear-gradient(to right, rgb(11 14 20 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 14 20 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+.glow {
+  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 30%), rgb(47 107 255 / 0.16), transparent 60%);
+  transition: background 120ms linear;
+}
+
+/* Entrée du héros, une fois au chargement */
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.enter > * { animation: enter 700ms var(--ease-out-soft) both; }
+.enter > *:nth-child(2) { animation-delay: 80ms; }
+.enter > *:nth-child(3) { animation-delay: 160ms; }
+.enter > *:nth-child(4) { animation-delay: 240ms; }
+.enter > *:nth-child(5) { animation-delay: 320ms; }
+
+/* Contenu éditorial */
+.prose-aa { @apply text-[1.0625rem] leading-[1.75] text-ink-2; }
+.prose-aa h2 { @apply mt-14 mb-4 text-[1.75rem] text-ink; }
+.prose-aa h3 { @apply mt-10 mb-3 text-xl text-ink; }
 .prose-aa p { @apply my-5; }
-.prose-aa ul { @apply my-5 list-disc pl-6 space-y-2; }
-.prose-aa ol { @apply my-5 list-decimal pl-6 space-y-2; }
-.prose-aa a { @apply text-forest underline decoration-sun/60 underline-offset-4 hover:decoration-sun; }
-.prose-aa blockquote { @apply my-8 border-l-4 border-sun pl-5 font-display text-xl italic text-ink-soft; }
-.prose-aa strong { @apply font-semibold; }
+.prose-aa ul { @apply my-5 list-disc space-y-2 pl-6 marker:text-steel-300; }
+.prose-aa ol { @apply my-5 list-decimal space-y-2 pl-6 marker:font-mono marker:text-muted; }
+.prose-aa a { @apply font-medium text-ink underline decoration-steel-300 underline-offset-4 hover:decoration-blue; }
+.prose-aa blockquote { @apply my-10 border-l-2 border-blue pl-6 text-2xl font-medium leading-snug tracking-tight text-ink; }
+.prose-aa strong { @apply font-semibold text-ink; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }

@@ -41,7 +41,7 @@ export function Diagnostic({ metiers }: { metiers: { slug: string; title: string
     <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
       <form onSubmit={submit} className="card !p-6 sm:!p-8">
         <h2 className="text-2xl">Auto-diagnostic</h2>
-        <p className="mt-2 text-sm text-ink-soft">Gratuit, anonyme, rien n&apos;est enregistré.</p>
+        <p className="mt-2 text-sm text-ink-2">Gratuit, anonyme, rien n&apos;est enregistré.</p>
 
         <label className="mt-8 block text-sm font-semibold" htmlFor="metier">Votre métier (facultatif)</label>
         <select id="metier" value={metier} onChange={(e) => setMetier(e.target.value)} className="field">
@@ -54,14 +54,14 @@ export function Diagnostic({ metiers }: { metiers: { slug: string; title: string
             <li key={i}>
               <fieldset>
                 <legend className="text-sm font-medium leading-snug">
-                  <span className="mr-2 font-display text-sun">{i + 1}.</span>{item.q}
+                  <span className="mr-2 text-blue">{i + 1}.</span>{item.q}
                 </legend>
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   {choices.map(([label, v]) => (
                     <label key={label} className="cursor-pointer">
                       <input type="radio" name={`q${i}`} value={v} required className="peer sr-only"
                         checked={answers[i] === v} onChange={() => setAnswers((a) => ({ ...a, [i]: v }))} />
-                      <span className="block rounded-xl border border-line bg-white px-3 py-2.5 text-center text-sm transition-colors peer-checked:border-forest peer-checked:bg-mist peer-checked:font-semibold peer-checked:text-forest peer-focus-visible:outline-2 peer-focus-visible:outline-sun">
+                      <span className="block rounded-xl border border-line bg-white px-3 py-2.5 text-center text-sm transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:font-semibold peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-blue">
                         {label}
                       </span>
                     </label>
@@ -71,28 +71,28 @@ export function Diagnostic({ metiers }: { metiers: { slug: string; title: string
             </li>
           ))}
         </ol>
-        <button type="submit" className="btn-accent mt-8 w-full sm:w-auto">Voir mon résultat</button>
+        <button type="submit" className="btn-primary mt-8 w-full sm:w-auto">Voir mon résultat</button>
       </form>
 
       <aside aria-live="polite" ref={resultRef} className="scroll-mt-24">
         {result === null ? (
-          <div className="card sticky top-24 !bg-mist/60 text-sm text-ink-soft">
-            <p className="font-display text-xl text-ink">Votre résultat s&apos;affichera ici.</p>
+          <div className="card sticky top-24 !bg-steel-50 text-sm text-ink-2">
+            <p className=" text-xl text-ink">Votre résultat s&apos;affichera ici.</p>
             <p className="mt-3">Le diagnostic estime l&apos;exposition de vos tâches à l&apos;automatisation par l&apos;IA générative. C&apos;est un point de départ, pas un verdict.</p>
           </div>
         ) : (
           <div className="card sticky top-24">
-            <p className="text-xs font-semibold uppercase tracking-wider text-forest">Votre résultat</p>
-            <p className="mt-3 font-display text-5xl tabular-nums">{result}<span className="text-2xl"> %</span></p>
-            <p className="text-sm text-ink-soft">de vos tâches sont exposées</p>
-            <div className="mt-4 h-2 rounded-full bg-paper-deep">
-              <div className="h-2 rounded-full bg-sun transition-[width] duration-500" style={{ width: `${result}%` }} />
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink">Votre résultat</p>
+            <p className="mt-3 text-5xl font-semibold tracking-tight tabular-nums">{result}<span className="text-2xl"> %</span></p>
+            <p className="text-sm text-ink-2">de vos tâches sont exposées</p>
+            <div className="mt-4 h-2 rounded-full bg-steel-100">
+              <div className="h-2 rounded-full bg-blue transition-[width] duration-500" style={{ width: `${result}%` }} />
             </div>
             <p className="mt-5 text-sm leading-relaxed">{verdict(result)}</p>
-            {metier && <Link href={`/mon-metier/${metier}/`} className="btn-ghost mt-5 w-full">Voir la fiche métier</Link>}
+            {metier && <Link href={`/mon-metier/${metier}/`} className="btn-secondary mt-5 w-full">Voir la fiche métier</Link>}
             <Link href="/academie/" className="btn-primary mt-3 w-full">Commencer le parcours gratuit</Link>
-            <p className="mt-4 text-xs text-ink-soft">
-              Rapport détaillé avec plan d&apos;action personnalisé inclus dans <Link href="/tarifs/" className="font-semibold text-forest underline">After ai+</Link>.
+            <p className="mt-4 text-xs text-ink-2">
+              Rapport détaillé avec plan d&apos;action personnalisé inclus dans <Link href="/tarifs/" className="font-semibold text-ink underline">After ai+</Link>.
             </p>
           </div>
         )}

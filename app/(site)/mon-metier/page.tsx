@@ -14,32 +14,32 @@ export default function MonMetier() {
   return (
     <>
       <PageHero
-        eyebrow="Mon métier et l'IA"
+        label="Mon métier et l'IA"
         title="Que change l'IA pour votre métier ?"
         lead="Répondez à sept questions sur votre quotidien. Vous saurez quelle part de vos tâches est exposée, ce qui reste humain, et par où commencer."
       >
-        <a href="#diagnostic" className="btn-accent">Faire le diagnostic</a>
-        <a href="#fiches" className="btn-ghost">Parcourir les fiches métier</a>
+        <a href="#diagnostic" className="btn-primary">Faire le diagnostic</a>
+        <a href="#fiches" className="btn-secondary">Parcourir les fiches métier</a>
       </PageHero>
 
-      <section id="diagnostic" className="container-page scroll-mt-24 py-16">
+      <section id="diagnostic" className="wrap scroll-mt-24 section-y">
         <Diagnostic metiers={metiers.map(({ slug, title }) => ({ slug, title }))} />
       </section>
 
-      <section id="fiches" className="container-page scroll-mt-24">
-        <p className="eyebrow">Fiches métier</p>
-        <h2 className="mt-4 text-3xl sm:text-4xl">Les métiers les plus concernés</h2>
-        <p className="mt-3 max-w-2xl text-ink-soft">Tâches exposées, tâches préservées, compétences à acquérir et passerelles possibles. De nouvelles fiches chaque mois.</p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section id="fiches" className="wrap scroll-mt-24">
+        <p className="label-mono">Fiches métier</p>
+        <h2 className="mt-4 t-h2">Les métiers les plus concernés</h2>
+        <p className="mt-3 max-w-2xl text-ink-2">Tâches exposées, tâches préservées, compétences à acquérir et passerelles possibles. De nouvelles fiches chaque mois.</p>
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {metiers.map((m) => (
-            <Link key={m.slug} href={`/mon-metier/${m.slug}/`} className="card group flex flex-col transition-colors hover:border-ink/30">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs text-ink-soft">{m.family}</span>
+            <Link key={m.slug} href={`/mon-metier/${m.slug}/`} className="card-link group flex flex-col transition-colors hover:border-line-strong">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-ink-2">{m.family}</span>
                 <ExposureBadge level={m.exposure} />
               </div>
-              <h3 className="mt-4 text-xl group-hover:text-forest">{m.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{m.summary}</p>
-              <span className="mt-5 text-sm font-semibold text-forest">Lire la fiche →</span>
+              <h3 className="mt-4 text-xl group-hover:text-ink">{m.title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-2">{m.summary}</p>
+              <span className="mt-5 text-sm font-semibold text-ink">Lire la fiche →</span>
             </Link>
           ))}
         </div>

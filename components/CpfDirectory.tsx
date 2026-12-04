@@ -18,7 +18,7 @@ export function CpfDirectory({ formations }: { formations: Formation[] }) {
 
   return (
     <>
-      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white/70 p-4 sm:flex-row sm:items-end">
+      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 sm:flex-row sm:items-end">
         <label className="flex-1 text-sm"><span className="font-semibold">Recherche</span>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ex. comptabilité, prompts…" className="field !py-2.5" />
         </label>
@@ -34,23 +34,23 @@ export function CpfDirectory({ formations }: { formations: Formation[] }) {
         </label>
       </div>
 
-      <p className="mt-6 text-sm text-ink-soft" aria-live="polite">{list.length} formation{list.length > 1 ? 's' : ''}</p>
+      <p className="mt-6 text-sm text-ink-2" aria-live="polite">{list.length} formation{list.length > 1 ? 's' : ''}</p>
       <ul className="mt-4 grid gap-4">
         {list.map((f) => (
           <li key={f.title} className="card grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
             <div>
-              <div className="flex flex-wrap gap-2 text-xs"><span className="tag">{f.metier}</span><span className="tag !bg-paper-deep !text-ink-soft">{f.level}</span></div>
+              <div className="flex flex-wrap gap-2 text-xs"><span className="chip">{f.metier}</span><span className="chip !bg-steel-100 !text-ink-2">{f.level}</span></div>
               <h2 className="mt-3 font-sans text-lg font-semibold">{f.title}</h2>
-              <p className="mt-1 text-sm text-ink-soft">{f.org} · {f.duration} · {f.mode}</p>
+              <p className="mt-1 text-sm text-ink-2">{f.org} · {f.duration} · {f.mode}</p>
             </div>
             <div className="flex items-center gap-4 sm:flex-col sm:items-end">
-              <p className="font-display text-2xl tabular-nums">{eur.format(f.price)}</p>
-              <span className="btn-ghost !py-2 opacity-60" aria-disabled="true">Bientôt disponible</span>
+              <p className=" text-2xl tabular-nums">{eur.format(f.price)}</p>
+              <span className="btn-secondary !py-2 opacity-60" aria-disabled="true">Bientôt disponible</span>
             </div>
           </li>
         ))}
       </ul>
-      {list.length === 0 && <p className="mt-6 text-ink-soft">Aucune formation ne correspond. Essayez d&apos;autres filtres.</p>}
+      {list.length === 0 && <p className="mt-6 text-ink-2">Aucune formation ne correspond. Essayez d&apos;autres filtres.</p>}
     </>
   );
 }

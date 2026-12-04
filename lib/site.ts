@@ -7,10 +7,10 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/mon-metier/', label: "Mon métier et l'IA" },
+  { href: '/mon-metier/', label: 'Diagnostic' },
   { href: '/academie/', label: 'Académie' },
-  { href: '/formations-cpf/', label: 'Formations CPF' },
-  { href: '/reconversion/', label: 'Se reconvertir' },
+  { href: '/formations-cpf/', label: 'Formations' },
+  { href: '/reconversion/', label: 'Reconversion' },
   { href: '/entreprises/', label: 'Entreprises' },
   { href: '/articles/', label: 'Articles' },
 ];

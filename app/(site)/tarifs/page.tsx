@@ -13,32 +13,32 @@ const plans = [
 export default function Tarifs() {
   return (
     <>
-      <PageHero eyebrow="Tarifs particuliers" title="Gratuit pour commencer. Simple ensuite."
+      <PageHero label="Tarifs particuliers" title="Gratuit pour commencer. Simple ensuite."
         lead="L'essentiel pour comprendre reste gratuit, c'est notre mission. Les offres payantes financent la plateforme." />
-      <section className="container-page py-16">
+      <section className="wrap section-y">
         <div className="grid gap-5 lg:grid-cols-3">
           {plans.map((p) => (
-            <div key={p.name} className={`flex flex-col rounded-2xl border p-8 ${p.featured ? 'border-forest bg-forest text-paper' : 'border-line bg-white/70'}`}>
+            <div key={p.name} className={`flex flex-col rounded-2xl border p-8 ${p.featured ? 'border-ink bg-ground-dark text-white' : 'border-line bg-white'}`}>
               <div className="flex items-center justify-between">
-                <h2 className={`font-sans text-lg font-semibold ${p.featured ? 'text-paper' : ''}`}>{p.name}</h2>
-                {p.featured && <span className="rounded-full bg-sun px-3 py-1 text-xs font-semibold text-white">Recommandé</span>}
+                <h2 className={`font-sans text-lg font-semibold ${p.featured ? 'text-white' : ''}`}>{p.name}</h2>
+                {p.featured && <span className="rounded-full bg-blue px-3 py-1 text-xs font-semibold text-white">Recommandé</span>}
               </div>
-              <p className={`mt-2 text-sm ${p.featured ? 'text-paper/70' : 'text-ink-soft'}`}>{p.text}</p>
+              <p className={`mt-2 text-sm ${p.featured ? 'text-steel-300' : 'text-ink-2'}`}>{p.text}</p>
               <p className="mt-6">
                 {p.from && <span className="mr-1 text-sm">dès</span>}
-                <span className="font-display text-5xl">{p.price}</span>
+                <span className="text-5xl font-semibold tracking-tight">{p.price}</span>
                 {p.period && <span className="ml-1 text-sm">{p.period}</span>}
               </p>
-              {p.note && <p className="mt-1 text-sm text-paper/70">{p.note}</p>}
+              {p.note && <p className="mt-1 text-sm text-steel-300">{p.note}</p>}
               <ul className="mt-8 flex-1 space-y-3 text-sm">
-                {p.features.map((f) => <li key={f} className="flex gap-3"><span className="text-sun">✓</span>{f}</li>)}
+                {p.features.map((f) => <li key={f} className="flex gap-3"><span className="text-blue">✓</span>{f}</li>)}
               </ul>
-              <Link href={p.href} className={`mt-8 ${p.featured ? 'btn-accent' : 'btn-primary'}`}>{p.cta}</Link>
+              <Link href={p.href} className={`mt-8 ${p.featured ? 'btn-inverse' : 'btn-secondary'}`}>{p.cta}</Link>
             </div>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-ink-soft">
-          Vous êtes une entreprise ? <Link href="/entreprises/#offres" className="font-semibold text-forest underline">Voir les offres entreprises</Link>. Tarifs indicatifs, susceptibles d&apos;évoluer avant le lancement.
+        <p className="mt-8 text-center text-sm text-ink-2">
+          Vous êtes une entreprise ? <Link href="/entreprises/#offres" className="font-semibold text-ink underline">Voir les offres entreprises</Link>. Tarifs indicatifs, susceptibles d&apos;évoluer avant le lancement.
         </p>
       </section>
     </>

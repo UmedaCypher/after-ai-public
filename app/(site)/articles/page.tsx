@@ -8,9 +8,9 @@ export default function Articles() {
   const articles = getArticles();
   return (
     <>
-      <PageHero eyebrow="Comprendre" title="L'IA expliquée simplement."
+      <PageHero label="Comprendre" title="L'IA expliquée simplement."
         lead="Impacts sur l'emploi, conseils pour les entreprises, droits des salariés et outils du quotidien. Sans jargon ni catastrophisme." />
-      <section className="container-page py-14">
+      <section className="wrap section-y">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {articles.map((a) => <ArticleCard key={a.slug} article={a} />)}
         </div>

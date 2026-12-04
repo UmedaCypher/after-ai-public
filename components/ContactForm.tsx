@@ -41,9 +41,9 @@ export function ContactForm() {
         </select></label>
       <label className="text-sm"><span className="font-semibold">Message</span>
         <textarea name="message" rows={6} required className="field" /></label>
-      <button type="submit" className="btn-accent justify-self-start">Envoyer</button>
+      <button type="submit" className="btn-primary justify-self-start">Envoyer</button>
       {sent && (
-        <p className="rounded-xl bg-mist px-4 py-3 text-sm text-forest" role="status">
+        <p className="rounded-xl bg-steel-100 px-4 py-3 text-sm text-ink" role="status">
           Merci ! Le formulaire n&apos;est pas encore relié : écrivez-nous directement à {site.email} en attendant.
         </p>
       )}
