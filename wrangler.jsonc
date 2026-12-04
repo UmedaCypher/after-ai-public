@@ -8,5 +8,13 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "after-ai-db",
+      "database_id": "ac0f6f8a-35e5-4868-839d-60430be31c95",
+      "migrations_dir": "migrations"
+    }
+  ],
   "observability": { "enabled": true }
 }
