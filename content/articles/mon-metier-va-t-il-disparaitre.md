@@ -2,7 +2,7 @@
 title: "Mon métier va-t-il disparaître avec l'IA ?"
 description: "La bonne question n'est pas de savoir si un métier disparaît, mais quelles tâches changent. Une méthode simple pour faire le point sur le vôtre."
 date: 2026-12-01
-category: Emploi
+rubrique: metiers
 readingTime: 6
 ---
 

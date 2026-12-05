@@ -144,3 +144,10 @@
 .mega-panel { animation: mega-in .22s cubic-bezier(.2,.7,.2,1) both; box-shadow: 0 24px 48px -24px rgb(11 14 20 / .18); }
 .mega-scrim { animation: fade-in .2s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .mega-panel, .mega-scrim { animation: none; } }
+
+/* Magazine */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.cover-art { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.story:hover .cover-art { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .story:hover .cover-art { transform: none; } }

@@ -1,4 +1,5 @@
 import data from './generated/content.json';
+import type { RubriqueSlug } from './rubriques';
 
 export type Exposure = 'forte' | 'moyenne' | 'modérée';
 
@@ -19,8 +20,13 @@ export interface Article {
   title: string;
   description: string;
   date: string;
-  category: string;
+  rubrique: RubriqueSlug;
   readingTime: number;
+  author: string;
+  /** Position à la une (1 = article principal). */
+  une?: number;
+  /** Contenu d'exemple à remplacer par un vrai récit. */
+  exemple?: boolean;
   html: string;
 }
 
@@ -30,6 +36,8 @@ export const getMetiers = () => data.metiers as Metier[];
 export const getMetier = (slug: string) => getMetiers().find((m) => m.slug === slug);
 export const getArticles = () => data.articles as Article[];
 export const getArticle = (slug: string) => getArticles().find((a) => a.slug === slug);
+export const getArticlesByRubrique = (r: string) => getArticles().filter((a) => a.rubrique === r);
+export const getUne = () => getArticles().filter((a) => a.une).sort((a, b) => (a.une ?? 99) - (b.une ?? 99));
 
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));

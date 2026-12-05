@@ -16,15 +16,21 @@ const metiers = read('metiers')
   .map(({ slug, data }) => ({ slug, ...data }))
   .sort((a, b) => a.title.localeCompare(b.title, 'fr'));
 
+// Typographie française : espaces insécables autour de « » : ; ? !
+const fr = (t) => t?.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([:;?!])/g, '\u00a0$1');
+
 const articles = read('articles')
   .map(({ slug, data, content }) => ({
     slug,
-    title: data.title,
-    description: data.description,
+    title: fr(data.title),
+    description: fr(data.description),
     date: new Date(data.date).toISOString(),
-    category: data.category,
+    rubrique: data.rubrique,
     readingTime: data.readingTime,
-    html: marked.parse(content),
+    author: data.author ?? 'La rédaction After ai',
+    ...(data.une ? { une: data.une } : {}),
+    ...(data.exemple ? { exemple: true } : {}),
+    html: fr(marked.parse(content)),
   }))
   .sort((a, b) => b.date.localeCompare(a.date));
 

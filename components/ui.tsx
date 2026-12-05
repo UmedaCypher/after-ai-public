@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getRubrique } from '@/lib/rubriques';
 import type { ReactNode } from 'react';
 import type { Article, Exposure } from '@/lib/content';
 import { formatDate } from '@/lib/content';
@@ -55,7 +56,7 @@ export function ArticleCard({ article }: { article: Article }) {
   return (
     <Link href={`/actualites/${article.slug}/`} className="card-link group flex h-full flex-col">
       <div className="flex items-center justify-between">
-        <span className="chip">{article.category}</span>
+        <span className="chip">{getRubrique(article.rubrique)?.short}</span>
         <span className="label-mono">{article.readingTime} min</span>
       </div>
       <h3 className="t-h3 mt-8 font-semibold leading-snug">{article.title}</h3>
