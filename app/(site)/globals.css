@@ -151,3 +151,30 @@
 .cover-art { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .story:hover .cover-art { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) { .story:hover .cover-art { transform: none; } }
+
+/* Labo : accidents visuels */
+.rotator { line-height: 1.12; padding-bottom: .04em; clip-path: inset(0); }
+.rotator-word { transform: translateY(140%); transition: transform .6s cubic-bezier(.7,0,.2,1); }
+.rotator-word.is-on { transform: none; }
+.rotator-word.is-off { transform: translateY(-140%); }
+.rotator-word:not(.is-on) { opacity: 0; transition: transform .6s cubic-bezier(.7,0,.2,1), opacity .3s .3s; }
+.rotator-word.is-on { opacity: 1; transition: transform .6s cubic-bezier(.7,0,.2,1), opacity 0s; }
+.live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #2f6bff; box-shadow: 0 0 0 0 rgb(47 107 255 / .6); animation: live 1.6s infinite; }
+@keyframes live { 70% { box-shadow: 0 0 0 7px rgb(47 107 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(47 107 255 / 0); } }
+.live-row { animation: row-in .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.typing { width: 6px; height: 6px; border-radius: 9999px; background: #2f6bff; animation: blink .8s infinite alternate; }
+@keyframes blink { to { opacity: .2; } }
+.scanline { position: absolute; left: -8px; right: -8px; height: 44px; top: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(47 107 255 / .08) 60%, rgb(47 107 255 / .5) 100%); border-bottom: 1px solid rgb(47 107 255 / .6);
+  animation: scan 3.9s cubic-bezier(.6,0,.4,1) infinite; }
+@keyframes scan { 0% { transform: translateY(-44px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(300px); opacity: 0; } }
+.stamp-ring { animation: spin 14s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.giant-word { font-size: clamp(8rem, 27vw, 30rem); line-height: .78; letter-spacing: -.06em; font-weight: 700; color: #fff; mix-blend-mode: difference; }
+.marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee.rev { animation-direction: reverse; animation-duration: 55s; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.misreg { text-shadow: .045em .03em 0 rgb(47 107 255 / .85); }
+.num-crop { font-size: 9rem; line-height: .8; letter-spacing: -.06em; font-weight: 700; color: transparent; -webkit-text-stroke: 1px #c2cbd9; }
+@media (prefers-reduced-motion: reduce) { .marquee, .stamp-ring, .scanline { animation: none; } }
