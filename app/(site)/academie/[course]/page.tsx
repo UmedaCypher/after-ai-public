@@ -1,0 +1,99 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { courses, getCourse, totalMinutes } from '@/lib/courses';
+import { Glow } from '@/components/Glow';
+import { ModuleNav } from '@/components/course/ModuleNav';
+import { StartButton } from '@/components/course/StartButton';
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return courses.map((c) => ({ course: c.slug }));
+}
+
+type Props = { params: Promise<{ course: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const c = getCourse((await params).course);
+  return c ? { title: `${c.title} · Académie`, description: c.summary } : {};
+}
+
+export default async function CoursePage({ params }: Props) {
+  const c = getCourse((await params).course);
+  if (!c) notFound();
+  const mins = totalMinutes(c);
+  const questions = c.modules.reduce((s, m) => s + m.quiz.length, 0);
+  const navItems = c.modules.map(({ slug, title, minutes }) => ({ slug, title, minutes }));
+
+  return (
+    <>
+      <section className="relative overflow-hidden border-b border-line">
+        <Glow />
+        <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20">
+          <Link href="/academie/#parcours" className="text-[15px] text-muted transition-colors hover:text-ink">← Académie After ai</Link>
+          <div className="mt-10 flex flex-wrap items-center gap-2">
+            <span className="chip">{c.level}</span>
+            <span className="chip">{c.duration}</span>
+            {c.free && <span className="inline-flex h-7 items-center rounded-full bg-blue px-3 text-[13px] font-medium text-white">Gratuit</span>}
+          </div>
+          <h1 className="t-h1 mt-6 max-w-4xl">{c.title}</h1>
+          <p className="t-lead measure mt-7 text-ink-2">{c.summary}</p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <StartButton course={c.slug} modules={c.modules.map((m) => m.slug)} />
+            <span className="label">Sans inscription · progression enregistrée sur cet appareil</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section-y">
+        <div className="grid gap-16 lg:grid-cols-[1fr_360px]">
+          <div>
+            <dl className="grid grid-cols-3 border-y border-line">
+              {[[`${c.modules.length}`, 'modules'], [`${mins} min`, 'de contenu'], [`${questions}`, 'questions de quiz']].map(([v, l]) => (
+                <div key={l} className="border-r border-line py-6 pr-4 last:border-r-0 [&:not(:first-child)]:pl-6">
+                  <dt className="sr-only">{l}</dt>
+                  <dd><span className="block text-3xl font-semibold tracking-tight">{v}</span><span className="label">{l}</span></dd>
+                </div>
+              ))}
+            </dl>
+
+            <h2 className="t-h2 mt-20">Ce que vous saurez faire</h2>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {c.outcomes.map((o) => (
+                <li key={o} className="flex gap-3 rounded-2xl border border-line bg-white p-5 text-base text-ink-2">
+                  <svg width="16" height="16" viewBox="0 0 16 16" className="mt-1 shrink-0 text-blue" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  {o}
+                </li>
+              ))}
+            </ul>
+
+            <h2 className="t-h2 mt-20">Programme</h2>
+            <ol className="mt-8 border-t border-line">
+              {c.modules.map((m, i) => (
+                <li key={m.slug} className="border-b border-line">
+                  <Link href={`/academie/${c.slug}/${m.slug}/`} className="group grid gap-2 py-7 sm:grid-cols-[56px_1fr_auto] sm:items-baseline">
+                    <span className="font-mono text-[13px] text-blue">{String(i + 1).padStart(2, '0')}</span>
+                    <span>
+                      <span className="block text-xl font-semibold tracking-tight transition-colors group-hover:text-blue-deep">{m.title}</span>
+                      <span className="mt-2 block text-base text-ink-2">{m.summary}</span>
+                    </span>
+                    <span className="label">{m.minutes} min · quiz</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+
+            <h2 className="t-h2 mt-20">Pour qui ?</h2>
+            <p className="t-lead measure mt-6 text-ink-2">{c.audience} Aucun prérequis technique. À la fin, vous obtenez une attestation de suivi à imprimer.</p>
+          </div>
+
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div className="rounded-3xl border border-line bg-white p-6">
+              <ModuleNav course={c.slug} modules={navItems} />
+            </div>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+}

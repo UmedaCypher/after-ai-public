@@ -131,3 +131,9 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
+
+@media print {
+  header, footer { display: none !important; }
+  main { padding-top: 0 !important; }
+  body { background: #fff; }
+}

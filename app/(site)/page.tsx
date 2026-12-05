@@ -143,7 +143,7 @@ export default function Home() {
       <section className="wrap section-y">
         <SectionHead label="Tout au même endroit" title={<>S&apos;informer, se former, se reconvertir. <span className="text-steel-500">Sans chercher partout.</span></>} />
         <div className="mt-16 grid gap-5 md:grid-cols-6">
-          <Link href="/academie/" className="card-link group flex flex-col md:col-span-4">
+          <Link href="/academie/l-ia-par-ou-commencer/" className="card-link group flex flex-col md:col-span-4">
             <div className="flex items-center justify-between"><span className="chip">Freemium</span><span className="text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></div>
             <div className="mt-8 grid flex-1 items-end gap-8 sm:grid-cols-2">
               <div>

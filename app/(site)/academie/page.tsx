@@ -56,7 +56,7 @@ export default function Academie() {
               </div>
               <h3 className="mt-4 text-xl">{p.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-2">{p.text}</p>
-              <Link href="/contact/?sujet=academie" className="mt-6 text-sm font-semibold text-ink hover:underline">
+              <Link href={p.free ? '/academie/l-ia-par-ou-commencer/' : '/contact/?sujet=academie'} className="mt-6 text-sm font-semibold text-ink hover:underline">
                 {p.free ? 'Commencer →' : 'Être prévenu de l’ouverture →'}
               </Link>
             </article>
