@@ -32,4 +32,4 @@ Trois choses comptent plus que le titre de votre poste :
 
 ## Par où commencer
 
-Commencez par notre [diagnostic métier](/mon-metier/) : en quelques minutes, il vous indique les tâches de votre métier les plus exposées et les compétences à développer. Ensuite, un premier parcours gratuit de l'[Académie](/academie/) suffit pour prendre en main les outils.
+Commencez par notre [diagnostic métier](/carriere/diagnostic/) : en quelques minutes, il vous indique les tâches de votre métier les plus exposées et les compétences à développer. Ensuite, un premier parcours gratuit de l'[Académie](/academie/) suffit pour prendre en main les outils.

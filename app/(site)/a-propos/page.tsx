@@ -4,7 +4,7 @@ import { CtaBand, PageHero } from '@/components/ui';
 export const metadata: Metadata = { title: 'Notre mission', description: "After ai, entreprise à mission : permettre à chacun de s'adapter au plus tôt à l'essor de l'IA." };
 
 const engagements = [
-  { t: 'L’essentiel reste gratuit', x: 'Articles, fiches métier et diagnostic simple sont accessibles à tous, sans inscription.' },
+  { t: 'L’essentiel reste gratuit', x: 'Actualités, fiches métier et diagnostic simple sont accessibles à tous, sans inscription.' },
   { t: 'Personne n’est laissé de côté', x: 'Des contenus sans jargon pour les publics les moins à l’aise avec le numérique, et un accès facilité pour les publics fragiles.' },
   { t: 'Un ton juste', x: 'Ni catastrophisme, ni enthousiasme marketing : des informations vérifiées et des conseils concrets.' },
   { t: 'Transparence', x: 'Les contenus sponsorisés et les partenariats rémunérés sont toujours signalés.' },

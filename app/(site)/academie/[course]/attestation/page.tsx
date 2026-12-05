@@ -33,7 +33,7 @@ export default async function AttestationPage({ params }: Props) {
       <div className="mt-16 rounded-3xl bg-ground-dark p-8 text-white sm:p-12 print:hidden">
         <h2 className="text-2xl text-white">Et maintenant ?</h2>
         <p className="mt-3 max-w-xl text-base text-steel-300">Faites le diagnostic de votre métier pour savoir quelles compétences développer en priorité.</p>
-        <Link href="/mon-metier/#diagnostic" className="btn-inverse mt-8">Faire le diagnostic</Link>
+        <Link href="/carriere/diagnostic/#diagnostic" className="btn-inverse mt-8">Faire le diagnostic</Link>
       </div>
     </div>
   );

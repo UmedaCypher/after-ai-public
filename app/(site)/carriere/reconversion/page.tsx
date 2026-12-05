@@ -23,10 +23,10 @@ const financements = [
 export default function Reconversion() {
   return (
     <>
-      <PageHero label="Se reconvertir" title="Changer de voie, avec un plan et quelqu'un à vos côtés."
+      <PageHero label="Carrière · Reconversion" title="Changer de voie, avec un plan et quelqu'un à vos côtés."
         lead="L'IA ferme certaines portes et en ouvre d'autres. Nous vous aidons à trouver la vôtre, à la financer et à la franchir.">
         <Link href="/contact/?sujet=reconversion" className="btn-primary">Parler à un conseiller</Link>
-        <Link href="/mon-metier/" className="btn-secondary">Commencer par le diagnostic</Link>
+        <Link href="/carriere/diagnostic/" className="btn-secondary">Commencer par le diagnostic</Link>
       </PageHero>
 
       <section className="wrap section-y">
@@ -48,7 +48,7 @@ export default function Reconversion() {
             <p className="label-mono">Financer sa reconversion</p>
             <h2 className="mt-4 text-3xl">Les principaux dispositifs</h2>
             <p className="mt-4 text-ink-2">Les conditions évoluent : nous vous aidons à vérifier votre éligibilité et à monter le dossier.</p>
-            <Link href="/articles/financer-sa-formation-ia/" className="mt-6 inline-block text-sm font-semibold text-ink hover:underline">Lire notre guide du financement →</Link>
+            <Link href="/actualites/financer-sa-formation-ia/" className="mt-6 inline-block text-sm font-semibold text-ink hover:underline">Lire notre guide du financement →</Link>
           </div>
           <dl className="grid gap-4 sm:grid-cols-2">
             {financements.map((f) => (
@@ -77,7 +77,7 @@ export default function Reconversion() {
       </section>
 
       <CtaBand title="Pas encore sûr de vouloir changer ?" text="Commencez par comprendre ce que l'IA change vraiment dans votre métier actuel."
-        href="/mon-metier/" label="Faire le diagnostic" />
+        href="/carriere/diagnostic/" label="Faire le diagnostic" />
     </>
   );
 }

@@ -53,7 +53,7 @@ export function CtaBand(props: { title: ReactNode; text: string; href: string; l
 
 export function ArticleCard({ article }: { article: Article }) {
   return (
-    <Link href={`/articles/${article.slug}/`} className="card-link group flex h-full flex-col">
+    <Link href={`/actualites/${article.slug}/`} className="card-link group flex h-full flex-col">
       <div className="flex items-center justify-between">
         <span className="chip">{article.category}</span>
         <span className="label-mono">{article.readingTime} min</span>

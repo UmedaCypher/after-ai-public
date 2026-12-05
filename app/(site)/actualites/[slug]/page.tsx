@@ -24,7 +24,7 @@ export default async function ArticlePage({ params }: Props) {
       <article>
         <header className="border-b border-line">
           <div className="wrap max-w-3xl py-14 sm:py-16">
-            <Link href="/articles/" className="text-sm text-ink-2 hover:text-ink">← Tous les articles</Link>
+            <Link href="/actualites/" className="text-sm text-ink-2 hover:text-ink">← Toutes les actualités</Link>
             <div className="mt-6 flex items-center gap-3 text-sm text-ink-2">
               <span className="chip">{a.category}</span>
               <time dateTime={a.date}>{formatDate(a.date)}</time>
@@ -38,7 +38,7 @@ export default async function ArticlePage({ params }: Props) {
           <div className="prose-aa" dangerouslySetInnerHTML={{ __html: a.html }} />
         </div>
       </article>
-      <CtaBand title="Recevez nos articles chaque semaine." text="Une lettre courte et utile sur l'IA et le travail. Gratuite, désinscription en un clic."
+      <CtaBand title="Recevez l’actualité chaque semaine." text="Une lettre courte et utile sur l'IA et le travail. Gratuite, désinscription en un clic."
         href="/contact/?sujet=newsletter" label="S'inscrire à la lettre" />
     </>
   );

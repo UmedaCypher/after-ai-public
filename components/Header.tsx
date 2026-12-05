@@ -2,19 +2,87 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Logo } from './Logo';
-import { nav } from '@/lib/site';
+import { nav, primaryAction, type NavItem } from '@/lib/site';
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>
+      <path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function MegaPanel({ item, id, onLeave }: { item: NavItem; id: string; onLeave: () => void }) {
+  return (
+    <div id={id} className="mega-panel absolute inset-x-0 top-full border-b border-line bg-white" onMouseLeave={onLeave}>
+      <div className="wrap grid grid-cols-12 gap-8 py-10">
+        <div className="col-span-3">
+          <p className="label-mono">{item.label}</p>
+          <Link href={item.href} className="mt-3 inline-flex items-center gap-2 text-[15px] font-medium text-ink hover:text-blue">
+            Voir la rubrique <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <ul className="col-span-5 flex flex-col">
+          {item.links?.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="group flex items-start justify-between gap-6 border-b border-line py-4 first:pt-0">
+                <span>
+                  <span className="block text-[17px] font-medium tracking-tight text-ink group-hover:text-blue">{l.label}</span>
+                  <span className="mt-1 block text-sm text-muted">{l.text}</span>
+                </span>
+                <span className="mt-1 text-steel-300 transition-transform group-hover:translate-x-1 group-hover:text-blue" aria-hidden="true">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {item.feature && (
+          <Link href={item.feature.href} className="group relative col-span-4 flex flex-col justify-between overflow-hidden rounded-2xl bg-ground-dark p-6 text-white">
+            <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue/40 blur-3xl" aria-hidden="true" />
+            <span className="label-mono relative text-steel-300">{item.feature.label}</span>
+            <span className="relative mt-10">
+              <span className="block text-xl font-medium tracking-tight">{item.feature.title}</span>
+              <span className="mt-2 block text-sm text-steel-300">{item.feature.text}</span>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">
+                Commencer <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+              </span>
+            </span>
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [mega, setMega] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isActive = (href: string) => pathname.startsWith(href);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => { setOpen(false); setMega(null); }, [pathname]);
   useEffect(() => {
     document.documentElement.style.overflow = open ? 'hidden' : '';
   }, [open]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMega(null); setOpen(false); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const openSoon = (href: string) => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setMega(href), 90);
+  };
+  const closeSoon = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setMega(null), 160);
+  };
+  const keep = () => { if (timer.current) clearTimeout(timer.current); };
+
+  const current = nav.find((i) => i.href === mega && i.links);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-line bg-white lg:h-[72px]">
@@ -24,26 +92,45 @@ export function Header() {
         </a>
         <Link href="/" aria-label="After ai, accueil" className="shrink-0"><Logo /></Link>
 
-        <nav className="hidden lg:block" aria-label="Navigation principale">
-          <ul className="flex items-center gap-8">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={`relative py-2 text-[15px] font-medium transition-colors ${isActive(item.href) ? 'text-ink' : 'text-muted hover:text-ink'}`}
-                >
-                  {item.label}
-                  {isActive(item.href) && <span className="absolute inset-x-0 -bottom-[23px] h-px bg-ink" aria-hidden="true" />}
-                </Link>
-              </li>
-            ))}
+        <nav className="hidden h-full lg:block" aria-label="Navigation principale" onMouseLeave={closeSoon}>
+          <ul className="flex h-full items-center gap-1">
+            {nav.map((item) => {
+              const active = isActive(item.href);
+              const expanded = mega === item.href;
+              const base = `relative flex h-10 items-center gap-1.5 rounded-full px-3.5 text-[15px] font-medium transition-colors ${active || expanded ? 'text-ink' : 'text-muted hover:text-ink'} ${expanded ? 'bg-steel-50' : ''}`;
+              return (
+                <li key={item.href} className="flex h-full items-center">
+                  {item.links ? (
+                    <button
+                      type="button"
+                      className={base}
+                      aria-expanded={expanded}
+                      aria-controls={`mega-${item.label}`}
+                      onMouseEnter={() => openSoon(item.href)}
+                      onClick={() => setMega(expanded ? null : item.href)}
+                    >
+                      {item.label}<Chevron open={expanded} />
+                      {active && <span className="absolute inset-x-3.5 -bottom-[15px] h-px bg-ink" aria-hidden="true" />}
+                    </button>
+                  ) : (
+                    <Link href={item.href} aria-current={active ? 'page' : undefined} className={base} onMouseEnter={closeSoon}>
+                      {item.label}
+                      {active && <span className="absolute inset-x-3.5 -bottom-[15px] h-px bg-ink" aria-hidden="true" />}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ul>
+          {current && (
+            <div onMouseEnter={keep}>
+              <MegaPanel item={current} id={`mega-${current.label}`} onLeave={closeSoon} />
+            </div>
+          )}
         </nav>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          <Link href="/tarifs/" className="text-[15px] font-medium text-muted transition-colors hover:text-ink">Tarifs</Link>
-          <Link href="/mon-metier/#diagnostic" className="btn-primary">Faire le diagnostic</Link>
+        <div className="hidden items-center lg:flex">
+          <Link href={primaryAction.href} className="btn-primary">{primaryAction.label}</Link>
         </div>
 
         <button
@@ -62,18 +149,29 @@ export function Header() {
         </button>
       </div>
 
+      {current && <div className="mega-scrim fixed inset-x-0 bottom-0 top-[72px] -z-10 hidden bg-ink/10 lg:block" aria-hidden="true" onMouseEnter={closeSoon} onClick={() => setMega(null)} />}
+
       {open && (
-        <div id="menu-mobile" className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-white px-6 pb-8 pt-6 lg:hidden">
+        <div id="menu-mobile" className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-white px-6 pb-8 pt-4 lg:hidden">
           <ul className="flex flex-col">
-            {[...nav, { href: '/tarifs/', label: 'Tarifs' }].map((item) => (
-              <li key={item.href} className="border-b border-line">
-                <Link href={item.href} className="flex h-14 items-center justify-between text-2xl font-medium tracking-tight">
+            {nav.map((item) => (
+              <li key={item.href} className="border-b border-line py-3">
+                <Link href={item.href} className="flex h-11 items-center justify-between text-2xl font-medium tracking-tight">
                   {item.label}<span className="text-steel-300" aria-hidden="true">→</span>
                 </Link>
+                {item.links && (
+                  <ul className="mb-1 mt-1 flex flex-col gap-0.5 border-l border-line pl-4">
+                    {item.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="flex h-9 items-center text-[15px] text-muted">{l.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
-          <Link href="/mon-metier/#diagnostic" className="btn-primary mt-auto w-full">Faire le diagnostic</Link>
+          <Link href={primaryAction.href} className="btn-primary mt-8 w-full">{primaryAction.label}</Link>
         </div>
       )}
     </header>

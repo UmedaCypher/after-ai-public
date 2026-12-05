@@ -4,7 +4,7 @@ import { WaitlistForm } from '@/components/WaitlistForm';
 
 const points = [
   { n: '01', t: 'Savoir ce qui change', x: 'Un diagnostic gratuit de votre métier : les tâches que l’IA transforme, celles qui restent, ce qu’il faut apprendre.' },
-  { n: '02', t: 'Se former simplement', x: 'Des parcours courts, en français et sans jargon, et un comparatif des formations finançables par le CPF.' },
+  { n: '02', t: 'Se former simplement', x: 'Des parcours courts, en français et sans jargon et une attestation à la fin de chaque parcours.' },
   { n: '03', t: 'Être accompagné', x: 'Pour changer de voie, ou pour aider votre entreprise et vos équipes à passer le cap.' },
 ];
 

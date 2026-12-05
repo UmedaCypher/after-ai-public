@@ -6,40 +6,66 @@ export const site = {
   email: 'contact@after-ai.fr',
 };
 
-export const nav = [
-  { href: '/mon-metier/', label: 'Diagnostic' },
-  { href: '/academie/', label: 'Académie' },
-  { href: '/formations-cpf/', label: 'Formations' },
-  { href: '/reconversion/', label: 'Reconversion' },
+export interface MenuLink { href: string; label: string; text: string }
+export interface NavItem {
+  href: string;
+  label: string;
+  /** Rubriques affichées dans le méga menu (Carrière et Académie seulement). */
+  links?: MenuLink[];
+  feature?: { href: string; label: string; title: string; text: string };
+}
+
+export const nav: NavItem[] = [
+  {
+    href: '/carriere/',
+    label: 'Carrière',
+    links: [
+      { href: '/carriere/diagnostic/', label: 'Diagnostic métier', text: 'Ce que l’IA change dans votre métier, en 3 minutes' },
+      { href: '/carriere/diagnostic/#fiches', label: 'Fiches métier', text: 'Tâches exposées, compétences à acquérir, passerelles' },
+      { href: '/carriere/reconversion/', label: 'Se reconvertir', text: 'Pistes, financements et accompagnement individuel' },
+    ],
+    feature: { href: '/carriere/diagnostic/#diagnostic', label: 'Gratuit', title: 'Mon métier est-il exposé ?', text: 'Sept questions, un résultat immédiat, sans inscription.' },
+  },
+  {
+    href: '/academie/',
+    label: 'Académie',
+    links: [
+      { href: '/academie/#parcours', label: 'Tous les parcours', text: 'Bases de l’IA, outils du quotidien, usages par métier' },
+      { href: '/tarifs/', label: 'After ai+', text: 'Tous les parcours et les ateliers en direct, en abonnement' },
+      { href: '/entreprises/#licences', label: 'Former une équipe', text: 'Licences avec suivi de progression pour le manager' },
+    ],
+    feature: { href: '/academie/l-ia-par-ou-commencer/', label: 'Parcours gratuit', title: 'L’IA, par où commencer ?', text: 'Cinq modules, une heure, une attestation à la fin.' },
+  },
   { href: '/entreprises/', label: 'Entreprises' },
-  { href: '/articles/', label: 'Articles' },
+  { href: '/tarifs/', label: 'Tarifs' },
+  { href: '/actualites/', label: 'Actualités' },
 ];
+
+export const primaryAction = { href: '/carriere/diagnostic/#diagnostic', label: 'Faire mon diagnostic' };
 
 export const footerNav = [
   {
-    title: 'Particuliers',
+    title: 'Carrière',
     links: [
-      { href: '/mon-metier/', label: 'Diagnostic métier' },
-      { href: '/academie/', label: 'Académie After ai' },
-      { href: '/formations-cpf/', label: 'Annuaire CPF' },
-      { href: '/reconversion/', label: 'Se reconvertir' },
-      { href: '/tarifs/', label: 'Tarifs' },
+      { href: '/carriere/diagnostic/', label: 'Diagnostic métier' },
+      { href: '/carriere/diagnostic/#fiches', label: 'Fiches métier' },
+      { href: '/carriere/reconversion/', label: 'Se reconvertir' },
     ],
   },
   {
-    title: 'Entreprises',
+    title: 'Académie',
     links: [
-      { href: '/entreprises/', label: 'Espace entreprises' },
-      { href: '/entreprises/#diagnostic', label: 'Diagnostic IA express' },
-      { href: '/entreprises/#offres', label: 'Former vos équipes' },
-      { href: '/contact/', label: 'Prendre rendez-vous' },
+      { href: '/academie/', label: 'Les parcours' },
+      { href: '/academie/l-ia-par-ou-commencer/', label: 'Parcours gratuit' },
+      { href: '/tarifs/', label: 'After ai+' },
     ],
   },
   {
     title: 'After ai',
     links: [
+      { href: '/entreprises/', label: 'Entreprises' },
+      { href: '/actualites/', label: 'Actualités' },
       { href: '/a-propos/', label: 'Notre mission' },
-      { href: '/articles/', label: 'Articles' },
       { href: '/contact/', label: 'Contact' },
       { href: '/mentions-legales/', label: 'Mentions légales' },
     ],

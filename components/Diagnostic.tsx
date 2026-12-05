@@ -89,7 +89,7 @@ export function Diagnostic({ metiers }: { metiers: { slug: string; title: string
               <div className="h-2 rounded-full bg-blue transition-[width] duration-500" style={{ width: `${result}%` }} />
             </div>
             <p className="mt-5 text-sm leading-relaxed">{verdict(result)}</p>
-            {metier && <Link href={`/mon-metier/${metier}/`} className="btn-secondary mt-5 w-full">Voir la fiche métier</Link>}
+            {metier && <Link href={`/carriere/metiers/${metier}/`} className="btn-secondary mt-5 w-full">Voir la fiche métier</Link>}
             <Link href="/academie/" className="btn-primary mt-3 w-full">Commencer le parcours gratuit</Link>
             <p className="mt-4 text-xs text-ink-2">
               Rapport détaillé avec plan d&apos;action personnalisé inclus dans <Link href="/tarifs/" className="font-semibold text-ink underline">After ai+</Link>.

@@ -5,7 +5,7 @@ import { PageHero } from '@/components/ui';
 export const metadata: Metadata = { title: 'Tarifs', description: 'Gratuit pour commencer, abonnement pour apprendre, accompagnement pour se reconvertir.' };
 
 const plans = [
-  { name: 'Découverte', price: '0 €', from: false, period: '', text: 'Pour comprendre et faire le point.', features: ['Tous les articles et fiches métier', 'Auto-diagnostic simple', 'Lettre hebdomadaire', '1 parcours d’initiation'], cta: 'Commencer', href: '/mon-metier/', featured: false },
+  { name: 'Découverte', price: '0 €', from: false, period: '', text: 'Pour comprendre et faire le point.', features: ['Actualités et fiches métier', 'Auto-diagnostic simple', 'Lettre hebdomadaire', '1 parcours d’initiation'], cta: 'Commencer', href: '/carriere/diagnostic/', featured: false },
   { name: 'After ai+', price: '14 €', from: false, period: '/ mois', note: 'ou 119 € par an', text: 'Pour apprendre et progresser.', features: ['Tous les parcours de l’Académie', 'Rapport de diagnostic détaillé', 'Bibliothèque de prompts par métier', 'Ateliers mensuels en direct', 'Attestation de suivi'], cta: 'Être prévenu du lancement', href: '/contact/?sujet=abonnement', featured: true },
   { name: 'Reconversion', price: '490 €', from: true, period: '', text: 'Pour changer de voie, accompagné.', features: ['Bilan d’orientation', 'Plan de formation personnalisé', '3 à 5 séances de coaching', 'Aide au montage du financement'], cta: 'Prendre rendez-vous', href: '/contact/?sujet=reconversion', featured: false },
 ];

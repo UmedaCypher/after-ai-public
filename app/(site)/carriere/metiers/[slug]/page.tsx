@@ -29,7 +29,7 @@ export default async function FicheMetier({ params }: Props) {
     <>
       <section className="border-b border-line">
         <div className="wrap section-y sm:py-16">
-          <Link href="/mon-metier/#fiches" className="text-sm text-ink-2 hover:text-ink">← Toutes les fiches métier</Link>
+          <Link href="/carriere/diagnostic/#fiches" className="text-sm text-ink-2 hover:text-ink">← Toutes les fiches métier</Link>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="text-sm text-ink-2">{d.family}</span>
             <ExposureBadge level={d.exposure} />
@@ -60,7 +60,7 @@ export default async function FicheMetier({ params }: Props) {
         text="Le parcours d'initiation de l'Académie vous montre, en une heure, comment utiliser l'IA sur les tâches de votre métier."
         href="/academie/"
         label="Commencer gratuitement"
-        secondaryHref="/reconversion/"
+        secondaryHref="/carriere/reconversion/"
         secondaryLabel="Envisager une reconversion"
       />
     </>

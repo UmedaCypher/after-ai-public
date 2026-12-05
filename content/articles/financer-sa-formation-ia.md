@@ -24,4 +24,4 @@ L'OPCO de votre branche peut prendre en charge une partie des formations de vos 
 
 ## Notre conseil
 
-Avant de choisir une formation, vérifiez qu'elle correspond à un vrai besoin de votre métier. Notre [annuaire des formations CPF](/formations-cpf/) vous aide à comparer les offres par métier, niveau et prix.
+Avant de choisir une formation, vérifiez qu'elle correspond à un vrai besoin de votre métier. Commencez par le [parcours gratuit de l’Académie After ai](/academie/l-ia-par-ou-commencer/) pour poser les bases avant d’investir dans une formation plus longue.

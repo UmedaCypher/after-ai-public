@@ -4,10 +4,10 @@ import { ArticleCard, CtaBand, SectionHead } from '@/components/ui';
 import { Glow } from '@/components/Glow';
 
 const steps = [
-  { n: '01', title: 'Comprendre', text: "L'actualité de l'IA expliquée sans jargon, ses effets par secteur et vos droits.", href: '/articles/' },
-  { n: '02', title: 'Se situer', text: 'Un diagnostic de votre métier : ce qui change, ce qui reste, ce qu’il faut apprendre.', href: '/mon-metier/' },
-  { n: '03', title: 'Se former', text: "Les parcours de l'Académie After ai et les formations CPF comparées.", href: '/academie/' },
-  { n: '04', title: 'Agir', text: 'Changer de poste, se reconvertir ou transformer son entreprise, accompagné.', href: '/reconversion/' },
+  { n: '01', title: 'Comprendre', text: "L'actualité de l'IA expliquée sans jargon, ses effets par secteur et vos droits.", href: '/actualites/' },
+  { n: '02', title: 'Se situer', text: 'Un diagnostic de votre métier : ce qui change, ce qui reste, ce qu’il faut apprendre.', href: '/carriere/diagnostic/' },
+  { n: '03', title: 'Se former', text: "Les parcours courts de l'Académie After ai, dont un gratuit pour commencer.", href: '/academie/' },
+  { n: '04', title: 'Agir', text: 'Changer de poste, se reconvertir ou transformer son entreprise, accompagné.', href: '/carriere/reconversion/' },
 ];
 
 const preview = [
@@ -49,7 +49,7 @@ export default function Home() {
               After ai aide les salariés, les personnes en reconversion et les entreprises à comprendre ce qui change, à se former et à agir. En français, sans jargon.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link href="/mon-metier/#diagnostic" className="btn-primary">
+              <Link href="/carriere/diagnostic/#diagnostic" className="btn-primary">
                 Tester mon métier
                 <span aria-hidden="true">→</span>
               </Link>
@@ -118,11 +118,11 @@ export default function Home() {
               <p className="label-mono">Particuliers</p>
               <h3 className="mt-6 text-3xl font-semibold tracking-tight">Salarié, en reconversion ou simplement curieux</h3>
               <ul className="mt-8 space-y-4 text-base text-ink-2">
-                {['Savoir ce que l’IA change dans votre métier', 'Apprendre les outils utiles, à votre rythme', 'Trouver une formation financée par votre CPF', 'Être accompagné pour changer de voie'].map((t) => (
+                {['Savoir ce que l’IA change dans votre métier', 'Apprendre les outils utiles, à votre rythme', 'Suivre des parcours courts, avec attestation', 'Être accompagné pour changer de voie'].map((t) => (
                   <li key={t} className="flex gap-3"><Check />{t}</li>
                 ))}
               </ul>
-              <div className="mt-auto pt-12"><Link href="/mon-metier/" className="btn-secondary">Commencer gratuitement</Link></div>
+              <div className="mt-auto pt-12"><Link href="/carriere/diagnostic/" className="btn-secondary">Commencer gratuitement</Link></div>
             </div>
             <div className="relative flex flex-col overflow-hidden rounded-3xl bg-ground-dark p-8 text-white sm:p-12">
               <div aria-hidden="true" className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-blue/30 blur-[100px]" />
@@ -162,17 +162,17 @@ export default function Home() {
               </div>
             </div>
           </Link>
-          <Link href="/formations-cpf/" className="card-link group flex flex-col md:col-span-2">
-            <div className="flex items-center justify-between"><span className="chip">Gratuit</span><span className="text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></div>
-            <h3 className="mt-8 text-2xl font-semibold tracking-tight">Annuaire des formations CPF</h3>
-            <p className="mt-3 text-base leading-relaxed text-ink-2">Les formations IA éligibles au CPF, comparées par métier, niveau et prix.</p>
+          <Link href="/entreprises/#licences" className="card-link group flex flex-col md:col-span-2">
+            <div className="flex items-center justify-between"><span className="chip">Entreprises</span><span className="text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></div>
+            <h3 className="mt-8 text-2xl font-semibold tracking-tight">Former votre équipe</h3>
+            <p className="mt-3 text-base leading-relaxed text-ink-2">Des licences Académie pour vos équipes, avec suivi de progression et ateliers sur mesure.</p>
           </Link>
-          <Link href="/reconversion/" className="card-link group flex flex-col md:col-span-2">
+          <Link href="/carriere/reconversion/" className="card-link group flex flex-col md:col-span-2">
             <div className="flex items-center justify-between"><span className="chip">Accompagnement</span><span className="text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></div>
             <h3 className="mt-8 text-2xl font-semibold tracking-tight">Se reconvertir</h3>
             <p className="mt-3 text-base leading-relaxed text-ink-2">Métiers qui recrutent, passerelles depuis le vôtre, financements et coaching.</p>
           </Link>
-          <Link href="/mon-metier/#fiches" className="card-link group flex flex-col md:col-span-4">
+          <Link href="/carriere/diagnostic/#fiches" className="card-link group flex flex-col md:col-span-4">
             <div className="flex items-center justify-between"><span className="chip">Fiches métier</span><span className="text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></div>
             <div className="mt-8 grid flex-1 items-end gap-8 sm:grid-cols-2">
               <div>
@@ -207,7 +207,7 @@ export default function Home() {
 
       {/* Articles */}
       <section className="wrap section-y">
-        <SectionHead label="Comprendre" title="Derniers articles" aside={<Link href="/articles/" className="link text-[15px]">Tous les articles</Link>} />
+        <SectionHead label="Comprendre" title="Dernières actualités" aside={<Link href="/actualites/" className="link text-[15px]">Toutes les actualités</Link>} />
         <div className="mt-16 grid gap-5 md:grid-cols-3">
           {articles.map((a) => <ArticleCard key={a.slug} article={a} />)}
         </div>
@@ -216,7 +216,7 @@ export default function Home() {
       <CtaBand
         title={<>Faites le point sur votre métier. <span className="text-steel-500">En 3 minutes.</span></>}
         text="Un diagnostic gratuit pour savoir quelles tâches changent, lesquelles restent, et quoi apprendre en premier."
-        href="/mon-metier/#diagnostic"
+        href="/carriere/diagnostic/#diagnostic"
         label="Lancer le diagnostic"
         secondaryHref="/academie/"
         secondaryLabel="Voir l'Académie"

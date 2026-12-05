@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   description: "Diagnostic gratuit : découvrez quelles tâches de votre métier l'IA transforme, et les compétences à développer.",
 };
 
-export default function MonMetier() {
+export default function Diagnostic_Page() {
   const metiers = getMetiers();
   return (
     <>
       <PageHero
-        label="Mon métier et l'IA"
+        label="Carrière · Diagnostic"
         title="Que change l'IA pour votre métier ?"
         lead="Répondez à sept questions sur votre quotidien. Vous saurez quelle part de vos tâches est exposée, ce qui reste humain, et par où commencer."
       >
@@ -32,7 +32,7 @@ export default function MonMetier() {
         <p className="mt-3 max-w-2xl text-ink-2">Tâches exposées, tâches préservées, compétences à acquérir et passerelles possibles. De nouvelles fiches chaque mois.</p>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {metiers.map((m) => (
-            <Link key={m.slug} href={`/mon-metier/${m.slug}/`} className="card-link group flex flex-col transition-colors hover:border-line-strong">
+            <Link key={m.slug} href={`/carriere/metiers/${m.slug}/`} className="card-link group flex flex-col transition-colors hover:border-line-strong">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-ink-2">{m.family}</span>
                 <ExposureBadge level={m.exposure} />
