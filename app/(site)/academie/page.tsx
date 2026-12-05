@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand, PageHero } from '@/components/ui';
+import { MiniLesson } from '@/components/live/MiniLesson';
 
 export const metadata: Metadata = {
   title: 'Académie After ai',
@@ -26,7 +27,8 @@ export default function Academie() {
   return (
     <>
       <PageHero label="Académie After ai" title="Apprenez l'IA par votre métier, pas par la technique."
-        lead="Des parcours courts, en vidéo et en exercices, pensés pour des non-spécialistes. Le premier est gratuit.">
+        lead="Des parcours courts, en vidéo et en exercices, pensés pour des non-spécialistes. Le premier est gratuit."
+        aside={<div className="lg:rotate-[1.5deg]"><MiniLesson /></div>}>
         <a href="#parcours" className="btn-primary">Voir les parcours</a>
         <Link href="/tarifs/" className="btn-secondary">Tarifs</Link>
       </PageHero>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand } from '@/components/ui';
+import { AgentFlow } from '@/components/live/AgentFlow';
 
 export const metadata: Metadata = {
   title: 'Espace entreprises',
@@ -14,12 +15,6 @@ const offres = [
   { id: 'deploiement', step: 'Déployer', t: 'Accompagnement au déploiement', x: "Choix des outils, charte d'usage, prompts métier, formation d'un référent IA interne et trois mois de suivi.", f: 'Mission', p: 'sur devis' },
   { id: 'postes', step: 'Suivre', t: 'Accompagnement des postes touchés', x: 'Bilans et parcours de reconversion interne pour les salariés dont le poste évolue.', f: 'Par salarié', p: 'sur devis' },
 ];
-const chemin = [
-  ['Diagnostiquer', 'Où l’IA vous fait gagner du temps'],
-  ['Former', 'Toute l’équipe, pas seulement un référent'],
-  ['Déployer', 'Outils, règles et usages au quotidien'],
-  ['Suivre', 'Mesurer et accompagner les postes'],
-];
 const atouts = [
   ['Pensé pour les TPE et PME', 'Des formats courts et des prix adaptés aux entreprises de 5 à 250 salariés, mal servies par les grands cabinets.'],
   ['Orienté métier', 'Nous partons de vos tâches réelles, pas des outils à la mode.'],
@@ -31,24 +26,17 @@ export default function Entreprises() {
     <>
       <section className="relative overflow-hidden bg-ground-dark text-white">
         <div aria-hidden="true" className="absolute -right-40 top-0 h-[560px] w-[560px] rounded-full bg-blue/25 blur-[140px]" />
-        <div className="wrap enter relative grid gap-14 py-24 sm:py-32 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+        <div className="wrap enter relative grid gap-14 py-24 sm:py-32 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
             <p className="font-mono text-[12.5px] text-steel-500">Espace entreprises</p>
-            <h1 className="mt-5 t-h1 text-white">L&apos;IA dans votre entreprise, sans équipe data.</h1>
+            <h1 className="mt-5 t-h1 text-balance text-white">L&apos;IA dans votre entreprise, sans équipe data.</h1>
             <p className="t-lead mt-7 max-w-xl text-steel-300">Pour les dirigeants de TPE et PME, managers et RH : savoir quoi faire avec l&apos;IA, former l&apos;équipe et éviter les erreurs.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact/?sujet=entreprise" className="btn-inverse">Réserver un appel de 20 min</Link>
               <a href="#offres" className="btn border border-white/20 text-white hover:border-white">Voir les offres</a>
             </div>
           </div>
-          <ul className="grid gap-px overflow-hidden rounded-2xl bg-steel-50/15">
-            {chemin.map(([t, x], i) => (
-              <li key={t} className="flex items-baseline gap-4 bg-ink px-6 py-4">
-                <span className=" text-blue">0{i + 1}</span>
-                <span><strong className="text-white">{t}</strong> <span className="text-steel-500">· {x}</span></span>
-              </li>
-            ))}
-          </ul>
+          <AgentFlow />
         </div>
       </section>
 

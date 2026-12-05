@@ -2,6 +2,12 @@ import Link from 'next/link';
 import { getArticles } from '@/lib/content';
 import { ArticleCard, CtaBand, SectionHead } from '@/components/ui';
 import { Glow } from '@/components/Glow';
+import { Rotator } from '@/components/live/Rotator';
+import { LiveDay } from '@/components/live/LiveDay';
+import { Scrub } from '@/components/live/Scrub';
+import { Stamp } from '@/components/live/Stamp';
+
+const metiers = ['Comptable', 'Assistante de direction', 'Chargé de marketing', 'Traductrice', 'Conseiller client', 'Rédacteur web', 'Juriste', 'Commerciale', 'Gestionnaire RH', 'Développeur'];
 
 const steps = [
   { n: '01', title: 'Comprendre', text: "L'actualité de l'IA expliquée sans jargon, ses effets par secteur et vos droits.", href: '/actualites/' },
@@ -9,22 +15,6 @@ const steps = [
   { n: '03', title: 'Se former', text: "Les parcours courts de l'Académie After ai, dont un gratuit pour commencer.", href: '/academie/' },
   { n: '04', title: 'Agir', text: 'Changer de poste, se reconvertir ou transformer son entreprise, accompagné.', href: '/carriere/reconversion/' },
 ];
-
-const preview = [
-  { t: 'Saisie et lettrage', v: 85 },
-  { t: 'Rapprochements bancaires', v: 75 },
-  { t: 'Analyse et prévisionnel', v: 35 },
-  { t: 'Conseil au dirigeant', v: 12 },
-];
-
-function Bar({ v }: { v: number }) {
-  const tone = v >= 60 ? 'bg-ink' : v >= 30 ? 'bg-blue' : 'bg-steel-300';
-  return (
-    <div className="h-1.5 rounded-full bg-steel-100">
-      <div className={`h-1.5 rounded-full ${tone}`} style={{ width: `${v}%` }} />
-    </div>
-  );
-}
 
 const Check = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" className="mt-1 shrink-0 text-blue" aria-hidden="true">
@@ -36,57 +26,62 @@ export default function Home() {
   const articles = getArticles().slice(0, 3);
   return (
     <>
-      {/* Héros */}
-      <section className="relative flex min-h-[calc(100svh-64px)] items-center overflow-hidden border-b border-line lg:min-h-[calc(100svh-72px)]">
+      {/* Héros : titre vivant et journée en direct */}
+      <section className="relative overflow-x-clip border-b border-line">
         <Glow />
-        <div className="wrap relative grid items-center gap-16 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
+        <div className="wrap relative grid items-center gap-16 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
           <div className="enter">
             <p className="label-mono">Plateforme d&apos;adaptation à l&apos;IA · France</p>
             <h1 className="t-h1 mt-7">
-              L&apos;IA change le travail. <span className="text-steel-500">Changez avec elle.</span>
+              L&apos;IA change<br />
+              <Rotator words={['la compta.', 'les RH.', 'la vente.', 'le marketing.', 'votre métier.']} /><br />
+              <span className="text-steel-500">Changez avec elle.</span>
             </h1>
             <p className="t-lead measure mt-8 text-ink-2">
               After ai aide les salariés, les personnes en reconversion et les entreprises à comprendre ce qui change, à se former et à agir. En français, sans jargon.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link href="/carriere/diagnostic/#diagnostic" className="btn-primary">
-                Tester mon métier
-                <span aria-hidden="true">→</span>
-              </Link>
+              <Link href="/carriere/diagnostic/#diagnostic" className="btn-primary">Tester mon métier <span aria-hidden="true">→</span></Link>
               <Link href="/entreprises/" className="btn-secondary">Offre entreprises</Link>
             </div>
-            <p className="label mt-8">Diagnostic gratuit en 3 minutes, sans inscription</p>
           </div>
-
           <div className="enter relative [animation-delay:200ms]">
             <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-blue/10 blur-3xl" />
-            <div className="relative rounded-2xl border border-line bg-white/90 p-7 shadow-[0_30px_80px_-30px_rgb(29_79_214_/_0.35)] backdrop-blur">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="label-mono">Diagnostic métier</p>
-                  <p className="mt-2 text-2xl font-semibold tracking-tight">Comptable</p>
-                </div>
-                <span className="rounded-full bg-ink px-3 py-1 text-[13px] font-medium text-white">Exposition forte</span>
-              </div>
-              <div className="mt-8 space-y-5">
-                {preview.map((r) => (
-                  <div key={r.t}>
-                    <div className="mb-2 flex justify-between text-[15px]">
-                      <span>{r.t}</span>
-                      <span className="font-mono text-[13px] tabular-nums text-muted">{r.v} %</span>
-                    </div>
-                    <Bar v={r.v} />
-                  </div>
-                ))}
-              </div>
-              <div className="mt-8 rounded-xl bg-steel-50 p-4">
-                <p className="label">Compétences à développer</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {['Analyse financière', 'Automatisation', 'Conseil'].map((t) => <span key={t} className="chip">{t}</span>)}
-                </div>
-              </div>
-            </div>
+            <div className="relative lg:rotate-[1.5deg]"><LiveDay /></div>
+            <Stamp href="/carriere/diagnostic/#diagnostic" text="GRATUIT · 3 MIN" className="-left-14 top-[42%] hidden sm:flex" />
           </div>
+        </div>
+      </section>
+
+      {/* Bande inclinée de métiers */}
+      <section className="relative overflow-hidden bg-ground-dark py-20 text-white lg:py-24">
+        <div className="-mx-[5%] -rotate-2 border-y border-white/10 py-5">
+          <div className="marquee">
+            {[...metiers, ...metiers].map((m, i) => (
+              <span key={i} className="flex items-center gap-8 pr-8 text-[clamp(1.75rem,1.2rem+2vw,3.25rem)] font-semibold tracking-tight">
+                {m}<span className="h-2.5 w-2.5 rounded-full bg-blue" />
+              </span>
+            ))}
+          </div>
+          <div className="marquee rev mt-3">
+            {[...metiers, ...metiers].reverse().map((m, i) => (
+              <span key={i} className="flex items-center gap-3 pr-10 font-mono text-[15px] text-steel-500">
+                {m.toLowerCase()} <span className="rounded-full border border-white/15 px-2 py-0.5 text-xs text-steel-300">{['exposition forte', 'exposition moyenne', 'exposition modérée'][i % 3]}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="wrap mt-14 flex flex-wrap items-end justify-between gap-6">
+          <p className="max-w-xl text-lg text-steel-300">Chaque métier change à sa façon. Le vôtre aussi : voyez quelles tâches bougent, et lesquelles restent les vôtres.</p>
+          <Link href="/carriere/diagnostic/#fiches" className="btn-inverse">Voir les fiches métier</Link>
+        </div>
+      </section>
+
+      {/* Manifeste qui s'encre au défilement */}
+      <section className="wrap py-28 lg:py-40">
+        <p className="label-mono mb-10">Notre conviction</p>
+        <div className="max-w-5xl">
+          <Scrub text="Ni fin du travail, ni statu quo. L'IA va transformer une partie de chaque métier. La vraie question n'est pas de savoir si, mais *comment* vous allez vous y préparer. Nous sommes là pour ça." />
         </div>
       </section>
 
@@ -95,8 +90,8 @@ export default function Home() {
         <SectionHead label="Un parcours simple" title={<>De l&apos;inquiétude à l&apos;action. <span className="text-steel-500">Quatre étapes.</span></>} />
         <ol className="mt-16 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s) => (
-            <li key={s.n} className="border-b border-line sm:[&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0">
-              <Link href={s.href} className="group flex h-full flex-col py-8 sm:px-8 sm:py-10 lg:first:pl-0">
+            <li key={s.n} className={`border-b border-line sm:[&:nth-child(odd)]:border-r lg:border-r lg:last:border-r-0 ${s.n === '03' ? 'lg:relative lg:z-10 lg:-my-6 lg:rotate-[-2.5deg] lg:rounded-2xl lg:border lg:border-blue lg:bg-white lg:shadow-[0_30px_60px_-30px_rgb(47_107_255_/_0.5)]' : ''}`}>
+              <Link href={s.href} className={`group flex h-full flex-col py-8 sm:px-8 sm:py-10 ${s.n === '01' ? 'lg:pl-0' : ''}`}>
                 <span className="font-mono text-[13px] text-blue">{s.n}</span>
                 <h3 className="mt-5 text-2xl font-semibold tracking-tight sm:mt-10">{s.title}</h3>
                 <p className="mt-3 flex-1 text-base leading-relaxed text-ink-2">{s.text}</p>

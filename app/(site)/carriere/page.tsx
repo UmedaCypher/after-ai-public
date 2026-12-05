@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getMetiers } from '@/lib/content';
 import { CtaBand, ExposureBadge, PageHero, SectionHead } from '@/components/ui';
+import { MetierMorph } from '@/components/live/MetierMorph';
 
 export const metadata: Metadata = {
   title: 'Carrière',
@@ -22,6 +23,7 @@ export default function Carriere() {
         label="Carrière"
         title="Votre métier face à l'IA, en clair."
         lead="Savoir ce qui change, ce qui reste, et quoi faire ensuite. Pour les salariés, les indépendants et les personnes en recherche d'emploi."
+        aside={<div className="lg:-rotate-[1.5deg]"><MetierMorph /></div>}
       >
         <Link href="/carriere/diagnostic/#diagnostic" className="btn-primary">Faire mon diagnostic</Link>
         <Link href="/carriere/reconversion/" className="btn-secondary">Se reconvertir</Link>

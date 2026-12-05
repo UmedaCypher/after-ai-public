@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { formatDate, getArticles, getArticlesByRubrique, getUne } from '@/lib/content';
 import { rubriques } from '@/lib/rubriques';
 import { CtaBand } from '@/components/ui';
+import { NewsTicker } from '@/components/live/NewsTicker';
 import { LeadStory, Meta, RubriqueBar, SideStory, StoryCard, TextStory } from '@/components/magazine';
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function Actualites() {
         <p className="text-sm text-muted">Mis à jour le {formatDate(all[0].date)} · L&apos;IA au travail, chaque semaine</p>
       </header>
       <RubriqueBar />
+      <NewsTicker items={all.slice(0, 8)} />
 
       {/* La une */}
       <section className="wrap grid gap-10 pb-16 pt-10 lg:grid-cols-12 lg:gap-12 lg:pb-20">
