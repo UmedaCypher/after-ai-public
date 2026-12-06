@@ -81,7 +81,7 @@ export default function Home() {
       <section className="wrap py-28 lg:py-40">
         <p className="label-mono mb-10">Notre conviction</p>
         <div className="max-w-5xl">
-          <Scrub text="Ni fin du travail, ni statu quo. L'IA va transformer une partie de chaque métier. La vraie question n'est pas de savoir si, mais *comment* vous allez vous y préparer. Nous sommes là pour ça." />
+          <Scrub text="L'IA va transformer chaque métier. La vraie question est de savoir *comment* vous allez vous y préparer." />
         </div>
       </section>
 
