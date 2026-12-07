@@ -2,21 +2,30 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero } from '@/components/ui';
 
-export const metadata: Metadata = { title: 'Tarifs', description: 'Gratuit pour commencer, abonnement pour apprendre, accompagnement pour se reconvertir.' };
+export const metadata: Metadata = { title: 'Tarifs', description: 'Particuliers : gratuit pour commencer, abonnement pour s’adapter ou se reconvertir. Entreprises : appel gratuit, audit des process, mise en place.' };
 
 const plans = [
-  { name: 'Découverte', price: '0 €', from: false, period: '', text: 'Pour comprendre et faire le point.', features: ['Actualités et fiches métier', 'Auto-diagnostic simple', 'Lettre hebdomadaire', '1 parcours d’initiation'], cta: 'Commencer', href: '/carriere/diagnostic/', featured: false },
-  { name: 'After ai+', price: '14 €', from: false, period: '/ mois', note: 'ou 119 € par an', text: 'Pour apprendre et progresser.', features: ['Tous les parcours de l’Académie', 'Rapport de diagnostic détaillé', 'Bibliothèque de prompts par métier', 'Ateliers mensuels en direct', 'Attestation de suivi'], cta: 'Être prévenu du lancement', href: '/contact/?sujet=abonnement', featured: true },
-  { name: 'Reconversion', price: '490 €', from: true, period: '', text: 'Pour changer de voie, accompagné.', features: ['Bilan d’orientation', 'Plan de formation personnalisé', '3 à 5 séances de coaching', 'Aide au montage du financement'], cta: 'Prendre rendez-vous', href: '/contact/?sujet=reconversion', featured: false },
+  { name: 'Gratuit', price: '0 €', from: false, period: '', text: 'Pour savoir où vous en êtes.', features: ['Diagnostic de votre métier', 'Fiches métier et actualités', 'Le premier module de l’Académie'], cta: 'Tester mon métier', href: '/carriere/diagnostic/#diagnostic', featured: false },
+  { name: 'After ai+', price: '14 €', from: false, period: '/ mois', note: 'ou 119 € par an', text: 'Pour s’adapter ou se reconvertir.', features: ['Votre plan d’adaptation complet', 'Tous les modules de l’Académie', 'Passerelles de reconversion détaillées', 'Bibliothèque de prompts par métier', 'Attestation de suivi'], cta: 'Être prévenu du lancement', href: '/contact/?sujet=abonnement', featured: true },
+];
+
+const pro = [
+  { t: 'Appel découverte', p: 'Gratuit', x: '20 minutes pour cerner vos process et vos priorités.' },
+  { t: 'Audit des process', p: 'dès 490 €', x: 'Tâches automatisables, gains estimés et plan d’automatisation chiffré.' },
+  { t: 'Mise en place', p: 'sur devis', x: 'Installation des outils retenus et formation de l’équipe.' },
 ];
 
 export default function Tarifs() {
   return (
     <>
-      <PageHero label="Tarifs particuliers" title="Gratuit pour commencer. Simple ensuite."
-        lead="L'essentiel pour comprendre reste gratuit, c'est notre mission. Les offres payantes financent la plateforme." />
-      <section className="wrap section-y">
-        <div className="grid gap-5 lg:grid-cols-3">
+      <PageHero label="Tarifs" title="Gratuit pour commencer. Simple ensuite."
+        lead="L'essentiel pour comprendre reste gratuit, c'est notre mission. Les offres payantes financent la plateforme.">
+        <a href="#particuliers" className="btn-primary">Particuliers</a>
+        <a href="#entreprises" className="btn-secondary">Entreprises</a>
+      </PageHero>
+      <section id="particuliers" className="wrap section-y scroll-mt-24">
+        <p className="label-mono">Particuliers</p>
+        <div className="mt-8 grid max-w-4xl gap-5 md:grid-cols-2">
           {plans.map((p) => (
             <div key={p.name} className={`flex flex-col rounded-2xl border p-8 ${p.featured ? 'border-ink bg-ground-dark text-white' : 'border-line bg-white'}`}>
               <div className="flex items-center justify-between">
@@ -37,9 +46,24 @@ export default function Tarifs() {
             </div>
           ))}
         </div>
-        <p className="mt-8 text-center text-sm text-ink-2">
-          Vous êtes une entreprise ? <Link href="/entreprises/#offres" className="font-semibold text-ink underline">Voir les offres entreprises</Link>. Tarifs indicatifs, susceptibles d&apos;évoluer avant le lancement.
-        </p>
+        </section>
+
+      <section id="entreprises" className="scroll-mt-24 border-t border-line bg-ground-alt">
+        <div className="wrap section-y">
+          <p className="label-mono">Entreprises</p>
+          <h2 className="t-h2 mt-5">Un appel, un audit, une mise en place.</h2>
+          <ul className="mt-12 border-t border-line">
+            {pro.map((o) => (
+              <li key={o.t} className="grid gap-2 border-b border-line py-6 sm:grid-cols-[1fr_2fr_auto] sm:items-baseline sm:gap-8">
+                <span className="text-lg font-semibold tracking-tight">{o.t}</span>
+                <span className="text-ink-2">{o.x}</span>
+                <span className="font-semibold">{o.p}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10"><Link href="/entreprises/" className="btn-primary">Voir la démarche</Link></div>
+          <p className="mt-8 text-sm text-ink-2">Tarifs indicatifs, susceptibles d&apos;évoluer avant le lancement.</p>
+        </div>
       </section>
     </>
   );

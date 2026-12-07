@@ -4,14 +4,14 @@ import { CtaBand, PageHero } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: "Se reconvertir à l'ère de l'IA",
-  description: "Métiers qui recrutent, passerelles, financements et accompagnement pour changer de voie à l'ère de l'IA.",
+  description: "Les métiers moins exposés à l'IA, les passerelles depuis le vôtre et les financements pour changer de voie.",
 };
 
 const etapes = [
   { t: 'Faire le point', x: 'Vos compétences, ce que vous aimez, ce que l’IA change dans votre métier actuel.' },
   { t: 'Explorer les pistes', x: 'Les métiers qui recrutent et les passerelles réalistes depuis votre parcours.' },
   { t: 'Construire le plan', x: 'La formation adaptée, son financement (CPF, Pro-A, France Travail) et le calendrier.' },
-  { t: 'Passer à l’action', x: 'Candidatures, réseau, entretiens : un suivi jusqu’au nouveau poste.' },
+  { t: 'Passer à l’action', x: 'Les démarches, étape par étape, jusqu’au nouveau poste.' },
 ];
 const financements = [
   { t: 'CPF', x: 'Vos droits à la formation, utilisables pour une formation certifiante.' },
@@ -23,10 +23,10 @@ const financements = [
 export default function Reconversion() {
   return (
     <>
-      <PageHero label="Carrière · Reconversion" title="Changer de voie, avec un plan et quelqu'un à vos côtés."
-        lead="L'IA ferme certaines portes et en ouvre d'autres. Nous vous aidons à trouver la vôtre, à la financer et à la franchir.">
-        <Link href="/contact/?sujet=reconversion" className="btn-primary">Parler à un conseiller</Link>
-        <Link href="/carriere/diagnostic/" className="btn-secondary">Commencer par le diagnostic</Link>
+      <PageHero label="Carrière · Reconversion" title="Les métiers moins exposés à l'IA, et le chemin pour y aller."
+        lead="L'IA ferme certaines portes et en ouvre d'autres. Trouvez les passerelles depuis votre métier, les formations utiles et leur financement.">
+        <Link href="/carriere/diagnostic/#diagnostic" className="btn-primary">Commencer par le diagnostic</Link>
+        <a href="#financements" className="btn-secondary">Voir les financements</a>
       </PageHero>
 
       <section className="wrap section-y">
@@ -42,12 +42,12 @@ export default function Reconversion() {
         </ol>
       </section>
 
-      <section className="border-y border-line bg-ground-alt">
+      <section id="financements" className="scroll-mt-24 border-y border-line bg-ground-alt">
         <div className="wrap grid gap-12 py-16 lg:grid-cols-2">
           <div>
             <p className="label-mono">Financer sa reconversion</p>
             <h2 className="mt-4 text-3xl">Les principaux dispositifs</h2>
-            <p className="mt-4 text-ink-2">Les conditions évoluent : nous vous aidons à vérifier votre éligibilité et à monter le dossier.</p>
+            <p className="mt-4 text-ink-2">Les conditions évoluent : vérifiez toujours votre éligibilité auprès de l'organisme concerné.</p>
             <Link href="/actualites/financer-sa-formation-ia/" className="mt-6 inline-block text-sm font-semibold text-ink hover:underline">Lire notre guide du financement →</Link>
           </div>
           <dl className="grid gap-4 sm:grid-cols-2">
@@ -64,14 +64,14 @@ export default function Reconversion() {
       <section className="wrap section-y">
         <div className="card grid gap-8 !p-8 sm:!p-10 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <span className="chip">Accompagnement</span>
-            <h2 className="mt-4 text-3xl">Parcours reconversion After ai</h2>
-            <p className="mt-3 max-w-2xl text-ink-2">Bilan d&apos;orientation, plan de formation personnalisé, 3 à 5 séances de coaching individuel et aide au montage du financement.</p>
+            <span className="chip">After ai+</span>
+            <h2 className="mt-4 text-3xl">Vos passerelles en détail</h2>
+            <p className="mt-3 max-w-2xl text-ink-2">Pour votre métier : les passerelles réalistes, les formations utiles et les dispositifs de financement, réunis dans votre plan personnel.</p>
           </div>
           <div className="lg:text-right">
-            <p className="text-sm text-ink-2">À partir de</p>
-            <p className="text-4xl font-semibold tracking-tight">490 €</p>
-            <Link href="/contact/?sujet=reconversion" className="btn-primary mt-4">Prendre rendez-vous</Link>
+            <p className="text-sm text-ink-2">Inclus dans l&apos;abonnement</p>
+            <p className="text-4xl font-semibold tracking-tight">14 € <span className="text-lg font-normal text-ink-2">/ mois</span></p>
+            <Link href="/contact/?sujet=abonnement" className="btn-primary mt-4">Être prévenu du lancement</Link>
           </div>
         </div>
       </section>
