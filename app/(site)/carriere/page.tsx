@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const etapes = [
-  { n: '01', t: 'Le diagnostic', x: 'Sept questions sur votre quotidien, un résultat immédiat, sans inscription.', href: '/carriere/diagnostic/#diagnostic', cta: 'Commencer' },
+  { n: '01', t: 'Le diagnostic', x: 'Votre semaine décrite en deux minutes : les heures que l’IA peut vous rendre, sans inscription.', href: '/carriere/diagnostic/#diagnostic', cta: 'Commencer' },
   { n: '02', t: 'Votre plan d’adaptation', x: 'Les tâches qui changent, les compétences à acquérir et les modules pour les acquérir.', href: '/academie/', cta: 'Voir l’Académie' },
   { n: '03', t: 'Vos passerelles', x: 'Les métiers proches et moins exposés, et comment financer le changement.', href: '/carriere/reconversion/', cta: 'Se reconvertir' },
 ];

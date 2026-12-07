@@ -16,14 +16,14 @@ export default function Diagnostic_Page() {
       <PageHero
         label="Carrière · Diagnostic"
         title="Que change l'IA pour votre métier ?"
-        lead="Répondez à sept questions sur votre quotidien. Vous saurez quelle part de vos tâches est exposée, ce qui reste humain, et par où commencer."
+        lead="Décrivez votre semaine de travail en quelques écrans. Vous saurez combien d'heures l'IA peut vous rendre, ce qui reste humain chez vous, et par où commencer."
       >
-        <a href="#diagnostic" className="btn-primary">Faire le diagnostic</a>
+        <a href="#diagnostic" className="btn-primary">Commencer le diagnostic</a>
         <a href="#fiches" className="btn-secondary">Parcourir les fiches métier</a>
       </PageHero>
 
       <section id="diagnostic" className="wrap scroll-mt-24 section-y">
-        <Diagnostic metiers={metiers.map(({ slug, title }) => ({ slug, title }))} />
+        <Diagnostic metiers={metiers.map(({ slug, title, preserved }) => ({ slug, title, preserved }))} />
       </section>
 
       <section id="fiches" className="wrap scroll-mt-24">
