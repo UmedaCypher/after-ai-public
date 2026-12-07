@@ -18,19 +18,19 @@ const parcours = [
 ];
 
 const atouts = [
-  ['Concret', 'Chaque leçon part d’une tâche réelle de votre quotidien.'],
-  ['À votre rythme', 'Des modules de 10 à 20 minutes, sur ordinateur ou mobile.'],
-  ['Attesté', 'Une attestation de suivi à la fin de chaque parcours.'],
+  ['Des heures gagnées chaque semaine', 'L’IA appliquée aux tâches qui vous prennent le plus de temps.'],
+  ['Votre poste, vos tâches', 'Chaque module part de situations réelles de votre métier.'],
+  ['Simple', 'Des leçons de 10 minutes, sans jargon, utiles dès le lendemain.'],
 ];
 
 export default function Academie() {
   return (
     <>
-      <PageHero label="Académie After ai" title="Apprenez l'IA par votre métier, pas par la technique."
-        lead="Des parcours courts, en vidéo et en exercices, pensés pour des non-spécialistes. Le premier est gratuit."
+      <PageHero label="Académie After ai" title="Prenez de l'avance sur vos collègues avec l'IA."
+        lead="Des modules courts, adaptés à votre poste. Vous apprenez sur vos vraies tâches et vous gagnez du temps dès le lendemain. Le premier est gratuit."
         aside={<div className="lg:rotate-[1.5deg]"><MiniLesson /></div>}>
-        <a href="#parcours" className="btn-primary">Voir les parcours</a>
-        <Link href="/tarifs/" className="btn-secondary">Tarifs</Link>
+        <Link href="/academie/l-ia-par-ou-commencer/" className="btn-primary">Commencer le module gratuit</Link>
+        <a href="#parcours" className="btn-secondary">Voir les parcours</a>
       </PageHero>
 
       <section className="wrap section-y">
@@ -67,8 +67,8 @@ export default function Academie() {
         <p className="mt-6 text-sm text-ink-2">L&apos;Académie ouvre progressivement. Les parcours marqués After ai+ sont en cours de production.</p>
       </section>
 
-      <CtaBand title="Former toute une équipe ?" text="Licences Académie avec suivi de progression pour le manager, à partir de quelques salariés."
-        href="/entreprises/#offres" label="Offre entreprises" />
+      <CtaBand title="Combien d'heures pouvez-vous gagner ?" text="Le diagnostic montre quelles tâches de votre métier l'IA peut accélérer, et par où commencer."
+        href="/carriere/diagnostic/#diagnostic" label="Tester mon métier" secondaryHref="/entreprises/" secondaryLabel="Former une équipe" />
     </>
   );
 }

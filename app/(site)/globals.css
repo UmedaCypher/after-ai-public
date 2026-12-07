@@ -57,6 +57,7 @@
 
 /* Titres */
 @utility t-h1 { font-size: clamp(2.625rem, 1.6rem + 4vw, 5rem); }
+@utility t-h1-long { font-size: clamp(2.375rem, 1.5rem + 2.6vw, 4rem); }
 @utility t-h2 { font-size: clamp(2rem, 1.35rem + 2.2vw, 3.25rem); }
 @utility t-h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
 @utility t-lead { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.6; }

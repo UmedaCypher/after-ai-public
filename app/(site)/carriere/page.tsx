@@ -6,13 +6,13 @@ import { MetierMorph } from '@/components/live/MetierMorph';
 
 export const metadata: Metadata = {
   title: 'Carrière',
-  description: "Diagnostic métier gratuit, fiches métier et accompagnement à la reconversion : faites le point sur ce que l'IA change pour vous.",
+  description: "Diagnostic métier gratuit, plan d'adaptation et passerelles de reconversion : s'adapter à l'IA ou changer de métier, en connaissance de cause.",
 };
 
 const etapes = [
-  { n: '01', t: 'Faire le diagnostic', x: 'Sept questions sur votre quotidien, un résultat immédiat, sans inscription.', href: '/carriere/diagnostic/#diagnostic', cta: 'Commencer' },
-  { n: '02', t: 'Lire votre fiche métier', x: 'Les tâches exposées, celles qui restent humaines, les compétences à acquérir.', href: '/carriere/diagnostic/#fiches', cta: 'Voir les fiches' },
-  { n: '03', t: 'Changer de voie si besoin', x: 'Pistes réalistes, financements et un conseiller pour construire le plan.', href: '/carriere/reconversion/', cta: 'Se reconvertir' },
+  { n: '01', t: 'Le diagnostic', x: 'Sept questions sur votre quotidien, un résultat immédiat, sans inscription.', href: '/carriere/diagnostic/#diagnostic', cta: 'Commencer' },
+  { n: '02', t: 'Votre plan d’adaptation', x: 'Les tâches qui changent, les compétences à acquérir et les modules pour les acquérir.', href: '/academie/', cta: 'Voir l’Académie' },
+  { n: '03', t: 'Vos passerelles', x: 'Les métiers proches et moins exposés, et comment financer le changement.', href: '/carriere/reconversion/', cta: 'Se reconvertir' },
 ];
 
 export default function Carriere() {
@@ -21,8 +21,8 @@ export default function Carriere() {
     <>
       <PageHero
         label="Carrière"
-        title="Votre métier face à l'IA, en clair."
-        lead="Savoir ce qui change, ce qui reste, et quoi faire ensuite. Pour les salariés, les indépendants et les personnes en recherche d'emploi."
+        title="S'adapter ou se reconvertir. Décidez en connaissance de cause."
+        lead="Pour chaque métier, ce que l'IA change, ce qui reste, et les passerelles vers les métiers moins exposés."
         aside={<div className="lg:-rotate-[1.5deg]"><MetierMorph /></div>}
       >
         <Link href="/carriere/diagnostic/#diagnostic" className="btn-primary">Faire mon diagnostic</Link>
@@ -30,7 +30,7 @@ export default function Carriere() {
       </PageHero>
 
       <section className="wrap section-y">
-        <SectionHead label="En trois temps" title="Du constat au plan d'action" />
+        <SectionHead label="En trois temps" title="Du diagnostic au plan d'action" />
         <ol className="mt-14 grid gap-5 md:grid-cols-3">
           {etapes.map((e) => (
             <li key={e.n}>
@@ -68,8 +68,8 @@ export default function Carriere() {
         </ul>
       </section>
 
-      <CtaBand title="Besoin d'en parler à quelqu'un ?" text="Un conseiller After ai vous aide à construire votre plan : formation, financement, calendrier."
-        href="/contact/?sujet=reconversion" label="Parler à un conseiller" secondaryHref="/academie/" secondaryLabel="Voir l'Académie" />
+      <CtaBand title="Où en est votre métier ?" text="Trois minutes pour savoir ce qui va changer, ce qui restera, et vers quoi vous tourner si besoin."
+        href="/carriere/diagnostic/#diagnostic" label="Tester mon métier" secondaryHref="/carriere/reconversion/" secondaryLabel="Voir les passerelles" />
     </>
   );
 }
