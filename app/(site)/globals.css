@@ -181,3 +181,43 @@
 @keyframes swap-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 .ticker-track { animation-duration: 80s; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
+
+/* Diagnostic : parcours étape par étape et illustrations vivantes */
+.dg-step { animation: dg-step .45s var(--ease-out-soft) both; }
+@keyframes dg-step { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.dg-step.back { animation-name: dg-step-back; }
+@keyframes dg-step-back { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+.dg-hatch { background-image: repeating-linear-gradient(135deg, var(--color-steel-300) 0 2px, transparent 2px 6px); background-color: var(--color-steel-50); }
+.dg-dots { background-image: radial-gradient(var(--color-steel-500) 1px, transparent 1.4px); background-size: 6px 6px; background-color: var(--color-steel-50); }
+.dg-seg { transition: flex-grow .5s var(--ease-out-soft), height .5s var(--ease-out-soft); }
+.dg-col { transition: height .6s var(--ease-out-soft); }
+.dg-ai { transition: height 1s cubic-bezier(.7,0,.2,1); }
+/* répétition */
+.dg-card { animation: dg-card 4.2s var(--ease-out-soft) infinite both; }
+@keyframes dg-card { 0% { opacity: 0; transform: translateY(-24px) scale(.96); } 12%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(30px) scale(.98); } }
+/* écran : curseur */
+.dg-cursor { animation: dg-cursor 4.8s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes dg-cursor { 0% { transform: translate(150px, 20px); } 25% { transform: translate(60px, 58px); } 50% { transform: translate(200px, 96px); } 75% { transform: translate(90px, 134px); } 100% { transform: translate(150px, 20px); } }
+.dg-row-hl { animation: dg-row-hl 4.8s infinite; }
+@keyframes dg-row-hl { 0%, 20% { background: transparent; } 25%, 40% { background: var(--color-blue-soft); } 45%, 100% { background: transparent; } }
+/* modèle : champs qui se remplissent */
+.dg-type { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: 0; animation: dg-type 5s steps(18, end) infinite; }
+@keyframes dg-type { 0%, 10% { width: 0; } 40%, 90% { width: var(--w, 10ch); } 100% { width: 0; } }
+/* enjeu : tampon */
+.dg-stamp { animation: dg-stamp 5s cubic-bezier(.2,.7,.2,1) infinite both; }
+@keyframes dg-stamp { 0%, 45% { opacity: 0; transform: rotate(-8deg) scale(1.6); } 55%, 92% { opacity: 1; transform: rotate(-8deg) scale(1); } 100% { opacity: 0; transform: rotate(-8deg) scale(1); } }
+.dg-flag { animation: dg-flag 5s infinite both; }
+@keyframes dg-flag { 0%, 15% { background: transparent; } 22%, 92% { background: var(--color-blue-soft); } 100% { background: transparent; } }
+/* conversation */
+.dg-msg1 { animation: dg-msg1 6s var(--ease-out-soft) infinite both; }
+.dg-msg2 { animation: dg-msg2 6s var(--ease-out-soft) infinite both; }
+.dg-msg3 { animation: dg-msg3 6s var(--ease-out-soft) infinite both; }
+@keyframes dg-msg1 { 0% { opacity: 0; transform: translateY(8px); } 6%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes dg-msg2 { 0%, 18% { opacity: 0; transform: translateY(8px); } 24%, 40% { opacity: 1; transform: none; } 44%, 100% { opacity: 0; } }
+@keyframes dg-msg3 { 0%, 40% { opacity: 0; transform: translateY(8px); } 46%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+/* bifurcation */
+.dg-path { stroke-dasharray: 400; animation: dg-path 4.5s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes dg-path { 0% { stroke-dashoffset: 400; } 55%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.dg-fade { animation: dg-fade 4.5s infinite both; }
+@keyframes dg-fade { 0%, 45% { opacity: 0; } 58%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dg-type { width: var(--w, 10ch); } .dg-stamp, .dg-msg1, .dg-msg3, .dg-fade, .dg-card { opacity: 1; } .dg-path { stroke-dashoffset: 0; } }
