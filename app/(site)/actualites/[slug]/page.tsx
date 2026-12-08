@@ -38,6 +38,7 @@ export default async function ArticlePage({ params }: Props) {
             <span className="font-medium text-ink">{a.author}</span>
             <span aria-hidden="true">·</span><time dateTime={a.date}>{formatDate(a.date)}</time>
             <span aria-hidden="true">·</span><span>{a.readingTime} min de lecture</span>
+            {a.updated && <><span aria-hidden="true">·</span><span>Mis à jour le <time dateTime={a.updated}>{formatDate(a.updated)}</time></span></>}
           </p>
         </header>
         <div className="wrap max-w-5xl">
@@ -45,6 +46,20 @@ export default async function ArticlePage({ params }: Props) {
         </div>
         <div className="wrap max-w-3xl py-10">
           <div className="prose-aa" dangerouslySetInnerHTML={{ __html: a.html }} />
+          {a.sources && a.sources.length > 0 && (
+            <aside aria-labelledby="sources" className="mt-12 border-t border-line pt-6">
+              <h2 id="sources" className="label-mono">Sources</h2>
+              <ol className="mt-4 space-y-2 text-[15px] leading-relaxed text-ink-2">
+                {a.sources.map((s, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="font-mono text-sm text-muted">{i + 1}.</span>
+                    {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="link">{s.label}</a> : <span>{s.label}</span>}
+                  </li>
+                ))}
+              </ol>
+              {a.limites && <p className="mt-6 text-sm leading-relaxed text-muted">{a.limites}</p>}
+            </aside>
+          )}
         </div>
       </article>
       <section className="border-t border-line">

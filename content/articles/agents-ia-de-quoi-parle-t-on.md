@@ -4,7 +4,6 @@ description: "Le mot « agent » est partout. Derrière, une idée simple : une 
 date: 2026-12-01
 rubrique: tech
 readingTime: 6
-une: 4
 ---
 
 Après les assistants qui répondent à des questions, voici les **agents** : des systèmes d'IA capables d'enchaîner plusieurs actions pour atteindre un objectif. Chercher une information, remplir un tableau, envoyer un message, vérifier le résultat.

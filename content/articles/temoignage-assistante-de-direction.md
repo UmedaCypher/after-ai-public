@@ -4,7 +4,6 @@ description: "Agendas, comptes rendus, courriers : comment une assistante de dir
 date: 2026-12-02
 rubrique: temoignages
 readingTime: 5
-une: 3
 exemple: true
 author: "Propos recueillis par la rédaction"
 ---

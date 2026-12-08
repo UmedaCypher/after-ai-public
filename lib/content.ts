@@ -23,6 +23,11 @@ export interface Article {
   rubrique: RubriqueSlug;
   readingTime: number;
   author: string;
+  updated?: string;
+  /** Sources citées, affichées en fin d'article. */
+  sources?: { label: string; url?: string }[];
+  /** Limites de l'article (méthode, portée). */
+  limites?: string;
   /** Position à la une (1 = article principal). */
   une?: number;
   /** Contenu d'exemple à remplacer par un vrai récit. */
