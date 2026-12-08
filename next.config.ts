@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
       { source: '/formations-cpf/:path*', destination: '/academie/', permanent: true },
       // Anciennes URL de la version « institutionnelle » (8 décembre 2026).
       { source: '/entreprises', destination: '/business/', permanent: true },
+      { source: '/tarifs', destination: '/business/#offres', permanent: false },
       { source: '/diagnostic-transformations', destination: '/business/', permanent: true },
       { source: '/evaluer-mon-metier', destination: '/carriere/diagnostic/', permanent: true },
       { source: '/observatoire/metiers', destination: '/carriere/diagnostic/#fiches', permanent: false },

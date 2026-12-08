@@ -65,7 +65,6 @@ export const nav: NavItem[] = [
     feature: { href: '/contact/?sujet=territoire', label: 'Pilote', title: 'Premier territoire pilote', text: 'Nous cherchons une collectivité partenaire.' },
   },
   { href: '/actualites/', label: 'Actualités' },
-  { href: '/tarifs/', label: 'Tarifs' },
 ];
 
 export const primaryAction = { href: '/carriere/diagnostic/#diagnostic', label: 'Tester mon métier' };
@@ -78,7 +77,6 @@ export const footerNav = [
       { href: '/academie/', label: 'Académie' },
       { href: '/business/', label: 'Business' },
       { href: '/territoires/', label: 'Territoires' },
-      { href: '/tarifs/', label: 'Tarifs' },
     ],
   },
   {

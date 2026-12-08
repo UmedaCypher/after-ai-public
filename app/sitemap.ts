@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string) => `${site.url}${path}`;
   const pages = [
-    '/', '/observatoire/', '/academie/', '/business/', '/territoires/', '/tarifs/',
+    '/', '/observatoire/', '/academie/', '/business/', '/territoires/',
     '/carriere/diagnostic/', '/carriere/reconversion/', '/actualites/', '/a-propos/', '/contact/',
     '/mentions-legales/', '/politique-de-confidentialite/',
   ];
