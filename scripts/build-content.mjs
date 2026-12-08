@@ -19,6 +19,8 @@ const metiers = read('metiers')
 // Typographie française : espaces insécables autour de « » : ; ? !
 const fr = (t) => t?.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([:;?!])/g, '\u00a0$1');
 
+const parseSource = (s) => { const [label, url] = String(s).split('|'); return url ? { label: fr(label.trim()), url: url.trim() } : { label: fr(label.trim()) }; };
+
 const articles = read('articles')
   .map(({ slug, data, content }) => ({
     slug,
@@ -27,7 +29,10 @@ const articles = read('articles')
     date: new Date(data.date).toISOString(),
     rubrique: data.rubrique,
     readingTime: data.readingTime,
-    author: data.author ?? 'La rédaction After ai',
+    author: data.author ?? 'Rédaction After AI',
+    ...(data.updated ? { updated: new Date(data.updated).toISOString() } : {}),
+    ...(data.sources ? { sources: data.sources.map(parseSource) } : {}),
+    ...(data.limites ? { limites: fr(data.limites) } : {}),
     ...(data.une ? { une: data.une } : {}),
     ...(data.exemple ? { exemple: true } : {}),
     html: fr(marked.parse(content)),
