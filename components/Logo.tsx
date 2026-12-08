@@ -1,3 +1,6 @@
+import { site } from '@/lib/site';
+
+/** Logo provisoire : pastille + nom de marque, lu depuis la configuration centrale. */
 export function Logo({ inverse = false, className = '' }: { inverse?: boolean; className?: string }) {
   const ink = inverse ? '#ffffff' : '#0b0e14';
   return (
@@ -6,7 +9,7 @@ export function Logo({ inverse = false, className = '' }: { inverse?: boolean; c
         <circle cx="12" cy="12" r="11" fill={ink} />
         <path d="M6.5 15.5a6 6 0 0 1 11 0" fill="none" stroke="#2f6bff" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
-      <span className={`text-[19px] font-semibold tracking-[-0.03em] ${inverse ? 'text-white' : 'text-ink'}`}>After ai</span>
+      <span className={`text-[19px] font-semibold tracking-[-0.03em] ${inverse ? 'text-white' : 'text-ink'}`}>{site.name}</span>
     </span>
   );
 }

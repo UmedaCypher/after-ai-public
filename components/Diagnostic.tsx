@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { compute, presets, profile, questions, tasks, type TaskId } from '@/lib/diagnostic';
+import { compute, effect, level, presets, profile, questions, tasks, type TaskId } from '@/lib/diagnostic';
+import { diagnosticNotice } from '@/lib/site';
 import { Illus, WeekBoard, frame, swatch } from '@/components/diagnostic/Illus';
 
-type Metier = { slug: string; title: string; preserved: string[] };
+type Metier = { slug: string; title: string; preserved: string[]; skills: string[]; bridges: string[] };
 type Step = 'intro' | 'metier' | 'hours' | 'week' | `q:${string}` | 'analyse' | 'result';
 
 const flow: Step[] = ['intro', 'metier', 'hours', 'week', ...questions.map((q) => `q:${q.id}` as Step), 'analyse', 'result'];
@@ -76,7 +77,7 @@ export function Diagnostic({ metiers }: { metiers: Metier[] }) {
   const pos = counted.indexOf(step);
 
   return (
-    <div ref={box} className="scroll-mt-24 rounded-3xl border border-line bg-steel-50/60 p-5 sm:p-10">
+    <div ref={box} className="scroll-mt-24 rounded-lg border border-line bg-steel-50/60 p-5 sm:p-10">
       {pos >= 0 && (
         <div className="mb-8 flex items-center gap-4">
           <button type="button" onClick={back} className="label-mono -ml-1 rounded-md px-1 hover:text-ink">← Retour</button>
@@ -89,14 +90,16 @@ export function Diagnostic({ metiers }: { metiers: Metier[] }) {
 
       <div key={step} className={`dg-step ${dir === 'back' ? 'back' : ''}`} aria-live="polite">
         {step === 'intro' && (
-          <Layout illus={<WeekBoard hours={35} alloc={{ redaction: 9, donnees: 6, questions: 5, reunions: 7, relation: 5, synthese: 3 }} ai={{ redaction: 0.4, donnees: 0.5, questions: 0.35, synthese: 0.4, reunions: 0.1 }} caption="Exemple : la semaine d’une assistante de direction. En bleu, ce que l’IA pourrait prendre." />}>
-            <p className="label-mono">Diagnostic · environ 2 minutes</p>
+          <Layout illus={<WeekBoard hours={35} alloc={{ redaction: 9, donnees: 6, questions: 5, reunions: 7, relation: 5, synthese: 3 }} ai={{ redaction: 0.4, donnees: 0.5, questions: 0.35, synthese: 0.4, reunions: 0.1 }} caption="Exemple fictif : la semaine d’une assistante de direction. En bleu, les activités que l’IA pourrait transformer." />}>
+            <p className="label-mono">Diagnostic individuel · environ 3 minutes</p>
             <h2 className="mt-4 text-3xl sm:text-4xl">Votre semaine, vue par l’IA</h2>
-            <p className="mt-4 max-w-md text-ink-2">Vous décrivez comment se répartit votre temps. Nous estimons, tâche par tâche, combien d’heures l’IA peut vous rendre et ce qui restera à vous.</p>
+            <p className="mt-4 max-w-md text-ink-2">Vous décrivez comment se répartit votre temps de travail. Tâche par tâche, nous repérons les activités susceptibles d’évoluer, ce que l’IA pourrait automatiser ou assister, et ce qui repose sur vous.</p>
             <ul className="mt-6 space-y-2 text-[15px] text-ink-2">
               <li className="flex gap-3"><Dot />Neuf écrans courts, une question à la fois</li>
-              <li className="flex gap-3"><Dot />Gratuit, anonyme, rien n’est enregistré</li>
+              <li className="flex gap-3"><Dot />Gratuit, anonyme : vos réponses restent dans votre navigateur</li>
+              <li className="flex gap-3"><Dot />Un résultat complet, sans inscription</li>
             </ul>
+            <p className="mt-6 max-w-md border-l-2 border-blue pl-3 text-[13px] leading-relaxed text-muted">{diagnosticNotice}</p>
             <button type="button" onClick={next} className="btn-primary mt-8">Commencer <span aria-hidden="true">→</span></button>
           </Layout>
         )}
@@ -280,21 +283,34 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
     return () => clearTimeout(id);
   }, [r]);
   const low = useCount(r.low, 500), high = useCount(r.high, 500);
-  const days = useCount(r.daysPerYear, 900);
   const prof = profile(r.share);
-  const first = r.perTask.filter((p) => p.saved >= 0.25).slice(0, 3);
+  const objectif = picks.objectif ?? 0, usage = picks.usage ?? 0;
+  const auto = r.perTask.filter((p) => level(p.task) === 'élevé');
+  const aug = r.perTask.filter((p) => level(p.task) === 'moyen');
   const human = [
     ...(metier?.preserved.slice(0, 2) ?? []),
     ...r.perTask.filter((p) => p.task.human).map((p) => p.task.human!),
     picks.enjeu === 2 ? 'Vérifier, signer et assumer les décisions' : 'Juger, choisir et vérifier ce que produit l’IA',
-  ].slice(0, 3);
-  const objectif = picks.objectif ?? 0, usage = picks.usage ?? 0;
+  ].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);
+  const skills = [
+    ...r.perTask.slice(0, 3).map((p) => p.task.skill),
+    ...(metier?.skills.slice(0, 2) ?? []),
+    'Esprit critique face aux résultats produits par l’IA',
+  ].filter((x, i, a) => a.indexOf(x) === i).slice(0, 5);
+  const topLabels = r.perTask.slice(0, 3).map((p) => p.task.label.toLowerCase());
+  const usageTxt = ['n’utilisez pas encore d’IA au travail', 'utilisez une IA de temps en temps', 'utilisez une IA tous les jours'][usage];
+  const recos = [
+    auto[0] ? `Commencez par une seule tâche : « ${auto[0].task.label.toLowerCase()} ». ${auto[0].task.tip}` : 'Repérez, sur une semaine, les tâches répétitives qui pourraient être assistées.',
+    usage === 0 ? 'Prenez en main un outil d’IA sur des documents non confidentiels, pour en comprendre les possibilités et les limites.' : 'Formalisez vos usages : ce que vous confiez à l’IA, ce que vous vérifiez systématiquement, ce que vous gardez.',
+    'Parlez-en avec votre responsable ou vos collègues : les règles d’usage de l’IA (données, confidentialité) dépendent de votre organisation.',
+    objectif === 1 ? 'Rapprochez-vous d’un conseiller en évolution professionnelle (CEP), service gratuit, pour construire votre projet.' : 'Investissez dans les compétences qui gardent leur valeur : relation, jugement, expertise métier.',
+  ];
 
   async function share() {
-    const text = `Selon le diagnostic After ai, l’IA pourrait me rendre ${r.low} à ${r.high} h par semaine. Et vous ?`;
-    const url = `${location.origin}/carriere/diagnostic/`;
+    const text = `Selon le diagnostic indicatif After AI, l’IA pourrait intervenir sur ${r.low} à ${r.high} h de ma semaine de travail. Et dans la vôtre ?`;
+    const url = `${location.origin}/evaluer-mon-metier/`;
     try {
-      if (navigator.share) { await navigator.share({ title: 'Mon diagnostic After ai', text, url }); return; }
+      if (navigator.share) { await navigator.share({ title: 'Évaluer mon métier', text, url }); return; }
       await navigator.clipboard.writeText(`${text} ${url}`);
       setCopied(true); setTimeout(() => setCopied(false), 2500);
     } catch { /* partage annulé */ }
@@ -306,86 +322,105 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <p className="label-mono">Votre résultat{metier ? ` · ${metier.title}` : ''}</p>
-            <span className="rounded-full bg-ink px-3 py-1 text-[13px] font-medium text-white">{prof.name}</span>
+            <span className="rounded bg-ink px-3 py-1 text-[13px] font-medium text-white">{prof.name}</span>
           </div>
-          <p className="mt-6 text-[15px] text-ink-2">L’IA pourrait vous rendre environ</p>
+          <p className="mt-6 text-[15px] text-ink-2">Temps de travail hebdomadaire sur lequel l’IA pourrait intervenir</p>
           <p className="mt-1 text-6xl font-semibold tabular-nums tracking-[-0.04em] sm:text-7xl">
             {low} à {high}<span className="text-3xl tracking-tight sm:text-4xl"> h</span>
           </p>
-          <p className="mt-1 text-lg">par semaine, sur {hours} h travaillées.</p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-blue-soft px-3.5 py-1.5 text-[14px] text-blue-deep">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue" />Soit l’équivalent de {days} jours de travail par an
-          </p>
+          <p className="mt-1 text-lg">sur {hours} h travaillées · ordre de grandeur indicatif</p>
           <p className="mt-6 max-w-lg leading-relaxed text-ink-2">{prof.text}</p>
-          <p className="mt-4 text-[13px] text-muted">Estimation indicative, calculée à partir de vos réponses. <a href="#methode" className="underline underline-offset-2 hover:text-ink">Comment c’est calculé</a></p>
+          <p className="mt-4 text-[13px] text-muted">Intervenir ne veut pas dire remplacer : il s’agit de tâches que l’IA peut accélérer ou prendre en charge en partie, sous votre contrôle. <a href="#methode" className="underline underline-offset-2 hover:text-ink">Comment c’est calculé</a></p>
         </div>
-        <WeekBoard hours={hours} alloc={alloc} ai={ai} caption="En bleu : la part de chaque tâche que l’IA pourrait prendre." />
+        <WeekBoard hours={hours} alloc={alloc} ai={ai} caption="En bleu : la part de chaque type de tâche que l’IA pourrait transformer." />
       </div>
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-3">
-        <div className="card">
-          <p className="label-mono">À confier à l’IA en premier</p>
-          <ol className="mt-5 space-y-5">
-            {(first.length ? first : r.perTask.slice(0, 1)).map((p, n) => (
-              <li key={p.task.id} className="flex gap-4">
-                <span className="font-mono text-[13px] text-muted">{String(n + 1).padStart(2, '0')}</span>
-                <div>
-                  <p className="font-medium">{p.task.label}</p>
-                  <p className="font-mono text-[13px] text-blue-deep">≈ {fmtH(p.saved)} par semaine</p>
-                  <p className="mt-1 text-[14px] leading-relaxed text-ink-2">{p.task.tip}</p>
-                </div>
+      <p role="note" className="mt-10 border-l-2 border-blue bg-white px-5 py-4 text-[14px] leading-relaxed text-ink-2">{diagnosticNotice}</p>
+
+      <div className="mt-12 grid gap-x-10 gap-y-12 lg:grid-cols-2">
+        <Block n="01" title="Synthèse de votre contexte">
+          <p className="text-[15px] leading-relaxed text-ink-2">
+            {metier ? <>Métier : <strong className="font-medium text-ink">{metier.title}</strong>. </> : null}
+            Vous travaillez environ {hours} h par semaine, principalement sur : {topLabels.join(', ') || 'des tâches non détaillées'}. Vous {usageTxt}.
+          </p>
+        </Block>
+        <Block n="02" title="Les activités susceptibles d’évoluer">
+          <ul className="divide-y divide-line border-y border-line">
+            {r.perTask.map((p) => (
+              <li key={p.task.id} className="flex items-center justify-between gap-4 py-2.5 text-[15px]">
+                <span>{p.task.label}<span className="ml-2 font-mono text-[12.5px] text-muted">{p.hours} h</span></span>
+                <span className={`shrink-0 text-[13px] ${level(p.task) === 'élevé' ? 'text-blue-deep' : 'text-muted'}`}>{effect(p.task)}</span>
               </li>
             ))}
-          </ol>
-        </div>
-        <div className="card">
-          <p className="label-mono">Ce qui reste à vous</p>
-          <ul className="mt-5 space-y-3">
-            {human.map((h) => <li key={h} className="flex gap-3 text-[15px]"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />{h}</li>)}
           </ul>
-          {metier && <Link href={`/carriere/metiers/${metier.slug}/`} className="link mt-6 inline-block text-[14px]">Lire la fiche métier →</Link>}
-        </div>
-        <div className="card !bg-ink text-white">
-          <p className="font-mono text-[12.5px] text-steel-300">Votre première étape</p>
-          {objectif === 1 ? (
-            <>
-              <p className="mt-5 text-xl font-semibold tracking-tight">Voir vers quels métiers aller</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-steel-300">Les passerelles vers des métiers moins exposés, avec les compétences que vous avez déjà.</p>
-              <Link href="/carriere/reconversion/" className="btn-inverse mt-6 w-full">Explorer les passerelles</Link>
-            </>
-          ) : usage === 0 ? (
-            <>
-              <p className="mt-5 text-xl font-semibold tracking-tight">Prendre l’IA en main, sans jargon</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-steel-300">Le parcours gratuit pour vos premières tâches avec l’IA, en quelques minutes par jour.</p>
-              <Link href="/academie/l-ia-par-ou-commencer/" className="btn-inverse mt-6 w-full">Commencer gratuitement</Link>
-            </>
-          ) : (
-            <>
-              <p className="mt-5 text-xl font-semibold tracking-tight">Passer de l’essai à la méthode</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-steel-300">Vous utilisez déjà l’IA. Les modules de l’Académie vous aident à en tirer ces heures, tâche par tâche.</p>
-              <Link href="/academie/" className="btn-inverse mt-6 w-full">Voir l’Académie</Link>
-            </>
-          )}
-        </div>
+        </Block>
+        <Block n="03" title="Ce que l’IA pourrait automatiser en partie">
+          {auto.length ? (
+            <ul className="space-y-4">{auto.slice(0, 3).map((p) => (
+              <li key={p.task.id}><p className="font-medium">{p.task.label} <span className="font-mono text-[13px] font-normal text-blue-deep">≈ {fmtH(p.saved)} / sem.</span></p><p className="mt-1 text-[14px] leading-relaxed text-ink-2">{p.task.tip}</p></li>
+            ))}</ul>
+          ) : <p className="text-[15px] text-ink-2">Peu de vos tâches se prêtent à une automatisation, même partielle.</p>}
+        </Block>
+        <Block n="04" title="Là où l’IA peut renforcer vos capacités">
+          <ul className="space-y-4">
+            {(aug.length ? aug : r.perTask.slice(0, 2)).slice(0, 3).map((p) => (
+              <li key={p.task.id}><p className="font-medium">{p.task.label}</p><p className="mt-1 text-[14px] leading-relaxed text-ink-2">{p.task.tip}</p></li>
+            ))}
+          </ul>
+          <p className="mt-5 text-[14px] font-medium">Ce qui repose sur vous</p>
+          <ul className="mt-2 space-y-1.5">{human.map((h) => <li key={h} className="flex gap-3 text-[14px] text-ink-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink" />{h}</li>)}</ul>
+        </Block>
+        <Block n="05" title="Les compétences à renforcer">
+          <ul className="space-y-2">{skills.map((k) => <li key={k} className="flex gap-3 text-[15px]"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-blue" />{k}</li>)}</ul>
+        </Block>
+        <Block n="06" title="Recommandations concrètes">
+          <ol className="space-y-3">{recos.map((x, i) => <li key={x} className="flex gap-3 text-[15px] leading-relaxed"><span className="font-mono text-[12.5px] leading-6 text-muted">{i + 1}.</span><span>{x}</span></li>)}</ol>
+        </Block>
+        <Block n="07" title="Ressources pour aller plus loin">
+          <ul className="space-y-2 text-[15px]">
+            <li><Link href="/academie/l-ia-par-ou-commencer/" className="link">Parcours gratuit « L’IA, par où commencer ? »</Link></li>
+            {metier && <li><Link href={`/observatoire/metiers/${metier.slug}/`} className="link">Fiche métier : {metier.title}</Link></li>}
+            <li><Link href="/publications/mon-metier-va-t-il-disparaitre/" className="link">Mon métier va-t-il disparaître avec l’IA ?</Link></li>
+            <li><Link href="/publications/categorie/competences/" className="link">Publications sur les compétences</Link></li>
+          </ul>
+        </Block>
+        <Block n="08" title="Des pistes d’évolution à explorer">
+          {metier?.bridges.length ? (
+            <ul className="space-y-2">{metier.bridges.map((b) => <li key={b} className="flex gap-3 text-[15px]"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink" />{b}</li>)}</ul>
+          ) : <p className="text-[15px] text-ink-2">Choisissez votre métier dans la liste pour voir des passerelles indicatives, ou consultez notre ressource sur la reconversion.</p>}
+          <Link href="/academie/reconversion/" className="link mt-4 inline-block text-[14px]">Anticiper une reconversion</Link>
+        </Block>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={share} className="btn-secondary">{copied ? 'Lien copié' : 'Partager mon résultat'}</button>
+      <div className="mt-12 flex flex-wrap items-center gap-3">
+        <button type="button" onClick={() => window.print()} className="btn-secondary">Imprimer mon résultat</button>
+        <button type="button" onClick={share} className="btn-secondary">{copied ? 'Lien copié' : 'Partager'}</button>
         <button type="button" onClick={onRestart} className="btn-secondary">Recommencer</button>
       </div>
 
       <details id="methode" className="group mt-10 scroll-mt-28 border-t border-line pt-6">
-        <summary className="flex cursor-pointer list-none items-center justify-between text-[15px] font-medium">Comment c’est calculé<span className="text-muted transition-transform group-open:rotate-45">+</span></summary>
+        <summary className="flex cursor-pointer list-none items-center justify-between text-[15px] font-medium">Comment c’est calculé, et ses limites<span className="text-muted transition-transform group-open:rotate-45">+</span></summary>
         <div className="mt-5 max-w-3xl space-y-4 text-[14px] leading-relaxed text-ink-2">
-          <p>Pour chaque type de tâche, nous appliquons une fourchette de temps que l’IA générative peut prendre ou accélérer, puis nous l’ajustons selon vos réponses : tâches répétitives, travail sur écran, modèles, enjeu d’erreur. Les heures que vous n’avez pas réparties comptent avec un taux faible.</p>
-          <p>Ces fourchettes sont des hypothèses de travail d’After ai, pas des mesures. Nous les ferons évoluer à partir des études publiques sur l’exposition des métiers à l’IA. Le résultat dit un ordre de grandeur, pas ce que votre employeur fera de ce temps.</p>
+          <p><strong className="font-medium text-ink">Calcul.</strong> Chaque type de tâche porte un niveau d’exposition à l’IA générative (élevé, moyen ou faible). Ce niveau est ajusté selon vos réponses : tâches répétitives, part du travail sur écran, usage de modèles, enjeu d’une erreur. Les heures que vous n’avez pas réparties comptent avec un niveau faible. Le résultat est une fourchette d’heures, arrondie.</p>
+          <p><strong className="font-medium text-ink">Signification.</strong> La fourchette indique sur combien de temps l’IA pourrait intervenir (accélérer, préparer, prendre en charge en partie). Elle ne dit pas ce que votre employeur fera de ce temps, ni si votre emploi est menacé.</p>
+          <p><strong className="font-medium text-ink">Limites.</strong> Les niveaux sont des hypothèses de travail d’After AI, inspirées des approches par tâche des études publiques (OIT notamment) mais pas encore calibrées sur des données mesurées. Le résultat dépend de la façon dont vous décrivez votre semaine.</p>
           <table className="w-full max-w-xl text-left">
-            <thead><tr className="border-b border-line font-mono text-[12.5px] text-muted"><th className="py-2 font-medium">Type de tâche</th><th className="py-2 text-right font-medium">Hypothèse</th></tr></thead>
-            <tbody>{tasks.map((t) => <tr key={t.id} className="border-b border-line"><td className="py-2">{t.label}</td><td className="py-2 text-right font-mono tabular-nums">{Math.round(t.rate[0] * 100)} à {Math.round(t.rate[1] * 100)} %</td></tr>)}</tbody>
+            <thead><tr className="border-b border-line font-mono text-[12.5px] text-muted"><th className="py-2 font-medium">Type de tâche</th><th className="py-2 text-right font-medium">Niveau d’exposition retenu</th></tr></thead>
+            <tbody>{tasks.map((t) => <tr key={t.id} className="border-b border-line"><td className="py-2">{t.label}</td><td className="py-2 text-right">{level(t)}</td></tr>)}</tbody>
           </table>
+          <p><Link href="/methodologie/#diagnostic" className="underline underline-offset-2 hover:text-ink">Lire notre méthodologie</Link></p>
         </div>
       </details>
     </div>
+  );
+}
+
+function Block({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
+  return (
+    <section className="border-t border-ink pt-5">
+      <h3 className="flex items-baseline gap-3 text-lg font-semibold tracking-tight"><span className="font-mono text-[12.5px] font-normal text-blue">{n}</span>{title}</h3>
+      <div className="mt-4">{children}</div>
+    </section>
   );
 }
 

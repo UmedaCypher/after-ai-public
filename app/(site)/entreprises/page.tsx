@@ -1,90 +1,97 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CtaBand } from '@/components/ui';
-import { AgentFlow } from '@/components/live/AgentFlow';
+import { site } from '@/lib/site';
+import { etapes } from '@/lib/offre';
+import { CtaBand, PageHero, RuledList, SectionHead, TagList } from '@/components/ui';
 
 export const metadata: Metadata = {
-  title: 'Espace entreprises',
-  description: "Audit de vos process, plan d'automatisation chiffré et mise en place de l'IA pour les TPE et PME : produire autant, à moindre coût.",
+  title: 'Entreprises — Anticiper l’impact de l’intelligence artificielle sur vos métiers',
+  description: `${site.name} accompagne les entreprises dans la compréhension des transformations liées à l’intelligence artificielle et dans la préparation de leurs collaborateurs : diagnostic des activités, compétences à développer, plan d’adaptation.`,
+  alternates: { canonical: '/entreprises/' },
 };
 
-const offres = [
-  { id: 'appel', n: '01', t: 'Appel découverte', x: 'Vos process, vos coûts, vos priorités. On regarde ensemble si un audit vaut le coup.', f: '20 minutes, à distance', p: 'Gratuit' },
-  { id: 'audit', n: '02', t: 'Audit des process', x: 'Un rapport qui liste les tâches automatisables, les gains estimés en heures et en euros, et un plan d’automatisation chiffré.', f: 'Rapport écrit', p: 'dès 490 €' },
-  { id: 'deploiement', n: '03', t: 'Mise en place', x: 'Installation des outils retenus et formation de l’équipe avec les modules en ligne de l’Académie.', f: 'Mission', p: 'sur devis' },
+const axes = [
+  { t: 'Diagnostic des activités et des métiers', x: 'Décrire les métiers de l’organisation à l’échelle des tâches.' },
+  { t: 'Identification des tâches susceptibles d’être transformées', x: 'Distinguer ce qui peut être automatisé, assisté ou ce qui reste humain.' },
+  { t: 'Analyse des opportunités et des risques', x: 'Pour l’activité, pour les équipes et pour les personnes.' },
+  { t: 'Identification des compétences à développer', x: 'Compétences techniques, mais aussi humaines et organisationnelles.' },
+  { t: 'Sensibilisation des collaborateurs', x: 'Comprendre ce qui change, sans jargon ni alarmisme.' },
+  { t: 'Accompagnement des transformations organisationnelles', x: 'Associer les équipes, les managers et les représentants du personnel.' },
+  { t: 'Construction de plans d’adaptation', x: 'Des actions concrètes, priorisées et réalistes.' },
+];
+
+const publics = [
+  'TPE et PME', 'Directions générales', 'Directions des ressources humaines', 'Responsables de formation',
+  'Fédérations professionnelles', 'Branches professionnelles', 'Réseaux d’entreprises',
 ];
 
 export default function Entreprises() {
   return (
     <>
-      <section className="relative overflow-hidden bg-ground-dark text-white">
-        <div aria-hidden="true" className="absolute -right-40 top-0 h-[560px] w-[560px] rounded-full bg-blue/25 blur-[140px]" />
-        <div className="wrap enter relative grid gap-14 py-24 sm:py-32 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div>
-            <p className="font-mono text-[12.5px] text-steel-500">Espace entreprises</p>
-            <h1 className="mt-5 t-h1-long text-balance text-white">L&apos;IA va faire baisser les prix de votre marché. <span className="text-steel-500">Baissez vos coûts avant.</span></h1>
-            <p className="t-lead mt-7 max-w-xl text-steel-300">Vos concurrents automatisent déjà. Un audit de vos process montre ce que l&apos;IA peut prendre en charge, ce que vous économisez, et comment le mettre en place.</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/contact/?sujet=entreprise" className="btn-inverse">Réserver un appel de 20 min</Link>
-              <a href="#offres" className="btn border border-white/20 text-white hover:border-white">Voir la démarche</a>
-            </div>
+      <PageHero label={`${site.name} — Entreprises`} status="Projets pilotes"
+        title={<>Anticiper les mutations <span className="text-steel-500">pour renforcer la résilience des organisations.</span></>}
+        lead={<p>{site.name} accompagne les entreprises dans la compréhension des transformations provoquées par l&apos;intelligence artificielle et dans la préparation de leurs collaborateurs. L&apos;objectif : dépasser la simple adoption d&apos;outils pour intégrer les dimensions humaines, organisationnelles et professionnelles.</p>}>
+        <Link href="/contact/?sujet=pilote" className="btn-primary">Échanger sur vos enjeux <span aria-hidden="true">→</span></Link>
+        <Link href="/diagnostic-transformations/" className="btn-secondary">Notre offre pilote</Link>
+      </PageHero>
+
+      <section className="wrap section-y">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <SectionHead num="01" label="L’enjeu" title="Au-delà des outils, des métiers qui évoluent." />
+          <div className="space-y-5 text-[17px] leading-relaxed text-ink-2 lg:pt-14">
+            <p>L&apos;intelligence artificielle ne change pas seulement les logiciels utilisés. Elle modifie la répartition des tâches, les compétences attendues, l&apos;organisation du travail et parfois le sens des métiers.</p>
+            <p>Anticiper ces évolutions permet de saisir les opportunités, de limiter les risques pour les équipes et de préparer les compétences avant que les difficultés n&apos;apparaissent.</p>
           </div>
-          <AgentFlow />
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-ground-alt">
+        <div className="wrap section-y">
+          <SectionHead num="02" label="Axes d’intervention" title="Sept axes pour anticiper les transformations." />
+          <div className="mt-14"><RuledList items={axes} /></div>
         </div>
       </section>
 
       <section className="wrap section-y">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="label-mono">Pourquoi maintenant</p>
-            <h2 className="t-h2 mt-5">L&apos;IA fait baisser le coût de production des services.</h2>
+            <SectionHead num="03" label="Offre prioritaire" title="Le diagnostic des transformations professionnelles." />
+            <p className="mt-6 text-[17px] leading-relaxed text-ink-2">Un dispositif exploratoire pour mieux comprendre comment l&apos;intelligence artificielle pourrait transformer vos métiers, vos activités et vos besoins en compétences. Il est proposé sous forme de projet pilote, dont le périmètre est défini avec chaque organisation.</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link href="/diagnostic-transformations/" className="btn-primary">Découvrir la démarche</Link>
+              <Link href="/contact/?sujet=pilote" className="btn-secondary">Échanger sur un projet pilote</Link>
+            </div>
           </div>
-          <div className="space-y-6 text-lg leading-relaxed text-ink-2 lg:pt-12">
-            <p>Rédiger, classer, répondre, relancer, saisir : une grande partie du travail de bureau peut désormais être faite en partie par l&apos;IA.</p>
-            <p>Les entreprises qui automatisent pourront proposer des prix plus bas. Celles qui attendent devront suivre, avec des marges plus faibles.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="offres" className="scroll-mt-24 border-y border-line bg-ground-alt">
-        <div className="wrap section-y">
-          <p className="label-mono">La démarche</p>
-          <h2 className="mt-4 t-h2">Trois étapes. Chacune se commande seule.</h2>
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
-            {offres.map((o) => (
-              <article key={o.id} id={o.id} className="card flex scroll-mt-24 flex-col bg-white">
-                <span className="font-mono text-[12.5px] text-blue">{o.n}</span>
-                <h3 className="mt-3 text-xl">{o.t}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-2">{o.x}</p>
-                <div className="mt-6 flex items-end justify-between gap-3 border-t border-line pt-4 text-sm">
-                  <span className="text-ink-2">{o.f}</span>
-                  <span className="text-right font-semibold">{o.p}</span>
-                </div>
-              </article>
+          <ol className="border-t border-ink">
+            {etapes.map((e, i) => (
+              <li key={e.t} className="flex gap-6 border-b border-line py-5">
+                <span className="font-mono text-[12.5px] leading-7 text-blue">Étape {i + 1}</span>
+                <span><span className="block text-lg font-semibold tracking-tight">{e.t}</span><span className="text-[15px] text-ink-2">{e.x}</span></span>
+              </li>
             ))}
-          </div>
-          <p className="mt-8 text-sm text-ink-2">Prix indicatifs, ajustés à la taille de l&apos;entreprise.</p>
+          </ol>
         </div>
       </section>
 
-      <section id="licences" className="wrap section-y scroll-mt-24">
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div className="card flex flex-col">
-            <span className="label-mono">Pour vos équipes</span>
-            <h2 className="mt-6 text-2xl font-semibold tracking-tight">Les salariés concernés ne sont pas laissés seuls.</h2>
-            <p className="mt-3 text-base leading-relaxed text-ink-2">Chaque salarié a accès au parcours Carrière : diagnostic de son métier, plan d&apos;adaptation et passerelles vers les métiers moins exposés.</p>
+      <section className="border-t border-line">
+        <div className="wrap section-y grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHead num="04" label="Publics concernés" title="Pour qui ?" />
+            <div className="mt-10"><TagList items={publics} /></div>
           </div>
-          <div className="card flex flex-col border-blue">
-            <span className="label-mono text-blue">Offre de lancement</span>
-            <h2 className="mt-6 text-2xl font-semibold tracking-tight">Premières entreprises : audit à tarif réduit.</h2>
-            <p className="mt-3 text-base leading-relaxed text-ink-2">En échange, un retour d&apos;expérience que nous pourrons publier.</p>
-            <div className="mt-auto pt-8"><Link href="/contact/?sujet=entreprise" className="btn-primary">En profiter</Link></div>
+          <div>
+            <SectionHead num="05" label="Vos collaborateurs" title="Préparer les équipes." />
+            <p className="mt-6 text-[17px] leading-relaxed text-ink-2">Chaque salarié peut utiliser gratuitement le diagnostic individuel pour comprendre ce qui pourrait évoluer dans son poste, et suivre le parcours d&apos;initiation de l&apos;Académie. Des programmes de sensibilisation et des licences collectives sont en préparation.</p>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
+              <Link href="/evaluer-mon-metier/" className="link">Le diagnostic individuel</Link>
+              <Link href="/academie/" className="link">L’Académie</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <CtaBand title="Combien vos process pourraient-ils vous coûter en moins ?" text="Un premier échange de 20 minutes, gratuit, pour le savoir."
-        href="/contact/?sujet=entreprise" label="Réserver un appel" />
+      <CtaBand label={site.signatures.entreprises} title="Parlons de vos métiers." text="Un premier échange pour comprendre vos enjeux et définir ensemble un périmètre d’intervention adapté."
+        href="/contact/?sujet=pilote" cta="Échanger sur vos enjeux" secondaryHref="/methodologie/" secondaryLabel="Notre méthodologie" />
     </>
   );
 }

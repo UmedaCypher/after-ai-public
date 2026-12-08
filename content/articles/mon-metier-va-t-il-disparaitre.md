@@ -4,6 +4,7 @@ description: "La bonne question n'est pas de savoir si un métier disparaît, ma
 date: 2026-12-01
 rubrique: metiers
 readingTime: 6
+type: Note éditoriale
 ---
 
 C'est la question que tout le monde se pose, souvent en silence. La réponse honnête tient en une phrase : **l'IA remplace rarement un métier entier, elle transforme une partie de ses tâches**. Et c'est justement là que vous avez la main.
@@ -32,4 +33,4 @@ Trois choses comptent plus que le titre de votre poste :
 
 ## Par où commencer
 
-Commencez par notre [diagnostic métier](/carriere/diagnostic/) : en quelques minutes, il vous indique les tâches de votre métier les plus exposées et les compétences à développer. Ensuite, un premier parcours gratuit de l'[Académie](/academie/) suffit pour prendre en main les outils.
+Commencez par notre [diagnostic métier](/evaluer-mon-metier/) : en quelques minutes, il vous indique les tâches de votre métier les plus exposées et les compétences à développer. Ensuite, un premier parcours gratuit de l'[Académie](/academie/) suffit pour prendre en main les outils.

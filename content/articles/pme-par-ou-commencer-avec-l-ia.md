@@ -4,6 +4,7 @@ description: "Pas besoin d'équipe data pour démarrer. Cinq étapes concrètes 
 date: 2026-11-24
 rubrique: entreprises
 readingTime: 7
+type: Guide pratique
 ---
 
 Beaucoup de dirigeants de TPE et de PME sentent qu'il faut « faire quelque chose » avec l'IA, sans savoir quoi. Bonne nouvelle : les premiers gains viennent rarement d'un grand projet, mais d'usages simples bien choisis.

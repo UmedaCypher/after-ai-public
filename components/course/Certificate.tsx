@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Logo } from '../Logo';
 import { useProgress } from './useProgress';
+import { site } from '@/lib/site';
 
 export function Certificate({ course, title, duration, modules }: { course: string; title: string; duration: string; modules: string[] }) {
   const { done, ready, reset } = useProgress(course);
@@ -41,10 +42,10 @@ export function Certificate({ course, title, duration, modules }: { course: stri
           <Logo />
           <span className="label-mono">Attestation de suivi</span>
         </div>
-        <p className="relative mt-16 text-[15px] text-muted">After ai atteste que</p>
+        <p className="relative mt-16 text-[15px] text-muted">{site.name} atteste que</p>
         <p className="relative mt-3 min-h-[1.2em] border-b border-line pb-3 text-[clamp(2rem,1.5rem+2vw,3rem)] font-semibold tracking-tight">{name || 'Votre nom'}</p>
         <p className="relative mt-6 max-w-xl text-base leading-relaxed text-ink-2">
-          a suivi l&apos;intégralité du parcours <strong className="font-semibold text-ink">« {title} »</strong> de l&apos;Académie After ai ({duration}, {modules.length} modules) et validé chacun de ses quiz.
+          a suivi l&apos;intégralité du parcours <strong className="font-semibold text-ink">« {title} »</strong> de l&apos;Académie {site.name} ({duration}, {modules.length} modules) et validé chacun de ses quiz.
         </p>
         <div className="relative mt-14 flex flex-wrap items-end justify-between gap-6 text-[14px] text-ink-2">
           <p>Délivrée le {date}</p>

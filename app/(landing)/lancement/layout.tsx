@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from 'next';
 import '../../(site)/globals.css';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "After ai · La plateforme pour s'adapter à l'IA arrive",
-  description: "Diagnostic métier, formations et accompagnement pour traverser la transition vers l'IA. Inscrivez-vous pour être prévenu de l'ouverture.",
+  title: `${site.name} — Le travail change. Préparons l’avenir.`,
+  description: `${site.name} accompagne les individus, les entreprises et les territoires face aux transformations du travail liées à l’IA. Inscrivez-vous pour être informé du lancement.`,
   icons: { icon: '/favicon.svg' },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    siteName: 'After ai',
-    title: "La plateforme pour s'adapter à l'IA arrive",
-    description: "Diagnostic métier, formations et accompagnement. Soyez prévenu de l'ouverture.",
+    siteName: site.name,
+    title: site.signature,
+    description: site.description,
   },
   robots: { index: false, follow: false },
 };

@@ -2,7 +2,7 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
-/* After ai — système visuel v2 : monochrome, gris bleutés, un seul accent bleu. */
+/* After AI — système visuel v3 : monochrome, gris bleutés, un seul accent bleu, registre éditorial. */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
@@ -64,7 +64,7 @@
 
 /* Boutons : un seul style plein (noir), un seul secondaire */
 @utility btn {
-  @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium whitespace-nowrap;
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-[15px] font-medium whitespace-nowrap;
   transition: transform 160ms var(--ease-out-soft), background-color 160ms, border-color 160ms, color 160ms;
   &:active { transform: scale(0.97); }
 }
@@ -82,19 +82,25 @@
 
 /* Carte unique */
 @utility card {
-  @apply rounded-2xl border border-line bg-white p-7;
+  @apply rounded-lg border border-line bg-white p-7;
   transition: transform 200ms var(--ease-out-soft), border-color 200ms, box-shadow 200ms;
 }
 @utility card-link {
   @apply card;
   &:hover { transform: translateY(-2px); border-color: var(--color-line-strong); box-shadow: 0 12px 32px -16px rgb(11 14 20 / 0.18); }
 }
-@utility chip { @apply inline-flex h-7 items-center rounded-full border border-line bg-white px-3 text-[13px] font-medium text-ink-2; }
+@utility chip { @apply inline-flex h-7 items-center rounded border border-line bg-white px-3 text-[13px] font-medium text-ink-2; }
 @utility field {
-  @apply mt-2 block h-12 w-full rounded-xl border border-line-strong bg-white px-4 text-base text-ink;
+  @apply mt-2 block h-12 w-full rounded-md border border-line-strong bg-white px-4 text-base text-ink;
   transition: border-color 160ms, box-shadow 160ms;
   &:focus { outline: none; border-color: var(--color-blue); box-shadow: 0 0 0 4px var(--color-blue-soft); }
 }
+
+/* Registre éditorial : numéros de section, filets, notes de source */
+@utility kicker { @apply flex items-center gap-3 font-mono text-[12.5px] font-medium uppercase tracking-[0.08em] text-muted; }
+@utility rule-top { @apply border-t border-ink pt-6; }
+@utility source-note { @apply font-mono text-[12px] leading-relaxed text-muted; }
+@utility t-display { font-size: clamp(2.75rem, 1.5rem + 5.2vw, 6rem); line-height: 0.98; letter-spacing: -0.045em; }
 
 /* Fond « reflet » : grille fine + halo bleu (suivi du curseur dans le héros) */
 .grid-ground {
@@ -105,7 +111,7 @@
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
 }
 .glow {
-  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 30%), rgb(47 107 255 / 0.16), transparent 60%);
+  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 30%), rgb(47 107 255 / 0.09), transparent 60%);
   transition: background 120ms linear;
 }
 

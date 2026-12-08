@@ -4,6 +4,7 @@ description: "Vos équipes utilisent déjà l'IA, avec ou sans autorisation. Une
 date: 2026-11-26
 rubrique: entreprises
 readingTime: 5
+type: Guide pratique
 ---
 
 Dans la plupart des entreprises, l'IA est arrivée par le bas : un salarié l'essaie, puis un autre. Interdire ne marche pas. Encadrer, oui. Une charte d'une page suffit pour commencer.
