@@ -30,7 +30,7 @@ export const nav: NavItem[] = [
     links: [
       { href: '/observatoire/#etudes', label: 'Études et rapports', text: 'Métiers exposés, compétences, adoption de l’IA par secteur' },
       { href: '/carriere/diagnostic/#fiches', label: 'Fiches métier', text: 'Tâches exposées, compétences à acquérir, passerelles' },
-      { href: '/actualites/', label: 'Actualités', text: 'Les synthèses gratuites de la semaine' },
+      { href: '/observatoire/#methode', label: 'Notre méthode', text: 'Sources, principes et limites de nos analyses' },
     ],
     feature: { href: '/contact/?sujet=etude', label: 'Sur mesure', title: 'Une étude sur vos métiers', text: 'Votre secteur, votre branche ou votre territoire.' },
   },
@@ -64,7 +64,7 @@ export const nav: NavItem[] = [
     ],
     feature: { href: '/contact/?sujet=territoire', label: 'Pilote', title: 'Premier territoire pilote', text: 'Nous cherchons une collectivité partenaire.' },
   },
-  { href: '/tarifs/', label: 'Tarifs' },
+  { href: '/actualites/', label: 'Actualités' },
 ];
 
 export const primaryAction = { href: '/carriere/diagnostic/#diagnostic', label: 'Tester mon métier' };
@@ -77,7 +77,6 @@ export const footerNav = [
       { href: '/academie/', label: 'Académie' },
       { href: '/business/', label: 'Business' },
       { href: '/territoires/', label: 'Territoires' },
-      { href: '/tarifs/', label: 'Tarifs' },
     ],
   },
   {

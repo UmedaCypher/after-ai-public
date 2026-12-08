@@ -86,18 +86,18 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-line bg-white lg:h-[72px]">
-      <div className="wrap flex h-full items-center justify-between gap-8">
+      <div className="wrap flex h-full items-center justify-between gap-4 xl:gap-8">
         <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
           Aller au contenu
         </a>
         <Link href="/" aria-label={`${site.name}, accueil`} className="shrink-0"><Logo /></Link>
 
         <nav className="hidden h-full lg:block" aria-label="Navigation principale" onMouseLeave={closeSoon}>
-          <ul className="flex h-full items-center gap-1">
+          <ul className="flex h-full items-center xl:gap-1">
             {nav.map((item) => {
               const active = isActive(item.href);
               const expanded = mega === item.href;
-              const base = `relative flex h-10 items-center gap-1.5 rounded-full px-3.5 text-[15px] font-medium transition-colors ${active || expanded ? 'text-ink' : 'text-muted hover:text-ink'} ${expanded ? 'bg-steel-50' : ''}`;
+              const base = `relative flex h-10 items-center gap-1 rounded-full px-2.5 text-[14px] xl:gap-1.5 xl:text-[15px] xl:px-3.5 font-medium transition-colors ${active || expanded ? 'text-ink' : 'text-muted hover:text-ink'} ${expanded ? 'bg-steel-50' : ''}`;
               return (
                 <li key={item.href} className="flex h-full items-center">
                   {item.links ? (
@@ -110,12 +110,12 @@ export function Header() {
                       onClick={() => setMega(expanded ? null : item.href)}
                     >
                       {item.label}<Chevron open={expanded} />
-                      {active && <span className="absolute inset-x-3.5 -bottom-[15px] h-px bg-ink" aria-hidden="true" />}
+                      {active && <span className="absolute inset-x-2.5 -bottom-[15px] xl:inset-x-3.5 h-px bg-ink" aria-hidden="true" />}
                     </button>
                   ) : (
                     <Link href={item.href} aria-current={active ? 'page' : undefined} className={base} onMouseEnter={closeSoon}>
                       {item.label}
-                      {active && <span className="absolute inset-x-3.5 -bottom-[15px] h-px bg-ink" aria-hidden="true" />}
+                      {active && <span className="absolute inset-x-2.5 -bottom-[15px] xl:inset-x-3.5 h-px bg-ink" aria-hidden="true" />}
                     </Link>
                   )}
                 </li>

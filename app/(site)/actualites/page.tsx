@@ -28,7 +28,7 @@ export default function Actualites() {
           <p className="label-mono">Le magazine After AI</p>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Actualités</h1>
         </div>
-        <p className="text-sm text-muted">Mis à jour le {formatDate(all[0].date)} · L&apos;IA au travail, chaque semaine</p>
+        <p className="text-sm text-muted">Mis à jour le {formatDate(all[0].date)} · L&apos;IA au travail, chaque semaine · Accès gratuit</p>
       </header>
       <RubriqueBar />
       <NewsTicker items={all.slice(0, 8)} />

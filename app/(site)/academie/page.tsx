@@ -14,12 +14,12 @@ export const metadata: Metadata = {
 };
 
 const formations = [
-  { title: 'L’IA, par où commencer ?', meta: 'Gratuit · 1 h', open: true, text: 'Ce qu’est l’IA générative, ce qu’elle sait faire, ses limites, et vos premiers usages en sécurité.' },
-  { title: 'Comprendre l’IA et ses conséquences sur son métier', meta: 'Bientôt', open: false, text: 'Lire son poste tâche par tâche : ce qui change, ce qui reste, ce qu’il faut apprendre.' },
-  { title: 'Maîtriser les outils IA au quotidien', meta: 'Bientôt', open: false, text: 'ChatGPT, Claude, Copilot, Mistral : lequel pour quoi, et comment les intégrer à votre journée.' },
-  { title: 'Devenir un professionnel augmenté par l’IA', meta: 'Bientôt', open: false, text: 'Passer de l’essai à la méthode, tâche par tâche, en gardant la main.' },
-  { title: 'Automatiser ses tâches administratives', meta: 'Bientôt', open: false, text: 'Courriers, comptes rendus, relances, classement : des automatisations simples, sans développeur.' },
-  { title: 'Préparer une évolution ou une reconversion', meta: 'Bientôt', open: false, text: 'Faire le point, explorer les métiers moins exposés, construire son plan et son financement.' },
+  { title: 'L’IA, par où commencer ?', meta: 'Disponible · 1 h', price: 'Gratuit', open: true, text: 'Ce qu’est l’IA générative, ce qu’elle sait faire, ses limites, et vos premiers usages en sécurité.' },
+  { title: 'Comprendre l’IA et ses conséquences sur son métier', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'Lire son poste tâche par tâche : ce qui change, ce qui reste, ce qu’il faut apprendre.' },
+  { title: 'Maîtriser les outils IA au quotidien', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'ChatGPT, Claude, Copilot, Mistral : lequel pour quoi, et comment les intégrer à votre journée.' },
+  { title: 'Devenir un professionnel augmenté par l’IA', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'Passer de l’essai à la méthode, tâche par tâche, en gardant la main.' },
+  { title: 'Automatiser ses tâches administratives', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'Courriers, comptes rendus, relances, classement : des automatisations simples, sans développeur.' },
+  { title: 'Préparer une évolution ou une reconversion', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'Faire le point, explorer les métiers moins exposés, construire son plan et son financement.' },
 ];
 
 const atouts = [
@@ -59,9 +59,10 @@ export default function Academie() {
               </div>
               <h3 className="mt-5 text-xl">{p.title}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-2">{p.text}</p>
+              <p className="mt-5 border-t border-line pt-4 text-[15px] font-semibold">{p.price}</p>
               {p.open
-                ? <Link href="/academie/l-ia-par-ou-commencer/" className="mt-6 text-sm font-semibold text-ink hover:underline">Commencer →</Link>
-                : <a href="#lancement" className="mt-6 text-sm font-semibold text-ink-2 hover:text-ink hover:underline">Être prévenu du lancement →</a>}
+                ? <Link href="/academie/l-ia-par-ou-commencer/" className="mt-4 text-sm font-semibold text-ink hover:underline">Commencer →</Link>
+                : <a href="#lancement" className="mt-4 text-sm font-semibold text-ink-2 hover:text-ink hover:underline">Être prévenu du lancement →</a>}
             </article>
           ))}
         </div>

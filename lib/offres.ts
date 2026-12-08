@@ -3,6 +3,7 @@
  * Prix affichés (décision de Quentin, 8 décembre 2026) : uniquement sur les pages d'offre, jamais sur l'accueil.
  * Academy : formations dès 49 € TTC. Business : diagnostic dès 490 € HT. Observatoire et Territoires : sur devis.
  * After AI+ (12 €/mois TTC) n'est affiché qu'une fois l'abonnement opérationnel. Le programme territorial à 14 900 € n'est pas affiché.
+ * Pas de page Tarifs (décision du 8 décembre) : chaque pôle affiche ses prix sur sa page.
  * `price` n'est affiché que s'il est renseigné ; sinon « Sur devis » ou rien (bientot).
  */
 export type LigneSlug = 'observatoire' | 'academie' | 'business' | 'territoires';
@@ -68,9 +69,9 @@ export const lignes: Ligne[] = [
     claim: 'Des programmes clés en main pour préparer les habitants, les entreprises et les agents d’un territoire aux mutations du travail.',
     examples: ['Diagnostic des métiers exposés sur un territoire', 'Sensibilisation des habitants', 'Formation en ligne pour les demandeurs d’emploi', 'Baromètre local des transformations', 'Accompagnement des commerçants, artisans et PME'],
     produits: [
-      { t: 'Conférence ou atelier', x: 'Pour les élus, les agents ou les habitants.', status: 'pilote' },
-      { t: 'Diagnostic territorial', x: 'Les secteurs et métiers les plus concernés sur votre bassin d’emploi.', status: 'pilote' },
-      { t: 'Programme de 3 à 6 mois', x: 'Diagnostic, sensibilisation, formation, entreprises, bilan.', status: 'pilote' },
+      { t: 'Conférence ou atelier', x: 'Pour les élus, les agents ou les habitants.', price: 'Sur devis', status: 'pilote' },
+      { t: 'Diagnostic territorial', x: 'Les secteurs et métiers les plus concernés sur votre bassin d’emploi.', price: 'Sur devis', status: 'pilote' },
+      { t: 'Programme de 3 à 6 mois', x: 'Diagnostic, sensibilisation, formation, entreprises, bilan.', price: 'Sur devis', status: 'pilote' },
       { t: 'Licence de la plateforme', x: 'Les formations en ligne pour vos habitants, à l’année.', status: 'bientot' },
     ],
     cta: { href: '/contact/?sujet=territoire', label: 'Proposer un pilote sur votre territoire' },
