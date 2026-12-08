@@ -4,7 +4,7 @@ description: "France Travail a interrogé plus de 16 000 établissements. L'IA p
 date: 2026-12-08
 rubrique: entreprises
 readingTime: 5
-une: 3
+une: 5
 author: "Rédaction After AI"
 sources:
   - "France Travail, Éclairages et synthèses n° 90, « L'intelligence artificielle dans les entreprises et les métiers : recours à l'IA, compétences demandées et formation », 17 novembre 2026|https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-dans-les-entreprises-et-les-metiers-recours-a-l-ia-competences-demandees-et-formation.html?type=article"

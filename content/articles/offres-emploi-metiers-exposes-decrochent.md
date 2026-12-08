@@ -4,7 +4,7 @@ description: "Selon un indicateur de Coface et de l'Observatoire des emplois men
 date: 2026-12-08
 rubrique: metiers
 readingTime: 6
-une: 1
+une: 2
 author: "Rédaction After AI"
 sources:
   - "Coface et OEM, « IA et emploi : quatre ans après le lancement de ChatGPT, les offres d'emploi des métiers les plus exposés décrochent », 17 novembre 2026|https://www.coface.com/fr/actualites-economie-conseils-d-experts/ia-et-emploi-quatre-ans-apres-le-lancement-de-chatgpt-les-offres-d-emploi-des-metiers-les-plus-exposes-decrochent"

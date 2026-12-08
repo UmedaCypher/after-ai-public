@@ -5,7 +5,7 @@ date: 2026-12-04
 updated: 2026-12-08
 rubrique: actu
 readingTime: 6
-une: 5
+une: 6
 type: Note éditoriale
 sources:
   - "Règlement (UE) 2024/1689 sur l'intelligence artificielle, Journal officiel de l'UE, 12 juillet 2024|https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
