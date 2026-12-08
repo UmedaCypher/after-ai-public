@@ -5,7 +5,6 @@ import { courses, getCourse, totalMinutes } from '@/lib/courses';
 import { Glow } from '@/components/Glow';
 import { ModuleNav } from '@/components/course/ModuleNav';
 import { StartButton } from '@/components/course/StartButton';
-import { site } from '@/lib/site';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -31,7 +30,7 @@ export default async function CoursePage({ params }: Props) {
       <section className="relative overflow-hidden border-b border-line">
         <Glow />
         <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20">
-          <Link href="/academie/#parcours" className="text-[15px] text-muted transition-colors hover:text-ink">← Académie {site.name}</Link>
+          <Link href="/academie/#parcours" className="text-[15px] text-muted transition-colors hover:text-ink">← Académie After AI</Link>
           <div className="mt-10 flex flex-wrap items-center gap-2">
             <span className="chip">{c.level}</span>
             <span className="chip">{c.duration}</span>

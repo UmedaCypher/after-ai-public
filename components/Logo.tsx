@@ -1,6 +1,5 @@
 import { site } from '@/lib/site';
 
-/** Logo provisoire : pastille + nom de marque, lu depuis la configuration centrale. */
 export function Logo({ inverse = false, className = '' }: { inverse?: boolean; className?: string }) {
   const ink = inverse ? '#ffffff' : '#0b0e14';
   return (

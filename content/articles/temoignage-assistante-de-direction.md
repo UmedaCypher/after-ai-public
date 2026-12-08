@@ -2,12 +2,11 @@
 title: "« J'ai récupéré une demi-journée par semaine » : une assistante de direction raconte"
 description: "Agendas, comptes rendus, courriers : comment une assistante de direction d'une PME industrielle a revu son organisation avec l'IA, sans perdre ce qui fait la valeur de son poste."
 date: 2026-12-02
-rubrique: metiers
+rubrique: temoignages
 readingTime: 5
+une: 3
 exemple: true
 author: "Propos recueillis par la rédaction"
-# Témoignage fictif écrit pour la maquette : retiré du site tant qu'il n'est pas remplacé par un vrai récit.
-brouillon: true
 ---
 
 *Ce récit est un exemple, rédigé pour illustrer la rubrique. Il sera remplacé par de vrais témoignages.*

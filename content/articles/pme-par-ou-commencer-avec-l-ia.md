@@ -4,7 +4,6 @@ description: "Pas besoin d'équipe data pour démarrer. Cinq étapes concrètes 
 date: 2026-11-24
 rubrique: entreprises
 readingTime: 7
-type: Guide pratique
 ---
 
 Beaucoup de dirigeants de TPE et de PME sentent qu'il faut « faire quelque chose » avec l'IA, sans savoir quoi. Bonne nouvelle : les premiers gains viennent rarement d'un grand projet, mais d'usages simples bien choisis.
@@ -33,4 +32,4 @@ Un outil que seule une personne maîtrise ne change rien à l'échelle de l'entr
 
 Notez le temps passé avant et après sur chaque cas d'usage. Ces chiffres vous serviront à décider de la suite, et à convaincre les plus sceptiques.
 
-Besoin d'un regard extérieur ? Notre [diagnostic IA express](/entreprises/#diagnostic) identifie en une semaine vos cinq cas d'usage prioritaires et les risques à maîtriser.
+Besoin d'un regard extérieur ? Notre [diagnostic des transformations professionnelles](/business/#offres) repère les tâches automatisables, les compétences à développer et les risques à maîtriser.

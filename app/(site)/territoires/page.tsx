@@ -1,74 +1,92 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { site } from '@/lib/site';
-import { CtaBand, PageHero, RuledList, SectionHead, TagList } from '@/components/ui';
+import { getLigne, programmeTerritoire as prog } from '@/lib/offres';
+import { CtaBand, PageHero, SectionHead } from '@/components/ui';
+import { ProduitList } from '@/components/offres';
+import { TerritoireBoard } from '@/components/live/TerritoireBoard';
+
+const l = getLigne('territoires');
 
 export const metadata: Metadata = {
-  title: 'Territoires — Intelligence artificielle, emploi et développement local',
-  description: `${site.name} propose aux collectivités et aux acteurs locaux d’anticiper ensemble les conséquences de l’intelligence artificielle sur l’emploi, les compétences et le tissu économique.`,
-  alternates: { canonical: '/territoires/' },
+  title: 'Territoires : préparer un territoire à l’IA',
+  description: 'After AI Territoires : programmes sur mesure pour les communes, intercommunalités, départements, régions et opérateurs de l’emploi. Diagnostic territorial, sensibilisation des habitants, formation, accompagnement des entreprises locales.',
 };
 
-const axes = [
-  { t: 'Comprendre les mutations économiques locales', x: 'Lire la structure de l’emploi d’un territoire au regard des transformations liées à l’IA.' },
-  { t: 'Identifier les secteurs et métiers susceptibles d’être transformés', x: 'Repérer les activités les plus concernées, à partir des données publiques disponibles.' },
-  { t: 'Sensibiliser les populations', x: 'Rendre les enjeux compréhensibles par le plus grand nombre, sans alarmisme.' },
-  { t: 'Accompagner les actifs', x: 'Orienter vers les ressources utiles : diagnostic, formation, pistes d’évolution.' },
-  { t: 'Adapter les compétences', x: 'Éclairer les besoins de formation avec les acteurs de l’emploi et de la formation.' },
-  { t: 'Soutenir les entreprises locales', x: 'Aider les TPE et PME à anticiper les transformations de leurs métiers.' },
-  { t: 'Expérimenter des dispositifs territoriaux', x: 'Tester, à petite échelle, des réponses adaptées au territoire, puis en tirer les enseignements.' },
-  { t: 'Contribuer aux politiques de l’emploi et de la formation', x: 'Partager analyses et retours d’expérience avec les décideurs publics.' },
-];
-
-const publics = [
-  'Régions', 'Départements', 'Communes', 'Intercommunalités', 'Agences de développement économique',
-  'Acteurs de l’emploi et de l’insertion', 'Missions locales', 'Chambres consulaires', 'Organismes de formation', 'OPCO et branches professionnelles',
+const questions = [
+  'Comment accompagner les habitants dont le métier évolue ?',
+  'Comment aider les demandeurs d’emploi à acquérir de nouvelles compétences ?',
+  'Comment sensibiliser les commerçants et les petites entreprises ?',
+  'Comment anticiper les transformations du bassin d’emploi ?',
+  'Comment préparer les agents de la collectivité eux-mêmes ?',
 ];
 
 export default function Territoires() {
   return (
     <>
-      <PageHero label={`${site.name} — Territoires`} status="Ouvert aux collaborations"
-        title={<>Préparer les territoires <span className="text-steel-500">aux mutations de l&apos;emploi et de l&apos;économie.</span></>}
-        lead={<p>{site.name} souhaite accompagner les collectivités et les acteurs locaux dans l&apos;anticipation des conséquences de l&apos;intelligence artificielle sur l&apos;emploi, les compétences et le tissu économique.</p>}>
-        <Link href="/contact/?sujet=territoire" className="btn-primary">Construire une collaboration <span aria-hidden="true">→</span></Link>
-        <Link href="/diagnostic-transformations/#territorial" className="btn-secondary">Le diagnostic territorial</Link>
+      <PageHero label={l.brand} title={<>Préparer votre territoire <span className="text-steel-500">aux mutations du travail.</span></>}
+        lead="Pour les communes, intercommunalités, départements, régions et opérateurs de l’emploi : des programmes pour accompagner les habitants, les entreprises locales et les agents face à l’IA."
+        aside={<TerritoireBoard />}>
+        <Link href={l.cta.href} className="btn-primary">Échanger sur votre territoire</Link>
+        <a href="#programme" className="btn-secondary">Voir un exemple de programme</a>
       </PageHero>
 
       <section className="wrap section-y">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionHead num="01" label="Une démarche ouverte" title="Une démarche à construire avec les acteurs locaux." />
-          <div className="space-y-5 text-[17px] leading-relaxed text-ink-2 lg:pt-14">
-            <p>Les effets de l&apos;intelligence artificielle sur le travail ne seront pas les mêmes partout. Ils dépendent des secteurs présents, de la taille des entreprises, des qualifications et des dynamiques locales.</p>
-            <p>Le pôle Territoires est en phase de lancement. Plutôt qu&apos;un dispositif clé en main, nous proposons d&apos;expérimenter avec des territoires volontaires : définir ensemble les questions à éclairer, le périmètre et les modalités d&apos;un premier projet pilote.</p>
-            <p className="text-ink">Aucune collaboration territoriale n&apos;est encore engagée : vous pouvez être parmi les premiers partenaires.</p>
-          </div>
-        </div>
+        <SectionHead label="Vos questions" title={<>Une collectivité n&apos;a pas besoin d&apos;une étude sur l&apos;IA. <span className="text-steel-500">Elle a besoin de réponses concrètes.</span></>} />
+        <ul className="mt-14 border-t border-line">
+          {questions.map((q, i) => (
+            <li key={q} className="flex items-baseline gap-6 border-b border-line py-6">
+              <span className="font-mono text-[13px] text-blue">0{i + 1}</span>
+              <span className="text-[clamp(1.2rem,1rem+0.9vw,1.6rem)] font-semibold tracking-tight">{q}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="border-y border-line bg-ground-alt">
+      <section id="programme" className="scroll-mt-24 bg-ground-dark text-white">
         <div className="wrap section-y">
-          <SectionHead num="02" label="Axes d’intervention" title="Huit axes, à ajuster à chaque territoire." />
-          <div className="mt-14"><RuledList items={axes} /></div>
+          <p className="font-mono text-[12.5px] text-steel-500">Exemple de programme · {prog.duration}</p>
+          <h2 className="t-h2 mt-5 max-w-3xl text-white">{prog.name}</h2>
+          <p className="t-lead mt-6 max-w-2xl text-steel-300">Un programme clé en main pour préparer le territoire aux mutations du travail, et pas seulement une formation. {prog.note}</p>
+          <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-5">
+            {prog.etapes.map((e, i) => (
+              <li key={e.t} className="flex flex-col bg-ground-dark p-6">
+                <span className="font-mono text-[13px] text-blue">0{i + 1}</span>
+                <h3 className="mt-8 text-lg font-semibold text-white">{e.t}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-steel-300">{e.x}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12 flex flex-wrap gap-3">
+            <Link href={l.cta.href} className="btn-inverse">Construire un programme avec nous</Link>
+          </div>
         </div>
       </section>
 
-      <section className="wrap section-y">
-        <SectionHead num="03" label="Publics concernés" title="Les acteurs publics et parapublics de l’emploi et du développement." />
-        <div className="mt-12"><TagList items={publics} /></div>
-        <div className="mt-16 grid gap-10 border-t border-ink pt-10 lg:grid-cols-2">
+      <section id="offres" className="wrap section-y scroll-mt-24">
+        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <h3 className="text-2xl font-semibold tracking-tight">Le diagnostic territorial</h3>
-            <p className="mt-3 text-[17px] leading-relaxed text-ink-2">Une exploration des enjeux de transformation professionnelle sur un territoire donné, conduite comme un projet pilote dont le périmètre est défini avec vous.</p>
+            <p className="label-mono">Les formats</p>
+            <h2 className="t-h2 mt-5">Du premier atelier <span className="text-steel-500">au programme complet.</span></h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">Chaque intervention est construite sur mesure avec la collectivité, à partir d’un premier rendez-vous exploratoire.</p>
           </div>
-          <div className="flex flex-col items-start gap-3 lg:items-end lg:justify-end">
-            <Link href="/diagnostic-transformations/" className="btn-secondary">Voir la méthodologie en cinq étapes</Link>
-          </div>
+          <ProduitList ligne={l} />
         </div>
       </section>
 
-      <CtaBand label="Territoires" title="Votre territoire se pose ces questions ?" text="Un premier échange pour comprendre vos enjeux et définir ensemble un périmètre d’intervention adapté."
-        href="/contact/?sujet=territoire" cta="Construire une collaboration" secondaryHref="/observatoire/" secondaryLabel="Découvrir l’Observatoire" />
+      <section className="border-t border-line bg-ground-alt">
+        <div className="wrap grid gap-10 py-16 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <p className="label-mono">Territoire pilote</p>
+            <h2 className="mt-4 text-3xl">Nous cherchons une première collectivité partenaire.</h2>
+            <p className="mt-3 max-w-2xl text-ink-2">Aucun programme territorial n’est encore engagé. Le premier sera construit avec vous, et ses résultats partagés avec votre accord.</p>
+          </div>
+          <Link href="/contact/?sujet=territoire" className="btn-primary">Proposer votre territoire</Link>
+        </div>
+      </section>
+
+      <CtaBand title={<>Votre territoire se pose ces questions&nbsp;? <span className="text-steel-500">Parlons-en.</span></>}
+        text="Un rendez-vous exploratoire pour comprendre vos enjeux et imaginer ensemble le bon format."
+        href={l.cta.href} label="Prendre rendez-vous" secondaryHref="/observatoire/" secondaryLabel="Découvrir l’Observatoire" />
     </>
   );
 }

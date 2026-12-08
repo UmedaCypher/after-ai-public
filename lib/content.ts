@@ -22,16 +22,11 @@ export interface Article {
   date: string;
   rubrique: RubriqueSlug;
   readingTime: number;
-  updated?: string;
-  /** Auteur réel ou attribution éditoriale exacte. */
   author: string;
-  /** Nature du contenu : note éditoriale, synthèse de publications, guide pratique… */
-  type: string;
-  sources: { label: string; url?: string }[];
-  /** Limites méthodologiques affichées en fin d'article. */
-  limites: string;
   /** Position à la une (1 = article principal). */
   une?: number;
+  /** Contenu d'exemple à remplacer par un vrai récit. */
+  exemple?: boolean;
   html: string;
 }
 

@@ -2,9 +2,8 @@
 title: "Comptes rendus de réunion : automatiser sans perdre la confidentialité"
 description: "Transcription, synthèse, liste d'actions : l'IA fait gagner un temps précieux après chaque réunion. À condition de savoir où vont vos données."
 date: 2026-11-20
-rubrique: entreprises
+rubrique: automatisation
 readingTime: 5
-type: Guide pratique
 ---
 
 Le compte rendu de réunion est l'un des usages de l'IA les plus appréciés. C'est aussi l'un des plus risqués, car les réunions contiennent souvent des informations sensibles.

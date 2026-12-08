@@ -9,15 +9,15 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string) => `${site.url}${path}`;
   const pages = [
-    '/', '/observatoire/', '/observatoire/metiers/', '/publications/', '/academie/', '/academie/reconversion/',
-    '/entreprises/', '/diagnostic-transformations/', '/territoires/', '/a-propos/', '/methodologie/',
-    '/evaluer-mon-metier/', '/contact/', '/mentions-legales/', '/politique-de-confidentialite/',
+    '/', '/observatoire/', '/academie/', '/business/', '/territoires/', '/tarifs/',
+    '/carriere/diagnostic/', '/carriere/reconversion/', '/actualites/', '/a-propos/', '/contact/',
+    '/mentions-legales/', '/politique-de-confidentialite/',
   ];
   return [
     ...pages.map((p) => ({ url: u(p), changeFrequency: 'monthly' as const, priority: p === '/' ? 1 : 0.7 })),
-    ...rubriques.map((r) => ({ url: u(`/publications/categorie/${r.slug}/`), changeFrequency: 'weekly' as const, priority: 0.5 })),
-    ...getArticles().map((a) => ({ url: u(`/publications/${a.slug}/`), lastModified: a.updated ?? a.date, priority: 0.6 })),
-    ...getMetiers().map((m) => ({ url: u(`/observatoire/metiers/${m.slug}/`), priority: 0.6 })),
+    ...rubriques.map((r) => ({ url: u(`/actualites/rubrique/${r.slug}/`), changeFrequency: 'weekly' as const, priority: 0.5 })),
+    ...getArticles().map((a) => ({ url: u(`/actualites/${a.slug}/`), lastModified: a.date, priority: 0.6 })),
+    ...getMetiers().map((m) => ({ url: u(`/carriere/metiers/${m.slug}/`), priority: 0.6 })),
     ...courses.map((c) => ({ url: u(`/academie/${c.slug}/`), priority: 0.6 })),
   ];
 }

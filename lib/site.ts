@@ -1,104 +1,102 @@
-/**
- * Configuration centrale de la marque et de la navigation.
- * Le nom « After AI » est provisoire : le changer ici le change partout sur le site
- * (en-tête, pied de page, métadonnées, attestation, textes qui utilisent `site.name`).
- */
+/** Nom de marque provisoire : le changer ici le change partout. */
 export const site = {
   name: 'After AI',
-  /** Signature principale. */
-  signature: 'Le travail change. Préparons l’avenir.',
-  /** Signatures secondaires, à utiliser selon les sections. */
-  signatures: {
-    mission: 'L’avenir du travail ne doit pas se subir.',
-    observatoire: 'Comprendre les mutations pour mieux les anticiper.',
-    entreprises: 'Anticiper les transformations. Préserver les opportunités.',
-    academie: 'Préparer les compétences d’une économie en mutation.',
-    humain: 'Mettre l’intelligence artificielle au service des trajectoires humaines.',
-  },
-  title: 'Anticiper les transformations du travail',
+  tagline: 'Comprendre, se préparer, agir face à l’IA.',
   description:
-    'After AI accompagne les individus, les entreprises et les territoires face aux transformations des métiers, de l’emploi et des compétences liées à l’intelligence artificielle.',
-  /** Adresse publique du site. À remplacer par le nom de domaine définitif. */
-  url: 'https://after-ai.reliques-contact.workers.dev',
-  /** Adresse e-mail publique. Vide tant qu’aucune boîte n’est opérationnelle : le formulaire de contact fait foi. */
+    "After AI aide les salariés, les entreprises et les territoires à se préparer à l'IA : études sur les métiers, formations en ligne, diagnostics et programmes d'accompagnement.",
+  /** Adresse publique : vide tant qu'aucune boîte n'est opérationnelle. */
   email: '' as string,
-  /** Indexation par les moteurs de recherche. À passer à true au lancement public. */
+  url: 'https://after-ai.reliques-contact.workers.dev',
   indexable: false,
 };
 
-export interface NavItem { href: string; label: string }
+/** Mention affichée avec le diagnostic individuel. */
+export const diagnosticNotice =
+  'Ce diagnostic est un outil indicatif de sensibilisation et d’orientation. Il ne prédit pas la disparition d’un métier et ne remplace pas un accompagnement professionnel personnalisé.';
 
-/** Navigation principale. L’accueil est porté par le logo sur ordinateur et listé dans le menu mobile. */
+export interface MenuLink { href: string; label: string; text: string }
+export interface NavItem {
+  href: string;
+  label: string;
+  /** Rubriques affichées dans le méga menu (Carrière et Académie seulement). */
+  links?: MenuLink[];
+  feature?: { href: string; label: string; title: string; text: string };
+}
+
 export const nav: NavItem[] = [
-  { href: '/observatoire/', label: 'Observatoire' },
-  { href: '/academie/', label: 'Académie' },
-  { href: '/entreprises/', label: 'Entreprises' },
-  { href: '/territoires/', label: 'Territoires' },
-  { href: '/a-propos/', label: 'À propos' },
-  { href: '/contact/', label: 'Contact' },
+  {
+    href: '/observatoire/',
+    label: 'Observatoire',
+    links: [
+      { href: '/observatoire/#etudes', label: 'Études et rapports', text: 'Métiers exposés, compétences, adoption de l’IA par secteur' },
+      { href: '/carriere/diagnostic/#fiches', label: 'Fiches métier', text: 'Tâches exposées, compétences à acquérir, passerelles' },
+      { href: '/actualites/', label: 'Actualités', text: 'Les synthèses gratuites de la semaine' },
+    ],
+    feature: { href: '/contact/?sujet=etude', label: 'Sur mesure', title: 'Une étude sur vos métiers', text: 'Votre secteur, votre branche ou votre territoire.' },
+  },
+  {
+    href: '/academie/',
+    label: 'Académie',
+    links: [
+      { href: '/academie/#formations', label: 'Les formations', text: 'Comprendre l’IA, s’en servir, préparer la suite' },
+      { href: '/carriere/diagnostic/', label: 'Diagnostic métier', text: 'Ce que l’IA change dans votre métier, en 3 minutes' },
+      { href: '/carriere/reconversion/', label: 'Se reconvertir', text: 'Métiers moins exposés, passerelles et financements' },
+    ],
+    feature: { href: '/academie/l-ia-par-ou-commencer/', label: 'Parcours gratuit', title: 'L’IA, par où commencer ?', text: 'Cinq modules, une heure, une attestation à la fin.' },
+  },
+  {
+    href: '/business/',
+    label: 'Business',
+    links: [
+      { href: '/business/#offres', label: 'Diagnostic des transformations', text: 'Vos tâches automatisables et un plan chiffré' },
+      { href: '/business/#offres', label: 'Former vos équipes', text: 'Formation collective et licence Académie' },
+      { href: '/business/#offres', label: 'Plan de transformation', text: 'Accompagnement stratégique et suivi annuel' },
+    ],
+    feature: { href: '/contact/?sujet=diagnostic', label: 'Gratuit', title: 'Un appel de 20 minutes', text: 'Pour voir si un diagnostic vaut le coup.' },
+  },
+  {
+    href: '/territoires/',
+    label: 'Territoires',
+    links: [
+      { href: '/territoires/#programme', label: 'Territoire prêt pour l’IA', text: 'Un exemple de programme sur 3 mois' },
+      { href: '/territoires/#offres', label: 'Diagnostic territorial', text: 'Les métiers exposés sur votre bassin d’emploi' },
+      { href: '/territoires/#offres', label: 'Conférences et ateliers', text: 'Pour les élus, les agents et les habitants' },
+    ],
+    feature: { href: '/contact/?sujet=territoire', label: 'Pilote', title: 'Premier territoire pilote', text: 'Nous cherchons une collectivité partenaire.' },
+  },
+  { href: '/tarifs/', label: 'Tarifs' },
 ];
 
-export const primaryAction = { href: '/evaluer-mon-metier/#diagnostic', label: 'Évaluer mon métier' };
-
-/** Les quatre domaines d’action, partagés par l’accueil, le pied de page et les pages piliers. */
-export const poles = [
-  {
-    slug: 'observatoire', href: '/observatoire/', name: 'Observatoire',
-    claim: 'Observer et anticiper les transformations du travail.',
-    text: 'Analyser les mutations des métiers, de l’emploi et des compétences.',
-    cta: 'Découvrir l’Observatoire', status: 'Premières publications',
-  },
-  {
-    slug: 'academie', href: '/academie/', name: 'Académie',
-    claim: 'Développer les compétences pour préparer l’avenir.',
-    text: 'Développer les connaissances et les compétences nécessaires pour évoluer dans une économie en transformation.',
-    cta: 'Découvrir l’Académie', status: 'Un premier parcours gratuit',
-  },
-  {
-    slug: 'entreprises', href: '/entreprises/', name: 'Entreprises',
-    claim: 'Anticiper les mutations pour renforcer la résilience des organisations.',
-    text: 'Accompagner les organisations dans l’anticipation des transformations de leurs activités et de leurs métiers.',
-    cta: 'Découvrir notre démarche', status: 'Projets pilotes',
-  },
-  {
-    slug: 'territoires', href: '/territoires/', name: 'Territoires',
-    claim: 'Préparer les territoires aux mutations de l’emploi et de l’économie.',
-    text: 'Construire des réponses adaptées aux enjeux locaux de l’emploi, des compétences et du développement économique.',
-    cta: 'Découvrir nos axes d’intervention', status: 'Ouvert aux collaborations',
-  },
-] as const;
+export const primaryAction = { href: '/carriere/diagnostic/#diagnostic', label: 'Tester mon métier' };
 
 export const footerNav = [
   {
-    title: 'Domaines d’action',
+    title: 'Les offres',
     links: [
       { href: '/observatoire/', label: 'Observatoire' },
       { href: '/academie/', label: 'Académie' },
-      { href: '/entreprises/', label: 'Entreprises' },
+      { href: '/business/', label: 'Business' },
       { href: '/territoires/', label: 'Territoires' },
-      { href: '/evaluer-mon-metier/', label: 'Évaluer mon métier' },
+      { href: '/tarifs/', label: 'Tarifs' },
     ],
   },
   {
-    title: site.name,
+    title: 'Pour vous',
     links: [
-      { href: '/a-propos/#mission', label: 'Notre mission' },
-      { href: '/a-propos/#demarche', label: 'Notre démarche' },
-      { href: '/methodologie/', label: 'Notre méthodologie' },
-      { href: '/a-propos/#collaborer', label: `Collaborer avec ${site.name}` },
-      { href: '/publications/', label: 'Actualités et publications' },
+      { href: '/carriere/diagnostic/', label: 'Tester mon métier' },
+      { href: '/carriere/diagnostic/#fiches', label: 'Fiches métier' },
+      { href: '/carriere/reconversion/', label: 'Se reconvertir' },
+      { href: '/academie/l-ia-par-ou-commencer/', label: 'Parcours gratuit' },
     ],
   },
   {
-    title: 'Informations',
+    title: 'After AI',
     links: [
+      { href: '/actualites/', label: 'Actualités' },
+      { href: '/a-propos/', label: 'Notre mission' },
       { href: '/contact/', label: 'Contact' },
       { href: '/mentions-legales/', label: 'Mentions légales' },
-      { href: '/politique-de-confidentialite/', label: 'Politique de confidentialité' },
+      { href: '/politique-de-confidentialite/', label: 'Confidentialité' },
     ],
   },
 ];
-
-/** Mention obligatoire du diagnostic individuel. */
-export const diagnosticNotice =
-  'Ce diagnostic constitue un outil indicatif de sensibilisation et d’orientation. Il ne prédit pas la disparition d’un métier et ne remplace pas un accompagnement professionnel personnalisé.';
