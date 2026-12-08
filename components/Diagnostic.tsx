@@ -308,7 +308,7 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
 
   async function share() {
     const text = `Selon le diagnostic indicatif After AI, l’IA pourrait intervenir sur ${r.low} à ${r.high} h de ma semaine de travail. Et dans la vôtre ?`;
-    const url = `${location.origin}/evaluer-mon-metier/`;
+    const url = `${location.origin}/carriere/diagnostic/`;
     try {
       if (navigator.share) { await navigator.share({ title: 'Évaluer mon métier', text, url }); return; }
       await navigator.clipboard.writeText(`${text} ${url}`);
@@ -379,16 +379,16 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
         <Block n="07" title="Ressources pour aller plus loin">
           <ul className="space-y-2 text-[15px]">
             <li><Link href="/academie/l-ia-par-ou-commencer/" className="link">Parcours gratuit « L’IA, par où commencer ? »</Link></li>
-            {metier && <li><Link href={`/observatoire/metiers/${metier.slug}/`} className="link">Fiche métier : {metier.title}</Link></li>}
-            <li><Link href="/publications/mon-metier-va-t-il-disparaitre/" className="link">Mon métier va-t-il disparaître avec l’IA ?</Link></li>
-            <li><Link href="/publications/categorie/competences/" className="link">Publications sur les compétences</Link></li>
+            {metier && <li><Link href={`/carriere/metiers/${metier.slug}/`} className="link">Fiche métier : {metier.title}</Link></li>}
+            <li><Link href="/actualites/mon-metier-va-t-il-disparaitre/" className="link">Mon métier va-t-il disparaître avec l’IA ?</Link></li>
+            <li><Link href="/actualites/rubrique/metiers/" className="link">Métiers et études</Link></li>
           </ul>
         </Block>
         <Block n="08" title="Des pistes d’évolution à explorer">
           {metier?.bridges.length ? (
             <ul className="space-y-2">{metier.bridges.map((b) => <li key={b} className="flex gap-3 text-[15px]"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink" />{b}</li>)}</ul>
           ) : <p className="text-[15px] text-ink-2">Choisissez votre métier dans la liste pour voir des passerelles indicatives, ou consultez notre ressource sur la reconversion.</p>}
-          <Link href="/academie/reconversion/" className="link mt-4 inline-block text-[14px]">Anticiper une reconversion</Link>
+          <Link href="/carriere/reconversion/" className="link mt-4 inline-block text-[14px]">Anticiper une reconversion</Link>
         </Block>
       </div>
 
@@ -408,7 +408,7 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
             <thead><tr className="border-b border-line font-mono text-[12.5px] text-muted"><th className="py-2 font-medium">Type de tâche</th><th className="py-2 text-right font-medium">Niveau d’exposition retenu</th></tr></thead>
             <tbody>{tasks.map((t) => <tr key={t.id} className="border-b border-line"><td className="py-2">{t.label}</td><td className="py-2 text-right">{level(t)}</td></tr>)}</tbody>
           </table>
-          <p><Link href="/methodologie/#diagnostic" className="underline underline-offset-2 hover:text-ink">Lire notre méthodologie</Link></p>
+          <p><Link href="/observatoire/#methode" className="underline underline-offset-2 hover:text-ink">Lire notre méthodologie</Link></p>
         </div>
       </details>
     </div>

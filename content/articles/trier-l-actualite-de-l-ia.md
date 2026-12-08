@@ -2,9 +2,8 @@
 title: "Trier l'actualité de l'IA : cinq questions avant de s'emballer"
 description: "Chaque semaine apporte son lot d'annonces « révolutionnaires ». Une grille simple pour distinguer ce qui changera votre travail de ce qui fera du bruit."
 date: 2026-11-28
-rubrique: competences
+rubrique: actu
 readingTime: 4
-type: Note éditoriale
 ---
 
 Nouveau modèle, nouvel outil, nouvelle étude choc : l'actualité de l'IA va plus vite que n'importe qui ne peut la suivre. La bonne nouvelle, c'est qu'on n'a pas besoin de tout suivre. Voici la grille que nous utilisons à la rédaction.

@@ -1,15 +1,14 @@
-/** Catégories des publications de l'Observatoire. */
-export type RubriqueSlug = 'emploi' | 'metiers' | 'competences' | 'entreprises' | 'territoires' | 'prospective';
+export type RubriqueSlug = 'actu' | 'entreprises' | 'automatisation' | 'temoignages' | 'metiers' | 'tech';
 
 export interface Rubrique { slug: RubriqueSlug; label: string; short: string; text: string }
 
 export const rubriques: Rubrique[] = [
-  { slug: 'emploi', label: 'Emploi', short: 'Emploi', text: 'L’évolution du marché du travail et ce que disent les études sur l’exposition des emplois à l’intelligence artificielle.' },
-  { slug: 'metiers', label: 'Métiers', short: 'Métiers', text: 'La transformation des tâches et des activités, métier par métier.' },
-  { slug: 'competences', label: 'Compétences', short: 'Compétences', text: 'Les compétences émergentes, celles qui gardent leur valeur, et les moyens de les développer.' },
-  { slug: 'entreprises', label: 'Entreprises', short: 'Entreprises', text: 'L’adoption de l’IA dans les organisations et ses conséquences sur le travail et les équipes.' },
-  { slug: 'territoires', label: 'Territoires', short: 'Territoires', text: 'Les mutations économiques locales, l’emploi et les compétences à l’échelle des territoires.' },
-  { slug: 'prospective', label: 'Prospective', short: 'Prospective', text: 'Les tendances de fond, les incertitudes et les scénarios possibles pour le travail de demain.' },
+  { slug: 'actu', label: 'Actu IA', short: 'Actu', text: "Ce qui bouge dans l'IA cette semaine, trié et expliqué : réglementation, marché, usages." },
+  { slug: 'entreprises', label: 'IA en entreprise', short: 'Entreprises', text: 'Stratégie, organisation, outils : comment les TPE, PME et ETI passent à l’IA.' },
+  { slug: 'automatisation', label: 'Automatisations', short: 'Automatiser', text: 'Des idées concrètes pour gagner du temps, avec ou sans développeur.' },
+  { slug: 'temoignages', label: 'Témoignages', short: 'Récits', text: 'Salariés et dirigeants racontent comment ils ont changé leur façon de travailler.' },
+  { slug: 'metiers', label: 'Métiers et études', short: 'Métiers', text: 'Ce que disent les études sur l’évolution des métiers, et comment s’y préparer.' },
+  { slug: 'tech', label: 'Modèles et tech', short: 'Tech', text: 'Nouveaux modèles, agents, open source : la technique expliquée sans jargon.' },
 ];
 
 export const getRubrique = (slug: string) => rubriques.find((r) => r.slug === slug);

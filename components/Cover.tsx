@@ -19,7 +19,7 @@ function Motif({ rubrique, r, dark }: { rubrique: RubriqueSlug; r: () => number;
   const ink = dark ? '#e6ebf5' : '#0b0e14';
   const faint = dark ? 'rgba(230,235,245,.14)' : 'rgba(11,14,20,.10)';
   switch (rubrique) {
-    case 'prospective': {
+    case 'actu': {
       const cx = 220 + r() * 120, cy = 90 + r() * 80;
       return (
         <g fill="none">
@@ -41,7 +41,7 @@ function Motif({ rubrique, r, dark }: { rubrique: RubriqueSlug; r: () => number;
         </g>
       );
     }
-    case 'competences': {
+    case 'automatisation': {
       const y0 = 125, x0 = 90;
       const lanes = [55, 125, 195];
       return (
@@ -58,13 +58,11 @@ function Motif({ rubrique, r, dark }: { rubrique: RubriqueSlug; r: () => number;
         </g>
       );
     }
-    case 'territoires': {
-      // Réseau de communes : des points reliés, un pôle en bleu.
-      const pts = Array.from({ length: 9 }, () => [40 + r() * 320, 40 + r() * 170] as const);
+    case 'temoignages': {
       return (
         <g>
-          {pts.map(([x, y], i) => i > 0 && <line key={`l${i}`} x1={pts[i - 1][0]} y1={pts[i - 1][1]} x2={x} y2={y} stroke={faint} strokeWidth="1" />)}
-          {pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i === 0 ? 9 : 4} fill={i === 0 ? BLUE : ink} />)}
+          <text x="48" y="190" fontSize="210" fontFamily="Geist, sans-serif" fontWeight="600" fill={BLUE}>«</text>
+          {[0, 1, 2, 3].map((i) => <rect key={i} x="210" y={92 + i * 22} width={150 - r() * 70} height="6" rx="3" fill={i === 0 ? ink : faint} />)}
         </g>
       );
     }
@@ -81,7 +79,7 @@ function Motif({ rubrique, r, dark }: { rubrique: RubriqueSlug; r: () => number;
         </g>
       );
     }
-    case 'emploi': {
+    case 'tech': {
       const phase = r() * 6, amp = 30 + r() * 25;
       return (
         <g>

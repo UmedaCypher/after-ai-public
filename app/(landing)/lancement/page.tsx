@@ -1,18 +1,17 @@
-import { site } from '@/lib/site';
 import { Logo } from '@/components/Logo';
 import { Glow } from '@/components/Glow';
 import { WaitlistForm } from '@/components/WaitlistForm';
 
 const points = [
   { n: '01', t: 'Savoir ce qui change', x: 'Un diagnostic gratuit de votre métier : les tâches que l’IA transforme, celles qui restent, ce qu’il faut apprendre.' },
-  { n: '02', t: 'Se former simplement', x: 'Des parcours courts, en français et sans jargon, avec une attestation de suivi (non certifiante).' },
-  { n: '03', t: 'Anticiper ensemble', x: 'Pour les entreprises, les branches et les territoires : comprendre les transformations des métiers et préparer les compétences.' },
+  { n: '02', t: 'Se former simplement', x: 'Des parcours courts, en français et sans jargon et une attestation à la fin de chaque parcours.' },
+  { n: '03', t: 'Être accompagné', x: 'Pour changer de voie, ou pour aider votre entreprise et vos équipes à passer le cap.' },
 ];
 
 const preview = [
-  { t: 'Saisie et lettrage', v: 85, c: 'bg-ink', l: 'exposition élevée' },
-  { t: 'Analyse et prévisionnel', v: 50, c: 'bg-blue', l: 'exposition moyenne' },
-  { t: 'Conseil au dirigeant', v: 15, c: 'bg-steel-300', l: 'exposition faible' },
+  { t: 'Saisie et lettrage', v: 85, c: 'bg-ink' },
+  { t: 'Analyse et prévisionnel', v: 35, c: 'bg-blue' },
+  { t: 'Conseil au dirigeant', v: 12, c: 'bg-steel-300' },
 ];
 
 export default function Lancement() {
@@ -29,10 +28,10 @@ export default function Lancement() {
           <div className="enter">
             <p className="label-mono">Ouverture prochaine · France</p>
             <h1 className="t-h1 mt-7">
-              Le travail change. <span className="text-steel-500">Préparons l&apos;avenir.</span>
+              S&apos;adapter à l&apos;IA, <span className="text-steel-500">sans la subir.</span>
             </h1>
             <p className="t-lead measure mt-8 text-ink-2">
-              {site.name} est une initiative indépendante consacrée aux transformations du travail liées à l&apos;intelligence artificielle : comprendre ce qui change dans les métiers, développer les compétences, accompagner les organisations. Inscrivez-vous pour être prévenu de l&apos;ouverture et tester le diagnostic en avant-première.
+              After AI sera la plateforme française pour comprendre ce que l&apos;IA change dans votre métier, vous former et agir. Inscrivez-vous pour être prévenu de l&apos;ouverture et tester le diagnostic en avant-première.
             </p>
             <div className="mt-10">
               <WaitlistForm />
@@ -54,7 +53,7 @@ export default function Lancement() {
                   <div key={r.t}>
                     <div className="mb-2 flex justify-between text-[15px]">
                       <span>{r.t}</span>
-                      <span className="font-mono text-[13px] text-muted">{r.l}</span>
+                      <span className="font-mono text-[13px] text-muted">{r.v} %</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-steel-100"><div className={`h-1.5 rounded-full ${r.c}`} style={{ width: `${r.v}%` }} /></div>
                   </div>
@@ -79,7 +78,7 @@ export default function Lancement() {
 
       <footer className="border-t border-line">
         <div className="wrap flex flex-col gap-2 py-6 text-[13px] text-muted sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.name} · Initiative indépendante en phase de lancement</p>
+          <p>© {new Date().getFullYear()} After AI · Projet en phase de lancement</p>
           <p>Vos données servent uniquement à vous prévenir du lancement.</p>
         </div>
       </footer>

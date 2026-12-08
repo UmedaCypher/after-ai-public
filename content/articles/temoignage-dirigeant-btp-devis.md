@@ -2,12 +2,10 @@
 title: "Un dirigeant de PME du bâtiment : « On a commencé par les devis »"
 description: "Dans une entreprise de rénovation de vingt salariés, l'IA a d'abord servi à accélérer les devis. Récit d'une adoption pas à pas, avec ses ratés."
 date: 2026-11-22
-rubrique: entreprises
+rubrique: temoignages
 readingTime: 6
 exemple: true
 author: "Propos recueillis par la rédaction"
-# Témoignage fictif écrit pour la maquette : retiré du site tant qu'il n'est pas remplacé par un vrai récit.
-brouillon: true
 ---
 
 *Ce récit est un exemple, rédigé pour illustrer la rubrique. Il sera remplacé par de vrais témoignages.*

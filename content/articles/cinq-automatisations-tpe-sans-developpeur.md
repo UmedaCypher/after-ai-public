@@ -2,10 +2,9 @@
 title: "Cinq automatisations simples pour une TPE, sans développeur"
 description: "Devis, relances, comptes rendus, tri des e-mails : des automatisations réalistes, à mettre en place en une après-midi avec des outils grand public."
 date: 2026-12-03
-rubrique: entreprises
+rubrique: automatisation
 readingTime: 6
 une: 2
-type: Guide pratique
 ---
 
 Automatiser ne veut pas dire tout réinventer. Dans une petite structure, les meilleurs gains viennent souvent de tâches répétitives que personne n'aime faire. Voici cinq idées qui ne demandent aucune compétence technique.

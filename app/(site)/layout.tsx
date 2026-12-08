@@ -5,13 +5,12 @@ import { Footer } from '@/components/Footer';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: `${site.name} — ${site.title}`, template: `%s — ${site.name}` },
+  title: { default: `${site.name} · ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
   icons: { icon: '/favicon.svg' },
   openGraph: { type: 'website', locale: 'fr_FR', siteName: site.name },
-  // Pas d'indexation tant que le lancement public n'est pas décidé (voir site.indexable).
-  robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
+  // Site en construction : pas d'indexation tant que le lancement n'est pas décidé.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: '#ffffff', viewportFit: 'cover' };

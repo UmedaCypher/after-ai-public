@@ -4,7 +4,6 @@ description: "Vos équipes utilisent déjà l'IA, avec ou sans autorisation. Une
 date: 2026-11-26
 rubrique: entreprises
 readingTime: 5
-type: Guide pratique
 ---
 
 Dans la plupart des entreprises, l'IA est arrivée par le bas : un salarié l'essaie, puis un autre. Interdire ne marche pas. Encadrer, oui. Une charte d'une page suffit pour commencer.
@@ -23,4 +22,4 @@ Dans la plupart des entreprises, l'IA est arrivée par le bas : un salarié l'es
 
 Écrivez-la avec deux ou trois utilisateurs réguliers, pas seulement avec la direction. Présentez-la en réunion, avec des exemples concrets. Et revoyez-la tous les six mois : les outils changent vite.
 
-Besoin d'aide pour la rédiger et former vos équipes ? C'est l'objet de notre [atelier dirigeants](/entreprises/).
+Besoin d'aide pour la rédiger et former vos équipes ? C'est l'objet de notre [offre Business](/business/).
