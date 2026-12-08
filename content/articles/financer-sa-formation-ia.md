@@ -2,8 +2,9 @@
 title: "Financer sa formation à l'IA : CPF, OPCO, France Travail"
 description: "Les principaux dispositifs pour financer une formation à l'IA, selon que vous soyez salarié, demandeur d'emploi ou dirigeant."
 date: 2026-11-17
-rubrique: metiers
+rubrique: competences
 readingTime: 5
+type: Guide pratique
 ---
 
 Se former à l'IA ne coûte pas forcément de l'argent de votre poche. Plusieurs dispositifs existent, avec chacun leurs conditions. Voici un premier repérage, à vérifier auprès des organismes concernés car les règles évoluent régulièrement.
@@ -24,4 +25,4 @@ L'OPCO de votre branche peut prendre en charge une partie des formations de vos 
 
 ## Notre conseil
 
-Avant de choisir une formation, vérifiez qu'elle correspond à un vrai besoin de votre métier. Commencez par le [parcours gratuit de l’Académie After ai](/academie/l-ia-par-ou-commencer/) pour poser les bases avant d’investir dans une formation plus longue.
+Avant de choisir une formation, vérifiez qu'elle correspond à un vrai besoin de votre métier. Commencez par le [parcours gratuit de l’Académie After AI](/academie/l-ia-par-ou-commencer/) pour poser les bases avant d’investir dans une formation plus longue.

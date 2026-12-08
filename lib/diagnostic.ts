@@ -6,7 +6,8 @@
  * travail sur écran, modèles, enjeu d'erreur). Le résultat est une fourchette d'heures par semaine.
  *
  * Les taux ci-dessous sont des HYPOTHÈSES DE TRAVAIL internes, pas des chiffres sourcés.
- * Ils restent présentés comme une estimation indicative tant que la méthode n'est pas adossée à des études.
+ * Ils ne sont jamais affichés en pourcentage : le site présente un niveau (élevé, moyen, faible)
+ * et un ordre de grandeur en heures, avec la mention « outil indicatif » (voir lib/site.ts).
  */
 
 export type TaskId = 'redaction' | 'donnees' | 'questions' | 'synthese' | 'recherche' | 'reunions' | 'relation' | 'terrain';
@@ -18,25 +19,32 @@ export type Task = {
   rate: [number, number]; // part du temps accélérable, basse et haute
   tip: string; // ce que l'IA peut prendre en premier
   human?: string; // ce qui reste humain
+  skill: string; // compétence à renforcer
 };
+
+export type Level = 'élevé' | 'moyen' | 'faible';
+/** Niveau d'exposition affiché à la place du taux. */
+export const level = (t: Task): Level => (t.rate[1] >= 0.4 ? 'élevé' : t.rate[1] >= 0.15 ? 'moyen' : 'faible');
+/** Nature de l'effet possible de l'IA sur la tâche. */
+export const effect = (t: Task) => (t.rate[1] >= 0.4 ? 'Automatisation partielle possible' : t.rate[1] >= 0.15 ? 'Assistance par l’IA' : 'Surtout humaine, l’IA en appui');
 
 export const tasks: Task[] = [
   { id: 'redaction', label: 'Rédiger', verb: 'rédigez vos e-mails et documents', rate: [0.3, 0.5],
-    tip: 'Premiers jets d’e-mails, de courriers et de comptes rendus, que vous relisez.' },
+    tip: 'Premiers jets d’e-mails, de courriers et de comptes rendus, que vous relisez.', skill: 'Relire, corriger et adapter un texte produit par une IA' },
   { id: 'donnees', label: 'Saisir et trier des données', verb: 'saisissez ou triez des données', rate: [0.35, 0.6],
-    tip: 'Extraction des informations d’un document, saisie et classement.' },
+    tip: 'Extraction des informations d’un document, saisie et classement.', skill: 'Contrôler la qualité des données et des extractions automatiques' },
   { id: 'questions', label: 'Répondre aux mêmes questions', verb: 'répondez aux questions qui reviennent', rate: [0.25, 0.45],
-    tip: 'Réponses types aux questions fréquentes, prêtes à envoyer après relecture.' },
+    tip: 'Réponses types aux questions fréquentes, prêtes à envoyer après relecture.', skill: 'Repérer les demandes qui exigent une réponse personnalisée' },
   { id: 'synthese', label: 'Synthèses et présentations', verb: 'préparez une synthèse ou une présentation', rate: [0.3, 0.5],
-    tip: 'Résumés de documents longs et trames de présentation.' },
+    tip: 'Résumés de documents longs et trames de présentation.', skill: 'Hiérarchiser l’information et construire une argumentation' },
   { id: 'recherche', label: 'Chercher de l’information', verb: 'cherchez une information', rate: [0.2, 0.4],
-    tip: 'Recherche et comparaison de sources, à vérifier avant usage.' },
+    tip: 'Recherche et comparaison de sources, à vérifier avant usage.', skill: 'Vérifier et recouper les sources' },
   { id: 'reunions', label: 'Réunions et coordination', verb: 'êtes en réunion', rate: [0.05, 0.15],
-    tip: 'Notes de réunion et liste des actions, rédigées automatiquement.', human: 'Arbitrer et faire avancer un collectif' },
+    tip: 'Notes de réunion et liste des actions, rédigées automatiquement.', human: 'Arbitrer et faire avancer un collectif', skill: 'Animer, arbitrer et faire décider un collectif' },
   { id: 'relation', label: 'Conseiller, négocier, accompagner', verb: 'conseillez ou négociez', rate: [0, 0.08],
-    tip: 'Préparation des rendez-vous : historique, points à aborder.', human: 'La relation, la confiance et la négociation' },
+    tip: 'Préparation des rendez-vous : historique, points à aborder.', human: 'La relation, la confiance et la négociation', skill: 'Écoute, négociation et conseil' },
   { id: 'terrain', label: 'Travail manuel ou sur le terrain', verb: 'travaillez sur le terrain', rate: [0, 0.04],
-    tip: 'Comptes rendus d’intervention dictés plutôt que tapés.', human: 'Le geste, la présence et l’adaptation sur place' },
+    tip: 'Comptes rendus d’intervention dictés plutôt que tapés.', human: 'Le geste, la présence et l’adaptation sur place', skill: 'Expertise technique et adaptation aux situations imprévues' },
 ];
 
 export const taskById = Object.fromEntries(tasks.map((t) => [t.id, t])) as Record<TaskId, Task>;
@@ -78,9 +86,9 @@ export const questions: Question[] = [
     help: 'Il n’y a pas de mauvaise réponse.',
     choices: [{ label: 'Jamais', value: 0 }, { label: 'De temps en temps', value: 1 }, { label: 'Tous les jours', value: 2 }] },
   { id: 'objectif', illus: 'fork',
-    q: () => 'Et vous, qu’est-ce que vous cherchez ?',
-    help: 'Pour vous proposer la bonne suite.',
-    choices: [{ label: 'Rester dans mon métier, avec l’IA', value: 0 }, { label: 'Changer de métier', value: 1 }, { label: 'Je ne sais pas encore', value: 2 }] },
+    q: () => 'Et vous, que souhaitez-vous explorer ?',
+    help: 'Pour vous proposer des pistes adaptées.',
+    choices: [{ label: 'Évoluer dans mon métier actuel', value: 0 }, { label: 'Explorer une reconversion', value: 1 }, { label: 'Je ne sais pas encore', value: 2 }] },
 ];
 
 export type Answers = { hours: number; alloc: Partial<Record<TaskId, number>>; picks: Record<string, number> };
@@ -115,7 +123,7 @@ export function compute(a: Answers): Result {
 }
 
 export function profile(share: number) {
-  if (share >= 0.28) return { name: 'Métier en mutation', text: 'Une grosse part de votre semaine peut être prise en charge par l’IA. Votre métier ne disparaît pas forcément, mais son contenu va changer vite. Mieux vaut piloter ce changement que le subir.' };
-  if (share >= 0.14) return { name: 'Métier augmenté', text: 'L’IA peut alléger une partie de votre semaine sans toucher au cœur de votre métier. Ceux qui s’en servent les premiers prennent de l’avance.' };
-  return { name: 'Métier ancré dans l’humain', text: 'L’essentiel de votre travail repose sur la présence, la relation ou le geste. L’IA peut tout de même vous libérer de l’administratif.' };
+  if (share >= 0.28) return { name: 'Activités largement concernées', text: 'Une part importante de votre semaine porte sur des tâches que l’IA générative peut déjà prendre en charge en partie. Cela ne signifie pas que votre métier disparaît : son contenu est susceptible d’évoluer, et il est utile d’anticiper ces changements.' };
+  if (share >= 0.14) return { name: 'Activités en partie concernées', text: 'L’IA peut assister une partie de vos tâches sans toucher au cœur de votre métier. Apprendre à s’en servir avec discernement peut libérer du temps pour ce qui fait la valeur de votre travail.' };
+  return { name: 'Activités surtout humaines', text: 'L’essentiel de votre travail repose sur la présence, la relation ou le geste. L’IA peut surtout intervenir sur les tâches administratives qui l’entourent.' };
 }

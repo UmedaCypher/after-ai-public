@@ -19,7 +19,12 @@ const metiers = read('metiers')
 // Typographie française : espaces insécables autour de « » : ; ? !
 const fr = (t) => t?.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([:;?!])/g, '\u00a0$1');
 
+// Les brouillons (dont les témoignages fictifs de la maquette) ne sont pas publiés.
+const DEFAULT_LIMITES = "Contenu éditorial rédigé par la rédaction d'After AI à partir de sources publiques. Il ne constitue pas une étude originale et sera mis à jour si l'état des connaissances évolue.";
+const parseSource = (s) => { const [label, url] = String(s).split('|'); return url ? { label: fr(label.trim()), url: url.trim() } : { label: fr(label.trim()) }; };
+
 const articles = read('articles')
+  .filter(({ data }) => !data.brouillon)
   .map(({ slug, data, content }) => ({
     slug,
     title: fr(data.title),
@@ -27,9 +32,12 @@ const articles = read('articles')
     date: new Date(data.date).toISOString(),
     rubrique: data.rubrique,
     readingTime: data.readingTime,
-    author: data.author ?? 'La rédaction After ai',
+    ...(data.updated ? { updated: new Date(data.updated).toISOString() } : {}),
+    author: data.author ?? "Rédaction d'After AI",
+    type: data.type ?? 'Note éditoriale',
+    sources: (data.sources ?? []).map(parseSource),
+    limites: fr(data.limites ?? DEFAULT_LIMITES),
     ...(data.une ? { une: data.une } : {}),
-    ...(data.exemple ? { exemple: true } : {}),
     html: fr(marked.parse(content)),
   }))
   .sort((a, b) => b.date.localeCompare(a.date));

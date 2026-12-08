@@ -2,8 +2,9 @@
 title: "Modèles ouverts ou fermés : lequel choisir pour son entreprise ?"
 description: "Les modèles d'IA dits ouverts peuvent être installés chez soi. Les modèles fermés s'utilisent en ligne. Avantages, limites et critères de choix pour une PME."
 date: 2026-11-18
-rubrique: tech
+rubrique: entreprises
 readingTime: 6
+type: Note éditoriale
 ---
 
 On distingue deux grandes familles de modèles d'IA. Les **modèles fermés**, utilisables uniquement via le service de l'éditeur. Et les **modèles ouverts**, dont les paramètres sont publiés et qu'on peut faire tourner sur ses propres serveurs.

@@ -42,7 +42,7 @@ export function WaitlistForm({ dark = false }: { dark?: boolean }) {
     return (
       <div role="status" className={`rounded-2xl border p-6 ${dark ? 'border-white/15 bg-white/5' : 'border-line bg-white'}`}>
         <p className={`text-xl font-semibold tracking-tight ${dark ? 'text-white' : ''}`}>C&apos;est noté, merci.</p>
-        <p className={`mt-2 text-base ${dark ? 'text-steel-300' : 'text-ink-2'}`}>Vous serez parmi les premiers prévenus de l&apos;ouverture d&apos;After ai.</p>
+        <p className={`mt-2 text-base ${dark ? 'text-steel-300' : 'text-ink-2'}`}>Vous serez parmi les premiers prévenus de l&apos;ouverture d&apos;After AI.</p>
       </div>
     );
   }
@@ -76,7 +76,7 @@ export function WaitlistForm({ dark = false }: { dark?: boolean }) {
 
       <label className={`mt-4 flex cursor-pointer items-start gap-3 text-[14px] leading-relaxed ${dark ? 'text-steel-300' : 'text-ink-2'}`}>
         <input name="consent" type="checkbox" required aria-invalid={state.field === 'consent'} className="mt-1 h-4 w-4 shrink-0 accent-blue" />
-        <span>J&apos;accepte de recevoir les e-mails d&apos;After ai sur son lancement. Désinscription en un clic, adresse jamais revendue.</span>
+        <span>J&apos;accepte de recevoir les e-mails d&apos;After AI sur son lancement. Désinscription en un clic, adresse jamais revendue.</span>
       </label>
 
       {state.status === 'error' && (
