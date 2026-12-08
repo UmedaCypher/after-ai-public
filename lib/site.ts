@@ -38,7 +38,7 @@ export const nav: NavItem[] = [
     href: '/academie/',
     label: 'Académie',
     links: [
-      { href: '/academie/#formations', label: 'Les formations', text: 'Comprendre l’IA, s’en servir, préparer la suite' },
+      { href: '/academie/#formations', label: 'Les formations', text: 'Fondamentaux, formations par métier, automatisation, carrière' },
       { href: '/carriere/diagnostic/', label: 'Diagnostic métier', text: 'Ce que l’IA change dans votre métier, en 3 minutes' },
       { href: '/carriere/reconversion/', label: 'Se reconvertir', text: 'Métiers moins exposés, passerelles et financements' },
     ],

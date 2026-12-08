@@ -6,7 +6,7 @@ import { useState } from 'react';
 type State = { status: 'idle' | 'sending' | 'done' | 'error'; error?: string };
 
 /** Inscription aux publications, enregistrée réellement (route /api/waitlist, table D1 `waitlist`). */
-export function NewsletterForm({ source = 'publications', dark = false }: { source?: string; dark?: boolean }) {
+export function NewsletterForm({ source = 'publications', dark = false, topic = 'les publications' }: { source?: string; dark?: boolean; topic?: string }) {
   const [state, setState] = useState<State>({ status: 'idle' });
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -29,7 +29,7 @@ export function NewsletterForm({ source = 'publications', dark = false }: { sour
 
   const txt = dark ? 'text-steel-300' : 'text-ink-2';
   if (state.status === 'done') {
-    return <p role="status" className={`text-[15px] ${dark ? 'text-white' : 'text-ink'}`}>Inscription enregistrée. Vous serez informé des prochaines publications.</p>;
+    return <p role="status" className={`text-[15px] ${dark ? 'text-white' : 'text-ink'}`}>Inscription enregistrée. Vous serez informé par e-mail.</p>;
   }
   return (
     <form onSubmit={submit} noValidate>
@@ -46,7 +46,7 @@ export function NewsletterForm({ source = 'publications', dark = false }: { sour
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <label className={`mt-3 flex gap-2.5 text-[13px] leading-snug ${txt}`}>
         <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#2f6bff]" />
-        <span>J’accepte de recevoir les publications par e-mail. Désinscription à tout moment. <Link href="/politique-de-confidentialite/" className="underline underline-offset-2">Données personnelles</Link></span>
+        <span>J’accepte de recevoir {topic} par e-mail. Désinscription à tout moment. <Link href="/politique-de-confidentialite/" className="underline underline-offset-2">Données personnelles</Link></span>
       </label>
       {state.status === 'error' && <p role="alert" className="mt-3 text-[13px] text-red-500">{state.error}</p>}
     </form>
