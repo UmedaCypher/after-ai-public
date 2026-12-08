@@ -1,0 +1,125 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { formations, getFamille, getFormation, sourceEtude } from '@/lib/catalogue';
+import { Glow } from '@/components/Glow';
+import { FormationCard, FormationStatus } from '@/components/catalogue';
+import { NewsletterForm } from '@/components/NewsletterForm';
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return formations.filter((f) => !f.href).map((f) => ({ slug: f.slug }));
+}
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const f = getFormation((await params).slug);
+  return f ? { title: `${f.title} · Académie`, description: f.summary } : {};
+}
+
+export default async function FormationPage({ params }: Props) {
+  const f = getFormation((await params).slug);
+  if (!f || f.href) notFound();
+  const famille = getFamille(f.famille);
+  const voisines = formations.filter((x) => x.famille === f.famille && x.slug !== f.slug).slice(0, 3);
+  const facts: [string, string][] = [['Durée', f.duration], ['Niveau', f.level], ['Format', 'En ligne, à votre rythme'], ['Prix', f.price]];
+
+  return (
+    <>
+      <section className="relative overflow-hidden border-b border-line">
+        <Glow />
+        <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20">
+          <Link href={`/academie/#${f.famille}`} className="text-[15px] text-muted transition-colors hover:text-ink">← Académie · {famille.label}</Link>
+          <div className="mt-10 flex flex-wrap items-center gap-2">
+            <FormationStatus f={f} />
+            <span className="chip">{f.duration}</span>
+            <span className="chip">{f.level}</span>
+          </div>
+          <h1 className="t-h1 mt-6 max-w-4xl">{f.title}</h1>
+          <p className="t-lead measure mt-7 text-ink-2">{f.summary}</p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#ouverture" className="btn-primary">Être prévenu de l’ouverture</a>
+            <Link href="/academie/l-ia-par-ou-commencer/" className="btn-secondary">Commencer par le parcours gratuit</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section-y">
+        <div className="grid gap-16 lg:grid-cols-[1fr_360px]">
+          <div>
+            <h2 className="t-h2">Pour qui ?</h2>
+            <p className="t-lead measure mt-6 text-ink-2">{f.public}</p>
+            <p className="mt-4 text-[15px] text-ink-2"><span className="font-semibold text-ink">Prérequis :</span> {f.prerequis}</p>
+
+            <h2 className="t-h2 mt-20">Objectifs</h2>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {f.objectifs.map((o) => (
+                <li key={o} className="flex gap-3 rounded-2xl border border-line bg-white p-5 text-base text-ink-2">
+                  <svg width="16" height="16" viewBox="0 0 16 16" className="mt-1 shrink-0 text-blue" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  {o}
+                </li>
+              ))}
+            </ul>
+
+            <h2 className="t-h2 mt-20">Programme</h2>
+            <ol className="mt-8 border-t border-line">
+              {f.programme.map((m, i) => (
+                <li key={m.t} className="grid gap-2 border-b border-line py-7 sm:grid-cols-[56px_1fr] sm:items-baseline">
+                  <span className="font-mono text-[13px] text-blue">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span className="block text-xl font-semibold tracking-tight">{m.t}</span>
+                    <span className="mt-2 block text-base text-ink-2">{m.x}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-sm text-muted">Programme indicatif, susceptible d’évoluer avant l’ouverture. Une attestation de suivi est délivrée à la fin. Cette formation n’est pas certifiante ni éligible au CPF à ce jour.</p>
+
+            {f.pourquoi && (
+              <div className="mt-20 rounded-3xl border border-line bg-ground-alt p-8">
+                <p className="label-mono">Pourquoi cette formation</p>
+                <p className="mt-4 text-lg leading-relaxed text-ink">{f.pourquoi}</p>
+                <p className="mt-4 text-sm text-muted">Source : <a href={sourceEtude.url} className="link" rel="noopener" target="_blank">{sourceEtude.org}, « {sourceEtude.title} », {sourceEtude.date}</a>. Données des États-Unis.</p>
+              </div>
+            )}
+
+            {f.metiers && (
+              <p className="mt-10 text-[15px] text-ink-2">
+                Fiche{f.metiers.length > 1 ? 's' : ''} métier : {f.metiers.map((m, i) => (
+                  <span key={m.slug}>{i > 0 && ', '}<Link href={`/carriere/metiers/${m.slug}/`} className="link">{m.label}</Link></span>
+                ))}
+              </p>
+            )}
+          </div>
+
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div id="ouverture" className="scroll-mt-28 rounded-3xl border border-line bg-white p-6">
+              <dl className="divide-y divide-line">
+                {facts.map(([k, v]) => (
+                  <div key={k} className="flex items-baseline justify-between gap-4 py-3 first:pt-0">
+                    <dt className="label">{k}</dt>
+                    <dd className="text-right text-[15px] font-semibold">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-6 text-[15px] font-semibold">Pas encore ouverte</p>
+              <p className="mt-1 text-sm text-ink-2">Un e-mail à l’ouverture des inscriptions, rien d’autre.</p>
+              <div className="mt-4"><NewsletterForm source={`academie-${f.slug}`} topic="l’annonce de l’ouverture de cette formation" /></div>
+              <p className="mt-6 border-t border-line pt-4 text-sm text-ink-2">Pour une équipe : <Link href="/business/" className="link">licences entreprises</Link></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {voisines.length > 0 && (
+        <section className="wrap pb-24">
+          <h2 className="text-2xl font-semibold tracking-tight">Dans la même famille</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {voisines.map((x) => <FormationCard key={x.slug} f={x} />)}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

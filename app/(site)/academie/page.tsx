@@ -5,6 +5,8 @@ import { CtaBand, PageHero, SectionHead } from '@/components/ui';
 import { ProduitList } from '@/components/offres';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { MiniLesson } from '@/components/live/MiniLesson';
+import { FormationCard } from '@/components/catalogue';
+import { exposition, familles, formations, sourceEtude } from '@/lib/catalogue';
 
 const l = getLigne('academie');
 
@@ -13,14 +15,6 @@ export const metadata: Metadata = {
   description: 'After AI Academy : des formations en ligne pour comprendre l’IA, s’en servir au travail et préparer une évolution ou une reconversion. Formations à partir de 49 € TTC, parcours d’initiation gratuit.',
 };
 
-const formations = [
-  { title: 'L’IA, par où commencer ?', meta: 'Disponible · 1 h', price: 'Gratuit', open: true, text: 'Ce qu’est l’IA générative, ce qu’elle sait faire, ses limites, et vos premiers usages en sécurité.' },
-  { title: 'Comprendre l’IA et ses conséquences sur son métier', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'Lire son poste tâche par tâche : ce qui change, ce qui reste, ce qu’il faut apprendre.' },
-  { title: 'Maîtriser les outils IA au quotidien', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'ChatGPT, Claude, Copilot, Mistral : lequel pour quoi, et comment les intégrer à votre journée.' },
-  { title: 'Devenir un professionnel augmenté par l’IA', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'Passer de l’essai à la méthode, tâche par tâche, en gardant la main.' },
-  { title: 'Automatiser ses tâches administratives', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'Courriers, comptes rendus, relances, classement : des automatisations simples, sans développeur.' },
-  { title: 'Préparer une évolution ou une reconversion', meta: 'Bientôt', price: 'À partir de 49 € TTC', open: false, text: 'Faire le point, explorer les métiers moins exposés, construire son plan et son financement.' },
-];
 
 const atouts = [
   ['Votre poste, vos tâches', 'Chaque formation part de situations réelles de travail.'],
@@ -50,21 +44,52 @@ export default function Academie() {
       </section>
 
       <section id="formations" className="wrap scroll-mt-24">
-        <SectionHead label="Les formations" title={<>Comprendre, maîtriser, <span className="text-steel-500">préparer la suite.</span></>} />
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {formations.map((p) => (
-            <article key={p.title} className={`card flex flex-col ${p.open ? '' : 'bg-steel-50'}`}>
-              <div className="flex items-center gap-2 text-xs">
-                <span className={p.open ? 'rounded-full bg-blue px-2.5 py-1 font-semibold text-white' : 'chip'}>{p.meta}</span>
-              </div>
-              <h3 className="mt-5 text-xl">{p.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-2">{p.text}</p>
-              <p className="mt-5 border-t border-line pt-4 text-[15px] font-semibold">{p.price}</p>
-              {p.open
-                ? <Link href="/academie/l-ia-par-ou-commencer/" className="mt-4 text-sm font-semibold text-ink hover:underline">Commencer →</Link>
-                : <a href="#lancement" className="mt-4 text-sm font-semibold text-ink-2 hover:text-ink hover:underline">Être prévenu du lancement →</a>}
-            </article>
+        <SectionHead label={`Catalogue · ${formations.length} formations`} title={<>Comprendre, maîtriser, <span className="text-steel-500">préparer la suite.</span></>}
+          aside={<p className="max-w-xs text-sm text-ink-2">Une formation est ouverte aujourd’hui. Les autres ouvrent progressivement, en commençant par les métiers où l’IA est déjà la plus utilisée.</p>} />
+        <nav aria-label="Familles de formations" className="mt-10 flex flex-wrap gap-2">
+          {familles.map((f) => (
+            <a key={f.slug} href={`#${f.slug}`} className="chip transition-colors hover:border-ink hover:text-ink">{f.label} · {formations.filter((x) => x.famille === f.slug).length}</a>
           ))}
+        </nav>
+        {familles.map((f) => (
+          <div key={f.slug} id={f.slug} className="scroll-mt-24 border-t border-line pt-10 mt-14">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+              <h3 className="text-2xl font-semibold tracking-tight">{f.title}</h3>
+              <p className="text-[15px] text-ink-2">{f.text}</p>
+            </div>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {formations.filter((x) => x.famille === f.slug).map((x) => <FormationCard key={x.slug} f={x} />)}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section id="priorites" className="wrap section-y scroll-mt-24">
+        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <p className="label-mono">Ordre d’ouverture</p>
+            <h2 className="t-h2 mt-5">Les métiers où l’IA est déjà là, <span className="text-steel-500">en premier.</span></h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">L’ouverture des formations suit l’usage réel de l’IA au travail, pas seulement ce qu’elle pourrait faire en théorie. Les métiers administratifs et la relation client ouvrent en premier.</p>
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">Source : {sourceEtude.org}, « {sourceEtude.title} », {sourceEtude.date}. Données des États-Unis. Valeurs approchées, lues sur le graphique de l’étude. L’étude ne constate pas, à ce stade, de hausse générale du chômage dans les métiers exposés. <a href={sourceEtude.url} className="link" rel="noopener" target="_blank">Lire l’étude</a></p>
+          </div>
+          <figure>
+            <figcaption className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ink-2">
+              <span className="inline-flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-blue" aria-hidden="true" />Usage de l’IA déjà observé</span>
+              <span className="inline-flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm bg-steel-200" aria-hidden="true" />Tâches théoriquement réalisables par l’IA</span>
+            </figcaption>
+            <ul className="mt-6 space-y-4">
+              {exposition.map((e) => (
+                <li key={e.famille} className="grid grid-cols-[minmax(0,10.5rem)_1fr] items-center gap-4 text-sm sm:grid-cols-[13rem_1fr]">
+                  <span className="text-ink-2">{e.famille}</span>
+                  <span className="relative block h-6 rounded bg-steel-50" role="img" aria-label={`${e.observe} % observé, ${e.theorique} % théorique`}>
+                    <span className="absolute inset-y-0 left-0 rounded bg-steel-200" style={{ width: `${e.theorique}%` }} />
+                    <span className="absolute inset-y-0 left-0 rounded bg-blue" style={{ width: `${e.observe}%` }} />
+                    <span className="absolute inset-y-0 flex items-center pl-2 font-mono text-[12px] font-semibold text-ink" style={{ left: `${e.observe}%` }}>{e.observe} %</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </figure>
         </div>
       </section>
 
@@ -89,7 +114,7 @@ export default function Academie() {
             <h2 className="text-3xl">Être prévenu de l&apos;ouverture des formations</h2>
             <p className="mt-3 max-w-lg text-ink-2">Un e-mail quand une nouvelle formation ouvre. Les formations de l’Académie ne sont pas, à ce jour, certifiantes ni éligibles au CPF.</p>
           </div>
-          <NewsletterForm source="academie" />
+          <NewsletterForm source="academie" topic="les annonces d’ouverture des formations" />
         </div>
       </section>
 
