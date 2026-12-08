@@ -26,7 +26,7 @@ function MegaPanel({ item, id, onLeave }: { item: NavItem; id: string; onLeave: 
         </div>
         <ul className="col-span-5 flex flex-col">
           {item.links?.map((l) => (
-            <li key={l.href}>
+            <li key={l.href + l.label}>
               <Link href={l.href} className="group flex items-start justify-between gap-6 border-b border-line py-4 first:pt-0">
                 <span>
                   <span className="block text-[17px] font-medium tracking-tight text-ink group-hover:text-blue">{l.label}</span>
@@ -162,7 +162,7 @@ export function Header() {
                 {item.links && (
                   <ul className="mb-1 mt-1 flex flex-col gap-0.5 border-l border-line pl-4">
                     {item.links.map((l) => (
-                      <li key={l.href}>
+                      <li key={l.href + l.label}>
                         <Link href={l.href} className="flex h-9 items-center text-[15px] text-muted">{l.label}</Link>
                       </li>
                     ))}
