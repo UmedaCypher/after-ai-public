@@ -4,17 +4,25 @@ import { getLigne } from '@/lib/offres';
 import { CtaBand } from '@/components/ui';
 import { ProduitList } from '@/components/offres';
 import { AgentFlow } from '@/components/live/AgentFlow';
+import { GridBg } from '@/components/GridBg';
+import { MiniIllus } from '@/components/MiniIllus';
 
 const l = getLigne('business');
 
 export const metadata: Metadata = {
   title: 'Business : l’IA dans votre entreprise',
-  description: 'After AI Business : diagnostic des transformations professionnelles à partir de 490 € HT, cartographie des tâches automatisables, plan de transformation et formation des équipes pour les TPE et PME.',
+  description: 'After AI Business : diagnostic des transformations professionnelles à partir de 490 € HT. Les coûts que l’IA peut réduire, le temps qu’elle peut rendre à vos équipes, un plan de transformation et la formation des salariés, pour les TPE et PME.',
 };
+
+/** Deux leviers, sans promesse chiffrée : les gains se mesurent chez chaque client. */
+const leviers = [
+  { k: 'Économies', illus: 'economies' as const, t: 'Le même travail, pour moins cher.', x: 'Saisie, relances, devis : le coût de chaque dossier baisse.', m: 'Mesuré en euros par mois' },
+  { k: 'Productivité', illus: 'productivite' as const, t: 'Plus de travail utile, avec la même équipe.', x: 'Le temps libéré va aux clients, à la qualité, au développement.', m: 'Mesuré en heures par semaine' },
+];
 
 const etapes = [
   ['Appel de 20 minutes', 'Gratuit. Vos process, vos priorités, et si un diagnostic vaut le coup.'],
-  ['Diagnostic', 'Les tâches automatisables, les gains estimés en heures et en euros, un plan chiffré.'],
+  ['Diagnostic', 'Les tâches automatisables, les économies possibles en euros, le temps rendu en heures, un plan chiffré.'],
   ['Mise en place', 'Les outils retenus, les équipes formées avec l’Académie, un suivi dans la durée.'],
 ];
 
@@ -27,7 +35,7 @@ export default function Business() {
           <div>
             <p className="font-mono text-[12.5px] text-steel-500">{l.brand} · TPE et PME</p>
             <h1 className="mt-5 t-h1-long text-balance text-white">L&apos;IA va faire baisser les prix de votre marché. <span className="text-steel-500">Baissez vos coûts avant.</span></h1>
-            <p className="t-lead mt-7 max-w-xl text-steel-300">Un diagnostic montre ce que l&apos;IA peut prendre en charge dans votre entreprise, ce que vous y gagnez, et comment préparer vos équipes.</p>
+            <p className="t-lead mt-7 max-w-xl text-steel-300">Un diagnostic montre ce que l&apos;IA peut prendre en charge dans votre entreprise, ce que vous y gagnez en coûts et en temps, et comment préparer vos équipes.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href={l.cta.href} className="btn-inverse">{l.cta.label}</Link>
               <a href="#offres" className="btn border border-white/20 text-white hover:border-white">Voir les offres</a>
@@ -37,7 +45,9 @@ export default function Business() {
         </div>
       </section>
 
-      <section className="wrap section-y">
+      <section className="relative">
+        <GridBg fade="right" anchor="right" cells={[[0, 1], [2, 3], [3, 0]]} />
+        <div className="wrap section-y relative">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="label-mono">Pourquoi maintenant</p>
@@ -48,6 +58,33 @@ export default function Business() {
             <p>Les entreprises qui s&apos;y préparent gagnent du temps et des marges. Celles qui attendent devront suivre, et leurs équipes avec elles.</p>
           </div>
         </div>
+        </div>
+      </section>
+
+      {/* Deux leviers */}
+      <section className="wrap section-y pt-0 lg:pt-0">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="label-mono">Ce que vous y gagnez</p>
+            <h2 className="t-h2 mt-5">Deux leviers, <span className="text-steel-500">mesurés chez vous.</span></h2>
+          </div>
+        </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {leviers.map((v, i) => (
+            <div key={v.k} className="card group flex items-start gap-6 sm:gap-8">
+              <MiniIllus name={v.illus} className="w-28 shrink-0 sm:w-36" />
+              <div>
+                <span className="font-mono text-[12.5px] text-blue">0{i + 1} · {v.k}</span>
+                <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight">{v.t}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{v.x}</p>
+                <p className="label-mono mt-4">{v.m}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 max-w-3xl text-[13px] leading-relaxed text-muted">
+          Les gains varient selon les tâches. Repères publiés : +14 % de demandes traitées par heure en support client (Brynjolfsson, Li et Raymond, 2025) ; −40 % de temps sur des tâches de rédaction (Noy et Zhang, 2023).
+        </p>
       </section>
 
       <section id="offres" className="scroll-mt-24 border-y border-line bg-ground-alt">
@@ -88,8 +125,8 @@ export default function Business() {
         </div>
       </section>
 
-      <CtaBand title="Combien vos process pourraient-ils vous coûter en moins ?" text="Un premier échange de 20 minutes, gratuit, pour le savoir."
-        href={l.cta.href} label="Demander un appel" />
+      <CtaBand title={<>Combien vos process pourraient-ils vous coûter en moins&nbsp;? <span className="text-steel-500">Et combien d’heures vous rendre&nbsp;?</span></>} text="Un premier échange de 20 minutes, gratuit, pour le savoir."
+        href={l.cta.href} label="Demander un appel" tone="blue" />
     </>
   );
 }

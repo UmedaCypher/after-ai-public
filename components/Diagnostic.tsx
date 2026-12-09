@@ -6,7 +6,10 @@ import { compute, effect, level, presets, profile, questions, tasks, type TaskId
 import { diagnosticNotice } from '@/lib/site';
 import { Illus, WeekBoard, frame, swatch } from '@/components/diagnostic/Illus';
 
-type Metier = { slug: string; title: string; preserved: string[]; skills: string[]; bridges: string[] };
+type Metier = { slug: string; title: string; preserved: string[]; skills: string[]; bridges: string[]; aliases?: string[] };
+
+/** Métiers proposés d'un clic avant toute saisie ; les autres se trouvent par la recherche. */
+const POPULAIRES = ['chef-de-projet', 'designer-graphique', 'monteur-video', 'social-media-manager', 'photographe', 'developpeur', 'comptable', 'assistant-administratif', 'commercial', 'charge-de-communication'];
 type Step = 'intro' | 'metier' | 'hours' | 'week' | `q:${string}` | 'analyse' | 'result';
 
 const flow: Step[] = ['intro', 'metier', 'hours', 'week', ...questions.map((q) => `q:${q.id}` as Step), 'analyse', 'result'];
@@ -110,10 +113,10 @@ export function Diagnostic({ metiers }: { metiers: Metier[] }) {
             <div className="relative mt-6 max-w-md">
               <input autoFocus value={metier ? metier.title : query} onChange={(e) => { setMetier(null); setQuery(e.target.value); }}
                 onKeyDown={(e) => { if (e.key === 'Enter') next(); }}
-                placeholder="Ex. : comptable, juriste, assistante…" className="field" aria-label="Votre métier" />
+                placeholder="Ex. : chef de projet, graphiste, monteur…" className="field" aria-label="Votre métier" />
               {!metier && query.length > 0 && (
                 <ul className="mt-2 overflow-hidden rounded-xl border border-line bg-white">
-                  {metiers.filter((m) => norm(m.title).includes(norm(query))).slice(0, 5).map((m) => (
+                  {metiers.filter((m) => [m.title, ...(m.aliases ?? [])].some((t) => norm(t).includes(norm(query)))).slice(0, 6).map((m) => (
                     <li key={m.slug}><button type="button" onClick={() => setMetier(m)} className="flex w-full items-center justify-between px-4 py-3 text-left text-[15px] hover:bg-steel-50">{m.title}<span className="label-mono">Fiche</span></button></li>
                   ))}
                   <li className="px-4 py-3 text-[14px] text-muted">Pas dans la liste ? Continuez, le diagnostic marche pour tous les métiers.</li>
@@ -121,8 +124,13 @@ export function Diagnostic({ metiers }: { metiers: Metier[] }) {
               )}
             </div>
             {!query && !metier && (
-              <div className="mt-5 flex max-w-md flex-wrap gap-2">
-                {metiers.map((m) => <button key={m.slug} type="button" onClick={() => setMetier(m)} className="chip hover:border-ink hover:text-ink">{m.title}</button>)}
+              <div className="mt-5 max-w-md">
+                <div className="flex flex-wrap gap-2">
+                  {POPULAIRES.map((slug) => metiers.find((m) => m.slug === slug)).filter((m): m is Metier => !!m).map((m) => (
+                    <button key={m.slug} type="button" onClick={() => setMetier(m)} className="chip hover:border-ink hover:text-ink">{m.title}</button>
+                  ))}
+                </div>
+                <p className="mt-3 text-[13px] text-muted">Et {metiers.length - POPULAIRES.length} autres métiers préremplis : juriste, paie, recrutement, formation… Tapez le vôtre.</p>
               </div>
             )}
             <div className="mt-8 flex gap-3">

@@ -3,6 +3,12 @@ title: Conseiller ou conseillère relation client
 family: Relation client
 exposure: forte
 summary: "Les demandes simples passent aux agents conversationnels. Les cas complexes, les réclamations et la fidélisation restent humains."
+aliases:
+  - "conseiller client"
+  - "téléconseiller"
+  - "service client"
+  - "chargé de clientèle"
+  - "support client"
 exposed:
   - Réponses aux questions fréquentes
   - Suivi de commande et de dossier

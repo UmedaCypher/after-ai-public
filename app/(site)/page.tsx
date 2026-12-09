@@ -2,17 +2,19 @@ import Link from 'next/link';
 import { getArticles } from '@/lib/content';
 import { ArticleCard, CtaBand, SectionHead } from '@/components/ui';
 import { Glow } from '@/components/Glow';
+import { GridBg } from '@/components/GridBg';
+import { MiniIllus } from '@/components/MiniIllus';
 import { LiveDay } from '@/components/live/LiveDay';
 import { Scrub } from '@/components/live/Scrub';
 import { Stamp } from '@/components/live/Stamp';
 import { LignesGrid } from '@/components/offres';
 import { programmeTerritoire } from '@/lib/offres';
 
-const metiers = ['Comptable', 'Assistante de direction', 'Chargé de marketing', 'Traductrice', 'Conseiller client', 'Rédacteur web', 'Juriste', 'Commerciale', 'Gestionnaire RH', 'Développeur'];
+const metiers = ['Comptable', 'Chef de projet', 'Assistante de direction', 'Monteur vidéo', 'Chargé de marketing', 'Photographe', 'Conseiller client', 'Social media manager', 'Juriste', 'Designer', 'Commerciale', 'Gestionnaire de paie', 'Développeur'];
 
 const chemins = [
-  { label: 'Chemin 1', title: "S'adapter", text: "Les tâches qui changent dans votre métier, les outils à maîtriser, et les modules en ligne pour y arriver.", href: '/academie/', cta: "Voir l'Académie" },
-  { label: 'Chemin 2', title: 'Se reconvertir', text: 'Les métiers moins exposés, les passerelles depuis le vôtre, et les financements possibles.', href: '/carriere/reconversion/', cta: 'Explorer les passerelles' },
+  { label: 'Chemin 1', illus: 'adapter' as const, title: "S'adapter", text: "Les tâches qui changent dans votre métier, les outils à maîtriser, et les modules en ligne pour y arriver.", href: '/academie/', cta: "Voir l'Académie" },
+  { label: 'Chemin 2', illus: 'reconvertir' as const, title: 'Se reconvertir', text: 'Les métiers moins exposés, les passerelles depuis le vôtre, et les financements possibles.', href: '/carriere/reconversion/', cta: 'Explorer les passerelles' },
 ];
 
 const chiffres = [
@@ -22,9 +24,9 @@ const chiffres = [
 ];
 
 const triade = [
-  { k: 'Connaissance', t: 'Comprendre ce qui change', x: 'Études, fiches métier et actualités : ce que l’IA transforme réellement, sources à l’appui.' },
-  { k: 'Préparation', t: 'Se former à temps', x: 'Des formations en ligne pour s’en servir au travail ou préparer une évolution.' },
-  { k: 'Action', t: 'Transformer, concrètement', x: 'Diagnostics, formation des équipes et programmes pour les entreprises et les territoires.' },
+  { k: 'Connaissance', illus: 'connaissance' as const, t: 'Comprendre ce qui change', x: 'Études, fiches métier et actualités : ce que l’IA transforme réellement, sources à l’appui.' },
+  { k: 'Préparation', illus: 'preparation' as const, t: 'Se former à temps', x: 'Des formations en ligne pour s’en servir au travail ou préparer une évolution.' },
+  { k: 'Action', illus: 'action' as const, t: 'Transformer, concrètement', x: 'Diagnostics, formation des équipes et programmes pour les entreprises et les territoires.' },
 ];
 
 export default function Home() {
@@ -58,10 +60,13 @@ export default function Home() {
       </section>
 
       {/* Manifeste qui s'encre au défilement */}
-      <section className="wrap py-28 lg:py-40">
+      <section className="relative">
+        <GridBg fade="right" anchor="right" cells={[[1, 1], [4, 3], [2, 5]]} />
+        <div className="wrap relative py-28 lg:py-40">
         <p className="label-mono mb-10">Notre conviction</p>
         <div className="max-w-5xl">
           <Scrub text="L'IA va transformer chaque métier. La vraie question est de savoir *comment* vous allez vous y préparer." />
+        </div>
         </div>
       </section>
 
@@ -71,7 +76,8 @@ export default function Home() {
           <SectionHead label="Ce que fait After AI" title={<>Comprendre, se préparer, agir. <span className="text-steel-500">Quatre portes, selon qui vous êtes.</span></>} />
           <ol className="mt-16 grid border-t border-line md:grid-cols-3">
             {triade.map((t, i) => (
-              <li key={t.k} className="border-b border-line py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
+              <li key={t.k} className="group border-b border-line py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
+                <MiniIllus name={t.illus} className="mb-6 w-32" />
                 <span className="font-mono text-[12.5px] text-blue">0{i + 1} · {t.k}</span>
                 <h3 className="mt-6 text-2xl font-semibold tracking-tight">{t.t}</h3>
                 <p className="mt-3 text-base leading-relaxed text-ink-2">{t.x}</p>
@@ -82,36 +88,40 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Les chiffres, sur fond bleu */}
+      <section className="section-blue relative overflow-hidden">
+        <GridBg tone="blue" fade="corner" anchor="right" cells={[[0, 0], [2, 1], [1, 3], [4, 0]]} />
+        <div className="wrap section-y relative">
+          <SectionHead label="Les chiffres" title={<>Des emplois disparaissent, d&apos;autres apparaissent. <span className="text-steel-500">Tout l&apos;enjeu est de savoir de quel côté est le vôtre.</span></>} />
+          <dl className="mt-16 grid border-t border-on-blue-line md:grid-cols-3">
+            {chiffres.map((c) => (
+              <div key={c.n} className="border-b border-on-blue-line py-10 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
+                <dt className="text-[clamp(2.75rem,2rem+3vw,4.5rem)] font-semibold leading-none tracking-[-0.04em]">{c.n}</dt>
+                <dd className="mt-5 text-lg leading-snug text-on-blue">{c.t}</dd>
+                <dd className="mt-4 font-mono text-[12.5px] text-on-blue">Source : {c.s}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* Deux chemins */}
-      <section className="wrap section-y pt-0 lg:pt-0">
+      <section className="wrap section-y">
         <SectionHead label="Pour les salariés" title={<>Votre métier va changer. <span className="text-steel-500">Deux chemins s&apos;offrent à vous.</span></>} />
         <div className="mt-16 grid gap-5 lg:grid-cols-2">
           {chemins.map((c) => (
             <Link key={c.title} href={c.href} className="card-link group flex flex-col">
-              <span className="label-mono">{c.label}</span>
-              <h3 className="mt-10 text-3xl font-semibold tracking-tight">{c.title}</h3>
+              <div className="flex items-start justify-between gap-6">
+                <span className="label-mono">{c.label}</span>
+                <MiniIllus name={c.illus} className="w-28 sm:w-36" />
+              </div>
+              <h3 className="mt-4 text-3xl font-semibold tracking-tight">{c.title}</h3>
               <p className="mt-4 flex-1 text-base leading-relaxed text-ink-2">{c.text}</p>
               <span className="mt-10 inline-flex items-center gap-2 text-[15px] font-medium">
                 {c.cta}<span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
               </span>
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* Les chiffres */}
-      <section className="border-y border-line bg-ground-alt">
-        <div className="wrap section-y">
-          <SectionHead label="Les chiffres" title={<>Des emplois disparaissent, d&apos;autres apparaissent. <span className="text-steel-500">Tout l&apos;enjeu est de savoir de quel côté est le vôtre.</span></>} />
-          <dl className="mt-16 grid border-t border-line md:grid-cols-3">
-            {chiffres.map((c) => (
-              <div key={c.n} className="border-b border-line py-10 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
-                <dt className="text-[clamp(2.75rem,2rem+3vw,4.5rem)] font-semibold leading-none tracking-[-0.04em]">{c.n}</dt>
-                <dd className="mt-5 text-lg leading-snug text-ink-2">{c.t}</dd>
-                <dd className="mt-4 font-mono text-[12.5px] text-muted">Source : {c.s}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
@@ -142,6 +152,7 @@ export default function Home() {
       {/* Programme territorial */}
       <section className="wrap section-y">
         <div className="relative grid gap-12 overflow-hidden rounded-3xl border border-line p-8 sm:p-12 lg:grid-cols-2 lg:p-16">
+          <GridBg fade="left" cells={[[0, 0], [2, 1]]} />
           <div aria-hidden="true" className="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-blue/15 blur-[100px]" />
           <div className="relative">
             <p className="label-mono">Pour les collectivités</p>

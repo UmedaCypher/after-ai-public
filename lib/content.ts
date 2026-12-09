@@ -13,6 +13,8 @@ export interface Metier {
   preserved: string[];
   skills: string[];
   bridges: string[];
+  /** Autres intitulés, pour la recherche du diagnostic. */
+  aliases?: string[];
 }
 
 export interface Article {

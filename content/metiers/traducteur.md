@@ -3,6 +3,10 @@ title: Traducteur ou traductrice
 family: Langues
 exposure: forte
 summary: "La traduction automatique couvre une grande partie des textes courants. La post-édition, la spécialisation et l'adaptation culturelle prennent le relais."
+aliases:
+  - "traductrice"
+  - "interprète"
+  - "localisation"
 exposed:
   - Traduction de documents courants
   - Traduction technique répétitive

@@ -10,7 +10,7 @@
  * et un ordre de grandeur en heures, avec la mention « outil indicatif » (voir lib/site.ts).
  */
 
-export type TaskId = 'redaction' | 'donnees' | 'questions' | 'synthese' | 'recherche' | 'reunions' | 'relation' | 'terrain';
+export type TaskId = 'redaction' | 'donnees' | 'questions' | 'synthese' | 'recherche' | 'creation' | 'code' | 'reunions' | 'relation' | 'terrain';
 
 export type Task = {
   id: TaskId;
@@ -39,6 +39,10 @@ export const tasks: Task[] = [
     tip: 'Résumés de documents longs et trames de présentation.', skill: 'Hiérarchiser l’information et construire une argumentation' },
   { id: 'recherche', label: 'Chercher de l’information', verb: 'cherchez une information', rate: [0.2, 0.4],
     tip: 'Recherche et comparaison de sources, à vérifier avant usage.', skill: 'Vérifier et recouper les sources' },
+  { id: 'creation', label: 'Créer des visuels, vidéos ou maquettes', verb: 'créez des visuels ou des montages', rate: [0.15, 0.35],
+    tip: 'Déclinaisons de formats, retouches, détourage, dérushage et sous-titres.', human: 'L’idée, le regard et la direction artistique', skill: 'Diriger les outils de génération et garder une signature' },
+  { id: 'code', label: 'Écrire ou corriger du code', verb: 'écrivez ou corrigez du code', rate: [0.25, 0.45],
+    tip: 'Code courant, tests et corrections simples, que vous relisez.', skill: 'Relire, tester et sécuriser du code généré' },
   { id: 'reunions', label: 'Réunions et coordination', verb: 'êtes en réunion', rate: [0.05, 0.15],
     tip: 'Notes de réunion et liste des actions, rédigées automatiquement.', human: 'Arbitrer et faire avancer un collectif', skill: 'Animer, arbitrer et faire décider un collectif' },
   { id: 'relation', label: 'Conseiller, négocier, accompagner', verb: 'conseillez ou négociez', rate: [0, 0.08],
@@ -57,6 +61,22 @@ export const presets: Record<string, Partial<Record<TaskId, number>>> = {
   'redacteur-web': { redaction: 0.5, recherche: 0.2, synthese: 0.1, reunions: 0.1, donnees: 0.05, relation: 0.05 },
   'charge-marketing': { redaction: 0.25, synthese: 0.15, donnees: 0.15, reunions: 0.2, recherche: 0.1, relation: 0.15 },
   traducteur: { redaction: 0.55, recherche: 0.2, questions: 0.05, relation: 0.1, reunions: 0.05, synthese: 0.05 },
+  'chef-de-projet': { reunions: 0.35, synthese: 0.15, redaction: 0.15, donnees: 0.1, relation: 0.15, recherche: 0.05, questions: 0.05 },
+  'designer-graphique': { creation: 0.55, reunions: 0.1, relation: 0.1, recherche: 0.1, redaction: 0.05, synthese: 0.05 },
+  'designer-ux-ui': { creation: 0.4, reunions: 0.2, synthese: 0.1, recherche: 0.1, relation: 0.1, redaction: 0.05 },
+  'monteur-video': { creation: 0.65, reunions: 0.1, relation: 0.1, donnees: 0.05, recherche: 0.05 },
+  'social-media-manager': { redaction: 0.25, creation: 0.25, questions: 0.1, donnees: 0.1, reunions: 0.1, relation: 0.1, recherche: 0.05 },
+  photographe: { terrain: 0.35, creation: 0.3, relation: 0.15, donnees: 0.05, redaction: 0.05, questions: 0.05 },
+  developpeur: { code: 0.55, reunions: 0.15, recherche: 0.1, redaction: 0.05, synthese: 0.05, questions: 0.05 },
+  commercial: { relation: 0.4, terrain: 0.15, redaction: 0.1, donnees: 0.1, reunions: 0.1, recherche: 0.05, synthese: 0.05 },
+  'charge-de-recrutement': { relation: 0.3, donnees: 0.2, redaction: 0.15, questions: 0.1, reunions: 0.1, recherche: 0.05, synthese: 0.05 },
+  'gestionnaire-de-paie': { donnees: 0.45, questions: 0.2, redaction: 0.1, recherche: 0.1, reunions: 0.05, relation: 0.05 },
+  juriste: { redaction: 0.3, recherche: 0.25, synthese: 0.15, relation: 0.15, reunions: 0.1 },
+  'analyste-de-donnees': { donnees: 0.4, synthese: 0.2, code: 0.15, reunions: 0.15, redaction: 0.05 },
+  formateur: { relation: 0.45, synthese: 0.2, redaction: 0.1, creation: 0.05, reunions: 0.05, questions: 0.05 },
+  'agent-immobilier': { terrain: 0.3, relation: 0.3, redaction: 0.1, donnees: 0.1, questions: 0.1, recherche: 0.05 },
+  'secretaire-medicale': { questions: 0.3, donnees: 0.25, redaction: 0.15, relation: 0.25 },
+  'charge-de-communication': { redaction: 0.35, creation: 0.15, reunions: 0.15, relation: 0.15, synthese: 0.1, recherche: 0.05 },
 };
 
 export type Choice = { label: string; hint?: string; value: number };
@@ -99,7 +119,7 @@ export type Result = {
   other: number;
 };
 
-const OFFICE: TaskId[] = ['redaction', 'donnees', 'questions', 'synthese', 'recherche'];
+const OFFICE: TaskId[] = ['redaction', 'donnees', 'questions', 'synthese', 'recherche', 'creation', 'code'];
 
 export function compute(a: Answers): Result {
   const pick = (id: string) => questions.find((q) => q.id === id)!.choices[a.picks[id] ?? 1]?.value ?? 1;

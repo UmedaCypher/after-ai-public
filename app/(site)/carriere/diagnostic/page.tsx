@@ -23,7 +23,7 @@ export default function Diagnostic_Page() {
       </PageHero>
 
       <section id="diagnostic" className="wrap scroll-mt-24 section-y">
-        <Diagnostic metiers={metiers.map(({ slug, title, preserved, skills, bridges }) => ({ slug, title, preserved, skills, bridges }))} />
+        <Diagnostic metiers={metiers.map(({ slug, title, preserved, skills, bridges, aliases }) => ({ slug, title, preserved, skills, bridges, aliases }))} />
       </section>
 
       <section id="fiches" className="wrap scroll-mt-24">
@@ -50,6 +50,7 @@ export default function Diagnostic_Page() {
         text="Dites-nous lequel : nous priorisons les prochaines fiches selon vos demandes."
         href="/contact/?sujet=autre"
         label="Proposer un métier"
+        tone="blue"
       />
     </>
   );

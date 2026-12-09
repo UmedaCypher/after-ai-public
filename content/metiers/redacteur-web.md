@@ -3,6 +3,11 @@ title: Rédacteur ou rédactrice web
 family: Communication et contenus
 exposure: forte
 summary: "Les textes courants se génèrent en quelques secondes. La valeur se déplace vers l'enquête, le point de vue, la vérification et la stratégie éditoriale."
+aliases:
+  - "rédacteur"
+  - "copywriter"
+  - "journaliste web"
+  - "concepteur-rédacteur"
 exposed:
   - Fiches produits et textes descriptifs
   - Premiers jets d'articles
