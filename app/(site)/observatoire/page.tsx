@@ -5,6 +5,7 @@ import { getLigne } from '@/lib/offres';
 import { ArticleCard, CtaBand, PageHero, SectionHead } from '@/components/ui';
 import { ProduitList } from '@/components/offres';
 import { Barometre } from '@/components/live/Barometre';
+import { GridBg } from '@/components/GridBg';
 
 const l = getLigne('observatoire');
 
@@ -30,7 +31,9 @@ export default function Observatoire() {
         <Link href="/actualites/" className="btn-secondary">Lire les synthèses gratuites</Link>
       </PageHero>
 
-      <section id="etudes" className="wrap section-y scroll-mt-24">
+      <section id="etudes" className="relative scroll-mt-24">
+        <GridBg fade="corner" anchor="right" cells={[[1, 0], [0, 2]]} />
+        <div className="wrap section-y relative">
         <SectionHead label="Les études" title={<>Cinq sujets en préparation. <span className="text-steel-500">D’autres selon vos besoins.</span></>} />
         <ol className="mt-14 border-t border-line">
           {l.examples.map((e, i) => (
@@ -41,6 +44,7 @@ export default function Observatoire() {
             </li>
           ))}
         </ol>
+        </div>
       </section>
 
       <section className="border-y border-line bg-ground-alt">

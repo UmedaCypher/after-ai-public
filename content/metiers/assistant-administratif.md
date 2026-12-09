@@ -3,6 +3,12 @@ title: Assistant ou assistante administrative
 family: Support et administration
 exposure: forte
 summary: "Courriers, comptes rendus et plannings sont déjà largement assistés par l'IA. La coordination humaine et l'organisation restent clés."
+aliases:
+  - "assistante de direction"
+  - "assistant de direction"
+  - "secrétaire"
+  - "office manager"
+  - "assistante"
 exposed:
   - Rédaction de courriers et de comptes rendus
   - Gestion d'agenda et prise de rendez-vous

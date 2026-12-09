@@ -56,7 +56,7 @@ export const lignes: Ligne[] = [
     claim: 'Mesurer ce que l’IA peut changer dans votre entreprise, former vos équipes et piloter la transformation.',
     examples: ['Diagnostic des transformations professionnelles', 'Cartographie des tâches automatisables', 'Plan de transformation', 'Formation des collaborateurs', 'Licence d’accès à l’Académie', 'Suivi annuel de la transformation'],
     produits: [
-      { t: 'Diagnostic des transformations professionnelles', x: 'Vos métiers et vos process, les tâches automatisables, un plan chiffré. Périmètre défini lors du premier appel.', price: 'à partir de 490 € HT', status: 'pilote' },
+      { t: 'Diagnostic des transformations professionnelles', x: 'Vos métiers et vos process, les tâches automatisables, les économies et le temps gagné estimés, un plan chiffré. Périmètre défini lors du premier appel.', price: 'à partir de 490 € HT', status: 'pilote' },
       { t: 'Formation collective', x: 'Une équipe formée sur ses vraies tâches.', price: 'Sur devis', status: 'pilote' },
       { t: 'Licence Académie', x: 'Les formations en ligne pour tous vos salariés.', status: 'bientot' },
       { t: 'Accompagnement stratégique', x: 'Plan de transformation et suivi dans la durée.', price: 'Sur devis', status: 'pilote' },

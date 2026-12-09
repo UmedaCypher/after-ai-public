@@ -3,6 +3,11 @@ title: Comptable
 family: Finance et gestion
 exposure: forte
 summary: "La saisie et les rapprochements s'automatisent vite. Le conseil, l'analyse et la relation client prennent le dessus."
+aliases:
+  - "expert-comptable"
+  - "aide-comptable"
+  - "collaborateur comptable"
+  - "assistant comptable"
 exposed:
   - Saisie des pièces et lettrage
   - Rapprochements bancaires

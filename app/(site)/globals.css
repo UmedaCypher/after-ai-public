@@ -26,6 +26,10 @@
   --color-blue-deep: #1d4fd6;
   --color-blue-soft: #eaf0ff;
   --color-blue-ice: #cfdcff;
+  /* Sections à fond bleu : texte et filets sur --color-blue */
+  --color-on-blue: #ffffff;
+  --color-on-blue-muted: #d6e2ff; /* uniquement en grand corps (titres) */
+  --color-on-blue-line: rgb(255 255 255 / 0.28);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -109,6 +113,24 @@
   transition: background 120ms linear;
 }
 
+/* Grille réutilisable hors du héros (components/GridBg.tsx) */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.grid-cell { animation: grid-cell 7s ease-in-out infinite both; }
+@keyframes grid-cell { 0%, 100% { opacity: 0; } 35%, 65% { opacity: 1; } }
+
+/* Section à fond bleu, avec parcimonie : une par page au plus */
+@utility section-blue {
+  @apply bg-blue text-white;
+  & h1, & h2, & h3 { color: var(--color-on-blue); }
+  & .text-steel-500 { color: var(--color-on-blue-muted); }
+  & .label-mono { color: var(--color-on-blue); opacity: 1; }
+}
+
 /* Entrée du héros, une fois au chargement */
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .enter > * { animation: enter 700ms var(--ease-out-soft) both; }
@@ -176,7 +198,7 @@
 .marquee.rev { animation-direction: reverse; animation-duration: 55s; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .misreg { text-shadow: .045em .03em 0 rgb(47 107 255 / .85); }
-@media (prefers-reduced-motion: reduce) { .marquee, .stamp-ring, .scanline, .swap-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .marquee, .stamp-ring, .scanline, .swap-in { animation: none; } .grid-cell { animation: none; opacity: .7; } }
 .swap-in { animation: swap-in .5s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes swap-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 .ticker-track { animation-duration: 80s; }

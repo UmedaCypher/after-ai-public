@@ -3,6 +3,11 @@ title: Chargé ou chargée de marketing
 family: Marketing
 exposure: moyenne
 summary: "La production de visuels, de textes et de rapports s'accélère. La compréhension des clients et la stratégie restent au cœur du métier."
+aliases:
+  - "marketing"
+  - "chef de produit marketing"
+  - "responsable marketing"
+  - "growth"
 exposed:
   - Déclinaison de campagnes et de visuels
   - Rédaction de publications et d'e-mails

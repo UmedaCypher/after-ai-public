@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getMetier, getMetiers } from '@/lib/content';
 import { CtaBand, ExposureBadge } from '@/components/ui';
+import { GridBg } from '@/components/GridBg';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -27,8 +28,9 @@ export default async function FicheMetier({ params }: Props) {
   ];
   return (
     <>
-      <section className="border-b border-line">
-        <div className="wrap section-y sm:py-16">
+      <section className="relative overflow-hidden border-b border-line">
+        <GridBg fade="right" anchor="right" cells={[[1, 0], [0, 2], [3, 1]]} />
+        <div className="wrap section-y relative sm:py-16">
           <Link href="/carriere/diagnostic/#fiches" className="text-sm text-ink-2 hover:text-ink">← Toutes les fiches métier</Link>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="text-sm text-ink-2">{d.family}</span>

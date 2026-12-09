@@ -12,6 +12,8 @@ export const swatch: Record<TaskId, string> = {
   questions: 'bg-steel-500',
   synthese: 'bg-steel-300',
   recherche: 'bg-steel-200',
+  creation: 'bg-[#566073]',
+  code: 'bg-[#9ea8b8]',
   reunions: 'bg-steel-100 border border-steel-200',
   relation: 'dg-hatch',
   terrain: 'dg-dots',
@@ -58,7 +60,7 @@ export function WeekBoard({ hours, alloc, ai, caption }: { hours: number; alloc:
   );
 }
 
-const metiers = ['Comptable', 'Assistante de direction', 'Juriste', 'Chargé de recrutement', 'Graphiste', 'Conseiller bancaire'];
+const metiers = ['Chef de projet', 'Monteuse vidéo', 'Comptable', 'Social media manager', 'Photographe', 'Designer', 'Juriste'];
 
 function Search() {
   const [i, setI] = useState(0);

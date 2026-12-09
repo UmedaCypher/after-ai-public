@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { Article, Exposure } from '@/lib/content';
 import { formatDate } from '@/lib/content';
 import { Glow } from './Glow';
+import { GridBg } from './GridBg';
 
 export function PageHero({ label, title, lead, children, aside }: { label: string; title: ReactNode; lead: string; children?: ReactNode; aside?: ReactNode }) {
   return (
@@ -34,19 +35,30 @@ export function SectionHead({ label, title, aside }: { label?: string; title: Re
   );
 }
 
-export function CtaBand(props: { title: ReactNode; text: string; href: string; label: string; secondaryHref?: string; secondaryLabel?: string }) {
+/** Bande d'appel à l'action. `tone="blue"` : fond bleu, à réserver à une section par page au plus. */
+export function CtaBand(props: { title: ReactNode; text: string; href: string; label: string; secondaryHref?: string; secondaryLabel?: string; tone?: 'dark' | 'blue' }) {
+  const blue = props.tone === 'blue';
   return (
     <section className="wrap section-y">
-      <div className="relative overflow-hidden rounded-3xl bg-ground-dark px-8 py-16 sm:px-16 sm:py-24">
-        <div aria-hidden="true" className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-blue/25 blur-[120px]" />
-        <div aria-hidden="true" className="absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.05)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_left,#000,transparent_70%)]" />
+      <div className={`relative overflow-hidden rounded-3xl px-8 py-16 sm:px-16 sm:py-24 ${blue ? 'section-blue' : 'bg-ground-dark'}`}>
+        {blue ? (
+          <>
+            <div aria-hidden="true" className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-white/15 blur-[120px]" />
+            <GridBg tone="blue" fade="right" anchor="right" cells={[[1, 0], [3, 2], [0, 4], [2, 5]]} />
+          </>
+        ) : (
+          <>
+            <div aria-hidden="true" className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-blue/25 blur-[120px]" />
+            <GridBg tone="white" fade="right" anchor="right" cells={[[1, 1], [3, 4]]} />
+          </>
+        )}
         <div className="relative max-w-2xl">
           <h2 className="t-h2 text-white">{props.title}</h2>
-          <p className="t-lead mt-6 text-steel-300">{props.text}</p>
+          <p className={`t-lead mt-6 ${blue ? 'text-white' : 'text-steel-300'}`}>{props.text}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href={props.href} className="btn-inverse">{props.label}</Link>
             {props.secondaryHref && (
-              <Link href={props.secondaryHref} className="btn border border-white/20 text-white hover:border-white">{props.secondaryLabel}</Link>
+              <Link href={props.secondaryHref} className={`btn border text-white hover:border-white ${blue ? 'border-white/50' : 'border-white/20'}`}>{props.secondaryLabel}</Link>
             )}
           </div>
         </div>
