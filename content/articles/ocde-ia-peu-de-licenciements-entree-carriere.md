@@ -4,7 +4,7 @@ description: "Une enquête de l'OCDE auprès de plus de 8 000 employeurs et 22 0
 date: 2026-12-08
 rubrique: actu
 readingTime: 5
-une: 3
+une: 6
 author: "Rédaction After AI"
 sources:
   - "OCDE, « The employment impact of AI », décembre 2026|https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html"

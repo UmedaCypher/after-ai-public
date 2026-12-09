@@ -4,7 +4,7 @@ description: "Annoncé en septembre 2026 par le ministère du Travail, le plan p
 date: 2026-12-08
 rubrique: actu
 readingTime: 6
-une: 4
+une: 7
 author: "Rédaction After AI"
 sources:
   - "Ministère du Travail, « Impulsion IA : 12 mesures pour impulser, anticiper et dialoguer face à la transformation du monde du travail par l'intelligence artificielle », septembre 2026|https://travail-emploi.gouv.fr/impulsion-ia-2027"

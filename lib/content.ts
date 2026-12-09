@@ -30,6 +30,13 @@ export interface Article {
   sources?: { label: string; url?: string }[];
   /** Limites de l'article (méthode, portée). */
   limites?: string;
+  /** Titre pour les moteurs (balise title, 60 caractères max). */
+  seoTitle?: string;
+  /** Réponse directe en tête d'article (40 à 60 mots), reprise par les moteurs de réponse. */
+  essentiel?: string;
+  keywords?: string[];
+  /** Questions fréquentes affichées en fin d'article et balisées en FAQPage. */
+  faq?: { q: string; a: string }[];
   /** Position à la une (1 = article principal). */
   une?: number;
   /** Contenu d'exemple à remplacer par un vrai récit. */
