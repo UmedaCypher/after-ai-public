@@ -5,6 +5,7 @@ import { CtaBand } from '@/components/ui';
 import { ProduitList } from '@/components/offres';
 import { AgentFlow } from '@/components/live/AgentFlow';
 import { GridBg } from '@/components/GridBg';
+import { MiniIllus } from '@/components/MiniIllus';
 
 const l = getLigne('business');
 
@@ -13,19 +14,10 @@ export const metadata: Metadata = {
   description: 'After AI Business : diagnostic des transformations professionnelles à partir de 490 € HT. Les coûts que l’IA peut réduire, le temps qu’elle peut rendre à vos équipes, un plan de transformation et la formation des salariés, pour les TPE et PME.',
 };
 
-/** Deux leviers, présentés sans promesse chiffrée : les gains se mesurent chez chaque client. */
+/** Deux leviers, sans promesse chiffrée : les gains se mesurent chez chaque client. */
 const leviers = [
-  { k: 'Levier 1 · Économies', t: 'Produire le même travail pour moins cher.',
-    x: 'Saisie, relances, devis, comptes rendus, réponses types : une partie de ces tâches peut être confiée à l’IA. Le coût d’un dossier, d’une réponse ou d’un devis baisse.',
-    m: 'Mesuré en euros par mois, tâche par tâche.' },
-  { k: 'Levier 2 · Productivité', t: 'Faire plus avec la même équipe.',
-    x: 'Le temps libéré va à ce que l’IA fait mal : le conseil, la qualité, la relation client, le développement. L’équipe traite plus de demandes, plus vite, sans travailler plus.',
-    m: 'Mesuré en heures rendues par semaine, avant et après.' },
-];
-
-const etudes = [
-  { n: '+14 %', t: 'de demandes résolues par heure chez des conseillers de support client équipés d’un assistant IA, et davantage chez les moins expérimentés.', s: 'Brynjolfsson, Li et Raymond, Quarterly Journal of Economics, 2025' },
-  { n: '−40 %', t: 'de temps passé sur des tâches de rédaction professionnelle, à qualité égale ou meilleure, dans une expérience contrôlée.', s: 'Noy et Zhang, Science, 2023' },
+  { k: 'Économies', illus: 'economies' as const, t: 'Le même travail, pour moins cher.', x: 'Saisie, relances, devis : le coût de chaque dossier baisse.', m: 'Mesuré en euros par mois' },
+  { k: 'Productivité', illus: 'productivite' as const, t: 'Plus de travail utile, avec la même équipe.', x: 'Le temps libéré va aux clients, à la qualité, au développement.', m: 'Mesuré en heures par semaine' },
 ];
 
 const etapes = [
@@ -69,41 +61,33 @@ export default function Business() {
         </div>
       </section>
 
-      {/* Deux leviers, sur fond bleu */}
-      <section className="section-blue relative overflow-hidden">
-        <GridBg tone="blue" fade="corner" anchor="right" cells={[[0, 0], [2, 1], [1, 3]]} />
-        <div className="wrap section-y relative">
-          <p className="label-mono">Ce que vous y gagnez</p>
-          <h2 className="t-h2 mt-5 max-w-4xl">Baisser vos coûts, <span className="text-steel-500">et rendre du temps à vos équipes.</span></h2>
-          <div className="mt-16 grid gap-px overflow-hidden bg-on-blue-line sm:rounded-3xl md:grid-cols-2">
-            {leviers.map((v) => (
-              <div key={v.k} className="flex flex-col bg-blue py-8 sm:p-10">
-                <span className="font-mono text-[12.5px]">{v.k}</span>
-                <h3 className="mt-8 text-[1.75rem] font-semibold leading-tight tracking-tight">{v.t}</h3>
-                <p className="mt-4 flex-1 text-base leading-relaxed text-on-blue">{v.x}</p>
-                <p className="mt-8 border-t border-on-blue-line pt-5 font-mono text-[13px]">{v.m}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-16 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <p className="label-mono">Ce que disent les études</p>
-              <p className="mt-5 max-w-md text-lg leading-relaxed">Les gains existent, mais ils varient fortement d’une tâche à l’autre et sont parfois nuls. C’est pourquoi nous les mesurons chez vous plutôt que de les promettre.</p>
-            </div>
-            <dl className="grid gap-8 sm:grid-cols-2">
-              {etudes.map((e) => (
-                <div key={e.n} className="border-t border-on-blue-line pt-6">
-                  <dt className="text-[clamp(2.5rem,2rem+2vw,3.5rem)] font-semibold leading-none tracking-[-0.04em]">{e.n}</dt>
-                  <dd className="mt-4 text-[15px] leading-relaxed">{e.t}</dd>
-                  <dd className="mt-3 font-mono text-[12px]">Source : {e.s}</dd>
-                </div>
-              ))}
-            </dl>
+      {/* Deux leviers */}
+      <section className="wrap section-y pt-0 lg:pt-0">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="label-mono">Ce que vous y gagnez</p>
+            <h2 className="t-h2 mt-5">Deux leviers, <span className="text-steel-500">mesurés chez vous.</span></h2>
           </div>
         </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {leviers.map((v, i) => (
+            <div key={v.k} className="card group flex items-start gap-6 sm:gap-8">
+              <MiniIllus name={v.illus} className="w-28 shrink-0 sm:w-36" />
+              <div>
+                <span className="font-mono text-[12.5px] text-blue">0{i + 1} · {v.k}</span>
+                <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight">{v.t}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{v.x}</p>
+                <p className="label-mono mt-4">{v.m}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 max-w-3xl text-[13px] leading-relaxed text-muted">
+          Les gains varient selon les tâches. Repères publiés : +14 % de demandes traitées par heure en support client (Brynjolfsson, Li et Raymond, 2025) ; −40 % de temps sur des tâches de rédaction (Noy et Zhang, 2023).
+        </p>
       </section>
 
-      <section id="offres" className="scroll-mt-24 border-b border-line bg-ground-alt">
+      <section id="offres" className="scroll-mt-24 border-y border-line bg-ground-alt">
         <div className="wrap section-y grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="label-mono">Les offres</p>
@@ -142,7 +126,7 @@ export default function Business() {
       </section>
 
       <CtaBand title={<>Combien vos process pourraient-ils vous coûter en moins&nbsp;? <span className="text-steel-500">Et combien d’heures vous rendre&nbsp;?</span></>} text="Un premier échange de 20 minutes, gratuit, pour le savoir."
-        href={l.cta.href} label="Demander un appel" />
+        href={l.cta.href} label="Demander un appel" tone="blue" />
     </>
   );
 }

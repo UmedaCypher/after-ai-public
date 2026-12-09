@@ -243,3 +243,10 @@
 .dg-fade { animation: dg-fade 4.5s infinite both; }
 @keyframes dg-fade { 0%, 45% { opacity: 0; } 58%, 90% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dg-type { width: var(--w, 10ch); } .dg-stamp, .dg-msg1, .dg-msg3, .dg-fade, .dg-card { opacity: 1; } .dg-path { stroke-dashoffset: 0; } }
+
+/* Petites illustrations au trait (components/MiniIllus.tsx) : un seul mouvement lent au survol */
+.mi-bar, .mi-step { transition: transform .6s var(--ease-out-soft); transform-box: fill-box; }
+.mi-bar { transform-origin: bottom; }
+.group:hover .mi-bar { transform: scaleY(.7); }
+.group:hover .mi-step { transform: translate(28px, -20px); }
+@media (prefers-reduced-motion: reduce) { .group:hover .mi-bar, .group:hover .mi-step { transform: none; } }

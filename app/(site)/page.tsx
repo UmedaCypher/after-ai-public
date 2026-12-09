@@ -3,6 +3,7 @@ import { getArticles } from '@/lib/content';
 import { ArticleCard, CtaBand, SectionHead } from '@/components/ui';
 import { Glow } from '@/components/Glow';
 import { GridBg } from '@/components/GridBg';
+import { MiniIllus } from '@/components/MiniIllus';
 import { LiveDay } from '@/components/live/LiveDay';
 import { Scrub } from '@/components/live/Scrub';
 import { Stamp } from '@/components/live/Stamp';
@@ -12,8 +13,8 @@ import { programmeTerritoire } from '@/lib/offres';
 const metiers = ['Comptable', 'Chef de projet', 'Assistante de direction', 'Monteur vidéo', 'Chargé de marketing', 'Photographe', 'Conseiller client', 'Social media manager', 'Juriste', 'Designer', 'Commerciale', 'Gestionnaire de paie', 'Développeur'];
 
 const chemins = [
-  { label: 'Chemin 1', title: "S'adapter", text: "Les tâches qui changent dans votre métier, les outils à maîtriser, et les modules en ligne pour y arriver.", href: '/academie/', cta: "Voir l'Académie" },
-  { label: 'Chemin 2', title: 'Se reconvertir', text: 'Les métiers moins exposés, les passerelles depuis le vôtre, et les financements possibles.', href: '/carriere/reconversion/', cta: 'Explorer les passerelles' },
+  { label: 'Chemin 1', illus: 'adapter' as const, title: "S'adapter", text: "Les tâches qui changent dans votre métier, les outils à maîtriser, et les modules en ligne pour y arriver.", href: '/academie/', cta: "Voir l'Académie" },
+  { label: 'Chemin 2', illus: 'reconvertir' as const, title: 'Se reconvertir', text: 'Les métiers moins exposés, les passerelles depuis le vôtre, et les financements possibles.', href: '/carriere/reconversion/', cta: 'Explorer les passerelles' },
 ];
 
 const chiffres = [
@@ -23,9 +24,9 @@ const chiffres = [
 ];
 
 const triade = [
-  { k: 'Connaissance', t: 'Comprendre ce qui change', x: 'Études, fiches métier et actualités : ce que l’IA transforme réellement, sources à l’appui.' },
-  { k: 'Préparation', t: 'Se former à temps', x: 'Des formations en ligne pour s’en servir au travail ou préparer une évolution.' },
-  { k: 'Action', t: 'Transformer, concrètement', x: 'Diagnostics, formation des équipes et programmes pour les entreprises et les territoires.' },
+  { k: 'Connaissance', illus: 'connaissance' as const, t: 'Comprendre ce qui change', x: 'Études, fiches métier et actualités : ce que l’IA transforme réellement, sources à l’appui.' },
+  { k: 'Préparation', illus: 'preparation' as const, t: 'Se former à temps', x: 'Des formations en ligne pour s’en servir au travail ou préparer une évolution.' },
+  { k: 'Action', illus: 'action' as const, t: 'Transformer, concrètement', x: 'Diagnostics, formation des équipes et programmes pour les entreprises et les territoires.' },
 ];
 
 export default function Home() {
@@ -75,7 +76,8 @@ export default function Home() {
           <SectionHead label="Ce que fait After AI" title={<>Comprendre, se préparer, agir. <span className="text-steel-500">Quatre portes, selon qui vous êtes.</span></>} />
           <ol className="mt-16 grid border-t border-line md:grid-cols-3">
             {triade.map((t, i) => (
-              <li key={t.k} className="border-b border-line py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
+              <li key={t.k} className="group border-b border-line py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
+                <MiniIllus name={t.illus} className="mb-6 w-32" />
                 <span className="font-mono text-[12.5px] text-blue">0{i + 1} · {t.k}</span>
                 <h3 className="mt-6 text-2xl font-semibold tracking-tight">{t.t}</h3>
                 <p className="mt-3 text-base leading-relaxed text-ink-2">{t.x}</p>
@@ -109,8 +111,11 @@ export default function Home() {
         <div className="mt-16 grid gap-5 lg:grid-cols-2">
           {chemins.map((c) => (
             <Link key={c.title} href={c.href} className="card-link group flex flex-col">
-              <span className="label-mono">{c.label}</span>
-              <h3 className="mt-10 text-3xl font-semibold tracking-tight">{c.title}</h3>
+              <div className="flex items-start justify-between gap-6">
+                <span className="label-mono">{c.label}</span>
+                <MiniIllus name={c.illus} className="w-28 sm:w-36" />
+              </div>
+              <h3 className="mt-4 text-3xl font-semibold tracking-tight">{c.title}</h3>
               <p className="mt-4 flex-1 text-base leading-relaxed text-ink-2">{c.text}</p>
               <span className="mt-10 inline-flex items-center gap-2 text-[15px] font-medium">
                 {c.cta}<span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
