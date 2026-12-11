@@ -173,8 +173,6 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .cover-art { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .story:hover .cover-art { transform: scale(1.03); }
-.explorer-in { animation: enter .45s cubic-bezier(.2,.7,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { .explorer-in { animation: fade-in .2s ease-out both; } }
 @media (prefers-reduced-motion: reduce) { .story:hover .cover-art { transform: none; } }
 
 /* Illustrations vivantes et accidents visuels */
