@@ -24,7 +24,7 @@ export default function Observatoire() {
   const articles = getArticles().slice(0, 3);
   return (
     <>
-      <PageHero label={l.brand} title={<>Ce que l&apos;IA change dans les métiers, <span className="text-steel-500">étudié secteur par secteur.</span></>}
+      <PageHero pillar="observatoire" label={l.brand} title={<>Ce que l&apos;IA change dans les métiers, <span className="text-steel-500">étudié secteur par secteur.</span></>}
         lead="Cartographies des métiers exposés, baromètres d’adoption, rapports sectoriels et études sur mesure. Les synthèses sont gratuites ; les études approfondies se commandent."
         aside={<div className="lg:rotate-[-1.2deg]"><Barometre /></div>}>
         <Link href={l.cta.href} className="btn-primary">{l.cta.label}</Link>

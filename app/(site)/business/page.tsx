@@ -6,6 +6,7 @@ import { ProduitList } from '@/components/offres';
 import { AgentFlow } from '@/components/live/AgentFlow';
 import { GridBg } from '@/components/GridBg';
 import { MiniIllus } from '@/components/MiniIllus';
+import { PillarLabel } from '@/components/PillarMark';
 
 const l = getLigne('business');
 
@@ -33,7 +34,7 @@ export default function Business() {
         <div aria-hidden="true" className="absolute -right-40 top-0 h-[560px] w-[560px] rounded-full bg-blue/25 blur-[140px]" />
         <div className="wrap enter relative grid gap-14 py-24 sm:py-32 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-            <p className="font-mono text-[12.5px] text-steel-500">{l.brand} · TPE et PME</p>
+            <PillarLabel slug="business" n="03" label={`${l.brand} · TPE et PME`} inverse />
             <h1 className="mt-5 t-h1-long text-balance text-white">L&apos;IA va faire baisser les prix de votre marché. <span className="text-steel-500">Baissez vos coûts avant.</span></h1>
             <p className="t-lead mt-7 max-w-xl text-steel-300">Un diagnostic montre ce que l&apos;IA peut prendre en charge dans votre entreprise, ce que vous y gagnez en coûts et en temps, et comment préparer vos équipes.</p>
             <div className="mt-9 flex flex-wrap gap-3">

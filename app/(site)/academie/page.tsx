@@ -25,7 +25,7 @@ const atouts = [
 export default function Academie() {
   return (
     <>
-      <PageHero label={l.brand} title="Prenez de l'avance sur vos collègues avec l'IA."
+      <PageHero pillar="academie" label={l.brand} title="Prenez de l'avance sur vos collègues avec l'IA."
         lead="Des formations en ligne pour comprendre l’IA, s’en servir dans votre métier et préparer la suite de votre carrière. Le parcours d’initiation est gratuit."
         aside={<div className="lg:rotate-[1.5deg]"><MiniLesson /></div>}>
         <Link href="/academie/l-ia-par-ou-commencer/" className="btn-primary">Commencer gratuitement</Link>

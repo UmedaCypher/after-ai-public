@@ -15,9 +15,17 @@ export const diagnosticNotice =
   'Ce diagnostic est un outil indicatif de sensibilisation et d’orientation. Il ne prédit pas la disparition d’un métier et ne remplace pas un accompagnement professionnel personnalisé.';
 
 export interface MenuLink { href: string; label: string; text: string }
+
+/** Les quatre pôles : un numéro et un pictogramme chacun, pour savoir d'un coup d'œil où l'on est. */
+export type PillarSlug = 'observatoire' | 'academie' | 'business' | 'territoires';
+
 export interface NavItem {
   href: string;
   label: string;
+  /** Pôle associé (pictogramme et numéro), absent pour Actualités. */
+  pillar?: { slug: PillarSlug; n: string };
+  /** Autres chemins rattachés à cette rubrique (pages hors de son dossier). */
+  match?: string[];
   /** Rubriques affichées dans le méga menu (Carrière et Académie seulement). */
   links?: MenuLink[];
   feature?: { href: string; label: string; title: string; text: string };
@@ -27,6 +35,8 @@ export const nav: NavItem[] = [
   {
     href: '/observatoire/',
     label: 'Observatoire',
+    pillar: { slug: 'observatoire', n: '01' },
+    match: ['/carriere/metiers/'],
     links: [
       { href: '/observatoire/#etudes', label: 'Études et rapports', text: 'Métiers exposés, compétences, adoption de l’IA par secteur' },
       { href: '/carriere/diagnostic/#fiches', label: 'Fiches métier', text: 'Tâches exposées, compétences à acquérir, passerelles' },
@@ -37,6 +47,8 @@ export const nav: NavItem[] = [
   {
     href: '/academie/',
     label: 'Académie',
+    pillar: { slug: 'academie', n: '02' },
+    match: ['/carriere/'],
     links: [
       { href: '/academie/#formations', label: 'Les formations', text: 'Fondamentaux, formations par métier, automatisation, carrière' },
       { href: '/carriere/diagnostic/', label: 'Diagnostic métier', text: 'Ce que l’IA change dans votre métier, en 3 minutes' },
@@ -47,6 +59,7 @@ export const nav: NavItem[] = [
   {
     href: '/business/',
     label: 'Business',
+    pillar: { slug: 'business', n: '03' },
     links: [
       { href: '/business/#offres', label: 'Diagnostic des transformations', text: 'Vos tâches automatisables et un plan chiffré' },
       { href: '/business/#offres', label: 'Former vos équipes', text: 'Formation collective et licence Académie' },
@@ -57,6 +70,7 @@ export const nav: NavItem[] = [
   {
     href: '/territoires/',
     label: 'Territoires',
+    pillar: { slug: 'territoires', n: '04' },
     links: [
       { href: '/territoires/#programme', label: 'Territoire prêt pour l’IA', text: 'Un exemple de programme sur 3 mois' },
       { href: '/territoires/#offres', label: 'Diagnostic territorial', text: 'Les métiers exposés sur votre bassin d’emploi' },
@@ -66,6 +80,20 @@ export const nav: NavItem[] = [
   },
   { href: '/actualites/', label: 'Actualités' },
 ];
+
+/** Rubrique de la navigation qui contient ce chemin (la correspondance la plus précise gagne). */
+export function activeNavItem(pathname: string): NavItem | undefined {
+  let best: NavItem | undefined;
+  let len = 0;
+  for (const item of nav) {
+    for (const prefix of [item.href, ...(item.match ?? [])]) {
+      if (pathname.startsWith(prefix) && prefix.length > len) { best = item; len = prefix.length; }
+    }
+  }
+  return best;
+}
+
+export const pillars = nav.filter((i) => i.pillar);
 
 export const primaryAction = { href: '/carriere/diagnostic/#diagnostic', label: 'Tester mon métier' };
 

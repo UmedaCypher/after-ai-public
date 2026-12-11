@@ -23,7 +23,7 @@ const questions = [
 export default function Territoires() {
   return (
     <>
-      <PageHero label={l.brand} title={<>Préparer votre territoire <span className="text-steel-500">aux mutations du travail.</span></>}
+      <PageHero pillar="territoires" label={l.brand} title={<>Préparer votre territoire <span className="text-steel-500">aux mutations du travail.</span></>}
         lead="Pour les communes, intercommunalités, départements, régions et opérateurs de l’emploi : des programmes pour accompagner les habitants, les entreprises locales et les agents face à l’IA."
         aside={<TerritoireBoard />}>
         <Link href={l.cta.href} className="btn-primary">Échanger sur votre territoire</Link>
