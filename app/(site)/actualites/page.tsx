@@ -5,7 +5,8 @@ import { formatDate, getArticles, getArticlesByRubrique, getUne } from '@/lib/co
 import { rubriques } from '@/lib/rubriques';
 import { CtaBand } from '@/components/ui';
 import { NewsTicker } from '@/components/live/NewsTicker';
-import { LeadStory, Meta, RubriqueBar, SideStory, StoryCard, TextStory } from '@/components/magazine';
+import { LeadStory, Meta, RubriqueBar, SideStory, StoryCard } from '@/components/magazine';
+import { RubriqueExplorer, type ExplorerSection } from '@/components/RubriqueExplorer';
 
 export const metadata: Metadata = {
   title: 'Actualités',
@@ -19,7 +20,14 @@ export default function Actualites() {
   const latest = all.filter((a) => !shown.has(a.slug)).slice(0, 4);
   latest.forEach((a) => shown.add(a.slug));
   const recits = getArticlesByRubrique('temoignages').slice(0, 2);
-  const sections = rubriques.filter((r) => r.slug !== 'temoignages');
+  const sections: ExplorerSection[] = rubriques
+    .filter((r) => r.slug !== 'temoignages')
+    .map((r) => {
+      const list = getArticlesByRubrique(r.slug);
+      const items = list.slice(0, 4).map(({ slug, title, description, date, readingTime, rubrique, exemple }) => ({ slug, title, description, date, readingTime, rubrique, exemple }));
+      return { rubrique: r, count: list.length, items };
+    })
+    .filter((x) => x.items.length > 0);
 
   return (
     <>
@@ -86,24 +94,9 @@ export default function Actualites() {
       </section>
 
       {/* Rubriques */}
-      <div className="wrap py-10 lg:py-14">
-        {sections.map((r) => {
-          const items = getArticlesByRubrique(r.slug).slice(0, 3);
-          if (!items.length) return null;
-          return (
-            <section key={r.slug} className="grid gap-8 border-b border-line py-12 last:border-0 lg:grid-cols-12">
-              <div className="lg:col-span-3">
-                <h2 className="text-2xl font-semibold tracking-tight">{r.label}</h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{r.text}</p>
-                <Link href={`/actualites/rubrique/${r.slug}/`} className="link mt-5 inline-block text-[15px]">Toute la rubrique</Link>
-              </div>
-              <div className="grid gap-8 sm:grid-cols-3 lg:col-span-9">
-                {items.map((a) => <TextStory key={a.slug} a={a} />)}
-              </div>
-            </section>
-          );
-        })}
-      </div>
+      <section className="wrap py-16 lg:py-24">
+        <RubriqueExplorer sections={sections} />
+      </section>
 
       <CtaBand title="Recevez l’actualité chaque vendredi." text="Une lettre courte et utile sur l'IA et le travail. Gratuite, désinscription en un clic."
         href="#lettre" label="S'inscrire à la lettre" />
