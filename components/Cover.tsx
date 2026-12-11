@@ -1,4 +1,5 @@
 import type { RubriqueSlug } from '@/lib/rubriques';
+import { getPhoto } from '@/lib/photos';
 
 // Visuels de couverture générés (en attendant de vraies photos dans le CMS).
 // Chaque rubrique a son motif ; le slug fait varier la composition.
@@ -96,7 +97,19 @@ function Motif({ rubrique, r, dark }: { rubrique: RubriqueSlug; r: () => number;
   }
 }
 
-export function Cover({ slug, rubrique, label, className = '', tone, fit = 'slice' }: { slug: string; rubrique: RubriqueSlug; label?: string; className?: string; tone?: 'dark' | 'light'; fit?: 'slice' | 'meet' }) {
+export function Cover({ slug, rubrique, label, className = '', tone, fit = 'slice', alt = '', eager = false }: { slug: string; rubrique: RubriqueSlug; label?: string; className?: string; tone?: 'dark' | 'light'; fit?: 'slice' | 'meet'; alt?: string; eager?: boolean }) {
+  const photo = getPhoto(slug);
+  if (photo) {
+    return (
+      <div className={`cover relative overflow-hidden bg-ground-dark ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo.src} alt={alt} width={1200} height={675} loading={eager ? 'eager' : 'lazy'} decoding="async"
+          {...(eager ? { fetchPriority: 'high' as const } : {})}
+          className="cover-art absolute inset-0 h-full w-full object-cover" />
+        {label && <span className="label-mono absolute left-4 top-4 text-white">{label}</span>}
+      </div>
+    );
+  }
   const r = seeded(slug);
   const dark = tone ? tone === 'dark' : r() > 0.5;
   return (
