@@ -1,5 +1,5 @@
 // Photos des vignettes d'Actualités : Unsplash (licence Unsplash, usage commercial libre).
-// Traitement uniforme : niveaux de gris + teinte bleue, 1200 × 675, WebP (scripts hors dépôt).
+// Photos couleur, recadrées 1200 × 675, WebP q72 (scripts hors dépôt).
 // Un article sans entrée ici garde sa couverture générée (components/Cover.tsx).
 export interface Photo { src: string; author: string; authorUrl: string; photoUrl: string }
 
