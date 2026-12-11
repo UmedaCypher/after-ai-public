@@ -5,14 +5,17 @@ import type { Article, Exposure } from '@/lib/content';
 import { formatDate } from '@/lib/content';
 import { Glow } from './Glow';
 import { GridBg } from './GridBg';
+import { PillarLabel } from './PillarMark';
+import { nav, type PillarSlug } from '@/lib/site';
 
-export function PageHero({ label, title, lead, children, aside }: { label: string; title: ReactNode; lead: string; children?: ReactNode; aside?: ReactNode }) {
+export function PageHero({ label, title, lead, children, aside, pillar }: { label: string; title: ReactNode; lead: string; children?: ReactNode; aside?: ReactNode; pillar?: PillarSlug }) {
+  const p = pillar && nav.find((i) => i.pillar?.slug === pillar)?.pillar;
   return (
     <section className="relative overflow-hidden border-b border-line">
       <Glow />
       <div className={`wrap relative pb-20 pt-20 sm:pb-28 sm:pt-28 ${aside ? 'grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24' : ''}`}>
         <div className="enter">
-          <p className="label-mono">{label}</p>
+          {p ? <PillarLabel slug={p.slug} n={p.n} label={label} /> : <p className="label-mono">{label}</p>}
           <h1 className="t-h1 mt-6 max-w-4xl">{title}</h1>
           <p className="t-lead measure mt-7 text-ink-2">{lead}</p>
           {children && <div className="mt-10 flex flex-col gap-3 sm:flex-row">{children}</div>}

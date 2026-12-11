@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from './Logo';
-import { nav, primaryAction, site, type NavItem } from "@/lib/site";
+import { PillarGlyph } from './PillarMark';
+import { activeNavItem, nav, primaryAction, site, type NavItem } from "@/lib/site";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -19,7 +20,10 @@ function MegaPanel({ item, id, onLeave }: { item: NavItem; id: string; onLeave: 
     <div id={id} className="mega-panel absolute inset-x-0 top-full border-b border-line bg-white" onMouseLeave={onLeave}>
       <div className="wrap grid grid-cols-12 gap-8 py-10">
         <div className="col-span-3">
-          <p className="label-mono">{item.label}</p>
+          <p className="label-mono flex items-center gap-2">
+            {item.pillar && <><PillarGlyph slug={item.pillar.slug} size={13} className="text-blue" /><span className="text-blue">{item.pillar.n}</span></>}
+            {item.label}
+          </p>
           <Link href={item.href} className="mt-3 inline-flex items-center gap-2 text-[15px] font-medium text-ink hover:text-blue">
             Voir la rubrique <span aria-hidden="true">→</span>
           </Link>
@@ -60,7 +64,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isActive = (href: string) => pathname.startsWith(href);
+  const activeItem = activeNavItem(pathname);
+  const isActive = (href: string) => activeItem?.href === href;
 
   useEffect(() => { setOpen(false); setMega(null); }, [pathname]);
   useEffect(() => {
@@ -90,14 +95,27 @@ export function Header() {
         <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
           Aller au contenu
         </a>
-        <Link href="/" aria-label={`${site.name}, accueil`} className="shrink-0"><Logo /></Link>
+        <div className="flex min-w-0 items-center gap-3">
+          <Link href="/" aria-label={`${site.name}, accueil`} className="shrink-0"><Logo /></Link>
+          {/* Sur mobile, la navigation est repliée : on rappelle la rubrique à côté du logo. */}
+          {activeItem && (
+            <Link href={activeItem.href} className="flex min-w-0 items-center gap-2 border-l border-line pl-3 text-[15px] font-medium text-ink lg:hidden">
+              {activeItem.pillar && <PillarGlyph slug={activeItem.pillar.slug} size={14} className="text-blue" />}
+              <span className="truncate">{activeItem.label}</span>
+            </Link>
+          )}
+        </div>
 
         <nav className="hidden h-full lg:block" aria-label="Navigation principale" onMouseLeave={closeSoon}>
           <ul className="flex h-full items-center xl:gap-1">
             {nav.map((item) => {
               const active = isActive(item.href);
               const expanded = mega === item.href;
-              const base = `relative flex h-10 items-center gap-1 rounded-full px-2.5 text-[14px] xl:gap-1.5 xl:text-[15px] xl:px-3.5 font-medium transition-colors ${active || expanded ? 'text-ink' : 'text-muted hover:text-ink'} ${expanded ? 'bg-steel-50' : ''}`;
+              const base = `group relative flex h-10 items-center gap-1 rounded-full px-2.5 text-[14px] xl:gap-1.5 xl:text-[15px] xl:px-3.5 font-medium transition-colors ${active || expanded ? 'text-ink' : 'text-muted hover:text-ink'} ${expanded ? 'bg-steel-50' : ''}`;
+              const glyph = item.pillar && (
+                <PillarGlyph slug={item.pillar.slug} size={13} className={`hidden xl:block transition-colors ${active ? 'text-blue' : 'text-steel-300 group-hover:text-steel-500'}`} />
+              );
+              const bar = active && <span className="absolute inset-x-2.5 -bottom-[16px] h-[2px] rounded-full bg-blue xl:inset-x-3.5" aria-hidden="true" />;
               return (
                 <li key={item.href} className="flex h-full items-center">
                   {item.links ? (
@@ -109,13 +127,14 @@ export function Header() {
                       onMouseEnter={() => openSoon(item.href)}
                       onClick={() => setMega(expanded ? null : item.href)}
                     >
-                      {item.label}<Chevron open={expanded} />
-                      {active && <span className="absolute inset-x-2.5 -bottom-[15px] xl:inset-x-3.5 h-px bg-ink" aria-hidden="true" />}
+                      {glyph}{item.label}<Chevron open={expanded} />
+                      {active && <span className="sr-only"> (rubrique actuelle)</span>}
+                      {bar}
                     </button>
                   ) : (
                     <Link href={item.href} aria-current={active ? 'page' : undefined} className={base} onMouseEnter={closeSoon}>
-                      {item.label}
-                      {active && <span className="absolute inset-x-2.5 -bottom-[15px] xl:inset-x-3.5 h-px bg-ink" aria-hidden="true" />}
+                      {glyph}{item.label}
+                      {bar}
                     </Link>
                   )}
                 </li>
@@ -154,13 +173,22 @@ export function Header() {
       {open && (
         <div id="menu-mobile" className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-white px-6 pb-8 pt-4 lg:hidden">
           <ul className="flex flex-col">
-            {nav.map((item) => (
-              <li key={item.href} className="border-b border-line py-3">
-                <Link href={item.href} className="flex h-11 items-center justify-between text-2xl font-medium tracking-tight">
-                  {item.label}<span className="text-steel-300" aria-hidden="true">→</span>
+            {nav.map((item) => {
+              const active = isActive(item.href);
+              return (
+              <li key={item.href} className="relative border-b border-line py-3">
+                {active && <span className="absolute -left-6 top-4 h-9 w-[3px] rounded-r-full bg-blue" aria-hidden="true" />}
+                <Link href={item.href} aria-current={active ? 'page' : undefined} className={`flex h-11 items-center gap-3 text-2xl font-medium tracking-tight ${active ? 'text-ink' : ''}`}>
+                  {item.pillar
+                    ? <PillarGlyph slug={item.pillar.slug} size={18} className={active ? 'text-blue' : 'text-steel-300'} />
+                    : <span className="w-[18px]" aria-hidden="true" />}
+                  <span className="flex-1">{item.label}</span>
+                  {active
+                    ? <span className="label-mono text-blue">Vous êtes ici</span>
+                    : <span className="text-steel-300" aria-hidden="true">→</span>}
                 </Link>
                 {item.links && (
-                  <ul className="mb-1 mt-1 flex flex-col gap-0.5 border-l border-line pl-4">
+                  <ul className="mb-1 ml-[9px] mt-1 flex flex-col gap-0.5 border-l border-line pl-[21px]">
                     {item.links.map((l) => (
                       <li key={l.href + l.label}>
                         <Link href={l.href} className="flex h-9 items-center text-[15px] text-muted">{l.label}</Link>
@@ -169,7 +197,8 @@ export function Header() {
                   </ul>
                 )}
               </li>
-            ))}
+              );
+            })}
           </ul>
           <Link href={primaryAction.href} className="btn-primary mt-8 w-full">{primaryAction.label}</Link>
         </div>
