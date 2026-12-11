@@ -8,7 +8,6 @@ import { LeadStory, Meta, RubriqueBar, SideStory } from '@/components/magazine';
 import { MagazineGrid } from '@/components/MagazineGrid';
 import { Carousel, type SlideItem } from '@/components/live/Carousel';
 import { FloatIndex, type IndexItem } from '@/components/live/FloatIndex';
-import { Reveal } from '@/components/live/Reveal';
 import { getRubrique } from '@/lib/rubriques';
 import { getPhoto } from '@/lib/photos';
 
@@ -111,7 +110,6 @@ export default function Actualites() {
           </div>
         </div>
       </section>
-      <Reveal />
 
       <CtaBand title="Recevez l’actualité chaque vendredi." text="Une lettre courte et utile sur l'IA et le travail. Gratuite, désinscription en un clic."
         href="#lettre" label="S'inscrire à la lettre" />

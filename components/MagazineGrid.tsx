@@ -8,7 +8,7 @@ const href = (a: Article) => `/actualites/${a.slug}/`;
 /** Grand article : photo haute, titre fort, chapô. */
 function Feature({ a }: { a: Article }) {
   return (
-    <Link href={href(a)} data-reveal className="story group flex flex-col">
+    <Link href={href(a)} className="story group flex flex-col">
       <Cover slug={a.slug} rubrique={a.rubrique} tone="dark" className="aspect-[4/3] rounded-2xl" />
       <Kicker a={a} className="mt-6" />
       <h3 className="mt-3 text-[clamp(1.6rem,1.1rem+1.4vw,2.4rem)] font-semibold leading-[1.1] tracking-tight text-balance group-hover:text-ink-2">{a.title}</h3>
@@ -21,7 +21,7 @@ function Feature({ a }: { a: Article }) {
 /** Carte moyenne, photo au-dessus. */
 function Card({ a, aspect = 'aspect-[16/10]', size = 'text-xl' }: { a: Article; aspect?: string; size?: string }) {
   return (
-    <Link href={href(a)} data-reveal className="story group flex flex-col">
+    <Link href={href(a)} className="story group flex flex-col">
       <Cover slug={a.slug} rubrique={a.rubrique} className={`${aspect} rounded-xl`} />
       <Kicker a={a} className="mt-4" />
       <h3 className={`mt-2 ${size} font-semibold leading-snug tracking-tight text-balance group-hover:text-ink-2`}>{a.title}</h3>
@@ -33,7 +33,7 @@ function Card({ a, aspect = 'aspect-[16/10]', size = 'text-xl' }: { a: Article; 
 /** Article en largeur : photo et texte côte à côte. */
 function Wide({ a }: { a: Article }) {
   return (
-    <Link href={href(a)} data-reveal className="story group grid items-center gap-6 sm:grid-cols-2 sm:gap-8">
+    <Link href={href(a)} className="story group grid items-center gap-6 sm:grid-cols-2 sm:gap-8">
       <Cover slug={a.slug} rubrique={a.rubrique} tone="dark" className="aspect-[4/5] rounded-2xl sm:order-2" />
       <div>
         <Kicker a={a} />

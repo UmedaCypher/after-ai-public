@@ -251,16 +251,6 @@
 .group:hover .mi-step { transform: translate(28px, -20px); }
 @media (prefers-reduced-motion: reduce) { .group:hover .mi-bar, .group:hover .mi-step { transform: none; } }
 
-/* Magazine : apparitions au défilement (components/live/Reveal.tsx) */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal-on [data-reveal]:not(.is-in):not(.rv-done) .cover { clip-path: inset(100% 0 0 0 round 16px); }
-  .reveal-on [data-reveal]:not(.is-in) .cover-art { transform: scale(1.18); }
-  .reveal-on [data-reveal]:not(.is-in) > :not(.cover) { opacity: 0; transform: translateY(18px); }
-  .reveal-on [data-reveal]:not(.rv-done) .cover { clip-path: inset(0 0 0 0 round 16px); transition: clip-path 1.15s cubic-bezier(.7,0,.2,1) var(--rv-d, 0ms); }
-  .reveal-on [data-reveal]:not(.rv-done) .cover-art { transition: transform 1.8s cubic-bezier(.2,.7,.2,1) var(--rv-d, 0ms); }
-  .reveal-on [data-reveal]:not(.rv-done) > :not(.cover) { transition: opacity .8s ease-out calc(var(--rv-d, 0ms) + .35s), transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--rv-d, 0ms) + .35s); }
-}
-
 /* Magazine : sommaire à vignette flottante (components/live/FloatIndex.tsx) */
 .findex-row { transition: opacity .35s ease; }
 .findex-title { transition: transform .45s cubic-bezier(.2,.7,.2,1), color .3s; }
