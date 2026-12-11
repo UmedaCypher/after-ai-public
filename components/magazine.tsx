@@ -47,7 +47,7 @@ export function RubriqueBar({ active }: { active?: string }) {
 export function LeadStory({ a }: { a: Article }) {
   return (
     <Link href={href(a)} className="story group block">
-      <Cover slug={a.slug} rubrique={a.rubrique} tone="dark" className="aspect-[16/9] rounded-2xl" />
+      <Cover slug={a.slug} rubrique={a.rubrique} tone="dark" eager className="aspect-[16/9] rounded-2xl" />
       <Kicker a={a} className="mt-6 block" />
       <h2 className="mt-3 text-[clamp(1.9rem,1.2rem+2.2vw,3.1rem)] font-semibold leading-[1.06] tracking-tight text-balance group-hover:text-ink-2">{a.title}</h2>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-2">{a.description}</p>

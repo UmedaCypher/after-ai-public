@@ -7,6 +7,7 @@ import { Cover } from '@/components/Cover';
 import { StoryCard } from '@/components/magazine';
 import { CtaBand } from '@/components/ui';
 import { site } from '@/lib/site';
+import { getPhoto } from '@/lib/photos';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getArticle((await params).slug);
   if (!a) return {};
   const url = `/actualites/${a.slug}/`;
+  const photo = getPhoto(a.slug);
   return {
     title: a.seoTitle ?? a.title,
     description: a.description,
@@ -27,9 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: url },
     openGraph: {
       type: 'article', url, title: a.title, description: a.description, locale: 'fr_FR', siteName: site.name,
+      ...(photo ? { images: [{ url: photo.src, width: 1200, height: 675 }] } : {}),
       publishedTime: a.date, modifiedTime: a.updated ?? a.date, section: getRubrique(a.rubrique)?.label, authors: [a.author],
     },
-    twitter: { card: 'summary_large_image', title: a.title, description: a.description },
+    twitter: { card: 'summary_large_image', title: a.title, description: a.description, ...(photo ? { images: [photo.src] } : {}) },
   };
 }
 
@@ -46,6 +49,7 @@ function jsonLd(a: NonNullable<ReturnType<typeof getArticle>>) {
       articleSection: r?.label, keywords: a.keywords?.join(', '),
       author: { '@type': 'Organization', name: a.author, url: `${site.url}/a-propos/` }, publisher: org,
       isAccessibleForFree: true,
+      ...(getPhoto(a.slug) ? { image: `${site.url}${getPhoto(a.slug)!.src}` } : {}),
       ...(a.sources?.length ? { citation: a.sources.filter((s) => s.url).map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })) } : {}),
     },
     {
@@ -66,6 +70,7 @@ export default async function ArticlePage({ params }: Props) {
   const a = getArticle((await params).slug);
   if (!a) notFound();
   const r = getRubrique(a.rubrique)!;
+  const photo = getPhoto(a.slug);
   const related = [...getArticlesByRubrique(a.rubrique), ...getArticles()].filter((x, i, arr) => x.slug !== a.slug && arr.findIndex((y) => y.slug === x.slug) === i).slice(0, 3);
   return (
     <>
@@ -86,7 +91,15 @@ export default async function ArticlePage({ params }: Props) {
           </p>
         </header>
         <div className="wrap max-w-5xl">
-          <Cover slug={a.slug} rubrique={a.rubrique} fit="meet" className="aspect-[21/9] rounded-2xl" />
+          <figure>
+            <Cover slug={a.slug} rubrique={a.rubrique} fit="meet" eager className="aspect-[21/9] rounded-2xl" />
+            {photo && (
+              <figcaption className="mt-2 text-right text-xs text-muted">
+                Photo : <a href={photo.authorUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">{photo.author}</a>
+                {' / '}<a href={photo.photoUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">Unsplash</a>
+              </figcaption>
+            )}
+          </figure>
         </div>
         <div className="wrap max-w-3xl py-10">
           {a.essentiel && (
