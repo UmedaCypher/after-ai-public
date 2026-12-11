@@ -8,7 +8,7 @@ const href = (a: Article) => `/actualites/${a.slug}/`;
 /** Grand article : photo haute, titre fort, chapô. */
 function Feature({ a }: { a: Article }) {
   return (
-    <Link href={href(a)} className="story group flex flex-col">
+    <Link href={href(a)} data-reveal className="story group flex flex-col">
       <Cover slug={a.slug} rubrique={a.rubrique} tone="dark" className="aspect-[4/3] rounded-2xl" />
       <Kicker a={a} className="mt-6" />
       <h3 className="mt-3 text-[clamp(1.6rem,1.1rem+1.4vw,2.4rem)] font-semibold leading-[1.1] tracking-tight text-balance group-hover:text-ink-2">{a.title}</h3>
@@ -21,7 +21,7 @@ function Feature({ a }: { a: Article }) {
 /** Carte moyenne, photo au-dessus. */
 function Card({ a, aspect = 'aspect-[16/10]', size = 'text-xl' }: { a: Article; aspect?: string; size?: string }) {
   return (
-    <Link href={href(a)} className="story group flex flex-col">
+    <Link href={href(a)} data-reveal className="story group flex flex-col">
       <Cover slug={a.slug} rubrique={a.rubrique} className={`${aspect} rounded-xl`} />
       <Kicker a={a} className="mt-4" />
       <h3 className={`mt-2 ${size} font-semibold leading-snug tracking-tight text-balance group-hover:text-ink-2`}>{a.title}</h3>
@@ -33,7 +33,7 @@ function Card({ a, aspect = 'aspect-[16/10]', size = 'text-xl' }: { a: Article; 
 /** Article en largeur : photo et texte côte à côte. */
 function Wide({ a }: { a: Article }) {
   return (
-    <Link href={href(a)} className="story group grid items-center gap-6 sm:grid-cols-2 sm:gap-8">
+    <Link href={href(a)} data-reveal className="story group grid items-center gap-6 sm:grid-cols-2 sm:gap-8">
       <Cover slug={a.slug} rubrique={a.rubrique} tone="dark" className="aspect-[4/5] rounded-2xl sm:order-2" />
       <div>
         <Kicker a={a} />
@@ -85,8 +85,8 @@ function BlockC({ items }: { items: Article[] }) {
 
 const PATTERN = [{ n: 3, B: BlockA }, { n: 4, B: BlockB }, { n: 4, B: BlockC }] as const;
 
-/** Tous les articles, en blocs asymétriques qui alternent. `after` s'insère après le deuxième bloc. */
-export function MagazineGrid({ articles, after }: { articles: Article[]; after?: React.ReactNode }) {
+/** Tous les articles, en blocs asymétriques qui alternent. `inserts[j]` s'insère après le bloc j. */
+export function MagazineGrid({ articles, inserts = {} }: { articles: Article[]; inserts?: Record<number, React.ReactNode> }) {
   const blocks: React.ReactNode[] = [];
   let i = 0, k = 0;
   while (i < articles.length) {
@@ -99,13 +99,13 @@ export function MagazineGrid({ articles, after }: { articles: Article[]; after?:
     <>
       {blocks.map((b, j) => (
         <div key={j}>
-          <section className={j === 2 ? '' : 'border-t border-line'}>
+          <section className={j > 0 && inserts[j - 1] ? '' : 'border-t border-line'}>
             <div className="wrap py-14 lg:py-16">
               {j === 0 && <h2 className="label-mono mb-8">Toutes les publications</h2>}
               {b}
             </div>
           </section>
-          {j === 1 && after}
+          {inserts[j]}
         </div>
       ))}
     </>

@@ -6,6 +6,11 @@ import { CtaBand } from '@/components/ui';
 import { NewsTicker } from '@/components/live/NewsTicker';
 import { LeadStory, Meta, RubriqueBar, SideStory } from '@/components/magazine';
 import { MagazineGrid } from '@/components/MagazineGrid';
+import { Carousel, type SlideItem } from '@/components/live/Carousel';
+import { FloatIndex, type IndexItem } from '@/components/live/FloatIndex';
+import { Reveal } from '@/components/live/Reveal';
+import { getRubrique } from '@/lib/rubriques';
+import { getPhoto } from '@/lib/photos';
 
 export const metadata: Metadata = {
   title: 'Actualités',
@@ -18,6 +23,24 @@ export default function Actualites() {
   const shown = new Set([lead, ...une.slice(0, 3)].map((a) => a.slug));
   const recits = getArticlesByRubrique('temoignages').slice(0, 2);
   const rest = all.filter((a) => !shown.has(a.slug) && a.rubrique !== 'temoignages');
+  const fmtShort = (iso: string) => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
+  const label = (r: string) => getRubrique(r)?.label ?? '';
+  const index: IndexItem[] = all.map((a) => ({ slug: a.slug, title: a.title, label: label(a.rubrique), date: fmtShort(a.date), src: getPhoto(a.slug)?.src }));
+  const slides: SlideItem[] = getArticlesByRubrique('metiers').map((a) => ({ slug: a.slug, title: a.title, label: label(a.rubrique), meta: `${formatDate(a.date)} · ${a.readingTime} min`, src: getPhoto(a.slug)?.src }));
+  const dossier = (
+    <section className="overflow-hidden border-y border-line">
+      <div className="wrap py-16 lg:py-20">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="label-mono">Dossier · Métiers et études</p>
+            <h2 className="mt-3 t-h2">Ce que l&apos;IA change, métier par métier.</h2>
+          </div>
+          <Link href="/actualites/rubrique/metiers/" className="text-[15px] font-medium text-blue hover:text-ink">Tout le dossier →</Link>
+        </div>
+        <Carousel items={slides} />
+      </div>
+    </section>
+  );
   const temoignages = (
       <section className="bg-ground-dark text-white">
         <div className="wrap py-16 lg:py-20">
@@ -73,7 +96,22 @@ export default function Actualites() {
         </aside>
       </section>
 
-      <MagazineGrid articles={rest} after={temoignages} />
+      <MagazineGrid articles={rest} inserts={{ 1: temoignages, 3: dossier }} />
+
+      {/* Sommaire complet */}
+      <section className="border-t border-line">
+        <div className="wrap py-16 lg:py-24">
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-4 lg:sticky lg:top-44 lg:self-start">
+              <p className="label-mono">Le sommaire</p>
+              <h2 className="mt-3 t-h2">Tout le magazine, d&apos;un regard.</h2>
+              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-ink-2">{all.length} articles, du plus récent au plus ancien.<span className="hidden lg:inline"> Survolez un titre pour voir sa photo.</span></p>
+            </div>
+            <div className="lg:col-span-8"><FloatIndex items={index} /></div>
+          </div>
+        </div>
+      </section>
+      <Reveal />
 
       <CtaBand title="Recevez l’actualité chaque vendredi." text="Une lettre courte et utile sur l'IA et le travail. Gratuite, désinscription en un clic."
         href="#lettre" label="S'inscrire à la lettre" />
