@@ -5,6 +5,7 @@ import { PageHero } from '@/components/ui';
 import { ProfileForm } from '@/components/compte/ProfileForm';
 import { currentUser } from '@/lib/supabase/server';
 import { getFormation } from '@/lib/catalogue';
+import { getCourse } from '@/lib/courses';
 import { signOut } from './actions';
 
 // Rendu à chaque requête : dépend de la session et des variables du Worker.
@@ -18,11 +19,13 @@ export default async function Compte() {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) redirect('/connexion/?suite=/compte/');
 
-  const [profile, enrollments, diagnostics] = await Promise.all([
+  const [profile, enrollments, diagnostics, progress] = await Promise.all([
     supabase.from('profiles').select('*').eq('id', user.id).single(),
     supabase.from('enrollments').select('course_slug, source, completed_at, created_at').order('created_at', { ascending: false }),
     supabase.from('diagnostic_results').select('id, metier_slug, created_at').order('created_at', { ascending: false }).limit(10),
+    supabase.from('course_progress').select('course_slug, module_slug'),
   ]);
+  const doneIn = (slug: string) => new Set((progress.data ?? []).filter((p) => p.course_slug === slug).map((p) => p.module_slug));
 
   return (
     <>
@@ -36,13 +39,30 @@ export default async function Compte() {
                 <ul className="mt-5 divide-y divide-line border-y border-line">
                   {enrollments.data.map((e) => {
                     const f = getFormation(e.course_slug);
+                    const parcours = getCourse(e.course_slug);
+                    const done = doneIn(e.course_slug);
+                    const total = parcours?.modules.length ?? 0;
+                    const count = parcours ? parcours.modules.filter((m) => done.has(m.slug)).length : done.size;
+                    const next = parcours?.modules.find((m) => !done.has(m.slug));
+                    const href = parcours ? (next ? `/academie/${parcours.slug}/${next.slug}/` : `/academie/${parcours.slug}/attestation/`) : f?.href;
+                    const finished = e.completed_at || (total > 0 && count === total);
                     return (
-                      <li key={e.course_slug} className="flex items-center justify-between gap-4 py-4">
-                        <div>
-                          <p className="font-medium">{f?.title ?? e.course_slug}</p>
-                          <p className="text-[13px] text-muted">{e.completed_at ? `Terminée le ${date(e.completed_at)}` : `Commencée le ${date(e.created_at)}`}</p>
+                      <li key={e.course_slug} className="py-5">
+                        <div className="flex items-center justify-between gap-4">
+                          <div className="min-w-0">
+                            <p className="font-medium">{f?.title ?? parcours?.title ?? e.course_slug}</p>
+                            <p className="text-[13px] text-muted">
+                              {finished ? (e.completed_at ? `Terminée le ${date(e.completed_at)}` : 'Terminée') : `Commencée le ${date(e.created_at)}`}
+                              {total > 0 && ` · ${count} module${count > 1 ? 's' : ''} validé${count > 1 ? 's' : ''} sur ${total}`}
+                            </p>
+                          </div>
+                          {href && <Link href={href} className="btn-secondary shrink-0">{finished ? 'Attestation' : 'Reprendre'}</Link>}
                         </div>
-                        {f?.href && <Link href={f.href} className="btn-secondary shrink-0">Reprendre</Link>}
+                        {total > 0 && (
+                          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-steel-100" role="progressbar" aria-label="Progression" aria-valuemin={0} aria-valuemax={total} aria-valuenow={count}>
+                            <div className="h-full rounded-full bg-blue" style={{ width: `${Math.round((count / total) * 100)}%` }} />
+                          </div>
+                        )}
                       </li>
                     );
                   })}
