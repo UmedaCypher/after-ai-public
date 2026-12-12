@@ -9,7 +9,7 @@ const l = getLigne('territoires');
 
 export const metadata: Metadata = {
   title: 'Territoires : préparer un territoire à l’IA',
-  description: 'After AI Territoires : programmes sur mesure pour les communes, intercommunalités, départements, régions et opérateurs de l’emploi. Diagnostic territorial, sensibilisation des habitants, formation, accompagnement des entreprises locales.',
+  description: 'Institut 1801 Territoires : programmes sur mesure pour les communes, intercommunalités, départements, régions et opérateurs de l’emploi. Diagnostic territorial, sensibilisation des habitants, formation, accompagnement des entreprises locales.',
 };
 
 const questions = [

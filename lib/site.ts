@@ -1,9 +1,9 @@
-/** Nom de marque provisoire : le changer ici le change partout. */
+/** Nom de marque : le changer ici le change partout. 1801 = l’année du métier à tisser Jacquard (expliqué sur /a-propos/#pourquoi-1801). */
 export const site = {
-  name: 'After AI',
+  name: 'Institut 1801',
   tagline: 'Comprendre, se préparer, agir face à l’IA.',
   description:
-    "After AI aide les salariés, les entreprises et les territoires à se préparer à l'IA : études sur les métiers, formations en ligne, diagnostics et programmes d'accompagnement.",
+    "L’Institut 1801 aide les salariés, les entreprises et les territoires à se préparer à l'IA : études sur les métiers, formations en ligne, diagnostics et programmes d'accompagnement.",
   /** Adresse publique : vide tant qu'aucune boîte n'est opérationnelle. */
   email: '' as string,
   url: 'https://after-ai.reliques-contact.workers.dev',
@@ -117,7 +117,7 @@ export const footerNav = [
     ],
   },
   {
-    title: 'After AI',
+    title: 'Institut 1801',
     links: [
       { href: '/actualites/', label: 'Actualités' },
       { href: '/a-propos/', label: 'Notre mission' },

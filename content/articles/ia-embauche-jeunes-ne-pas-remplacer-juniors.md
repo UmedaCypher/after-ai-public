@@ -6,7 +6,7 @@ date: 2026-12-09
 rubrique: metiers
 readingTime: 6
 une: 1
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 keywords: ["IA embauche jeunes", "CDI jeunes IA", "juniors intelligence artificielle", "Banque de France", "Adopt AI", "métiers exposés"]
 essentiel: "Selon une étude de la Banque de France publiée en octobre 2026, les embauches en CDI des 21-29 ans étaient, en mars 2026, environ 28 % sous leur niveau de novembre 2022 dans les métiers les plus exposés à l'IA, contre 8 % dans les moins exposés. Le 3 décembre, Emmanuel Macron a appelé les entreprises à continuer d'embaucher des jeunes."
 sources:

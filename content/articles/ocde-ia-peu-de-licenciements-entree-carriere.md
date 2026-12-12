@@ -5,7 +5,7 @@ date: 2026-12-08
 rubrique: actu
 readingTime: 5
 une: 6
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "OCDE, « The employment impact of AI », décembre 2026|https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html"
   - "HRM Asia, « AI a major factor in job cuts at just 1% of adopting employers, OECD finds », 2 décembre 2026|https://hrmasia.com/ai-a-major-factor-in-job-cuts-at-just-1-of-adopting-employers-oecd-finds/"

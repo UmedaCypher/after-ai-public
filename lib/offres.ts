@@ -1,8 +1,8 @@
 /**
- * Ce que vend After AI : quatre lignes d'offre.
+ * Ce que vend l’Institut 1801 : quatre lignes d'offre.
  * Prix affichés (décision de Quentin, 8 décembre 2026) : uniquement sur les pages d'offre, jamais sur l'accueil.
  * Academy : formations dès 49 € TTC. Business : diagnostic dès 490 € HT. Observatoire et Territoires : sur devis.
- * After AI+ (12 €/mois TTC) n'est affiché qu'une fois l'abonnement opérationnel. Le programme territorial à 14 900 € n'est pas affiché.
+ * 1801+ (12 €/mois TTC) n'est affiché qu'une fois l'abonnement opérationnel. Le programme territorial à 14 900 € n'est pas affiché.
  * Pas de page Tarifs (décision du 8 décembre) : chaque pôle affiche ses prix sur sa page.
  * `price` n'est affiché que s'il est renseigné ; sinon « Sur devis » ou rien (bientot).
  */
@@ -25,7 +25,7 @@ export interface Ligne {
 
 export const lignes: Ligne[] = [
   {
-    slug: 'observatoire', href: '/observatoire/', name: 'Observatoire', brand: 'After AI Observatoire', pillar: 'Connaissance',
+    slug: 'observatoire', href: '/observatoire/', name: 'Observatoire', brand: 'Institut 1801 Observatoire', pillar: 'Connaissance',
     role: 'Autorité et expertise', public: 'Branches, OPCO, entreprises, institutions, médias',
     claim: 'Des études documentées sur ce que l’IA change dans les métiers, les compétences et l’emploi.',
     examples: ['Cartographie des métiers exposés à l’IA', 'L’avenir des métiers administratifs', 'Baromètre de l’adoption de l’IA dans les PME', 'Évolution des compétences dans un secteur', 'L’emploi à l’horizon 2030'],
@@ -38,7 +38,7 @@ export const lignes: Ligne[] = [
     cta: { href: '/contact/?sujet=etude', label: 'Commander une étude' },
   },
   {
-    slug: 'academie', href: '/academie/', name: 'Académie', brand: 'After AI Academy', pillar: 'Préparation',
+    slug: 'academie', href: '/academie/', name: 'Académie', brand: 'Institut 1801 Académie', pillar: 'Préparation',
     role: 'Revenus récurrents', public: 'Particuliers et salariés',
     claim: 'Des formations en ligne pour comprendre l’IA, s’en servir au travail et préparer la suite de sa carrière.',
     examples: ['Comprendre l’IA et ses conséquences sur son métier', 'Maîtriser les outils IA au quotidien', 'Devenir un professionnel augmenté par l’IA', 'Automatiser ses tâches administratives', 'Préparer une évolution ou une reconversion'],
@@ -46,12 +46,12 @@ export const lignes: Ligne[] = [
       { t: 'Parcours d’initiation', x: 'L’IA, par où commencer ? Une heure, une attestation.', price: 'Gratuit', status: 'disponible' },
       { t: 'Formation à l’unité', x: 'Un sujet, quelques heures, à votre rythme.', price: 'à partir de 49 € TTC', status: 'bientot' },
       { t: 'Parcours complet', x: 'Plusieurs formations enchaînées vers un objectif.', status: 'bientot' },
-      { t: 'After AI+', x: 'Toutes les formations, en abonnement.', status: 'bientot' },
+      { t: '1801+', x: 'Toutes les formations, en abonnement.', status: 'bientot' },
     ],
     cta: { href: '/academie/l-ia-par-ou-commencer/', label: 'Commencer gratuitement' },
   },
   {
-    slug: 'business', href: '/business/', name: 'Business', brand: 'After AI Business', pillar: 'Action',
+    slug: 'business', href: '/business/', name: 'Business', brand: 'Institut 1801 Business', pillar: 'Action',
     role: 'Clients les plus rapides à convertir', public: 'TPE, PME, directions et RH',
     claim: 'Mesurer ce que l’IA peut changer dans votre entreprise, former vos équipes et piloter la transformation.',
     examples: ['Diagnostic des transformations professionnelles', 'Cartographie des tâches automatisables', 'Plan de transformation', 'Formation des collaborateurs', 'Licence d’accès à l’Académie', 'Suivi annuel de la transformation'],
@@ -64,7 +64,7 @@ export const lignes: Ligne[] = [
     cta: { href: '/contact/?sujet=diagnostic', label: 'Demander un appel de 20 min' },
   },
   {
-    slug: 'territoires', href: '/territoires/', name: 'Territoires', brand: 'After AI Territoires', pillar: 'Action',
+    slug: 'territoires', href: '/territoires/', name: 'Territoires', brand: 'Institut 1801 Territoires', pillar: 'Action',
     role: 'Intérêt général', public: 'Communes, intercommunalités, départements, régions, opérateurs de l’emploi',
     claim: 'Des programmes clés en main pour préparer les habitants, les entreprises et les agents d’un territoire aux mutations du travail.',
     examples: ['Diagnostic des métiers exposés sur un territoire', 'Sensibilisation des habitants', 'Formation en ligne pour les demandeurs d’emploi', 'Baromètre local des transformations', 'Accompagnement des commerçants, artisans et PME'],

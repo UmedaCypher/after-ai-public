@@ -4,7 +4,7 @@ description: "Le cabinet Challenger, Gray & Christmas a recensé près de 21 000
 date: 2026-12-08
 rubrique: actu
 readingTime: 4
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "CFO Dive, « AI-related job cuts resurge in November », 3 décembre 2026|https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/"
   - "OCDE, « The employment impact of AI », décembre 2026|https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html"

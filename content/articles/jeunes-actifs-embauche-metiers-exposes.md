@@ -5,7 +5,7 @@ date: 2026-12-08
 rubrique: metiers
 readingTime: 5
 type: Décryptage
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "Maxim Massenkoff et Peter McCrory (Anthropic), « Labor market impacts of AI: A new measure and early evidence », 5 mars 2026|https://www.anthropic.com/research/labor-market-impacts"
   - "OCDE, « The employment impact of AI », décembre 2026|https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html"

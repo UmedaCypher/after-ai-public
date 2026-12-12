@@ -5,7 +5,7 @@ date: 2026-12-08
 rubrique: actu
 readingTime: 6
 une: 7
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "Ministère du Travail, « Impulsion IA : 12 mesures pour impulser, anticiper et dialoguer face à la transformation du monde du travail par l'intelligence artificielle », septembre 2026|https://travail-emploi.gouv.fr/impulsion-ia-2027"
   - "DAF Magazine, « Le gouvernement mobilise 80 millions d'euros pour accélérer l'IA dans le monde du travail », 23 septembre 2026|https://www.daf-mag.fr/rh-1245/management-recrutement-2129/le-gouvernement-mobilise-80-millions-deuros-pour-accelerer-lia-dans-le-monde-du-travail-27412"

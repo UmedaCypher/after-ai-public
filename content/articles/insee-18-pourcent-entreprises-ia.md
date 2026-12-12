@@ -4,7 +4,7 @@ description: "L'usage de l'IA progresse vite dans les entreprises françaises de
 date: 2026-12-08
 rubrique: entreprises
 readingTime: 5
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "Insee, Insee Première n° 2120, « Les technologies de l'information et de la communication dans les entreprises en 2025 », juillet 2026|https://www.insee.fr/fr/statistiques/9025878"
 limites: "Les données portent sur l'année 2025 et sur les entreprises de dix salariés ou plus. Elles ne couvrent pas les très petites entreprises, ni les usages individuels d'outils d'IA non déclarés par l'entreprise."

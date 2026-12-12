@@ -11,7 +11,7 @@ const l = getLigne('observatoire');
 
 export const metadata: Metadata = {
   title: 'Observatoire : études sur l’IA et les métiers',
-  description: 'After AI Observatoire : cartographies des métiers exposés à l’IA, baromètres, rapports sectoriels et études sur mesure, avec des données et une méthode documentées.',
+  description: 'Institut 1801 Observatoire : cartographies des métiers exposés à l’IA, baromètres, rapports sectoriels et études sur mesure, avec des données et une méthode documentées.',
 };
 
 const principes = [
@@ -60,7 +60,7 @@ export default function Observatoire() {
       </section>
 
       <section id="methode" className="wrap section-y scroll-mt-24">
-        <SectionHead label="La méthode" title="Ce qu’une étude After AI garantit." />
+        <SectionHead label="La méthode" title="Ce qu’une étude de l’Institut 1801 garantit." />
         <div className="mt-14 grid gap-10 md:grid-cols-3">
           {principes.map(([t, x]) => (
             <div key={t} className="border-l-2 border-blue pl-6">

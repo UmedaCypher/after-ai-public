@@ -1,5 +1,5 @@
 /**
- * Catalogue de l'Académie After AI.
+ * Catalogue de l'Académie de l’Institut 1801.
  *
  * Une fiche par formation : public, objectifs, programme, durée, prix.
  * Seul le parcours « L'IA, par où commencer ? » existe à ce jour (lib/courses). Les autres formations sont

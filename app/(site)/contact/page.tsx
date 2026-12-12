@@ -3,7 +3,7 @@ import { PageHero } from '@/components/ui';
 import { ContactForm } from '@/components/ContactForm';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = { title: 'Contact', description: 'Contactez After AI : diagnostic d’entreprise, étude, programme territorial, formation, partenariat ou presse.' };
+export const metadata: Metadata = { title: 'Contact', description: 'Contactez l’Institut 1801 : diagnostic d’entreprise, étude, programme territorial, formation, partenariat ou presse.' };
 
 export default function Contact() {
   return (

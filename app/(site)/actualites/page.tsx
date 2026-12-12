@@ -73,7 +73,7 @@ export default function Actualites() {
     <>
       <header className="wrap flex flex-wrap items-end justify-between gap-4 pb-6 pt-10 lg:pt-12">
         <div>
-          <p className="label-mono">Le magazine After AI</p>
+          <p className="label-mono">Le magazine de l’Institut 1801</p>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Actualités</h1>
         </div>
         <p className="text-sm text-muted">Mis à jour le {formatDate(all[0].date)} · L&apos;IA au travail, chaque semaine · Accès gratuit</p>
