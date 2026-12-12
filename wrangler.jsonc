@@ -16,5 +16,11 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Supabase : URL et clé publishable (publiques par nature). La clé secrète est un secret Cloudflare
+  // (SUPABASE_SECRET_KEY), jamais ici. Voir supabase/README.md.
+  "vars": {
+    "SUPABASE_URL": "https://lputquifhlkoyloszxfg.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_t-y-aleGfAQeaXwBN0Kahg_pHuhy-YK"
+  },
   "observability": { "enabled": true }
 }

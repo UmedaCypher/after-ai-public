@@ -148,7 +148,8 @@ export function Header() {
           )}
         </nav>
 
-        <div className="hidden items-center lg:flex">
+        <div className="hidden items-center gap-5 lg:flex">
+          {site.comptes && <Link href="/compte/" className="text-[14px] text-ink-2 hover:text-ink">Mon compte</Link>}
           <Link href={primaryAction.href} className="btn-primary">{primaryAction.label}</Link>
         </div>
 
@@ -201,6 +202,7 @@ export function Header() {
             })}
           </ul>
           <Link href={primaryAction.href} className="btn-primary mt-8 w-full">{primaryAction.label}</Link>
+          {site.comptes && <Link href="/compte/" className="btn-secondary mt-3 w-full">Mon compte</Link>}
         </div>
       )}
     </header>
