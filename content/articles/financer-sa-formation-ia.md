@@ -24,4 +24,4 @@ L'OPCO de votre branche peut prendre en charge une partie des formations de vos 
 
 ## Notre conseil
 
-Avant de choisir une formation, vérifiez qu'elle correspond à un vrai besoin de votre métier. Commencez par le [parcours gratuit de l’Académie After AI](/academie/l-ia-par-ou-commencer/) pour poser les bases avant d’investir dans une formation plus longue.
+Avant de choisir une formation, vérifiez qu'elle correspond à un vrai besoin de votre métier. Commencez par le [parcours gratuit de l’Académie de l’Institut 1801](/academie/l-ia-par-ou-commencer/) pour poser les bases avant d’investir dans une formation plus longue.

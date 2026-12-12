@@ -6,7 +6,7 @@ date: 2026-12-09
 rubrique: actu
 readingTime: 6
 une: 2
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 keywords: ["AI Act", "2 décembre 2026", "article 50", "marquage contenus IA", "omnibus numérique", "PME"]
 essentiel: "Depuis le 2 décembre 2026, les éditeurs d'outils d'IA générative mis sur le marché avant août 2026 doivent marquer leurs contenus de façon détectable par machine, et les applications de « dénudage » sont interdites dans l'Union européenne. Pour la plupart des PME utilisatrices, l'échéance ne crée pas d'obligation nouvelle, mais elle rappelle celles en vigueur depuis août."
 sources:

@@ -64,7 +64,7 @@ export default function Reconversion() {
       <section className="wrap section-y">
         <div className="card grid gap-8 !p-8 sm:!p-10 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <span className="chip">After AI+</span>
+            <span className="chip">1801+</span>
             <h2 className="mt-4 text-3xl">Vos passerelles en détail</h2>
             <p className="mt-3 max-w-2xl text-ink-2">Pour votre métier : les passerelles réalistes, les formations utiles et les dispositifs de financement, réunis dans votre plan personnel.</p>
           </div>

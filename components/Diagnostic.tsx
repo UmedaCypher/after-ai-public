@@ -315,7 +315,7 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
   ];
 
   async function share() {
-    const text = `Selon le diagnostic indicatif After AI, l’IA pourrait intervenir sur ${r.low} à ${r.high} h de ma semaine de travail. Et dans la vôtre ?`;
+    const text = `Selon le diagnostic indicatif de l’Institut 1801, l’IA pourrait intervenir sur ${r.low} à ${r.high} h de ma semaine de travail. Et dans la vôtre ?`;
     const url = `${location.origin}/carriere/diagnostic/`;
     try {
       if (navigator.share) { await navigator.share({ title: 'Évaluer mon métier', text, url }); return; }
@@ -411,7 +411,7 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
         <div className="mt-5 max-w-3xl space-y-4 text-[14px] leading-relaxed text-ink-2">
           <p><strong className="font-medium text-ink">Calcul.</strong> Chaque type de tâche porte un niveau d’exposition à l’IA générative (élevé, moyen ou faible). Ce niveau est ajusté selon vos réponses : tâches répétitives, part du travail sur écran, usage de modèles, enjeu d’une erreur. Les heures que vous n’avez pas réparties comptent avec un niveau faible. Le résultat est une fourchette d’heures, arrondie.</p>
           <p><strong className="font-medium text-ink">Signification.</strong> La fourchette indique sur combien de temps l’IA pourrait intervenir (accélérer, préparer, prendre en charge en partie). Elle ne dit pas ce que votre employeur fera de ce temps, ni si votre emploi est menacé.</p>
-          <p><strong className="font-medium text-ink">Limites.</strong> Les niveaux sont des hypothèses de travail d’After AI, inspirées des approches par tâche des études publiques (OIT notamment) mais pas encore calibrées sur des données mesurées. Le résultat dépend de la façon dont vous décrivez votre semaine.</p>
+          <p><strong className="font-medium text-ink">Limites.</strong> Les niveaux sont des hypothèses de travail de l’Institut 1801, inspirées des approches par tâche des études publiques (OIT notamment) mais pas encore calibrées sur des données mesurées. Le résultat dépend de la façon dont vous décrivez votre semaine.</p>
           <table className="w-full max-w-xl text-left">
             <thead><tr className="border-b border-line font-mono text-[12.5px] text-muted"><th className="py-2 font-medium">Type de tâche</th><th className="py-2 text-right font-medium">Niveau d’exposition retenu</th></tr></thead>
             <tbody>{tasks.map((t) => <tr key={t.id} className="border-b border-line"><td className="py-2">{t.label}</td><td className="py-2 text-right">{level(t)}</td></tr>)}</tbody>

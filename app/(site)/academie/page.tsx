@@ -12,7 +12,7 @@ const l = getLigne('academie');
 
 export const metadata: Metadata = {
   title: 'Académie : formations en ligne à l’IA',
-  description: 'After AI Academy : des formations en ligne pour comprendre l’IA, s’en servir au travail et préparer une évolution ou une reconversion. Formations à partir de 49 € TTC, parcours d’initiation gratuit.',
+  description: 'Institut 1801 Académie : des formations en ligne pour comprendre l’IA, s’en servir au travail et préparer une évolution ou une reconversion. Formations à partir de 49 € TTC, parcours d’initiation gratuit.',
 };
 
 

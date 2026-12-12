@@ -12,7 +12,7 @@ const l = getLigne('business');
 
 export const metadata: Metadata = {
   title: 'Business : l’IA dans votre entreprise',
-  description: 'After AI Business : diagnostic des transformations professionnelles à partir de 490 € HT. Les coûts que l’IA peut réduire, le temps qu’elle peut rendre à vos équipes, un plan de transformation et la formation des salariés, pour les TPE et PME.',
+  description: 'Institut 1801 Business : diagnostic des transformations professionnelles à partir de 490 € HT. Les coûts que l’IA peut réduire, le temps qu’elle peut rendre à vos équipes, un plan de transformation et la formation des salariés, pour les TPE et PME.',
 };
 
 /** Deux leviers, sans promesse chiffrée : les gains se mesurent chez chaque client. */

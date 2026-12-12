@@ -5,7 +5,7 @@ date: 2026-12-08
 rubrique: metiers
 readingTime: 6
 une: 5
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "Coface et OEM, « IA et emploi : quatre ans après le lancement de ChatGPT, les offres d'emploi des métiers les plus exposés décrochent », 17 novembre 2026|https://www.coface.com/fr/actualites-economie-conseils-d-experts/ia-et-emploi-quatre-ans-apres-le-lancement-de-chatgpt-les-offres-d-emploi-des-metiers-les-plus-exposes-decrochent"
   - "Coface et OEM, « Emplois, compétences, valeur : ce que l'IA est en train de bouleverser », 1er avril 2026|https://www.coface.fr/actualites-economie-conseils/emplois-competences-valeur-ce-que-l-ia-est-en-train-de-bouleverser"

@@ -29,7 +29,7 @@ const articles = read('articles')
     date: new Date(data.date).toISOString(),
     rubrique: data.rubrique,
     readingTime: data.readingTime,
-    author: data.author ?? 'Rédaction After AI',
+    author: data.author ?? 'Rédaction Institut 1801',
     ...(data.updated ? { updated: new Date(data.updated).toISOString() } : {}),
     ...(data.sources ? { sources: data.sources.map(parseSource) } : {}),
     ...(data.limites ? { limites: fr(data.limites) } : {}),

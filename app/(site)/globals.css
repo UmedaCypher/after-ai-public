@@ -2,7 +2,7 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
-/* After AI — système visuel v2 : monochrome, gris bleutés, un seul accent bleu. */
+/* Institut 1801 — système visuel v2 : monochrome, gris bleutés, un seul accent bleu. */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;

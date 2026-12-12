@@ -4,7 +4,7 @@ description: "41 % des employeurs pensent que l'IA transformera leur métier pri
 date: 2026-12-08
 rubrique: metiers
 readingTime: 5
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "France Travail, Éclairages et synthèses n° 91, « L'intelligence artificielle et les métiers à 5 ans : la vision des employeurs », novembre 2026|https://www.francetravail.org/files/live/sites/peorg/files/documents/Statistiques-et-analyses/E%26S/es_91_ia_metiers_vision_employeurs.pdf"
   - "France Travail, infographie « L'impact de l'IA à 5 ans sur les métiers : la vision des employeurs », 2026|https://www.francetravail.org/accueil/actualites/infographies/2026/l-impact-de-l-ia-a-5-ans-sur-les-metiers-la-vision-des-employeurs.html?type=article"

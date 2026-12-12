@@ -6,7 +6,7 @@ date: 2026-12-09
 rubrique: entreprises
 readingTime: 5
 une: 3
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 keywords: ["adoption IA entreprises France", "IA générative entreprises", "Banque de France", "retard France IA", "PME"]
 essentiel: "En 2026, 67 % des entreprises françaises de 20 salariés et plus déclarent utiliser l'IA générative, le plus souvent de façon limitée ou expérimentale, selon la Banque de France. Un usage modéré ou intensif ne concerne que 23 % des entreprises françaises, contre 39 % en moyenne dans la zone euro, selon l'enquête SAFE de la BCE."
 sources:

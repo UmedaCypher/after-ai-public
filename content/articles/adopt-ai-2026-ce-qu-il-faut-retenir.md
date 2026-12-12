@@ -5,7 +5,7 @@ description: "Coût réel de l'IA, souveraineté, place des juniors, projets eur
 date: 2026-12-09
 rubrique: actu
 readingTime: 5
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 keywords: ["Adopt AI 2026", "Grand Palais", "IA en entreprise", "souveraineté IA", "coût de l'IA", "Tech Creators"]
 essentiel: "Le salon Adopt AI, tenu les 3 et 4 décembre 2026 au Grand Palais à Paris, a déplacé le débat de la performance des modèles vers leur rentabilité. Trois messages ressortent : le coût réel de l'IA en production, la souveraineté entendue comme capacité à changer de fournisseur, et l'appel à ne pas sacrifier l'embauche des jeunes."
 sources:

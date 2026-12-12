@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { CtaBand, PageHero, SectionHead } from '@/components/ui';
 import { LignesGrid } from '@/components/offres';
 
-export const metadata: Metadata = { title: 'À propos', description: "After AI aide les salariés, les entreprises et les territoires à comprendre l'IA, à s'y préparer et à agir. Notre mission, nos engagements, nos quatre offres." };
+export const metadata: Metadata = { title: 'À propos', description: "L’Institut 1801 aide les salariés, les entreprises et les territoires à comprendre l'IA, à s'y préparer et à agir. Notre mission, nos engagements, nos quatre offres." };
 
 const engagements = [
   { t: 'L’essentiel reste gratuit', x: 'Actualités, fiches métier et diagnostic simple sont accessibles à tous, sans inscription.' },
@@ -15,13 +15,13 @@ export default function APropos() {
   return (
     <>
       <PageHero label="Notre mission" title="Le travail change vite. Personne ne devrait le subir seul."
-        lead="After AI est née d'un constat simple : l'IA transforme les métiers plus vite que les dispositifs de formation et d'orientation. Il n'y aura pas de retour en arrière. Il faut donc aider chacun à s'adapter, au plus tôt." />
+        lead="L’Institut 1801 est né d'un constat simple : l'IA transforme les métiers plus vite que les dispositifs de formation et d'orientation. Il n'y aura pas de retour en arrière. Il faut donc aider chacun à s'adapter, au plus tôt." />
       <section className="wrap section-y">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="label-mono">Nos principes</p>
             <h2 className="mt-4 text-3xl">Nos engagements</h2>
-            <p className="mt-4 text-ink-2">After AI est un projet en phase de lancement. Ces engagements guident déjà nos choix, quelle que soit l&apos;offre.</p>
+            <p className="mt-4 text-ink-2">L’Institut 1801 est un projet en phase de lancement. Ces engagements guident déjà nos choix, quelle que soit l&apos;offre.</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             {engagements.map((e) => (
@@ -37,6 +37,16 @@ export default function APropos() {
         <div className="wrap section-y">
           <SectionHead label="Ce que nous faisons" title={<>Connaissance, préparation, action. <span className="text-steel-500">Quatre offres, un même but.</span></>} />
           <div className="mt-16"><LignesGrid /></div>
+        </div>
+      </section>
+      <section id="pourquoi-1801" className="scroll-mt-24 border-t border-line">
+        <div className="wrap py-16 md:py-20">
+          <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+            <p className="label-mono">Pourquoi 1801</p>
+            <p className="max-w-2xl text-ink-2">
+              En 1801, à Lyon, le métier à tisser Jacquard, piloté par des cartes perforées, change pour toujours le travail des tisserands. Chaque époque a sa révolution du travail. La nôtre s’appelle l’IA.
+            </p>
+          </div>
         </div>
       </section>
       <CtaBand title="Vous partagez cette conviction ?" text="Organismes de formation, acteurs publics, entreprises : construisons ensemble."

@@ -31,7 +31,7 @@ export default function Lancement() {
               S&apos;adapter à l&apos;IA, <span className="text-steel-500">sans la subir.</span>
             </h1>
             <p className="t-lead measure mt-8 text-ink-2">
-              After AI sera la plateforme française pour comprendre ce que l&apos;IA change dans votre métier, vous former et agir. Inscrivez-vous pour être prévenu de l&apos;ouverture et tester le diagnostic en avant-première.
+              L’Institut 1801 sera la plateforme française pour comprendre ce que l&apos;IA change dans votre métier, vous former et agir. Inscrivez-vous pour être prévenu de l&apos;ouverture et tester le diagnostic en avant-première.
             </p>
             <div className="mt-10">
               <WaitlistForm />
@@ -78,7 +78,7 @@ export default function Lancement() {
 
       <footer className="border-t border-line">
         <div className="wrap flex flex-col gap-2 py-6 text-[13px] text-muted sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} After AI · Projet en phase de lancement</p>
+          <p>© {new Date().getFullYear()} Institut 1801 · Projet en phase de lancement</p>
           <p>Vos données servent uniquement à vous prévenir du lancement.</p>
         </div>
       </footer>

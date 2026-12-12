@@ -5,7 +5,7 @@ date: 2026-12-08
 rubrique: entreprises
 readingTime: 5
 une: 8
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "France Travail, Éclairages et synthèses n° 90, « L'intelligence artificielle dans les entreprises et les métiers : recours à l'IA, compétences demandées et formation », 17 novembre 2026|https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-dans-les-entreprises-et-les-metiers-recours-a-l-ia-competences-demandees-et-formation.html?type=article"
   - "Opale Magazine, « Intelligence artificielle : près de quatre employeurs sur dix l'utilisent ou la testent », 17 novembre 2026|https://www.opale-magazine.com/2026/11/17/france-travail-enquete-employeurs-intelligence-artificielle-2026/"

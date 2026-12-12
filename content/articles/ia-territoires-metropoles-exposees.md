@@ -4,7 +4,7 @@ description: "Les grandes agglomérations concentrent les métiers les plus expo
 date: 2026-12-08
 rubrique: metiers
 readingTime: 5
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "Coface et OEM, « Emplois, compétences, valeur : ce que l'IA est en train de bouleverser », 1er avril 2026|https://www.coface.fr/actualites-economie-conseils/emplois-competences-valeur-ce-que-l-ia-est-en-train-de-bouleverser"
   - "Banque des Territoires (Localtis), « Impact de l'IA sur l'emploi : les métropoles surexposées », 3 avril 2026|https://www.banquedesterritoires.fr/impact-de-lia-sur-lemploi-les-metropoles-surexposees"
@@ -39,4 +39,4 @@ L'indicateur publié par Coface et l'OEM en novembre 2026 montre que les offres 
 - **Dans les territoires ruraux et les villes moyennes** : soutenir l'équipement et la formation des TPE et PME, pour éviter un écart durable de compétitivité.
 - **Partout** : disposer de données locales. Les études nationales ne descendent pas encore à l'échelle du bassin d'emploi.
 
-C'est le sens du pôle [Territoires](/territoires/) d'After AI : aider les collectivités à anticiper ces transformations à leur échelle.
+C'est le sens du pôle [Territoires](/territoires/) de l'Institut 1801 : aider les collectivités à anticiper ces transformations à leur échelle.

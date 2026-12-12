@@ -73,7 +73,7 @@ export default function Home() {
       {/* Connaissance, préparation, action */}
       <section className="border-y border-line bg-ground-alt">
         <div className="wrap section-y">
-          <SectionHead label="Ce que fait After AI" title={<>Comprendre, se préparer, agir. <span className="text-steel-500">Quatre portes, selon qui vous êtes.</span></>} />
+          <SectionHead label="Ce que fait l’Institut 1801" title={<>Comprendre, se préparer, agir. <span className="text-steel-500">Quatre portes, selon qui vous êtes.</span></>} />
           <ol className="mt-16 grid border-t border-line md:grid-cols-3">
             {triade.map((t, i) => (
               <li key={t.k} className="group border-b border-line py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">

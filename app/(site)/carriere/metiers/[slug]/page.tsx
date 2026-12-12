@@ -54,7 +54,7 @@ export default async function FicheMetier({ params }: Props) {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-xs text-ink-2">Fiche éditoriale indicative, rédigée par After AI à partir de l&apos;état des outils fin 2026. Elle sera mise à jour régulièrement.</p>
+        <p className="mt-6 text-xs text-ink-2">Fiche éditoriale indicative, rédigée par l’Institut 1801 à partir de l&apos;état des outils fin 2026. Elle sera mise à jour régulièrement.</p>
       </section>
 
       <CtaBand

@@ -6,7 +6,7 @@ rubrique: metiers
 readingTime: 7
 une: 4
 type: Décryptage
-author: "Rédaction After AI"
+author: "Rédaction Institut 1801"
 sources:
   - "Maxim Massenkoff et Peter McCrory (Anthropic), « Labor market impacts of AI: A new measure and early evidence », 5 mars 2026|https://www.anthropic.com/research/labor-market-impacts"
   - "Tyna Eloundou et al., « GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models », arXiv:2303.10130, 2023|https://arxiv.org/abs/2303.10130"
