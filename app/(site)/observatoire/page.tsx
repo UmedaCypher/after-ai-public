@@ -6,6 +6,7 @@ import { ArticleCard, CtaBand, PageHero, SectionHead } from '@/components/ui';
 import { ProduitList } from '@/components/offres';
 import { Barometre } from '@/components/live/Barometre';
 import { GridBg } from '@/components/GridBg';
+import { StudyRequestForm } from '@/components/StudyRequestForm';
 
 const l = getLigne('observatoire');
 
@@ -53,7 +54,7 @@ export default function Observatoire() {
             <p className="label-mono">Les formats</p>
             <h2 className="t-h2 mt-5">Gratuit pour comprendre. <span className="text-steel-500">Sur devis pour approfondir.</span></h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">Branches, OPCO, entreprises, collectivités, médias : l’étude part de vos questions et de vos métiers.</p>
-            <Link href={l.cta.href} className="btn-primary mt-10">Demander une étude</Link>
+            <Link href="#demande-etude" className="btn-primary mt-10">Demander une étude</Link>
           </div>
           <ProduitList ligne={l} />
         </div>
@@ -70,6 +71,16 @@ export default function Observatoire() {
           ))}
         </div>
         <p className="mt-10 max-w-2xl text-[15px] text-ink-2">Le diagnostic individuel en ligne est un outil indicatif d’orientation. Il n’est jamais présenté comme une étude.</p>
+      </section>
+
+      <section id="demande-etude" className="wrap section-y scroll-mt-24 pt-0">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <SectionHead label="Étude sur mesure" title="Demander une étude." />
+            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-ink-2">Un secteur, une famille de métiers, un territoire ou votre entreprise. Décrivez votre besoin : nous revenons vers vous pour cadrer le périmètre et la méthode, puis un devis, sans engagement.</p>
+          </div>
+          <StudyRequestForm />
+        </div>
       </section>
 
       <section className="wrap section-y pt-0">

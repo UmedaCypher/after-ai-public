@@ -18,6 +18,11 @@ le site fonctionne comme avant : formulaires dans D1, pages compte fermées.
   - Business et Territoires : `engagements` (missions) et `engagement_steps`, `territories`, `events` et
     `event_registrations`, `engagement_report()` (chiffres du rapport final)
   - Un responsable d'organisation voit la progression de ses membres, jamais leurs diagnostics.
+- `migrations/20261212160000_observatoire.sql` : base des métiers et compétences (`metiers`, `metier_tasks`,
+  `skills`, `metier_skills`, `metier_bridges`), sources et références (`sources`, `source_links` vers articles,
+  rapports et fiches), demandes d'étude (`study_requests`, formulaire de la page Observatoire, recopiées dans D1).
+- `seed-observatoire.sql` : fiches métiers et sources des articles, générées depuis `content/` par
+  `npm run supabase:observatoire`. Rejouable : met à jour sans effacer ce qui a été ajouté à la main.
 - `seed-courses.sql` : catalogue de l'Académie, généré depuis `lib/catalogue.ts` par `npm run supabase:courses`.
 
 Ce qui touche à l'argent (commandes, abonnements, accès payants) n'est jamais écrit par le navigateur :
@@ -26,7 +31,7 @@ seul le serveur, avec la clé secrète, peut le faire. Une personne connectée n
 ## Première installation
 
 1. Créer le projet Supabase (région Europe, Paris `eu-west-3` de préférence).
-2. **SQL Editor** : exécuter les fichiers de `migrations/` dans l'ordre, puis `seed-courses.sql`.
+2. **SQL Editor** : exécuter les fichiers de `migrations/` dans l'ordre, puis `seed-courses.sql` et `seed-observatoire.sql`.
 3. **Authentication > URL Configuration** :
    - Site URL : `https://after-ai.reliques-contact.workers.dev` (puis le domaine définitif)
    - Redirect URLs : `https://after-ai.reliques-contact.workers.dev/auth/callback/**` et `http://localhost:3000/auth/callback/**`
@@ -60,4 +65,8 @@ Depuis le Table Editor de Supabase :
   (route `/api/evenements/inscription/`).
 - **Rapport** : fichier déposé dans le bucket `rapports`, ligne dans `reports` avec `file_path`, puis
   `status = 'publie'`. Téléchargement par `/api/rapports/<slug>/`.
+- **Demandes d'étude** : table `study_requests` (statut `nouveau` → `qualifie` → `devis` → `signe` ou `perdu` ;
+  `engagement_id` relie la mission une fois signée). Elles apparaissent aussi dans le tableau de prospection.
+- **Sources** : compléter `publisher`, `published_on`, `kind` et `reliability` (1 = donnée publique ou méthode publiée,
+  3 = à recouper) ; `internal_notes` n'est jamais visible du public.
 - **Chiffres** : `select * from diagnostic_stats();` et `select * from engagement_report('<id de la mission>');`

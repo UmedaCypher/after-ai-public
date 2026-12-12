@@ -278,6 +278,62 @@ export type Contribution = {
   created_at: string;
 };
 
+export type MetierRow = {
+  slug: string;
+  title: string;
+  family: string;
+  exposure: 'forte' | 'moyenne' | 'modérée';
+  summary: string | null;
+  aliases: string[];
+  rome_code: string | null;
+  status: 'brouillon' | 'publie';
+  created_at: string;
+  updated_at: string;
+};
+export type MetierTask = { metier_slug: string; kind: 'exposee' | 'preservee'; position: number; label: string };
+export type Skill = {
+  slug: string;
+  label: string;
+  category: 'ia' | 'numerique' | 'relationnelle' | 'metier' | 'transversale' | null;
+  description: string | null;
+  created_at: string;
+};
+export type MetierSkill = { metier_slug: string; skill_slug: string; position: number };
+export type MetierBridge = { metier_slug: string; position: number; label: string; target_slug: string | null };
+export type Source = {
+  id: string;
+  label: string;
+  title: string | null;
+  publisher: string | null;
+  published_on: string | null;
+  url: string | null;
+  kind: 'etude' | 'rapport' | 'statistique' | 'institution' | 'loi' | 'presse' | 'entreprise' | 'autre';
+  reliability: number | null;
+  internal_notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+export type SourceLink = { source_id: string; target_type: 'article' | 'report' | 'metier'; target_slug: string; position: number };
+export type StudyRequest = {
+  id: number;
+  user_id: string | null;
+  name: string;
+  email: string;
+  organisation: string;
+  role: string | null;
+  org_type: string;
+  scope: 'secteur' | 'metiers' | 'territoire' | 'entreprise' | 'autre';
+  subject: string;
+  territory: string | null;
+  objective: string;
+  deadline: 'moins-3-mois' | '3-6-mois' | 'plus-6-mois' | 'non-defini' | null;
+  budget: 'moins-5k' | '5-15k' | '15-50k' | 'plus-50k' | 'non-defini' | null;
+  consent_at: string;
+  status: 'nouveau' | 'qualifie' | 'devis' | 'signe' | 'perdu';
+  engagement_id: string | null;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -305,6 +361,14 @@ export type Database = {
       reports: Table<Report, 'slug' | 'title'>;
       report_access: Table<ReportAccess, 'user_id' | 'report_slug' | 'source'>;
       observatory_contributions: Table<Contribution, 'kind' | 'message' | 'consent_at'>;
+      metiers: Table<MetierRow, 'slug' | 'title' | 'family' | 'exposure'>;
+      metier_tasks: Table<MetierTask, 'metier_slug' | 'kind' | 'position' | 'label'>;
+      skills: Table<Skill, 'slug' | 'label'>;
+      metier_skills: Table<MetierSkill, 'metier_slug' | 'skill_slug'>;
+      metier_bridges: Table<MetierBridge, 'metier_slug' | 'position' | 'label'>;
+      sources: Table<Source, 'label'>;
+      source_links: Table<SourceLink, 'source_id' | 'target_type' | 'target_slug'>;
+      study_requests: Table<StudyRequest, 'name' | 'email' | 'organisation' | 'org_type' | 'scope' | 'subject' | 'objective' | 'consent_at'>;
     };
     Views: { [_ in never]: never };
     Functions: {

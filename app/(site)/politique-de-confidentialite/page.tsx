@@ -25,8 +25,8 @@ export default function Confidentialite() {
         <p><Todo>identité du responsable du traitement (personne physique ou morale), adresse et moyen de contact dédié aux données personnelles</Todo></p>
 
         <h2>Données collectées et finalités</h2>
-        <h3>Formulaire de contact</h3>
-        <p>Prénom et nom, adresse e-mail, organisation, fonction, type d&apos;organisation, sujet et message. Ces données servent uniquement à répondre à votre demande et à en assurer le suivi.</p>
+        <h3>Formulaire de contact et demandes d&apos;étude</h3>
+        <p>Prénom et nom, adresse e-mail, organisation, fonction, type d&apos;organisation, sujet et message. Pour une demande d&apos;étude, s&apos;y ajoutent le périmètre, le sujet, le territoire, l&apos;échéance et le budget indiqués. Ces données servent uniquement à répondre à votre demande et à en assurer le suivi.</p>
         <p>Base légale : l&apos;intérêt légitime d&apos;{site.name} à répondre aux personnes qui le sollicitent, et, le cas échéant, des mesures précontractuelles prises à votre demande.</p>
         <h3>Inscription aux publications</h3>
         <p>Adresse e-mail et, sur certaines pages, votre profil (salarié, entreprise…). Elle sert à vous informer des nouvelles publications et de l&apos;ouverture de nouveaux services. Base légale : votre consentement, que vous pouvez retirer à tout moment.</p>
