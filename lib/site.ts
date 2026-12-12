@@ -8,6 +8,8 @@ export const site = {
   email: '' as string,
   url: 'https://after-ai.reliques-contact.workers.dev',
   indexable: false,
+  /** Lien « Connexion » dans l'en-tête : à passer à true une fois Supabase branché (clés dans wrangler.jsonc). */
+  comptes: false,
 };
 
 /** Mention affichée avec le diagnostic individuel. */

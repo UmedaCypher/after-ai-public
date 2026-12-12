@@ -286,6 +286,18 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
 }) {
   const [ai, setAi] = useState<Partial<Record<TaskId, number>>>({});
   const [copied, setCopied] = useState(false);
+  // Enregistrement du résultat (anonyme sans compte) : nourrit les statistiques de l'Observatoire.
+  const saved = useRef(false);
+  useEffect(() => {
+    if (saved.current) return;
+    saved.current = true;
+    fetch('/api/diagnostic/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hours, alloc, picks, metier: metier?.slug }),
+      keepalive: true,
+    }).catch(() => {});
+  }, [hours, alloc, picks, metier]);
   useEffect(() => {
     const id = setTimeout(() => setAi(Object.fromEntries(r.perTask.map((p) => [p.task.id, p.hours ? p.saved / p.hours : 0]))), 250);
     return () => clearTimeout(id);

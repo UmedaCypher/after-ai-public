@@ -1,0 +1,72 @@
+# Supabase : mise en route
+
+Base de données et comptes de l'Institut 1801. Tant que les variables Supabase ne sont pas définies,
+le site fonctionne comme avant : formulaires dans D1, pages compte fermées.
+
+## Contenu
+
+- `migrations/20261212140000_schema_initial.sql` : tables, droits et règles RLS.
+  - `profiles` (un par compte, créé automatiquement), `organizations`, `organization_members`
+  - Académie : `courses` (copie du catalogue), `orders`, `subscriptions` (1801+), `enrollments`, `course_progress`
+  - `diagnostic_results`
+  - `waitlist`, `contact_requests` (reprises de D1, écrites seulement par le serveur)
+- `migrations/20261212150000_poles.sql` : fonctions des quatre pôles.
+  - Commun : organisations visibles par leurs membres, invitations, codes d'accès (licences entreprise ou territoire)
+  - Observatoire : `reports` + bucket privé `rapports`, `report_access`, `observatory_contributions`,
+    diagnostics anonymes et `diagnostic_stats()` (10 réponses minimum par métier)
+  - Académie : `has_course_access()`, `certificates` (code vérifiable), `course_notifications` (« me prévenir »)
+  - Business et Territoires : `engagements` (missions) et `engagement_steps`, `territories`, `events` et
+    `event_registrations`, `engagement_report()` (chiffres du rapport final)
+  - Un responsable d'organisation voit la progression de ses membres, jamais leurs diagnostics.
+- `migrations/20261212160000_observatoire.sql` : base des métiers et compétences (`metiers`, `metier_tasks`,
+  `skills`, `metier_skills`, `metier_bridges`), sources et références (`sources`, `source_links` vers articles,
+  rapports et fiches), demandes d'étude (`study_requests`, formulaire de la page Observatoire, recopiées dans D1).
+- `seed-observatoire.sql` : fiches métiers et sources des articles, générées depuis `content/` par
+  `npm run supabase:observatoire`. Rejouable : met à jour sans effacer ce qui a été ajouté à la main.
+- `seed-courses.sql` : catalogue de l'Académie, généré depuis `lib/catalogue.ts` par `npm run supabase:courses`.
+
+Ce qui touche à l'argent (commandes, abonnements, accès payants) n'est jamais écrit par le navigateur :
+seul le serveur, avec la clé secrète, peut le faire. Une personne connectée ne lit que ses propres lignes.
+
+## Première installation
+
+1. Créer le projet Supabase (région Europe, Paris `eu-west-3` de préférence).
+2. **SQL Editor** : exécuter les fichiers de `migrations/` dans l'ordre, puis `seed-courses.sql` et `seed-observatoire.sql`.
+3. **Authentication > URL Configuration** :
+   - Site URL : `https://after-ai.reliques-contact.workers.dev` (puis le domaine définitif)
+   - Redirect URLs : `https://after-ai.reliques-contact.workers.dev/auth/callback/**` et `http://localhost:3000/auth/callback/**`
+4. **Authentication > Emails > SMTP** : le serveur d'envoi par défaut de Supabase n'écrit qu'aux membres
+   de l'équipe du projet, avec un plafond très bas. Avant d'ouvrir les comptes au public, brancher un
+   SMTP (Brevo, Resend…) avec une adresse de l'Institut 1801.
+5. **Clés** (Settings > API Keys) :
+   - URL du projet et clé *publishable* : dans `wrangler.jsonc > vars` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`), déjà renseignées.
+   - Clé *secret* : uniquement en secret Cloudflare, tableau de bord > Workers > after-ai > Settings >
+     Variables and Secrets > Add > type Secret, nom `SUPABASE_SECRET_KEY`. Jamais dans le dépôt.
+6. Passer `comptes: true` dans `lib/site.ts` pour afficher « Mon compte » dans l'en-tête.
+
+## Développement local
+
+Copier `.dev.vars.example` en `.dev.vars` et le remplir (le fichier est ignoré par git).
+
+## Évolutions du schéma
+
+Ajouter un fichier daté dans `migrations/`, l'exécuter dans le SQL Editor, puis mettre à jour
+`lib/supabase/types.ts`. Tester les règles RLS avant (voir la PR d'origine pour la méthode).
+
+## Gestion courante (en attendant une interface d'administration)
+
+Depuis le Table Editor de Supabase :
+- **Mission** : ligne dans `organizations` (si nouvelle), puis `engagements` et ses `engagement_steps`.
+  Les membres de l'organisation la voient dans Mon compte > Mon organisation.
+- **Places de formation** : champ `seats` de l'organisation ; les responsables les attribuent eux-mêmes.
+- **Codes d'accès** : ligne dans `access_codes` (code en majuscules, `max_uses`, et soit `course_slug`,
+  soit `access_until` pour ouvrir 1801+ jusqu'à cette date). Rattacher `engagement_id` pour le rapport final.
+- **Événement** : ligne dans `events` avec `is_public = true` et `status = 'ouvert'` pour ouvrir les inscriptions
+  (route `/api/evenements/inscription/`).
+- **Rapport** : fichier déposé dans le bucket `rapports`, ligne dans `reports` avec `file_path`, puis
+  `status = 'publie'`. Téléchargement par `/api/rapports/<slug>/`.
+- **Demandes d'étude** : table `study_requests` (statut `nouveau` → `qualifie` → `devis` → `signe` ou `perdu` ;
+  `engagement_id` relie la mission une fois signée). Elles apparaissent aussi dans le tableau de prospection.
+- **Sources** : compléter `publisher`, `published_on`, `kind` et `reliability` (1 = donnée publique ou méthode publiée,
+  3 = à recouper) ; `internal_notes` n'est jamais visible du public.
+- **Chiffres** : `select * from diagnostic_stats();` et `select * from engagement_report('<id de la mission>');`

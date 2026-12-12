@@ -19,7 +19,7 @@ export function Quiz({ course, module, questions, nextHref, nextLabel }: {
 
   function check() {
     setChecked(true);
-    if (score >= Math.ceil(questions.length * 0.66)) markDone(module);
+    if (score >= Math.ceil(questions.length * 0.66)) markDone(module, Math.round((score / questions.length) * 100));
   }
 
   function retry() {

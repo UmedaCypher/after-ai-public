@@ -1,5 +1,6 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { LIMITS, orgTypes, subjects } from '@/lib/contact';
+import { createAdminClient } from '@/lib/supabase/server';
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 const ORG = orgTypes.map(([v]) => v) as string[];
@@ -40,16 +41,31 @@ export async function POST(request: Request) {
   if (data.consent !== true) errors.consent = 'Merci de confirmer avoir pris connaissance de l’information sur vos données.';
   if (Object.keys(errors).length) return json({ ok: false, errors, error: 'Certains champs sont à corriger.' }, 422);
 
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    await env.DB.prepare(
-      `INSERT INTO contact_requests (name, email, organisation, role, org_type, subject, message, consent_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, datetime('now'))`,
-    )
-      .bind(name, email, organisation || null, role || null, orgType, subject, message)
-      .run();
-  } catch (e) {
-    console.error('contact: échec de l’enregistrement', e);
+  // Enregistrement dans Supabase (base principale) et dans D1 (lu par le tableau de prospection) :
+  // la demande est acceptée si au moins l'un des deux a réussi.
+  const [sb, d1] = await Promise.allSettled([
+    (async () => {
+      const supabase = createAdminClient();
+      if (!supabase) throw new Error('Supabase non configuré');
+      const { error } = await supabase.from('contact_requests').insert({
+        name, email, organisation: organisation || null, role: role || null,
+        org_type: orgType, subject, message, consent_at: new Date().toISOString(),
+      });
+      if (error) throw error;
+    })(),
+    (async () => {
+      const { env } = await getCloudflareContext({ async: true });
+      await env.DB.prepare(
+        `INSERT INTO contact_requests (name, email, organisation, role, org_type, subject, message, consent_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, datetime('now'))`,
+      )
+        .bind(name, email, organisation || null, role || null, orgType, subject, message)
+        .run();
+    })(),
+  ]);
+  if (sb.status === 'rejected' && createAdminClient()) console.error('contact: échec Supabase', sb.reason);
+  if (d1.status === 'rejected') console.error('contact: échec D1', d1.reason);
+  if (sb.status === 'rejected' && d1.status === 'rejected') {
     return json({ ok: false, error: 'Votre demande n’a pas pu être enregistrée. Réessayez dans quelques minutes.' }, 500);
   }
 
