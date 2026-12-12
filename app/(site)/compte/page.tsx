@@ -3,10 +3,11 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { PageHero } from '@/components/ui';
 import { ProfileForm } from '@/components/compte/ProfileForm';
+import { CodeForm } from '@/components/compte/CodeForm';
 import { currentUser } from '@/lib/supabase/server';
 import { getFormation } from '@/lib/catalogue';
 import { getCourse } from '@/lib/courses';
-import { signOut } from './actions';
+import { deleteDiagnostic, signOut } from './actions';
 
 // Rendu à chaque requête : dépend de la session et des variables du Worker.
 export const dynamic = 'force-dynamic';
@@ -19,11 +20,13 @@ export default async function Compte() {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) redirect('/connexion/?suite=/compte/');
 
-  const [profile, enrollments, diagnostics, progress] = await Promise.all([
+  const [profile, enrollments, diagnostics, progress, certificates, orgs] = await Promise.all([
     supabase.from('profiles').select('*').eq('id', user.id).single(),
-    supabase.from('enrollments').select('course_slug, source, completed_at, created_at').order('created_at', { ascending: false }),
-    supabase.from('diagnostic_results').select('id, metier_slug, created_at').order('created_at', { ascending: false }).limit(10),
-    supabase.from('course_progress').select('course_slug, module_slug'),
+    supabase.from('enrollments').select('course_slug, source, completed_at, created_at').eq('user_id', user.id).order('created_at', { ascending: false }),
+    supabase.from('diagnostic_results').select('id, metier_slug, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(10),
+    supabase.from('course_progress').select('course_slug, module_slug').eq('user_id', user.id),
+    supabase.from('certificates').select('code, course_slug').eq('user_id', user.id),
+    supabase.from('organization_members').select('organization_id').eq('user_id', user.id),
   ]);
   const doneIn = (slug: string) => new Set((progress.data ?? []).filter((p) => p.course_slug === slug).map((p) => p.module_slug));
 
@@ -58,6 +61,11 @@ export default async function Compte() {
                           </div>
                           {href && <Link href={href} className="btn-secondary shrink-0">{finished ? 'Attestation' : 'Reprendre'}</Link>}
                         </div>
+                        {certificates.data?.find((c) => c.course_slug === e.course_slug) && (
+                          <p className="mt-2 text-[13px] text-muted">
+                            Attestation vérifiable : <Link className="underline underline-offset-2" href={`/attestation/${certificates.data.find((c) => c.course_slug === e.course_slug)!.code}/`}>{certificates.data.find((c) => c.course_slug === e.course_slug)!.code}</Link>
+                          </p>
+                        )}
                         {total > 0 && (
                           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-steel-100" role="progressbar" aria-label="Progression" aria-valuemin={0} aria-valuemax={total} aria-valuenow={count}>
                             <div className="h-full rounded-full bg-blue" style={{ width: `${Math.round((count / total) * 100)}%` }} />
@@ -76,7 +84,13 @@ export default async function Compte() {
               {diagnostics.data?.length ? (
                 <ul className="mt-5 divide-y divide-line border-y border-line">
                   {diagnostics.data.map((d) => (
-                    <li key={d.id} className="py-4"><p className="font-medium">Diagnostic du {date(d.created_at)}</p></li>
+                    <li key={d.id} className="flex items-center justify-between gap-4 py-4">
+                      <p className="font-medium">Diagnostic du {date(d.created_at)}</p>
+                      <form action={deleteDiagnostic}>
+                        <input type="hidden" name="id" value={d.id} />
+                        <button className="text-[13px] text-muted underline underline-offset-2 hover:text-ink">Supprimer</button>
+                      </form>
+                    </li>
                   ))}
                 </ul>
               ) : (
@@ -91,6 +105,16 @@ export default async function Compte() {
             </div>
           </div>
           <aside className="space-y-5 text-sm">
+            <div className="card">
+              <h2 className="font-sans text-base font-semibold">Mon organisation</h2>
+              <p className="mt-2 text-ink-2">{orgs.data?.length ? 'Équipe, formations attribuées et missions en cours.' : 'Entreprise ou collectivité : créez votre espace pour former vos équipes.'}</p>
+              <Link href="/compte/organisation/" className="btn-secondary mt-4 w-full">{orgs.data?.length ? 'Ouvrir' : 'Créer l’espace'}</Link>
+            </div>
+            <div className="card">
+              <h2 className="font-sans text-base font-semibold">Un code d’accès ?</h2>
+              <p className="mt-2 mb-4 text-ink-2">Fourni par votre employeur ou votre collectivité.</p>
+              <CodeForm />
+            </div>
             <form action={signOut} className="card">
               <h2 className="font-sans text-base font-semibold">Session</h2>
               <p className="mt-2 text-ink-2">Sur un ordinateur partagé, pensez à vous déconnecter.</p>

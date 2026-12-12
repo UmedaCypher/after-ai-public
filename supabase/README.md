@@ -10,6 +10,14 @@ le site fonctionne comme avant : formulaires dans D1, pages compte fermées.
   - Académie : `courses` (copie du catalogue), `orders`, `subscriptions` (1801+), `enrollments`, `course_progress`
   - `diagnostic_results`
   - `waitlist`, `contact_requests` (reprises de D1, écrites seulement par le serveur)
+- `migrations/20261212150000_poles.sql` : fonctions des quatre pôles.
+  - Commun : organisations visibles par leurs membres, invitations, codes d'accès (licences entreprise ou territoire)
+  - Observatoire : `reports` + bucket privé `rapports`, `report_access`, `observatory_contributions`,
+    diagnostics anonymes et `diagnostic_stats()` (10 réponses minimum par métier)
+  - Académie : `has_course_access()`, `certificates` (code vérifiable), `course_notifications` (« me prévenir »)
+  - Business et Territoires : `engagements` (missions) et `engagement_steps`, `territories`, `events` et
+    `event_registrations`, `engagement_report()` (chiffres du rapport final)
+  - Un responsable d'organisation voit la progression de ses membres, jamais leurs diagnostics.
 - `seed-courses.sql` : catalogue de l'Académie, généré depuis `lib/catalogue.ts` par `npm run supabase:courses`.
 
 Ce qui touche à l'argent (commandes, abonnements, accès payants) n'est jamais écrit par le navigateur :
@@ -18,7 +26,7 @@ seul le serveur, avec la clé secrète, peut le faire. Une personne connectée n
 ## Première installation
 
 1. Créer le projet Supabase (région Europe, Paris `eu-west-3` de préférence).
-2. **SQL Editor** : exécuter `migrations/20261212140000_schema_initial.sql`, puis `seed-courses.sql`.
+2. **SQL Editor** : exécuter les fichiers de `migrations/` dans l'ordre, puis `seed-courses.sql`.
 3. **Authentication > URL Configuration** :
    - Site URL : `https://after-ai.reliques-contact.workers.dev` (puis le domaine définitif)
    - Redirect URLs : `https://after-ai.reliques-contact.workers.dev/auth/callback/**` et `http://localhost:3000/auth/callback/**`
@@ -39,3 +47,17 @@ Copier `.dev.vars.example` en `.dev.vars` et le remplir (le fichier est ignoré 
 
 Ajouter un fichier daté dans `migrations/`, l'exécuter dans le SQL Editor, puis mettre à jour
 `lib/supabase/types.ts`. Tester les règles RLS avant (voir la PR d'origine pour la méthode).
+
+## Gestion courante (en attendant une interface d'administration)
+
+Depuis le Table Editor de Supabase :
+- **Mission** : ligne dans `organizations` (si nouvelle), puis `engagements` et ses `engagement_steps`.
+  Les membres de l'organisation la voient dans Mon compte > Mon organisation.
+- **Places de formation** : champ `seats` de l'organisation ; les responsables les attribuent eux-mêmes.
+- **Codes d'accès** : ligne dans `access_codes` (code en majuscules, `max_uses`, et soit `course_slug`,
+  soit `access_until` pour ouvrir 1801+ jusqu'à cette date). Rattacher `engagement_id` pour le rapport final.
+- **Événement** : ligne dans `events` avec `is_public = true` et `status = 'ouvert'` pour ouvrir les inscriptions
+  (route `/api/evenements/inscription/`).
+- **Rapport** : fichier déposé dans le bucket `rapports`, ligne dans `reports` avec `file_path`, puis
+  `status = 'publie'`. Téléchargement par `/api/rapports/<slug>/`.
+- **Chiffres** : `select * from diagnostic_stats();` et `select * from engagement_report('<id de la mission>');`

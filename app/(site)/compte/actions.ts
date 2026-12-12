@@ -39,3 +39,10 @@ export async function signOut() {
   await supabase?.auth.signOut();
   redirect('/');
 }
+
+export async function deleteDiagnostic(form: FormData) {
+  const { supabase, user } = await currentUser();
+  if (!supabase || !user) return;
+  await supabase.from('diagnostic_results').delete().eq('id', String(form.get('id') ?? '')).eq('user_id', user.id);
+  revalidatePath('/compte/');
+}

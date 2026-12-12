@@ -55,7 +55,7 @@ export type Order = {
   id: string;
   user_id: string | null;
   organization_id: string | null;
-  kind: 'course' | 'subscription' | 'seats';
+  kind: 'course' | 'subscription' | 'seats' | 'report' | 'engagement';
   course_slug: string | null;
   quantity: number;
   amount_cents: number;
@@ -70,7 +70,7 @@ export type Order = {
 export type Subscription = {
   id: string;
   user_id: string;
-  plan: 'plus';
+  plan: 'plus' | 'observatoire';
   status: 'trialing' | 'active' | 'past_due' | 'cancelled' | 'expired';
   current_period_end: string | null;
   provider: string;
@@ -84,6 +84,7 @@ export type Enrollment = {
   course_slug: string;
   source: 'free' | 'purchase' | 'subscription' | 'organization' | 'gift';
   order_id: string | null;
+  organization_id: string | null;
   completed_at: string | null;
   created_at: string;
 };
@@ -100,10 +101,13 @@ type Json = string | number | boolean | null | { [key: string]: Json | undefined
 
 export type DiagnosticResult = {
   id: string;
-  user_id: string;
+  user_id: string | null;
   metier_slug: string | null;
   answers: Json;
   result: Json;
+  hours_week: number | null;
+  gain_low: number | null;
+  gain_high: number | null;
   created_at: string;
 };
 
@@ -130,6 +134,150 @@ export type ContactRequest = {
   created_at: string;
 };
 
+export type Invitation = {
+  id: string;
+  organization_id: string;
+  email: string;
+  role: 'admin' | 'member';
+  token_hash: string;
+  invited_by: string | null;
+  expires_at: string;
+  accepted_at: string | null;
+  created_at: string;
+};
+
+export type Certificate = {
+  id: string;
+  code: string;
+  user_id: string;
+  course_slug: string;
+  full_name: string;
+  issued_at: string;
+};
+
+export type CourseNotification = {
+  id: number;
+  email: string;
+  course_slug: string;
+  user_id: string | null;
+  consent_at: string;
+  notified_at: string | null;
+  created_at: string;
+};
+
+export type AccessCode = {
+  id: string;
+  code: string;
+  organization_id: string;
+  engagement_id: string | null;
+  label: string | null;
+  course_slug: string | null;
+  access_until: string | null;
+  max_uses: number;
+  expires_at: string | null;
+  created_at: string;
+};
+
+export type AccessCodeRedemption = { code_id: string; user_id: string; redeemed_at: string };
+
+export type Offer = 'diagnostic' | 'formation_collective' | 'accompagnement' | 'licence' | 'etude' | 'conference' | 'diagnostic_territorial' | 'programme_territorial';
+
+export type Engagement = {
+  id: string;
+  organization_id: string;
+  offer: Offer;
+  title: string;
+  status: 'devis' | 'signe' | 'en_cours' | 'livre' | 'annule';
+  amount_cents: number | null;
+  starts_on: string | null;
+  ends_on: string | null;
+  internal_notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type EngagementStep = {
+  id: string;
+  engagement_id: string;
+  position: number;
+  title: string;
+  status: 'a_venir' | 'en_cours' | 'fait';
+  due_on: string | null;
+  done_on: string | null;
+};
+
+export type Territory = {
+  organization_id: string;
+  level: 'commune' | 'epci' | 'departement' | 'region' | 'bassin';
+  insee_code: string | null;
+  population: number | null;
+  region: string | null;
+};
+
+export type EventRow = {
+  id: string;
+  organization_id: string | null;
+  engagement_id: string | null;
+  title: string;
+  kind: 'atelier' | 'conference' | 'webinaire';
+  audience: string | null;
+  starts_at: string;
+  ends_at: string | null;
+  location: string | null;
+  online: boolean;
+  capacity: number | null;
+  is_public: boolean;
+  status: 'brouillon' | 'ouvert' | 'complet' | 'termine' | 'annule';
+  created_at: string;
+};
+
+export type EventRegistration = {
+  id: string;
+  event_id: string;
+  user_id: string | null;
+  name: string;
+  email: string;
+  attended: boolean | null;
+  consent_at: string;
+  created_at: string;
+};
+
+export type Report = {
+  slug: string;
+  title: string;
+  summary: string | null;
+  status: 'brouillon' | 'publie';
+  access: 'libre' | 'payant' | 'abonnes';
+  price_cents: number;
+  file_path: string | null;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ReportAccess = {
+  user_id: string;
+  report_slug: string;
+  source: 'purchase' | 'organization' | 'gift';
+  order_id: string | null;
+  created_at: string;
+};
+
+export type Contribution = {
+  id: number;
+  user_id: string | null;
+  name: string | null;
+  email: string | null;
+  metier: string | null;
+  sector: string | null;
+  kind: 'temoignage' | 'donnees' | 'usage' | 'autre';
+  message: string;
+  may_publish: boolean;
+  consent_at: string;
+  status: 'nouveau' | 'lu' | 'retenu' | 'ecarte';
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -144,9 +292,32 @@ export type Database = {
       diagnostic_results: Table<DiagnosticResult, 'user_id' | 'answers' | 'result'>;
       waitlist: Table<WaitlistRow, 'email' | 'consent_at'>;
       contact_requests: Table<ContactRequest, 'name' | 'email' | 'org_type' | 'subject' | 'message' | 'consent_at'>;
+      organization_invitations: Table<Invitation, 'organization_id' | 'email' | 'token_hash'>;
+      certificates: Table<Certificate, 'code' | 'user_id' | 'course_slug' | 'full_name'>;
+      course_notifications: Table<CourseNotification, 'email' | 'course_slug' | 'consent_at'>;
+      access_codes: Table<AccessCode, 'code' | 'organization_id' | 'max_uses'>;
+      access_code_redemptions: Table<AccessCodeRedemption, 'code_id' | 'user_id'>;
+      engagements: Table<Engagement, 'organization_id' | 'offer' | 'title'>;
+      engagement_steps: Table<EngagementStep, 'engagement_id' | 'title'>;
+      territories: Table<Territory, 'organization_id' | 'level'>;
+      events: Table<EventRow, 'title' | 'kind' | 'starts_at'>;
+      event_registrations: Table<EventRegistration, 'event_id' | 'name' | 'email' | 'consent_at'>;
+      reports: Table<Report, 'slug' | 'title'>;
+      report_access: Table<ReportAccess, 'user_id' | 'report_slug' | 'source'>;
+      observatory_contributions: Table<Contribution, 'kind' | 'message' | 'consent_at'>;
     };
     Views: { [_ in never]: never };
-    Functions: { [_ in never]: never };
+    Functions: {
+      has_course_access: { Args: { course: string }; Returns: boolean };
+      diagnostic_stats: {
+        Args: { since?: string };
+        Returns: { metier_slug: string; responses: number; hours_week: number; gain_low: number; gain_high: number }[];
+      };
+      engagement_report: {
+        Args: { engagement: string };
+        Returns: { registrations: number; attended: number; codes_redeemed: number; learners: number; courses_completed: number; modules_validated: number }[];
+      };
+    };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
   };
