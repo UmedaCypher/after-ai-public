@@ -174,20 +174,10 @@ export default function Home() {
       </section>
 
       {/* Articles */}
-      <section className="wrap section-y pt-0 lg:pt-0">
+      <section className="wrap section-y pt-0 pb-0 sm:pb-0 lg:pt-0">
         <SectionHead label="Comprendre" title="Dernières actualités" aside={<Link href="/actualites/" className="link text-[15px]">Toutes les actualités</Link>} />
         <div className="mt-16 grid gap-5 md:grid-cols-3">
           {articles.map((a) => <ArticleCard key={a.slug} article={a} />)}
-        </div>
-      </section>
-
-      {/* Mission */}
-      <section className="border-t border-line">
-        <div className="wrap py-16 lg:py-20">
-          <p className="max-w-4xl text-2xl font-semibold leading-snug tracking-tight">
-            Notre mission : que chacun puisse s&apos;adapter à l&apos;IA, <span className="text-steel-500">pas seulement ceux qui en ont les moyens.</span>
-          </p>
-          <Link href="/a-propos/" className="link mt-6 inline-block text-[15px]">Lire notre engagement</Link>
         </div>
       </section>
 
