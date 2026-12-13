@@ -1,5 +1,6 @@
 ---
 title: "AI Act : ce que les entreprises doivent vérifier dès maintenant"
+seoTitle: "AI Act : la check-list des entreprises"
 description: "Le règlement européen sur l'IA s'applique par étapes. Certaines obligations concernent déjà toutes les entreprises qui utilisent l'IA, même un simple assistant."
 date: 2026-12-04
 updated: 2026-12-08

@@ -1,5 +1,6 @@
 ---
 title: "Emplois administratifs : ce que disent les études sur l'exposition à l'IA"
+seoTitle: "Métiers administratifs face à l'IA"
 description: "Les métiers de bureau sont les plus exposés à l'IA générative selon plusieurs études. Exposé ne veut pas dire menacé : ce que montrent vraiment les travaux."
 date: 2026-11-30
 rubrique: metiers

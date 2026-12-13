@@ -1,5 +1,6 @@
 ---
-title: "IA et territoires : les métropoles plus exposées, les zones rurales moins équipées"
+title: "IA et territoires : métropoles exposées, campagnes moins équipées"
+seoTitle: "IA et territoires : qui est le plus exposé ?"
 description: "Les grandes agglomérations concentrent les métiers les plus exposés à l'IA, mais aussi les entreprises qui l'adoptent. Les territoires agricoles, artisanaux et touristiques disposent d'un « tampon », au risque d'un retard d'équipement."
 date: 2026-12-08
 rubrique: metiers

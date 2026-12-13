@@ -1,5 +1,6 @@
 ---
-title: "Ce que l'IA pourrait faire, ce qu'elle fait vraiment : l'étude d'Anthropic sur l'emploi"
+title: "Étude Anthropic : ce que l'IA pourrait faire, et ce qu'elle fait vraiment"
+seoTitle: "IA et emploi : l'étude d'Anthropic décryptée"
 description: "Anthropic compare, métier par métier, les tâches que l'IA pourrait théoriquement prendre en charge et celles qu'elle accomplit déjà dans les usages professionnels. L'écart est considérable, et c'est lui qu'il faut regarder."
 date: 2026-12-08
 rubrique: metiers

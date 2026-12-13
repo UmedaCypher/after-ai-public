@@ -1,6 +1,6 @@
 ---
 title: "Adopt AI 2026 : ce qu'il faut retenir du salon de l'IA en entreprise"
-seoTitle: "Adopt AI 2026 : ce qu'il faut retenir du salon"
+seoTitle: "Adopt AI 2026 : ce qu'il faut retenir"
 description: "Coût réel de l'IA, souveraineté, place des juniors, projets européens : les messages clés du salon Adopt AI, les 3 et 4 décembre 2026 au Grand Palais."
 date: 2026-12-09
 rubrique: actu

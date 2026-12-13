@@ -1,5 +1,6 @@
 ---
 title: "Financer sa formation à l'IA : CPF, OPCO, France Travail"
+seoTitle: "Financer sa formation à l'IA : CPF, OPCO"
 description: "Les principaux dispositifs pour financer une formation à l'IA, selon que vous soyez salarié, demandeur d'emploi ou dirigeant."
 date: 2026-11-17
 rubrique: metiers

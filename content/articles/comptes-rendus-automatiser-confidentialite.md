@@ -1,5 +1,6 @@
 ---
 title: "Comptes rendus de réunion : automatiser sans perdre la confidentialité"
+seoTitle: "Automatiser ses comptes rendus de réunion"
 description: "Transcription, synthèse, liste d'actions : l'IA fait gagner un temps précieux après chaque réunion. À condition de savoir où vont vos données."
 date: 2026-11-20
 rubrique: automatisation

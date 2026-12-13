@@ -1,5 +1,6 @@
 ---
-title: "Quatre ans après ChatGPT, les offres d'emploi des métiers les plus exposés à l'IA décrochent"
+title: "Métiers exposés à l'IA : les offres d'emploi décrochent"
+seoTitle: "Métiers exposés à l'IA : les offres chutent"
 description: "Selon un indicateur de Coface et de l'Observatoire des emplois menacés et émergents, les recrutements ralentissent dans les métiers où l'IA peut réaliser une large part des tâches. Un signal faible, mais régulier depuis 2023."
 date: 2026-12-08
 rubrique: metiers

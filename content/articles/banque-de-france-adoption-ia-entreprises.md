@@ -1,5 +1,5 @@
 ---
-title: "Deux tiers des entreprises utilisent l'IA générative, mais la France reste en retard en Europe"
+title: "Deux tiers des entreprises utilisent l'IA, la France en retard en Europe"
 seoTitle: "IA en entreprise : la France en retard ?"
 description: "67 % des entreprises de 20 salariés et plus utilisent l'IA générative, mais l'usage avancé reste rare : 23 % en France contre 39 % dans la zone euro."
 date: 2026-12-09

@@ -1,5 +1,6 @@
 ---
-title: "Débuts de carrière : trois études pointent un ralentissement de l'embauche dans les métiers exposés à l'IA"
+title: "Débuts de carrière : l'embauche ralentit dans les métiers exposés à l'IA"
+seoTitle: "Débuts de carrière : l'IA freine l'embauche"
 description: "Pas de vague de chômage, mais des portes d'entrée qui se resserrent : Anthropic, l'OCDE et Coface observent, chacun avec sa méthode, un frein sur les recrutements dans les métiers où l'IA progresse."
 date: 2026-12-08
 rubrique: metiers

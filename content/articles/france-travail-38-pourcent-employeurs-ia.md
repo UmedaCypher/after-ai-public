@@ -1,5 +1,6 @@
 ---
-title: "38 % des employeurs utilisent ou testent l'IA, mais seuls 22 % ont formé leurs équipes"
+title: "38 % des employeurs utilisent l'IA, 22 % ont formé leurs équipes"
+seoTitle: "Employeurs : 38 % utilisent ou testent l'IA"
 description: "France Travail a interrogé plus de 16 000 établissements. L'IA progresse vite dans les grandes structures et les secteurs numériques ; la formation suit beaucoup plus lentement, surtout dans les petites entreprises."
 date: 2026-12-08
 rubrique: entreprises

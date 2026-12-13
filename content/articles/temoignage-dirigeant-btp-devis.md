@@ -1,5 +1,6 @@
 ---
 title: "Un dirigeant de PME du bâtiment : « On a commencé par les devis »"
+seoTitle: "PME du bâtiment : l'IA pour les devis"
 description: "Dans une entreprise de rénovation de vingt salariés, l'IA a d'abord servi à accélérer les devis. Récit d'une adoption pas à pas, avec ses ratés."
 date: 2026-11-22
 rubrique: temoignages

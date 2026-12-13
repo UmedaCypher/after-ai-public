@@ -1,5 +1,6 @@
 ---
-title: "Dans cinq ans, quels métiers l'IA aura-t-elle changés ? Ce qu'en disent les employeurs"
+title: "Métiers dans cinq ans : ce que l'IA va changer, selon les employeurs"
+seoTitle: "IA : quels métiers changeront d'ici 5 ans ?"
 description: "41 % des employeurs pensent que l'IA transformera leur métier principal d'ici cinq ans. Pour la plupart, elle fera gagner du temps plutôt qu'elle ne remplacera : la nouvelle étude de France Travail en détail."
 date: 2026-12-08
 rubrique: metiers

@@ -1,5 +1,6 @@
 ---
 title: "Insee : 18 % des entreprises utilisent l'IA, un taux multiplié par trois en deux ans"
+seoTitle: "Insee : 18 % des entreprises utilisent l'IA"
 description: "L'usage de l'IA progresse vite dans les entreprises françaises de dix salariés ou plus, mais reste concentré dans les grandes structures et le numérique. Le manque d'expertise est le premier frein cité."
 date: 2026-12-08
 rubrique: entreprises

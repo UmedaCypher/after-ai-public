@@ -1,5 +1,6 @@
 ---
 title: "États-Unis : l'IA citée dans 28 % des suppressions de postes annoncées en novembre"
+seoTitle: "IA : 28 % des suppressions de postes aux USA"
 description: "Le cabinet Challenger, Gray & Christmas a recensé près de 21 000 suppressions de postes attribuées à l'IA en novembre 2026. Un chiffre à lire avec précaution, mais qui montre comment les entreprises justifient leurs restructurations."
 date: 2026-12-08
 rubrique: actu
