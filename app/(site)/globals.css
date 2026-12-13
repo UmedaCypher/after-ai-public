@@ -323,10 +323,6 @@
 .prog-step .prog-x { opacity: 0; transform: translateY(4px); transition: opacity .5s var(--ease-out-soft), transform .5s var(--ease-out-soft); transition-delay: var(--d); }
 .is-on .prog-step .prog-x { opacity: 1; transform: none; }
 .is-on .prog-step .prog-n { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
-/* Mission : une foule de points qui s'allument un à un */
-.foule-dot { transition: background-color .5s, transform .5s var(--ease-out-soft); transition-delay: var(--d); }
-.is-on .foule-dot { background: var(--color-steel-700); }
-.is-on .foule-dot.hi { background: var(--color-blue); transform: scale(1.35); }
 @media (prefers-reduced-motion: reduce) {
   .prog-rail { transform: scaleY(1); }
   .prog-step .prog-x { opacity: 1; transform: none; }

@@ -8,7 +8,6 @@ import { LiveDay } from '@/components/live/LiveDay';
 import { Scrub } from '@/components/live/Scrub';
 import { Stamp } from '@/components/live/Stamp';
 import { Programme } from '@/components/live/Programme';
-import { Foule } from '@/components/live/Foule';
 import { LignesGrid } from '@/components/offres';
 import { programmeTerritoire } from '@/lib/offres';
 
@@ -179,14 +178,11 @@ export default function Home() {
 
       {/* Mission */}
       <section className="border-t border-line">
-        <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:py-20">
-          <div>
+        <div className="wrap py-16 lg:py-20">
           <p className="max-w-4xl text-2xl font-semibold leading-snug tracking-tight">
             Notre mission : que chacun puisse s&apos;adapter à l&apos;IA, <span className="text-steel-500">pas seulement ceux qui en ont les moyens.</span>
           </p>
           <Link href="/a-propos/" className="link mt-6 inline-block text-[15px]">Lire notre engagement</Link>
-          </div>
-          <Foule className="lg:justify-self-end" />
         </div>
       </section>
 
