@@ -13,7 +13,7 @@ Se former à l'IA ne coûte pas forcément de l'argent de votre poche. Plusieurs
 
 - **Le CPF (compte personnel de formation)** : vos droits sont consultables sur le site officiel Mon Compte Formation. Seules les formations certifiantes, proposées par des organismes certifiés Qualiopi, y sont éligibles.
 - **Le plan de développement des compétences** : votre employeur peut financer une formation, souvent avec l'aide de son OPCO.
-- **Le dispositif Pro-A** : pour une reconversion ou une promotion par alternance, sous conditions.
+- **La période de reconversion** : elle remplace la Pro-A depuis 2026, pour changer de métier en alternance avec l’accord de l’employeur.
 
 ## Vous êtes demandeur d'emploi
 
