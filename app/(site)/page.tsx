@@ -7,6 +7,7 @@ import { MiniIllus } from '@/components/MiniIllus';
 import { LiveDay } from '@/components/live/LiveDay';
 import { Scrub } from '@/components/live/Scrub';
 import { Stamp } from '@/components/live/Stamp';
+import { Programme } from '@/components/live/Programme';
 import { LignesGrid } from '@/components/offres';
 import { programmeTerritoire } from '@/lib/offres';
 
@@ -84,7 +85,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <div className="mt-16"><LignesGrid /></div>
+          <div className="mt-16"><LignesGrid colored /></div>
         </div>
       </section>
 
@@ -163,13 +164,7 @@ export default function Home() {
               <Link href="/contact/?sujet=territoire" className="btn-secondary">Prendre rendez-vous</Link>
             </div>
           </div>
-          <ol className="relative self-end border-t border-line">
-            {programmeTerritoire.etapes.map((e, i) => (
-              <li key={e.t} className="flex gap-6 border-b border-line py-5 text-lg">
-                <span className="font-mono text-[13px] leading-7 text-blue">0{i + 1}</span>{e.t}
-              </li>
-            ))}
-          </ol>
+          <Programme etapes={programmeTerritoire.etapes} />
         </div>
       </section>
 

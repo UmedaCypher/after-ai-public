@@ -276,3 +276,54 @@
   .pas-row, .pas-bridge { animation: none; }
   .pas-check, .pas-path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ACCENTS DE PÔLE (test, accueil seulement, décembre 2026)
+   Une couleur par pôle, en pastilles et lueur au survol (grille des offres).
+   Pour revenir en arrière : annuler la PR, ou retirer `colored` de <LignesGrid />.
+   ───────────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Teinte vive (points, fonds) et teinte « ink » (texte, ≥ 5:1 sur blanc) */
+  --color-pole-observatoire: #2f6bff;
+  --color-pole-observatoire-ink: #1d4fd6;
+  --color-pole-academie: #3ab4f2;
+  --color-pole-academie-ink: #0a6c9e;
+  --color-pole-business: #7c5cff;
+  --color-pole-business-ink: #6340e6;
+  --color-pole-territoires: #1fae6e;
+  --color-pole-territoires-ink: #0c7a4c;
+}
+.pole-observatoire { --pole: var(--color-pole-observatoire); --pole-ink: var(--color-pole-observatoire-ink); }
+.pole-academie { --pole: var(--color-pole-academie); --pole-ink: var(--color-pole-academie-ink); }
+.pole-business { --pole: var(--color-pole-business); --pole-ink: var(--color-pole-business-ink); }
+.pole-territoires { --pole: var(--color-pole-territoires); --pole-ink: var(--color-pole-territoires-ink); }
+.pole-pill {
+  display: inline-flex; align-items: center; gap: .5rem; height: 1.75rem; padding: 0 .75rem 0 .375rem;
+  border-radius: 9999px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 500;
+  color: var(--pole-ink); background: color-mix(in srgb, var(--pole) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--pole) 22%, white);
+}
+.pole-pill > .pole-ico {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;
+  border-radius: 9999px; background: var(--pole); color: #fff;
+}
+.pole-text { color: var(--pole-ink); }
+.pole-card { position: relative; isolation: isolate; }
+.pole-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none;
+  background: radial-gradient(80% 70% at 100% 0%, color-mix(in srgb, var(--pole) 14%, transparent), transparent 70%);
+  transition: opacity 300ms var(--ease-out-soft);
+}
+.pole-card:hover::before { opacity: 1; }
+
+/* Nouveaux éléments vivants dans les sections plates de l'accueil */
+/* Programme territorial : un rail qui se remplit et allume chaque étape à son tour */
+.prog-rail { transform-origin: top; transform: scaleY(var(--p, 0)); transition: transform 2.4s cubic-bezier(.6,0,.3,1); }
+.prog-step .prog-n { transition: background-color .4s, color .4s, border-color .4s; transition-delay: var(--d); }
+.prog-step .prog-x { opacity: 0; transform: translateY(4px); transition: opacity .5s var(--ease-out-soft), transform .5s var(--ease-out-soft); transition-delay: var(--d); }
+.is-on .prog-step .prog-x { opacity: 1; transform: none; }
+.is-on .prog-step .prog-n { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .prog-rail { transform: scaleY(1); }
+  .prog-step .prog-x { opacity: 1; transform: none; }
+}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PillarGlyph } from '@/components/PillarMark';
 import { lignes, statusLabel, type Ligne } from '@/lib/offres';
 
 /** Les produits d'une ligne, avec prix (si affichés) et état. */
@@ -24,19 +25,24 @@ export function ProduitList({ ligne, dark = false }: { ligne: Ligne; dark?: bool
 }
 
 /** Les quatre lignes, côte à côte (accueil, à propos). */
-export function LignesGrid() {
+/** Les quatre lignes d'offre. `colored` (test couleurs v3, accueil) : pastille et lueur à la couleur du pôle. */
+export function LignesGrid({ colored = false }: { colored?: boolean }) {
   return (
     <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
       {lignes.map((l, i) => (
-        <Link key={l.slug} href={l.href} className="group relative flex flex-col bg-white p-8 transition-colors hover:bg-steel-50 sm:p-10">
+        <Link key={l.slug} href={l.href} className={`group relative flex flex-col bg-white p-8 transition-colors sm:p-10 ${colored ? `pole-card pole-${l.slug}` : 'hover:bg-steel-50'}`}>
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[12.5px] text-blue">0{i + 1} · {l.pillar}</span>
+            {colored ? (
+              <span className="pole-pill"><span className="pole-ico"><PillarGlyph slug={l.slug} size={11} /></span>0{i + 1} · {l.pillar}</span>
+            ) : (
+              <span className="font-mono text-[12.5px] text-blue">0{i + 1} · {l.pillar}</span>
+            )}
           </div>
           <h3 className="mt-10 text-3xl font-semibold tracking-tight">{l.brand}</h3>
           <p className="mt-2 text-[15px] font-medium text-ink-2">{l.public}</p>
           <p className="mt-4 flex-1 text-base leading-relaxed text-ink-2">{l.claim}</p>
           <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-medium">
-            Voir l&apos;offre {l.name}<span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            Voir l&apos;offre {l.name}<span className={`transition-transform group-hover:translate-x-1 ${colored ? 'pole-text' : ''}`} aria-hidden="true">→</span>
           </span>
         </Link>
       ))}
