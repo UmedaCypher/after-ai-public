@@ -6,7 +6,7 @@ export const site = {
     "L’Institut 1801 aide les salariés, les entreprises et les territoires à se préparer à l'IA : études sur les métiers, formations en ligne, diagnostics et programmes d'accompagnement.",
   /** Adresse publique : vide tant qu'aucune boîte n'est opérationnelle. */
   email: '' as string,
-  url: 'https://after-ai.reliques-contact.workers.dev',
+  url: 'https://institut1801.fr',
   indexable: false,
   /** Lien « Connexion » dans l'en-tête : à passer à true une fois Supabase branché (clés dans wrangler.jsonc). */
   comptes: false,
