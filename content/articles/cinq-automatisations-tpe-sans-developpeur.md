@@ -1,5 +1,6 @@
 ---
 title: "Cinq automatisations simples pour une TPE, sans développeur"
+seoTitle: "TPE : 5 automatisations IA sans développeur"
 description: "Devis, relances, comptes rendus, tri des e-mails : des automatisations réalistes, à mettre en place en une après-midi avec des outils grand public."
 date: 2026-12-03
 rubrique: automatisation

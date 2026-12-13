@@ -1,5 +1,6 @@
 ---
 title: "Trier l'actualité de l'IA : cinq questions avant de s'emballer"
+seoTitle: "Trier l'actualité de l'IA en 5 questions"
 description: "Chaque semaine apporte son lot d'annonces « révolutionnaires ». Une grille simple pour distinguer ce qui changera votre travail de ce qui fera du bruit."
 date: 2026-11-28
 rubrique: actu

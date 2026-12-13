@@ -1,5 +1,6 @@
 ---
 title: "PME : par où commencer avec l'IA, sans se tromper ?"
+seoTitle: "PME : par où commencer avec l'IA ?"
 description: "Pas besoin d'équipe data pour démarrer. Cinq étapes concrètes pour qu'une TPE ou une PME tire parti de l'IA dès ce trimestre."
 date: 2026-11-24
 rubrique: entreprises

@@ -1,6 +1,6 @@
 ---
-title: "IA et embauche des jeunes : les CDI reculent dans les métiers exposés, l'exécutif appelle à ne pas remplacer les juniors"
-seoTitle: "IA et embauche des jeunes : CDI en recul de 28 %"
+title: "IA : les CDI des jeunes reculent dans les métiers exposés"
+seoTitle: "IA et jeunes : les CDI en recul de 28 %"
 description: "Les CDI des 21-29 ans ont reculé d'environ 28 % dans les métiers les plus exposés à l'IA (Banque de France). Emmanuel Macron appelle à ne pas remplacer les juniors."
 date: 2026-12-09
 rubrique: metiers

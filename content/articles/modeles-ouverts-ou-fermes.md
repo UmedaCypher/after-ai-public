@@ -1,5 +1,6 @@
 ---
 title: "Modèles ouverts ou fermés : lequel choisir pour son entreprise ?"
+seoTitle: "IA : modèle ouvert ou fermé, que choisir ?"
 description: "Les modèles d'IA dits ouverts peuvent être installés chez soi. Les modèles fermés s'utilisent en ligne. Avantages, limites et critères de choix pour une PME."
 date: 2026-11-18
 rubrique: tech

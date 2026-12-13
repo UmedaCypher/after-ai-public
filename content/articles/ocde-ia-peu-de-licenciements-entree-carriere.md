@@ -1,5 +1,6 @@
 ---
 title: "OCDE : l'IA supprime peu d'emplois, mais fragilise l'entrée dans la carrière"
+seoTitle: "OCDE : l'IA fragilise l'entrée dans l'emploi"
 description: "Une enquête de l'OCDE auprès de plus de 8 000 employeurs et 22 000 salariés ne montre pas de vague de licenciements liée à l'IA. Les risques se concentrent sur les débuts de carrière, les moins qualifiés et les grandes entreprises."
 date: 2026-12-08
 rubrique: actu

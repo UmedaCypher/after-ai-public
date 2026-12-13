@@ -1,5 +1,6 @@
 ---
-title: "Plan « Impulsion IA 2027 » : le calendrier des mesures pour les entreprises et les actifs"
+title: "Plan « Impulsion IA 2027 » : le calendrier des mesures"
+seoTitle: "Impulsion IA 2027 : calendrier des mesures"
 description: "Annoncé en septembre 2026 par le ministère du Travail, le plan prévoit douze mesures et plus de 80 millions d'euros. Plusieurs échéances tombent entre décembre 2026 et le printemps 2027 : ce qu'il faut suivre."
 date: 2026-12-08
 rubrique: actu

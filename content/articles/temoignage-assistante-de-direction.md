@@ -1,5 +1,6 @@
 ---
 title: "« J'ai récupéré une demi-journée par semaine » : une assistante de direction raconte"
+seoTitle: "Assistante de direction : l'IA au quotidien"
 description: "Agendas, comptes rendus, courriers : comment une assistante de direction d'une PME industrielle a revu son organisation avec l'IA, sans perdre ce qui fait la valeur de son poste."
 date: 2026-12-02
 rubrique: temoignages
