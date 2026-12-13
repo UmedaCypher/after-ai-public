@@ -33,8 +33,8 @@ seul le serveur, avec la clé secrète, peut le faire. Une personne connectée n
 1. Créer le projet Supabase (région Europe, Paris `eu-west-3` de préférence).
 2. **SQL Editor** : exécuter les fichiers de `migrations/` dans l'ordre, puis `seed-courses.sql` et `seed-observatoire.sql`.
 3. **Authentication > URL Configuration** :
-   - Site URL : `https://after-ai.reliques-contact.workers.dev` (puis le domaine définitif)
-   - Redirect URLs : `https://after-ai.reliques-contact.workers.dev/auth/callback/**` et `http://localhost:3000/auth/callback/**`
+   - Site URL : `https://institut1801.fr`
+   - Redirect URLs : `https://institut1801.fr/auth/callback/**`, `https://after-ai.reliques-contact.workers.dev/auth/callback/**` et `http://localhost:3000/auth/callback/**`
 4. **Authentication > Emails > SMTP** : le serveur d'envoi par défaut de Supabase n'écrit qu'aux membres
    de l'équipe du projet, avec un plafond très bas. Avant d'ouvrir les comptes au public, brancher un
    SMTP (Brevo, Resend…) avec une adresse de l'Institut 1801.
