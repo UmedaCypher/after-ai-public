@@ -278,74 +278,21 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   TEST COULEURS v3 (accueil seulement, décembre 2026)
-   Dégradés profonds bleu nuit → bleu ciel, verre dépoli, un accent par pôle.
-   Jaune et rouge sont réservés aux données (niveaux d'exposition).
-   Pour revenir en arrière : annuler la PR, ou supprimer ce bloc et les classes
-   aurora / sky-wash / glass / pole-* de app/(site)/page.tsx.
+   ACCENTS DE PÔLE (test, accueil seulement, décembre 2026)
+   Une couleur par pôle, en pastilles et lueur au survol (grille des offres).
+   Pour revenir en arrière : annuler la PR, ou retirer `colored` de <LignesGrid />.
    ───────────────────────────────────────────────────────────────────────────── */
 @theme {
-  --color-navy: #0a1433;
-  --color-navy-2: #13307f;
-  --color-sky: #8fb4ff;
-  /* Un accent par pôle : teinte vive (points, filets, fonds) et teinte « ink » (texte, AA sur blanc) */
+  /* Teinte vive (points, fonds) et teinte « ink » (texte, ≥ 5:1 sur blanc) */
   --color-pole-observatoire: #2f6bff;
   --color-pole-observatoire-ink: #1d4fd6;
-  --color-pole-academie: #12b5a8;
-  --color-pole-academie-ink: #0b7a74;
+  --color-pole-academie: #3ab4f2;
+  --color-pole-academie-ink: #0a6c9e;
   --color-pole-business: #7c5cff;
   --color-pole-business-ink: #6340e6;
   --color-pole-territoires: #1fae6e;
   --color-pole-territoires-ink: #0c7a4c;
-  /* Données seulement */
-  --color-data-forte: #f0524f;
-  --color-data-moyenne: #f2b01e;
-  --color-data-moderee: #5fd3a8;
 }
-
-/* Fond sombre en dégradé profond : bleu nuit, halo bleu vif, lueur bleu ciel diffuse. */
-@utility aurora {
-  background-color: var(--color-navy);
-  background-image:
-    radial-gradient(60% 80% at 100% 0%, rgb(143 180 255 / 0.55), transparent 60%),
-    radial-gradient(50% 70% at 75% 100%, rgb(124 92 255 / 0.28), transparent 65%),
-    radial-gradient(70% 90% at 10% 110%, rgb(47 107 255 / 0.55), transparent 60%),
-    linear-gradient(160deg, #0a1433 0%, #102a6e 55%, #1d4fd6 100%);
-  color: #fff;
-}
-
-/* Lavis clair pour un héros : blanc, bleu glacier et une pointe de lavande, très flou. */
-@utility sky-wash {
-  background-image:
-    radial-gradient(50% 70% at 88% 10%, rgb(143 180 255 / 0.55), transparent 70%),
-    radial-gradient(40% 55% at 62% 95%, rgb(124 92 255 / 0.16), transparent 70%),
-    radial-gradient(30% 45% at 100% 75%, rgb(18 181 168 / 0.14), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #eef3ff 100%);
-}
-
-/* Sur fond dégradé, la seconde moitié des titres passe en bleu ciel (8:1 sur bleu nuit) */
-.aurora .text-steel-500 { color: var(--color-sky); }
-
-/* Verre dépoli sur fond sombre : légèrement teinté nuit pour garder le contraste AA du texte. */
-@utility glass {
-  @apply rounded-3xl border;
-  background: rgb(10 20 51 / 0.32);
-  border-color: rgb(255 255 255 / 0.16);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
-}
-/* Verre dépoli sur fond clair */
-@utility glass-light {
-  @apply rounded-3xl border;
-  background: rgb(255 255 255 / 0.62);
-  border-color: rgb(255 255 255 / 0.9);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 1px 0 rgb(255 255 255) inset, 0 20px 40px -28px rgb(19 48 127 / 0.35);
-}
-
-/* Pastille de pôle : la couleur passe par --pole / --pole-ink */
 .pole-observatoire { --pole: var(--color-pole-observatoire); --pole-ink: var(--color-pole-observatoire-ink); }
 .pole-academie { --pole: var(--color-pole-academie); --pole-ink: var(--color-pole-academie-ink); }
 .pole-business { --pole: var(--color-pole-business); --pole-ink: var(--color-pole-business-ink); }
@@ -361,8 +308,6 @@
   border-radius: 9999px; background: var(--pole); color: #fff;
 }
 .pole-text { color: var(--pole-ink); }
-.pole-dot { width: .5rem; height: .5rem; border-radius: 9999px; background: var(--pole); }
-/* Lueur de pôle au survol d'une carte (une seule couleur à la fois à l'écran) */
 .pole-card { position: relative; isolation: isolate; }
 .pole-card::before {
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none;
@@ -370,10 +315,19 @@
   transition: opacity 300ms var(--ease-out-soft);
 }
 .pole-card:hover::before { opacity: 1; }
-.pole-bar { height: 3px; width: 2.5rem; border-radius: 9999px; background: linear-gradient(90deg, var(--pole), color-mix(in srgb, var(--pole) 30%, white)); }
 
-/* Chiffres en dégradé (blanc vers bleu ciel), réservé aux grands nombres sur fond sombre */
-.text-gradient-sky {
-  background: linear-gradient(180deg, #ffffff 30%, #b9d0ff 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+/* Nouveaux éléments vivants dans les sections plates de l'accueil */
+/* Programme territorial : un rail qui se remplit et allume chaque étape à son tour */
+.prog-rail { transform-origin: top; transform: scaleY(var(--p, 0)); transition: transform 2.4s cubic-bezier(.6,0,.3,1); }
+.prog-step .prog-n { transition: background-color .4s, color .4s, border-color .4s; transition-delay: var(--d); }
+.prog-step .prog-x { opacity: 0; transform: translateY(4px); transition: opacity .5s var(--ease-out-soft), transform .5s var(--ease-out-soft); transition-delay: var(--d); }
+.is-on .prog-step .prog-x { opacity: 1; transform: none; }
+.is-on .prog-step .prog-n { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
+/* Mission : une foule de points qui s'allument un à un */
+.foule-dot { transition: background-color .5s, transform .5s var(--ease-out-soft); transition-delay: var(--d); }
+.is-on .foule-dot { background: var(--color-steel-700); }
+.is-on .foule-dot.hi { background: var(--color-blue); transform: scale(1.35); }
+@media (prefers-reduced-motion: reduce) {
+  .prog-rail { transform: scaleY(1); }
+  .prog-step .prog-x { opacity: 1; transform: none; }
 }
