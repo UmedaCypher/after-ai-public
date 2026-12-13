@@ -39,12 +39,15 @@ export function SectionHead({ label, title, aside }: { label?: string; title: Re
 }
 
 /** Bande d'appel à l'action. `tone="blue"` : fond bleu, à réserver à une section par page au plus. */
-export function CtaBand(props: { title: ReactNode; text: string; href: string; label: string; secondaryHref?: string; secondaryLabel?: string; tone?: 'dark' | 'blue' }) {
+export function CtaBand(props: { title: ReactNode; text: string; href: string; label: string; secondaryHref?: string; secondaryLabel?: string; tone?: 'dark' | 'blue' | 'aurora' }) {
   const blue = props.tone === 'blue';
+  const aurora = props.tone === 'aurora';
   return (
     <section className="wrap section-y">
-      <div className={`relative overflow-hidden rounded-3xl px-8 py-16 sm:px-16 sm:py-24 ${blue ? 'section-blue' : 'bg-ground-dark'}`}>
-        {blue ? (
+      <div className={`relative overflow-hidden rounded-3xl px-8 py-16 sm:px-16 sm:py-24 ${blue ? 'section-blue' : aurora ? 'aurora' : 'bg-ground-dark'}`}>
+        {aurora ? (
+          <GridBg tone="white" fade="right" anchor="right" cells={[[1, 1], [3, 4]]} />
+        ) : blue ? (
           <>
             <div aria-hidden="true" className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-white/15 blur-[120px]" />
             <GridBg tone="blue" fade="right" anchor="right" cells={[[1, 0], [3, 2], [0, 4], [2, 5]]} />
@@ -57,7 +60,7 @@ export function CtaBand(props: { title: ReactNode; text: string; href: string; l
         )}
         <div className="relative max-w-2xl">
           <h2 className="t-h2 text-white">{props.title}</h2>
-          <p className={`t-lead mt-6 ${blue ? 'text-white' : 'text-steel-300'}`}>{props.text}</p>
+          <p className={`t-lead mt-6 ${blue ? 'text-white' : aurora ? 'text-steel-200' : 'text-steel-300'}`}>{props.text}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href={props.href} className="btn-inverse">{props.label}</Link>
             {props.secondaryHref && (
