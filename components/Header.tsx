@@ -28,10 +28,10 @@ function MegaPanel({ item, id, onLeave }: { item: NavItem; id: string; onLeave: 
             Voir la rubrique <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <ul className="col-span-5 flex flex-col">
+        <ul className="col-span-5 flex flex-col [&>li:first-child>a]:pt-0">
           {item.links?.map((l) => (
             <li key={l.href + l.label}>
-              <Link href={l.href} className="group flex items-start justify-between gap-6 border-b border-line py-4 first:pt-0">
+              <Link href={l.href} className="group flex items-start justify-between gap-6 border-b border-line py-5">
                 <span>
                   <span className="block text-[17px] font-medium tracking-tight text-ink group-hover:text-blue">{l.label}</span>
                   <span className="mt-1 block text-sm text-muted">{l.text}</span>
