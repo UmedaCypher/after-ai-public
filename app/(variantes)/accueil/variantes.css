@@ -1,0 +1,83 @@
+@import "../../(site)/globals.css";
+
+/*
+ * Pistes de charte « coucher de soleil » (Éclipse, Horizon solaire).
+ * Même typo que le site (Geist). Palette en strates : des aplats nets, pas des dégradés,
+ * sauf dans les héros où le ciel est calculé en direct.
+ * Deux accents saturés : braise (commun) + fuchsia (Éclipse) ou or (Horizon).
+ */
+@theme {
+  --color-nuit: #0c0916;
+  --color-nuit-2: #161026;
+  --color-crepuscule: #2b1d45;
+  --color-prune: #5b3563;
+  --color-rose: #d8838a;
+  --color-peche: #f4b88e;
+  --color-lueur: #ffe4c4;
+  --color-sable: #fbf3ea;
+  --color-sable-2: #f3e6d8;
+  --color-encre: #1a1222;      /* texte sur sable */
+  --color-encre-2: #4a3d52;    /* texte secondaire sur sable, 9:1 */
+  --color-brume: #cbbfd3;      /* texte secondaire sur nuit, 11:1 */
+  --color-brume-2: #9d8fa8;    /* méta sur nuit, 6:1 */
+  --color-braise: #ff4f1a;     /* accent saturé 1 : grands éléments, fonds de bouton */
+  --color-braise-fonce: #b8380e; /* braise lisible en petit sur sable, 4.9:1 */
+  --color-fuchsia: #ff2e7a;    /* accent saturé 2 (Éclipse) */
+  --color-or: #ffb31a;         /* accent saturé 2 (Horizon) */
+}
+
+@layer base {
+  .theme-crepuscule ::selection { background: var(--color-braise); color: var(--color-nuit); }
+  .theme-crepuscule :focus-visible { outline-color: var(--color-braise); }
+  .theme-crepuscule { scrollbar-color: var(--color-prune) var(--color-nuit); }
+}
+
+/* Boutons de la piste : plein braise (texte nuit, 6:1), contour clair, contour sombre */
+@utility btn-braise { @apply btn bg-braise text-nuit hover:bg-[#ff6a3d]; }
+@utility btn-ghost-light { @apply btn border border-white/35 text-white hover:border-white hover:bg-white/5; }
+@utility btn-ghost-dark { @apply btn border border-encre/25 text-encre hover:border-encre; }
+@utility btn-encre { @apply btn bg-encre text-sable hover:bg-crepuscule; }
+
+/* Strates : bandes d'aplats, l'écho du ciel au coucher, sans dégradé */
+.strates { display: grid; grid-auto-rows: 1fr; }
+.strates > span { display: block; transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .strates-in > span { animation: strate 900ms var(--ease-out-soft) both; }
+  .strates-in > span:nth-child(2) { animation-delay: 70ms; }
+  .strates-in > span:nth-child(3) { animation-delay: 140ms; }
+  .strates-in > span:nth-child(4) { animation-delay: 210ms; }
+  .strates-in > span:nth-child(5) { animation-delay: 280ms; }
+  .strates-in > span:nth-child(6) { animation-delay: 350ms; }
+}
+@keyframes strate { from { transform: scaleX(0); } to { transform: none; } }
+
+/* Curseur de la démonstration métier */
+.range-soleil { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+.range-soleil::-webkit-slider-runnable-track { height: 2px; background: currentColor; opacity: 0.35; border-radius: 2px; }
+.range-soleil::-moz-range-track { height: 2px; background: currentColor; opacity: 0.35; border-radius: 2px; }
+.range-soleil::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -12px; border-radius: 999px; background: var(--color-braise); box-shadow: 0 0 0 6px rgb(255 79 26 / 0.18), 0 4px 14px -2px rgb(255 79 26 / 0.6); }
+.range-soleil::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 999px; background: var(--color-braise); box-shadow: 0 0 0 6px rgb(255 79 26 / 0.18), 0 4px 14px -2px rgb(255 79 26 / 0.6); }
+.range-soleil:focus-visible { outline: none; }
+.range-soleil:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--color-sable), 0 0 0 7px var(--color-braise); }
+
+/* Couronne statique de la fin de page Éclipse : elle respire lentement */
+.couronne {
+  background:
+    repeating-conic-gradient(from 0deg, rgb(255 228 196 / 0.10) 0deg 0.6deg, transparent 0.6deg 3.2deg),
+    radial-gradient(circle, transparent 33%, rgb(255 228 196 / 0.45) 35.5%, rgb(255 79 26 / 0.16) 44%, rgb(255 46 122 / 0.06) 55%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .couronne { animation: couronne 9s ease-in-out infinite; }
+}
+@keyframes couronne { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; } 50% { transform: scale(1.05) rotate(4deg); opacity: 1; } }
+
+/* Fin de page Horizon : le soleil se lève quand la section défile à l'écran */
+.aube-soleil { transform: translate(-50%, 48%); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .aube-soleil { animation: aube linear both; animation-timeline: view(); animation-range: entry 10% cover 60%; }
+  }
+}
+@keyframes aube { from { transform: translate(-50%, 85%); } to { transform: translate(-50%, 40%); } }
