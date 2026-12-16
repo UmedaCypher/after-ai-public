@@ -7,6 +7,7 @@ const versions = [
   { href: '/', label: 'Actuelle' },
   { href: '/accueil/eclipse/', label: 'Éclipse' },
   { href: '/accueil/horizon/', label: 'Horizon' },
+  { href: '/accueil/faisceaux/', label: 'Faisceaux' },
 ];
 
 /** Bascule entre les versions, le temps de choisir une direction. */
@@ -20,7 +21,7 @@ export function VersionSwitch() {
           const on = pathname === v.href || pathname === v.href.replace(/\/$/, '');
           return (
             <li key={v.href}>
-              <Link href={v.href} aria-current={on ? 'page' : undefined} className={`flex h-9 items-center rounded-full px-4 transition-colors ${on ? 'bg-white text-ink' : 'text-steel-300 hover:text-white'}`}>{v.label}</Link>
+              <Link href={v.href} aria-current={on ? 'page' : undefined} className={`flex h-9 items-center rounded-full px-3 sm:px-4 transition-colors ${on ? 'bg-white text-ink' : 'text-steel-300 hover:text-white'}`}>{v.label}</Link>
             </li>
           );
         })}
