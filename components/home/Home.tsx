@@ -63,7 +63,7 @@ export function HomeHero({ background, dark = false }: { background?: ReactNode;
 }
 
 /** Le reste de l'accueil, sous le héros. */
-export function HomeSections() {
+export function HomeSections({ avantMetiers }: { avantMetiers?: ReactNode } = {}) {
   const articles = getArticles().slice(0, 3);
   return (
     <>
@@ -132,6 +132,8 @@ export function HomeSections() {
           ))}
         </div>
       </section>
+
+      {avantMetiers}
 
       {/* Bande inclinée de métiers */}
       <section className="relative overflow-hidden bg-ground-dark py-20 text-white lg:py-24">
