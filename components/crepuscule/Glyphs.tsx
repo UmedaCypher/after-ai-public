@@ -124,10 +124,26 @@ export function Glyphs() {
       const add = (x: number, y: number, a: number, k: number, s = 1, md = 0, u = 0, v = 0) => { xs.push(x); ys.push(y); as.push(a); ks.push(k); szs.push(s); mds.push(md); us.push(u); vs.push(v); };
       const area = w * h;
 
-      // Relief : monte vers la droite sur grand écran, reparaît autour de la carte.
-      const ridge = wide
-        ? (x: number) => h * 0.975 - h * 0.36 * sstep(w * 0.25, w * 1.05, x) - 12 * Math.sin(x * 0.006 + 1)
-        : (x: number) => h * 0.985 - h * 0.05 * sstep(0, w, x) - 8 * Math.sin(x * 0.01 + 1);
+      // Où se tient la scène : dans la colonne laissée libre (data-scene) si elle existe,
+      // sinon dans l'espace entre les textes et la carte (grand écran seulement).
+      const spot = host.querySelector('[data-scene]')?.getBoundingClientRect();
+      const card = host.querySelector('.enter + .enter')?.getBoundingClientRect();
+      let scene: { cx: number; ground: number; FH: number } | null = null;
+      if (spot) {
+        const FH = Math.min(spot.height * (wide ? 0.6 : 0.62), 330);
+        scene = { cx: spot.left - r.left + spot.width * (wide ? 0.52 : 0.5), ground: spot.bottom - r.top - spot.height * (wide ? 0.1 : 0.08), FH };
+      } else if (wide) {
+        scene = { cx: card ? card.left - r.left - 118 : w * 0.48, ground: h - Math.max(16, h * 0.025), FH: Math.min(h * 0.26, 190) };
+      }
+      const big = !!spot;
+
+      // Relief. En grand format : une crête sous les silhouettes, qui descend vers la gauche (sous
+      // les textes) et monte doucement vers la droite, parcourue de lignes et de chemins.
+      const ridge = big && scene
+        ? (x: number) => scene.ground + 3 + (scene.cx - x) * (wide ? 0.09 : 0.05) + 10 * Math.sin(x * 0.008 + 1) + 6 * Math.sin(x * 0.021)
+        : wide
+          ? (x: number) => h * 0.975 - h * 0.36 * sstep(w * 0.25, w * 1.05, x) - 12 * Math.sin(x * 0.006 + 1)
+          : (x: number) => h * 0.985 - h * 0.05 * sstep(0, w, x) - 8 * Math.sin(x * 0.01 + 1);
 
       // Étoiles.
       for (let i = 0; i < area * 0.0007; i++) {
@@ -135,32 +151,46 @@ export function Glyphs() {
         if (y < ridge(x)) add(x, y, 0.15 + 0.7 * Math.random() ** 3, 0, Math.random() < 0.08 ? 2 : 1);
       }
       // Relief : on tire des points au hasard et on garde selon la densité (crête, lignes, matière).
-      const tries = area * (wide ? 0.09 : 0.06);
+      const tries = area * (big ? 0.16 : wide ? 0.09 : 0.06);
       for (let i = 0; i < tries; i++) {
         const x = Math.random() * w, y = Math.random() * h;
         const rd = ridge(x), d = y - rd;
         let v: number;
-        if (d < 0) v = 0.35 * Math.exp(d / 14);
+        if (d < 0) v = (big ? 0.45 : 0.35) * Math.exp(d / (big ? 10 : 14));
         else {
-          v = 0.06 + 0.5 * Math.exp(-d / 18) + 0.1 * Math.exp(-d / 160);
-          for (let l = 1; l <= 5; l++) {
-            const ly = rd + l * l * 8 + 12 * Math.sin(x * (0.004 + l * 0.0011) + l * 1.7);
+          v = 0.05 + 0.55 * Math.exp(-d / 16) + (big ? 0.16 : 0.1) * Math.exp(-d / 160);
+          const L = big ? 8 : 5;
+          for (let l = 1; l <= L; l++) {
+            const ly = rd + l * l * (big ? 5 : 8) + 12 * Math.sin(x * (0.004 + l * 0.0011) + l * 1.7);
             v += 0.7 * Math.exp(-Math.abs(y - ly) / 1.6) * (0.5 + 0.5 * Math.sin(x * 0.01 * l + l));
           }
+          if (big && scene) {
+            // Des dunes en plans successifs : chaque crête s'allume puis s'éteint vers le bas.
+            for (let l = 1; l <= 3; l++) {
+              const cy = rd + l * 48 + 22 * Math.sin(x * (0.004 + l * 0.0013) + l * 2.3);
+              const e = y - cy;
+              if (e > 0) v += (0.42 - l * 0.06) * Math.exp(-e / 26);
+            }
+            v += 0.1 * Math.exp(-d / 300);
+            // Des chemins qui partent des pieds et se croisent dans la plaine.
+            for (let l = 0; l < 3; l++) {
+              const ty = scene.ground + 6 + (x - scene.cx) * (l === 0 ? 0.32 : l === 1 ? -0.22 : 0.12) + 18 * Math.sin(x * 0.006 + l * 2);
+              v += 0.55 * Math.exp(-Math.abs(y - ty) / 2.2) * sstep(0, 40, d);
+            }
+            // Le relief est éclairé depuis les mains jointes.
+            v *= 0.45 + 0.55 * Math.exp(-Math.abs(x - scene.cx) / (w * 0.35));
+          }
         }
-        if (wide) v *= 0.35 + 0.65 * sstep(w * 0.1, w * 0.5, x);
+        if (wide) v *= (big ? 0.25 : 0.35) + (big ? 0.75 : 0.65) * sstep(w * 0.1, w * 0.5, x);
         if (Math.random() < v) add(x, y, Math.min(1, 0.25 + v * 0.9), 0, v > 0.75 && Math.random() < 0.3 ? 2 : 1);
       }
 
       // Silhouettes : dessinées en pleine résolution, puis échantillonnées en particules,
-      // plus denses et plus vives sur les contours (le liseré de lumière).
+      // en volume : plus denses et plus vives du côté de la lumière (les mains jointes).
       hand = { x: -1e4, y: -1e4 };
       curves = [];
-      if (wide) {
-        const card = host.querySelector('.enter + .enter')?.getBoundingClientRect();
-        const cx = card ? card.left - r.left - 118 : w * 0.48;
-        const FH = Math.min(h * 0.26, 190);
-        const ground = h - Math.max(16, h * 0.025);
+      if (scene) {
+        const { cx, FH, ground } = scene;
         // L'IA s'avance, la personne marche vers elle ; on place la personne pour que les mains se rejoignent.
         const aiPose: Pose = { lean: 0.09, stride: 0.1, reach: 0.04 };
         const huPose: Pose = { lean: 0.13, stride: 0.15, reach: 0.06 };
@@ -183,7 +213,9 @@ export function Glyphs() {
         // puis s'élance vers le haut à droite, derrière la carte.
         curves = [
           [[-0.08 * w, h * 0.9], [w * 0.18, h * 1.02], [aiX - FH * 0.6, ground - FH * 0.1], [aiX, ground - FH * 0.55]],
-          [[hand.x, hand.y], [hand.x + w * 0.16, hand.y - h * 0.05], [w * 0.78, h * 0.32], [w * 1.08, -h * 0.06]],
+          big
+            ? [[hand.x, hand.y], [hand.x + w * 0.06, hand.y - h * 0.18], [Math.min(w * 0.97, hand.x + w * 0.2), h * 0.22], [w * 1.08, -h * 0.06]]
+            : [[hand.x, hand.y], [hand.x + w * 0.16, hand.y - h * 0.05], [w * 0.78, h * 0.32], [w * 1.08, -h * 0.06]],
         ];
         const flowN = Math.round(area * 0.004);
         for (let c = 0; c < 2; c++) {
@@ -201,10 +233,12 @@ export function Glyphs() {
             if (rr < 40 && bb < 40) continue;
             const ai = bb > rr;
             const edge = at(i - 2, j) < 40 || at(i + 2, j) < 40 || at(i, j - 2) < 40 || at(i, j + 2) < 40;
-            const p = ai ? (edge ? 0.6 : 0.24) : (edge ? 0.85 : 0.38);
-            if (Math.random() > p) continue;
             const x = x0 + i + Math.random() - 0.5, y = y0 + j + Math.random() - 0.5;
-            const a = ai ? (edge ? 0.85 : 0.5) : (edge ? 1 : 0.62);
+            const lit = Math.exp(-Math.abs(x - hand.x) / (FH * 0.42)) * (0.6 + 0.4 * Math.exp(-Math.abs(y - hand.y) / (FH * 0.6)));
+            const rim = edge && lit > 0.25 ? 0.35 : edge ? 0.12 : 0;
+            const p = ai ? 0.16 + 0.4 * lit + rim : 0.26 + 0.5 * lit + rim;
+            if (Math.random() > p) continue;
+            const a = Math.min(1, ai ? 0.3 + 0.55 * lit + rim : 0.4 + 0.6 * lit + rim);
             // L'arrière de l'IA est fait du courant : ses grains arrivent du bas à gauche et s'assemblent.
             const back = ai ? sstep(aiX + FH * 0.05, aiX - FH * 0.15, x) : 0;
             if (ai && Math.random() < 0.15 + back * 0.6) {
@@ -216,6 +250,15 @@ export function Glyphs() {
               add(x, y, a * 0.8, 1, 1, 1, d * 0.7, -d * 0.6);
             } else add(x, y, a, ai ? 2 : 1, 1);
           }
+        }
+        // La lumière des mains jointes : un halo granuleux et quelques rayons.
+        const rays = Array.from({ length: 7 }, (_, i) => -Math.PI / 2 + (i - 3) * 0.55 + (Math.random() - 0.5) * 0.3);
+        for (let i = 0; i < (big ? 2600 : 900); i++) {
+          const ray = Math.random() < 0.35;
+          const ang = ray ? rays[i % rays.length] + (Math.random() - 0.5) * 0.04 : Math.random() * Math.PI * 2;
+          const rr = ray ? -Math.log(Math.random()) * FH * 0.22 : Math.abs(Math.random() + Math.random() - 1) * FH * 0.16;
+          const x = hand.x + Math.cos(ang) * rr, y = hand.y + Math.sin(ang) * rr;
+          add(x, y, Math.min(1, 0.95 * Math.exp(-rr / (FH * (ray ? 0.25 : 0.12))) + 0.1), 1, rr < FH * 0.03 ? 2 : 1);
         }
       }
 

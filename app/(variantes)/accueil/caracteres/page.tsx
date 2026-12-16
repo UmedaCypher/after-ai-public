@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Accueil, piste Caractères' };
 export default function CaracteresPage() {
   return (
     <>
-      <HomeHero dark background={<Glyphs />} />
+      <HomeHero dark sansCarte background={<Glyphs />} />
       <HomeSections />
     </>
   );
