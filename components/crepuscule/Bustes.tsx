@@ -6,8 +6,9 @@ import { useEffect, useRef } from 'react';
  * Fond « Portraits » : deux bustes en particules fines, côte à côte, tirés d'un vrai scan 3D
  * de tête et d'épaules (Lee Perry-Smith, Infinite Realities, CC BY 3.0 ; public/modeles/buste.bin).
  * À gauche la personne : grain blanc, voilée, une part d'elle s'élève en fumée.
- * À droite son double mécanique : le même scan, passé en voxels et en plaques, avec des coutures,
- * une visière lumineuse, des disques à la place des oreilles et des circuits à l'arrière du crâne.
+ * La personne a des cheveux, en courtes mèches de grains.
+ * À droite son double mécanique : un mecha blindé construit en plaques (casque, crête en V, masque
+ * à menton pointu, yeux en fentes, modules latéraux, vérins au cou, épaulières, noyau lumineux).
  * Ils nous font face, tournent lentement jusqu'au dos à dos, puis reviennent : boucle de seize
  * secondes qui respire. Par moments des grains deviennent des caractères ; au survol ils s'écartent.
  *
@@ -30,13 +31,105 @@ type Cloud = {
   a: Float32Array; e: Float32Array; ph: Float32Array; who: Uint8Array; veil: Uint8Array; n: number;
 };
 
+type V3 = [number, number, number];
+const spow = (v: number, p: number) => Math.sign(v) * Math.abs(v) ** p;
+
+/**
+ * Échantillonne une surface paramétrée (u, v ∈ [0, 1]) en points, normale par différences finies,
+ * orientée à l'opposé de `inside`. `keep` filtre, `emit` donne la lumière propre du point.
+ */
+function surf(out: number[][], f: (u: number, v: number) => V3, n: number, inside: V3, emit: (p: V3) => number = () => 0, keep: (p: V3) => boolean = () => true) {
+  const h = 1e-3;
+  for (let i = 0; i < n; i++) {
+    const u = Math.random(), v = Math.random();
+    const p = f(u, v); if (!keep(p)) continue;
+    const pu = f(Math.min(1, u + h), v), pv = f(u, Math.min(1, v + h));
+    const a = [pu[0] - p[0], pu[1] - p[1], pu[2] - p[2]], b = [pv[0] - p[0], pv[1] - p[1], pv[2] - p[2]];
+    let nx = a[1] * b[2] - a[2] * b[1], ny = a[2] * b[0] - a[0] * b[2], nz = a[0] * b[1] - a[1] * b[0];
+    const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    if (nx * (p[0] - inside[0]) + ny * (p[1] - inside[1]) + nz * (p[2] - inside[2]) < 0) { nx = -nx; ny = -ny; nz = -nz; }
+    out.push([p[0], p[1], p[2], nx, ny, nz, emit(p)]);
+  }
+}
+const ellip = (c: V3, r: V3, ex: number, ey = ex) => (u: number, v: number): V3 => {
+  const th = (u * 2 - 1) * Math.PI, ph = Math.asin(v * 2 - 1);
+  return [c[0] + r[0] * spow(Math.cos(ph), ey) * spow(Math.sin(th), ex), c[1] + r[1] * spow(Math.sin(ph), ey), c[2] + r[2] * spow(Math.cos(ph), ey) * spow(Math.cos(th), ex)];
+};
+const tri = (A: V3, B: V3, Cc: V3) => (u: number, v: number): V3 => {
+  if (u + v > 1) { u = 1 - u; v = 1 - v; }
+  return [A[0] + (B[0] - A[0]) * u + (Cc[0] - A[0]) * v, A[1] + (B[1] - A[1]) * u + (Cc[1] - A[1]) * v, A[2] + (B[2] - A[2]) * u + (Cc[2] - A[2]) * v];
+};
+const cylX = (c: V3, r: number, len: number) => (u: number, v: number): V3 => [c[0] + (v - 0.5) * len, c[1] + r * Math.sin(u * Math.PI * 2), c[2] + r * Math.cos(u * Math.PI * 2)];
+const cylY = (c: V3, r: number, y0: number, y1: number) => (u: number, v: number): V3 => [c[0] + r * Math.sin(u * Math.PI * 2), y0 + (y1 - y0) * v, c[2] + r * Math.cos(u * Math.PI * 2)];
+
+/** La tête et les épaules du robot : un mecha blindé, construit en plaques (coordonnées du scan). */
+function mecha(chestZ: number): number[][] {
+  const o: number[][] = [];
+  const head: V3 = [0, 0.45, 0];
+  // Casque : coque anguleuse, ouverte devant le visage.
+  surf(o, ellip([0, 0.5, -0.03], [0.36, 0.45, 0.5], 0.45, 0.6), 9000, head, () => 0, (p) => !(p[2] > 0.18 && p[1] < 0.52 && Math.abs(p[0]) < 0.28) && p[1] > 0.12);
+  // Arête centrale du casque, en relief.
+  surf(o, (u, v) => { const th = (v - 0.5) * 2.6; return [(u - 0.5) * 0.05, 0.5 + 0.47 * Math.cos(th), -0.03 + 0.52 * Math.sin(th)]; }, 1400, head);
+  // Masque : surface bombée qui se resserre en menton pointu.
+  const halfW = (y: number) => (y > 0.3 ? 0.29 : 0.12 + 0.17 * ((y + 0.06) / 0.36) ** 0.8);
+  surf(o, (u, v) => {
+    const y = -0.06 + v * 0.58, x = (u * 2 - 1) * halfW(y);
+    const ridge = Math.abs(x) < 0.035 && y > 0.12 && y < 0.44 ? 0.025 * (1 - Math.abs(x) / 0.035) : 0;
+    const cheek = 0.05 * Math.exp(-(((Math.abs(x) - 0.17) / 0.06) ** 2) - ((y - 0.26) / 0.06) ** 2);
+    return [x, y, 0.5 - 1.4 * x * x + ridge + cheek - (y < 0.05 ? (0.05 - y) * 0.6 : 0)];
+  }, 12000, head,
+    (p) => {
+      // Les yeux : deux fentes inclinées, très lumineuses.
+      const ax = Math.abs(p[0]);
+      if (ax > 0.06 && ax < 0.22 && Math.abs(p[1] - (0.37 + (ax - 0.06) * 0.28)) < 0.018) return 1;
+      return 0;
+    },
+    (p) => {
+      // Grilles de la bouche : trois fentes horizontales.
+      const ax = Math.abs(p[0]);
+      return !(ax < 0.09 && [0.07, 0.11, 0.15].some((y) => Math.abs(p[1] - y) < 0.008));
+    });
+  // Crête en V sur le front, et un joyau au centre.
+  for (const sx of [-1, 1]) {
+    surf(o, tri([0, 0.55, 0.48], [sx * 0.42, 0.95, 0.32], [sx * 0.17, 0.6, 0.43]), 2600, [0, 0.6, 0.2]);
+    surf(o, tri([0, 0.55, 0.48], [sx * 0.42, 0.95, 0.32], [sx * 0.08, 0.5, 0.45]), 1200, [0, 0.5, 0.2]);
+  }
+  surf(o, ellip([0, 0.56, 0.49], [0.04, 0.035, 0.02], 1), 500, [0, 0.56, 0.45], () => 1);
+  // Modules latéraux à la place des oreilles, cerclés de lumière, et ailerons vers l'arrière.
+  for (const sx of [-1, 1]) {
+    surf(o, cylX([sx * 0.38, 0.37, 0.0], 0.11, 0.1), 1600, [sx * 0.3, 0.37, 0], () => 0);
+    surf(o, (u, v) => { const r = 0.11 * Math.sqrt(u); const a = v * Math.PI * 2; return [sx * 0.43, 0.37 + r * Math.sin(a), r * Math.cos(a)]; }, 900, [sx * 0.3, 0.37, 0], (p) => (Math.abs(Math.hypot(p[1] - 0.37, p[2]) - 0.075) < 0.012 ? 0.9 : 0));
+    surf(o, tri([sx * 0.42, 0.42, -0.02], [sx * 0.45, 0.66, -0.46], [sx * 0.43, 0.48, -0.2]), 600, [0, 0.5, 0]);
+    // Plaques de joue.
+    surf(o, (u, v) => [sx * (0.3 - v * 0.04), 0.06 + u * 0.26, -0.1 + v * 0.42], 1200, [0, 0.2, 0]);
+  }
+  // Cou : vérins et anneaux.
+  surf(o, cylY([0, 0, -0.04], 0.1, -0.42, 0.0), 1800, [0, -0.2, -0.02], () => 0, (p) => Math.sin(p[1] * 70) > -0.4);
+  for (let k = 0; k < 4; k++) {
+    const a = (k / 4) * Math.PI * 2 + 0.6;
+    surf(o, cylY([Math.sin(a) * 0.14, 0, Math.cos(a) * 0.11 - 0.04], 0.022, -0.4, 0.04), 400, [0, -0.2, 0]);
+  }
+  // Épaulières massives, et le noyau lumineux du torse.
+  for (const sx of [-1, 1]) {
+    surf(o, ellip([sx * 0.62, -0.42, -0.02], [0.28, 0.19, 0.34], 0.35, 0.5), 7000, [sx * 0.62, -0.5, 0], () => 0, (p) => p[1] > -0.62 && Math.abs(Math.abs(p[2]) - 0.15) > 0.012);
+  }
+  surf(o, (u, v) => { const r = 0.08 * Math.sqrt(u), a = v * Math.PI * 2; return [r * Math.sin(a), -0.6 + r * Math.cos(a), chestZ + 0.02]; }, 800, [0, -0.6, 0], (p) => (Math.hypot(p[0], p[1] + 0.6) < 0.035 ? 1 : Math.abs(Math.hypot(p[0], p[1] + 0.6) - 0.065) < 0.01 ? 0.8 : 0.15));
+  return o;
+}
+
 /** Lit le scan (positions en Int16 normalisées, normales en Int8) et fabrique les deux nuages. */
 function build(buf: ArrayBuffer): Cloud {
   const dv = new DataView(buf);
   const m = dv.getUint32(0, true);
   const pos = new Int16Array(buf, 4, m * 3);
   const nor = new Int8Array(buf, 4 + m * 6, m * 3);
-  const total = m * 2 + 3600;
+  let chestZ = 0.3;
+  for (let i = 0; i < m; i++) {
+    const x = pos[i * 3] / 32767, y = pos[i * 3 + 1] / 32767, z = pos[i * 3 + 2] / 32767;
+    if (Math.abs(x) < 0.05 && Math.abs(y + 0.6) < 0.03 && z > chestZ) chestZ = z;
+  }
+  const robot = mecha(chestZ);
+  const total = m * 4 + robot.length + 3600;
   const C: Cloud = {
     x: new Float32Array(total), y: new Float32Array(total), z: new Float32Array(total),
     nx: new Float32Array(total), ny: new Float32Array(total), nz: new Float32Array(total),
@@ -44,6 +137,7 @@ function build(buf: ArrayBuffer): Cloud {
     who: new Uint8Array(total), veil: new Uint8Array(total), n: 0,
   };
   const push = (x: number, y: number, z: number, nx: number, ny: number, nz: number, a: number, e: number, who: number, veil: number) => {
+    if (C.n >= total) return;
     const i = C.n++;
     C.x[i] = x; C.y[i] = y; C.z[i] = z; C.nx[i] = nx; C.ny[i] = ny; C.nz[i] = nz;
     C.a[i] = a; C.e[i] = e; C.who[i] = who; C.veil[i] = veil; C.ph[i] = Math.random() * Math.PI * 2;
@@ -51,43 +145,34 @@ function build(buf: ArrayBuffer): Cloud {
   for (let i = 0; i < m; i++) {
     const x = pos[i * 3] / 32767, y = pos[i * 3 + 1] / 32767, z = pos[i * 3 + 2] / 32767;
     const nx = nor[i * 3] / 127, ny = nor[i * 3 + 1] / 127, nz = nor[i * 3 + 2] / 127;
-    // Le buste se dissout vers le bas.
     const fade = sstep(-0.92, -0.35, y);
     if (fade <= 0.01) continue;
-    // La personne.
-    push(x, y, z, nx, ny, nz, fade, 0, 0, Math.random() < 0.16 ? 1 : 0);
-
-    // Son double mécanique.
-    const head = y > 0.02;
-    // Coutures : les grains disparaissent le long de quelques lignes (milieu du crâne, front, mâchoire, épaules).
-    const seam =
-      (head && Math.abs(x) < 0.012 && (z < 0.3 || y > 0.62)) ||
-      (head && Math.abs(y - 0.62) < 0.01) ||
-      (head && z > 0.2 && Math.abs(y - 0.2) < 0.009 && Math.abs(x) > 0.08) ||
-      (!head && Math.abs(frac(x * 4 + 0.5) - 0.5) < 0.025 && y < -0.2) ||
-      (!head && Math.abs(y + 0.24) < 0.01);
-    if (seam && Math.random() < 0.9) continue;
-    // Plaques : positions en paliers, normales arrondies à quelques directions (rendu facetté).
-    const q = head ? 46 : 30;
-    let rx = Math.round(x * q) / q + (Math.random() - 0.5) * 0.006;
-    const ry = Math.round(y * q) / q + (Math.random() - 0.5) * 0.006;
-    const rz = Math.round(z * q) / q + (Math.random() - 0.5) * 0.006;
-    let fx = Math.round(nx * 2.2), fy = Math.round(ny * 2.2), fz = Math.round(nz * 2.2);
-    const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
-    let e = 0;
-    // Visière : une fente lumineuse à hauteur des yeux.
-    if (z > 0.36 && Math.abs(y - 0.41) < 0.042 && Math.abs(x) < 0.3) e = 1;
-    // Oreilles remplacées par des disques, cerclés de lumière.
-    const er = Math.hypot(y - 0.33, (z - 0.02) * 1.1);
-    if (Math.abs(x) > 0.3 && er < 0.11 && y > 0.18) {
-      rx = Math.sign(x) * 0.385;
-      fx = Math.sign(x); fy = 0; fz = 0;
-      if (Math.abs(er - 0.085) < 0.012) e = 0.8;
+    // Le cuir chevelu : on le laisse aux cheveux.
+    const scalp = y > 0.66 || (y > 0.36 && z < 0.12 && Math.abs(x) < 0.36) || (y > 0.56 && z < 0.4);
+    if (!scalp || Math.random() < 0.25) push(x, y, z, nx, ny, nz, fade, 0, 0, Math.random() < 0.16 ? 1 : 0);
+    // Les cheveux : de courtes mèches qui partent du crâne, coiffées vers l'arrière et le bas.
+    if (scalp && !(Math.abs(x) > 0.3 && y < 0.5 && z > -0.05)) {
+      const hl = 0.03 + Math.random() * 0.045;
+      let dx = -nx * ny * 0.4, dy = -0.45 - ny * 0.2, dz = -0.6 - nz * 0.3;
+      const dl = Math.hypot(dx, dy, dz) || 1; dx /= dl; dy /= dl; dz /= dl;
+      const curl = Math.random() * Math.PI * 2;
+      for (let k = 0; k < 3; k++) {
+        const t = (k + Math.random()) / 3;
+        const lift = hl * (0.6 + t * 0.8);
+        push(x + nx * lift + dx * t * 0.03 + Math.sin(curl + t * 4) * 0.004, y + ny * lift + dy * t * 0.03, z + nz * lift + dz * t * 0.03, nx, ny, nz, 0.75, 0, 0, Math.random() < 0.08 ? 1 : 0);
+      }
     }
-    // Circuits à l'arrière du crâne.
-    if (head && z < -0.05 && y > 0.25 && (Math.abs(frac(y * 13) - 0.5) < 0.05 || Math.abs(frac(x * 11) - 0.5) < 0.04) && hash(Math.round(x * 11), Math.round(y * 13)) > 0.45) e = Math.max(e, 0.45);
-    push(rx, ry, rz, fx, fy, fz, fade, e, 1, Math.random() < 0.03 ? 1 : 0);
+    // Le torse du robot : le buste scanné, passé en plaques (la tête est remplacée par le mecha).
+    if (y < -0.28 && !(Math.abs(x) > 0.42)) {
+      const q = 26;
+      const seam = Math.abs(((x * 4 + 0.5) % 1 + 1) % 1 - 0.5) < 0.025 || Math.abs(y + 0.5) < 0.008 || Math.abs(x) < 0.008;
+      if (seam && Math.random() < 0.9) continue;
+      let fx = Math.round(nx * 2.2), fy = Math.round(ny * 2.2), fz = Math.round(nz * 2.2);
+      const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
+      push(x, y, z, fx, fy, fz, fade * (0.75 + 0.25 * (((Math.floor(x * q * 0.3) + Math.floor(y * q * 0.3)) & 1))), 0, 1, 0);
+    }
   }
+  for (const p of robot) push(p[0], p[1], p[2], p[3], p[4], p[5], sstep(-0.92, -0.35, p[1]), p[6], 1, Math.random() < 0.02 ? 1 : 0);
   // Le voile : un brouillard de grains autour de chaque tête.
   for (let k = 0; k < 2; k++) for (let i = 0; i < 1800; i++) {
     const r = 0.5 + Math.abs(Math.random() + Math.random() - 1) * 0.7, th = Math.random() * Math.PI * 2, ph = Math.asin(Math.random() * 2 - 1);
