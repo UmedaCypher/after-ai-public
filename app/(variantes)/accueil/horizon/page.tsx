@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Accueil, piste Horizon solaire' };
 export default function HorizonPage() {
   return (
     <>
-      <HomeHero dark background={<LightBackground kind="horizon" />} />
+      <HomeHero background={<LightBackground kind="horizon" />} />
       <HomeSections />
     </>
   );

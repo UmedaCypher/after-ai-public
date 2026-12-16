@@ -1,53 +1,23 @@
 @import "../../(site)/globals.css";
 
 /*
- * Pistes « Éclipse » et « Horizon » : l'accueil d'origine à l'identique.
- * Seuls changent le fond du héros (lumière en WebGL) et l'accent, qui passe du bleu
- * à une braise de coucher de soleil. Typo Geist conservée.
+ * Pistes « Éclipse » et « Horizon » : l'accueil d'origine à l'identique, couleurs du site comprises.
+ * Seul change le fond du héros (lumière diffuse en WebGL, dans les bleus du site).
  */
-@theme {
-  --color-nuit: #0c0916;
-  --color-brume: #cbbfd3;
-}
 
-html.theme-crepuscule {
-  --color-blue: #c2410c;        /* braise sombre : 5:1 avec du blanc, en texte comme en fond */
-  --color-blue-deep: #9a330a;
-  --color-blue-soft: #fdeee6;
-  --color-blue-ice: #fbd5c2;
-  --color-on-blue-muted: #ffd9c7;
-  --color-ground-dark: #0f0b1a;
-  --color-pole-observatoire: #c2410c;
-  --color-pole-observatoire-ink: #9a330a;
-  --color-pole-academie: #f59e0b;
-  --color-pole-academie-ink: #a15c00;
-  --color-pole-business: #c0306e;
-  --color-pole-business-ink: #9a1f55;
-  --color-pole-territoires: #6d4bb0;
-  --color-pole-territoires-ink: #55378f;
-}
-html.theme-crepuscule .live-dot, html.theme-crepuscule .typing { background: #ff4f1a; }
-html.theme-crepuscule .scanline { background: linear-gradient(to bottom, transparent, rgb(255 79 26 / .07) 60%, rgb(255 79 26 / .4) 100%); border-bottom-color: rgb(255 79 26 / .55); }
-html.theme-crepuscule .stamp { box-shadow: 0 20px 50px -15px rgb(194 65 12 / 0.7); }
-html.theme-crepuscule .misreg { text-shadow: .045em .03em 0 rgb(255 79 26 / .85); }
-
-/* Héros sur fond de lumière : mêmes textes, en clair */
-.hero-sombre { background: var(--color-nuit); }
+/* Éclipse : héros sur le noir bleuté des bandes sombres, mêmes textes en clair */
+.hero-sombre { background: #0b0e14; }
 .hero-sombre .enter + .enter { color: var(--color-ink); }
-.hero-sombre .label-mono { color: var(--color-brume); }
+.hero-sombre .label-mono { color: #9aa6bb; }
 .hero-sombre h1 { color: #fff; }
-.hero-sombre h1 .text-steel-500 { color: #f6bf9a; }
-.hero-sombre .text-muted { color: #b8a9c3; }
-.hero-sombre .text-ink-2 { color: #e4d9e8; }
+.hero-sombre h1 .text-steel-500 { color: #9db4e8; }
+.hero-sombre .text-muted { color: #9aa6bb; }
+.hero-sombre .text-ink-2 { color: #d4dae5; }
 .hero-sombre .btn-primary { background: #fff; color: var(--color-ink); }
-.hero-sombre .btn-primary:hover { background: #f3ecf0; }
+.hero-sombre .btn-primary:hover { background: var(--color-steel-100); }
 .hero-sombre .btn-secondary { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.35); }
 .hero-sombre .btn-secondary:hover { border-color: #fff; }
 
 /* Sans WebGL : une lumière fixe en CSS */
-.eclipse-fallback { background: radial-gradient(circle at 82% 30%, #0c0916 11%, rgb(255 190 150 / 0.7) 12.5%, rgb(255 79 26 / 0.35) 17%, rgb(150 40 110 / 0.25) 30%, #0c0916 60%); }
-.horizon-fallback { background: radial-gradient(40% 35% at 70% 78%, rgb(255 160 110 / 0.8), rgb(200 50 110 / 0.35) 50%, transparent 80%), linear-gradient(#100c2a, #3a1a4a 78%, #1a1030 78.3%, #0c0916); }
-
-/* La bande des chiffres : un crépuscule sombre plutôt qu'un grand aplat de braise */
-html.theme-crepuscule .section-blue { background: #241838; }
-html.theme-crepuscule .section-blue .text-steel-500 { color: #f6bf9a; }
+.eclipse-fallback { background: radial-gradient(circle at 82% 30%, #0b0e14 11%, rgb(207 220 255 / 0.7) 12.5%, rgb(47 107 255 / 0.4) 17%, rgb(20 40 110 / 0.3) 30%, #0b0e14 60%); }
+.horizon-fallback { background: radial-gradient(40% 35% at 70% 78%, rgb(47 107 255 / 0.45), rgb(207 220 255 / 0.5) 50%, transparent 80%), linear-gradient(#fff, #eceff5 78%, #e3e7ee 78.3%, #f6f8fb); }

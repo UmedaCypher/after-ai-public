@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#ffffff', viewportFit: 'cover' };
 
-/** Même gabarit que le site ; seules les couleurs d'accent et le fond du héros changent. */
+/** Même gabarit que le site ; seul le fond du héros change. */
 export default function VariantesLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className="theme-crepuscule">
