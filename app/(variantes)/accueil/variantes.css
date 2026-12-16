@@ -1,83 +1,53 @@
 @import "../../(site)/globals.css";
 
 /*
- * Pistes de charte « coucher de soleil » (Éclipse, Horizon solaire).
- * Même typo que le site (Geist). Palette en strates : des aplats nets, pas des dégradés,
- * sauf dans les héros où le ciel est calculé en direct.
- * Deux accents saturés : braise (commun) + fuchsia (Éclipse) ou or (Horizon).
+ * Pistes « Éclipse » et « Horizon » : l'accueil d'origine à l'identique.
+ * Seuls changent le fond du héros (lumière en WebGL) et l'accent, qui passe du bleu
+ * à une braise de coucher de soleil. Typo Geist conservée.
  */
 @theme {
   --color-nuit: #0c0916;
-  --color-nuit-2: #161026;
-  --color-crepuscule: #2b1d45;
-  --color-prune: #5b3563;
-  --color-rose: #d8838a;
-  --color-peche: #f4b88e;
-  --color-lueur: #ffe4c4;
-  --color-sable: #fbf3ea;
-  --color-sable-2: #f3e6d8;
-  --color-encre: #1a1222;      /* texte sur sable */
-  --color-encre-2: #4a3d52;    /* texte secondaire sur sable, 9:1 */
-  --color-brume: #cbbfd3;      /* texte secondaire sur nuit, 11:1 */
-  --color-brume-2: #9d8fa8;    /* méta sur nuit, 6:1 */
-  --color-braise: #ff4f1a;     /* accent saturé 1 : grands éléments, fonds de bouton */
-  --color-braise-fonce: #b8380e; /* braise lisible en petit sur sable, 4.9:1 */
-  --color-fuchsia: #ff2e7a;    /* accent saturé 2 (Éclipse) */
-  --color-or: #ffb31a;         /* accent saturé 2 (Horizon) */
+  --color-brume: #cbbfd3;
 }
 
-@layer base {
-  .theme-crepuscule ::selection { background: var(--color-braise); color: var(--color-nuit); }
-  .theme-crepuscule :focus-visible { outline-color: var(--color-braise); }
-  .theme-crepuscule { scrollbar-color: var(--color-prune) var(--color-nuit); }
+html.theme-crepuscule {
+  --color-blue: #c2410c;        /* braise sombre : 5:1 avec du blanc, en texte comme en fond */
+  --color-blue-deep: #9a330a;
+  --color-blue-soft: #fdeee6;
+  --color-blue-ice: #fbd5c2;
+  --color-on-blue-muted: #ffd9c7;
+  --color-ground-dark: #0f0b1a;
+  --color-pole-observatoire: #c2410c;
+  --color-pole-observatoire-ink: #9a330a;
+  --color-pole-academie: #f59e0b;
+  --color-pole-academie-ink: #a15c00;
+  --color-pole-business: #c0306e;
+  --color-pole-business-ink: #9a1f55;
+  --color-pole-territoires: #6d4bb0;
+  --color-pole-territoires-ink: #55378f;
 }
+html.theme-crepuscule .live-dot, html.theme-crepuscule .typing { background: #ff4f1a; }
+html.theme-crepuscule .scanline { background: linear-gradient(to bottom, transparent, rgb(255 79 26 / .07) 60%, rgb(255 79 26 / .4) 100%); border-bottom-color: rgb(255 79 26 / .55); }
+html.theme-crepuscule .stamp { box-shadow: 0 20px 50px -15px rgb(194 65 12 / 0.7); }
+html.theme-crepuscule .misreg { text-shadow: .045em .03em 0 rgb(255 79 26 / .85); }
 
-/* Boutons de la piste : plein braise (texte nuit, 6:1), contour clair, contour sombre */
-@utility btn-braise { @apply btn bg-braise text-nuit hover:bg-[#ff6a3d]; }
-@utility btn-ghost-light { @apply btn border border-white/35 text-white hover:border-white hover:bg-white/5; }
-@utility btn-ghost-dark { @apply btn border border-encre/25 text-encre hover:border-encre; }
-@utility btn-encre { @apply btn bg-encre text-sable hover:bg-crepuscule; }
+/* Héros sur fond de lumière : mêmes textes, en clair */
+.hero-sombre { background: var(--color-nuit); }
+.hero-sombre .enter + .enter { color: var(--color-ink); }
+.hero-sombre .label-mono { color: var(--color-brume); }
+.hero-sombre h1 { color: #fff; }
+.hero-sombre h1 .text-steel-500 { color: #f6bf9a; }
+.hero-sombre .text-muted { color: #b8a9c3; }
+.hero-sombre .text-ink-2 { color: #e4d9e8; }
+.hero-sombre .btn-primary { background: #fff; color: var(--color-ink); }
+.hero-sombre .btn-primary:hover { background: #f3ecf0; }
+.hero-sombre .btn-secondary { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.35); }
+.hero-sombre .btn-secondary:hover { border-color: #fff; }
 
-/* Strates : bandes d'aplats, l'écho du ciel au coucher, sans dégradé */
-.strates { display: grid; grid-auto-rows: 1fr; }
-.strates > span { display: block; transform-origin: left; }
-@media (prefers-reduced-motion: no-preference) {
-  .strates-in > span { animation: strate 900ms var(--ease-out-soft) both; }
-  .strates-in > span:nth-child(2) { animation-delay: 70ms; }
-  .strates-in > span:nth-child(3) { animation-delay: 140ms; }
-  .strates-in > span:nth-child(4) { animation-delay: 210ms; }
-  .strates-in > span:nth-child(5) { animation-delay: 280ms; }
-  .strates-in > span:nth-child(6) { animation-delay: 350ms; }
-}
-@keyframes strate { from { transform: scaleX(0); } to { transform: none; } }
+/* Sans WebGL : une lumière fixe en CSS */
+.eclipse-fallback { background: radial-gradient(circle at 82% 30%, #0c0916 11%, rgb(255 190 150 / 0.7) 12.5%, rgb(255 79 26 / 0.35) 17%, rgb(150 40 110 / 0.25) 30%, #0c0916 60%); }
+.horizon-fallback { background: radial-gradient(40% 35% at 70% 78%, rgb(255 160 110 / 0.8), rgb(200 50 110 / 0.35) 50%, transparent 80%), linear-gradient(#100c2a, #3a1a4a 78%, #1a1030 78.3%, #0c0916); }
 
-/* Curseur de la démonstration métier */
-.range-soleil { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
-.range-soleil::-webkit-slider-runnable-track { height: 2px; background: currentColor; opacity: 0.35; border-radius: 2px; }
-.range-soleil::-moz-range-track { height: 2px; background: currentColor; opacity: 0.35; border-radius: 2px; }
-.range-soleil::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -12px; border-radius: 999px; background: var(--color-braise); box-shadow: 0 0 0 6px rgb(255 79 26 / 0.18), 0 4px 14px -2px rgb(255 79 26 / 0.6); }
-.range-soleil::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 999px; background: var(--color-braise); box-shadow: 0 0 0 6px rgb(255 79 26 / 0.18), 0 4px 14px -2px rgb(255 79 26 / 0.6); }
-.range-soleil:focus-visible { outline: none; }
-.range-soleil:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--color-sable), 0 0 0 7px var(--color-braise); }
-
-/* Couronne statique de la fin de page Éclipse : elle respire lentement */
-.couronne {
-  background:
-    repeating-conic-gradient(from 0deg, rgb(255 228 196 / 0.10) 0deg 0.6deg, transparent 0.6deg 3.2deg),
-    radial-gradient(circle, transparent 33%, rgb(255 228 196 / 0.45) 35.5%, rgb(255 79 26 / 0.16) 44%, rgb(255 46 122 / 0.06) 55%, transparent 70%);
-  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
-  mask-image: radial-gradient(circle, #000 35%, transparent 70%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .couronne { animation: couronne 9s ease-in-out infinite; }
-}
-@keyframes couronne { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; } 50% { transform: scale(1.05) rotate(4deg); opacity: 1; } }
-
-/* Fin de page Horizon : le soleil se lève quand la section défile à l'écran */
-.aube-soleil { transform: translate(-50%, 48%); }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .aube-soleil { animation: aube linear both; animation-timeline: view(); animation-range: entry 10% cover 60%; }
-  }
-}
-@keyframes aube { from { transform: translate(-50%, 85%); } to { transform: translate(-50%, 40%); } }
+/* La bande des chiffres : un crépuscule sombre plutôt qu'un grand aplat de braise */
+html.theme-crepuscule .section-blue { background: #241838; }
+html.theme-crepuscule .section-blue .text-steel-500 { color: #f6bf9a; }
