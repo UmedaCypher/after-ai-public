@@ -31,8 +31,11 @@ const triade = [
   { k: 'Action', illus: 'action' as const, t: 'Transformer, concrètement', x: 'Diagnostics, formation des équipes et programmes pour les entreprises et les territoires.' },
 ];
 
-/** Héros de l'accueil. `background` remplace le fond (grille et halo) ; `dark` passe les textes en clair. */
-export function HomeHero({ background, dark = false }: { background?: ReactNode; dark?: boolean }) {
+/**
+ * Héros de l'accueil. `background` remplace le fond (grille et halo) ; `dark` passe les textes en clair ;
+ * `sansCarte` laisse la colonne de droite vide (repérée par data-scene) pour une illustration de fond.
+ */
+export function HomeHero({ background, dark = false, sansCarte = false }: { background?: ReactNode; dark?: boolean; sansCarte?: boolean }) {
   // Héros commun aux deux publics.
   return (
     <section className={`relative overflow-x-clip border-b ${dark ? 'hero-sombre border-transparent' : 'border-line'}`}>
@@ -52,11 +55,11 @@ export function HomeHero({ background, dark = false }: { background?: ReactNode;
             <Link href="/business/" className="btn-secondary">Auditer mon entreprise</Link>
           </div>
         </div>
-        <div className="enter relative [animation-delay:200ms]">
+        {sansCarte ? <div data-scene aria-hidden="true" className="h-[360px] sm:h-[420px] lg:h-[560px]" /> : <div className="enter relative [animation-delay:200ms]">
           <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-blue/10 blur-3xl" />
           <div className="relative lg:rotate-[1.5deg]"><LiveDay /></div>
           <Stamp href="/carriere/diagnostic/#diagnostic" text="GRATUIT · 3 MIN" className="-left-14 top-[42%] hidden sm:flex" />
-        </div>
+        </div>}
       </div>
     </section>
   );
