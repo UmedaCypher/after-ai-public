@@ -1,0 +1,1324 @@
+{
+ "titre": "IA et emploi en Île-de-France",
+ "millesime": "Décembre 2026",
+ "france": {
+  "emploi": 28389700,
+  "score": 0.318,
+  "forte": 0.153,
+  "exposes": 0.323
+ },
+ "idf": {
+  "emploi": 5678900,
+  "score": 0.355,
+  "forte": 0.199,
+  "exposes": 0.418
+ },
+ "sexe_idf": {
+  "hommes": {
+   "emploi": 2893200,
+   "score": 0.343,
+   "forte": 0.173,
+   "exposes": 0.392
+  },
+  "femmes": {
+   "emploi": 2785700,
+   "score": 0.368,
+   "forte": 0.226,
+   "exposes": 0.445
+  }
+ },
+ "sexe_france": {
+  "hommes": {
+   "emploi": 14634700,
+   "score": 0.299,
+   "forte": 0.117,
+   "exposes": 0.273
+  },
+  "femmes": {
+   "emploi": 13755100,
+   "score": 0.338,
+   "forte": 0.19,
+   "exposes": 0.375
+  }
+ },
+ "regions": [
+  {
+   "code": "11",
+   "nom": "Île-de-France",
+   "emploi": 5678900,
+   "score": 0.355,
+   "forte": 0.199,
+   "exposes": 0.418
+  },
+  {
+   "code": "24",
+   "nom": "Centre-Val de Loire",
+   "emploi": 1057800,
+   "score": 0.308,
+   "forte": 0.143,
+   "exposes": 0.294
+  },
+  {
+   "code": "27",
+   "nom": "Bourgogne-Franche-Comté",
+   "emploi": 1151200,
+   "score": 0.295,
+   "forte": 0.121,
+   "exposes": 0.261
+  },
+  {
+   "code": "28",
+   "nom": "Normandie",
+   "emploi": 1354200,
+   "score": 0.299,
+   "forte": 0.129,
+   "exposes": 0.274
+  },
+  {
+   "code": "32",
+   "nom": "Hauts-de-France",
+   "emploi": 2372400,
+   "score": 0.306,
+   "forte": 0.14,
+   "exposes": 0.289
+  },
+  {
+   "code": "44",
+   "nom": "Grand Est",
+   "emploi": 2335200,
+   "score": 0.306,
+   "forte": 0.139,
+   "exposes": 0.29
+  },
+  {
+   "code": "52",
+   "nom": "Pays de la Loire",
+   "emploi": 1669100,
+   "score": 0.309,
+   "forte": 0.143,
+   "exposes": 0.3
+  },
+  {
+   "code": "53",
+   "nom": "Bretagne",
+   "emploi": 1420000,
+   "score": 0.306,
+   "forte": 0.136,
+   "exposes": 0.294
+  },
+  {
+   "code": "75",
+   "nom": "Nouvelle-Aquitaine",
+   "emploi": 2527500,
+   "score": 0.307,
+   "forte": 0.139,
+   "exposes": 0.298
+  },
+  {
+   "code": "76",
+   "nom": "Occitanie",
+   "emploi": 2430300,
+   "score": 0.314,
+   "forte": 0.143,
+   "exposes": 0.309
+  },
+  {
+   "code": "84",
+   "nom": "Auvergne-Rhône-Alpes",
+   "emploi": 3540200,
+   "score": 0.317,
+   "forte": 0.148,
+   "exposes": 0.313
+  },
+  {
+   "code": "93",
+   "nom": "Provence-Alpes-Côte d'Azur",
+   "emploi": 2070800,
+   "score": 0.319,
+   "forte": 0.151,
+   "exposes": 0.325
+  },
+  {
+   "code": "94",
+   "nom": "Corse",
+   "emploi": 144300,
+   "score": 0.308,
+   "forte": 0.148,
+   "exposes": 0.32
+  }
+ ],
+ "departements": [
+  {
+   "code": "75",
+   "nom": "Paris",
+   "emploi": 1077200,
+   "score": 0.383,
+   "forte": 0.21,
+   "exposes": 0.465,
+   "femmes": 0.21,
+   "hommes": 0.21,
+   "metiers": [
+    {
+     "code": "37B2",
+     "libelle": "Cadres de l'organisation, du contrôle des services administratifs et financiers",
+     "emploi": 25200,
+     "forte": 0.621
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 20200,
+     "forte": 0.751
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 19100,
+     "forte": 0.755
+    },
+    {
+     "code": "35B1",
+     "libelle": "Journalistes et professions assimilées",
+     "emploi": 12600,
+     "forte": 1.0
+    },
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 11300,
+     "forte": 0.963
+    },
+    {
+     "code": "37D4",
+     "libelle": "Chefs de produits et autres cadres du marketing",
+     "emploi": 17500,
+     "forte": 0.581
+    },
+    {
+     "code": "37D3",
+     "libelle": "Cadres commerciaux (hors banque et assurance)",
+     "emploi": 17200,
+     "forte": 0.477
+    },
+    {
+     "code": "37C1",
+     "libelle": "Cadres généralistes des services financiers et comptables",
+     "emploi": 9700,
+     "forte": 0.763
+    }
+   ],
+   "mesure": "directe"
+  },
+  {
+   "code": "77",
+   "nom": "Seine-et-Marne",
+   "emploi": 656300,
+   "score": 0.333,
+   "forte": 0.182,
+   "exposes": 0.368,
+   "femmes": 0.226,
+   "hommes": 0.139,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 11600,
+     "forte": 0.963
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 8400,
+     "forte": 0.968
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 7700,
+     "forte": 0.634
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 4800,
+     "forte": 0.982
+    },
+    {
+     "code": "45A2",
+     "libelle": "Personnels intermédiaires administratifs des collectivités territoriales et des hôpitaux publics",
+     "emploi": 6500,
+     "forte": 0.625
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 5300,
+     "forte": 0.751
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 4600,
+     "forte": 0.755
+    },
+    {
+     "code": "46C1",
+     "libelle": "Représentants, technico-commerciaux de la vente de biens auprès de professionnels",
+     "emploi": 3900,
+     "forte": 0.871
+    }
+   ],
+   "mesure": "directe"
+  },
+  {
+   "code": "78",
+   "nom": "Yvelines",
+   "emploi": 663300,
+   "score": 0.361,
+   "forte": 0.204,
+   "exposes": 0.426,
+   "femmes": 0.23,
+   "hommes": 0.18,
+   "metiers": [
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 13700,
+     "forte": 0.751
+    },
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 8400,
+     "forte": 0.963
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 9600,
+     "forte": 0.755
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 6500,
+     "forte": 0.968
+    },
+    {
+     "code": "37C1",
+     "libelle": "Cadres généralistes des services financiers et comptables",
+     "emploi": 7700,
+     "forte": 0.763
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 5500,
+     "forte": 0.982
+    },
+    {
+     "code": "37D3",
+     "libelle": "Cadres commerciaux (hors banque et assurance)",
+     "emploi": 11000,
+     "forte": 0.477
+    },
+    {
+     "code": "38G3",
+     "libelle": "Ingénieurs et cadres d'exploitation informatique (réseaux, systèmes, sécurité et support)",
+     "emploi": 9100,
+     "forte": 0.553
+    }
+   ],
+   "mesure": "directe"
+  },
+  {
+   "code": "91",
+   "nom": "Essonne",
+   "emploi": 591500,
+   "score": 0.34,
+   "forte": 0.185,
+   "exposes": 0.376,
+   "femmes": 0.225,
+   "hommes": 0.146,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 8700,
+     "forte": 0.963
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 7300,
+     "forte": 0.968
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 8400,
+     "forte": 0.751
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 4600,
+     "forte": 0.982
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 6300,
+     "forte": 0.634
+    },
+    {
+     "code": "45A2",
+     "libelle": "Personnels intermédiaires administratifs des collectivités territoriales et des hôpitaux publics",
+     "emploi": 5400,
+     "forte": 0.625
+    },
+    {
+     "code": "37C1",
+     "libelle": "Cadres généralistes des services financiers et comptables",
+     "emploi": 4400,
+     "forte": 0.763
+    },
+    {
+     "code": "38G3",
+     "libelle": "Ingénieurs et cadres d'exploitation informatique (réseaux, systèmes, sécurité et support)",
+     "emploi": 6000,
+     "forte": 0.553
+    }
+   ],
+   "mesure": "directe"
+  },
+  {
+   "code": "92",
+   "nom": "Hauts-de-Seine",
+   "emploi": 802700,
+   "score": 0.383,
+   "forte": 0.233,
+   "exposes": 0.487,
+   "femmes": 0.242,
+   "hommes": 0.223,
+   "metiers": [
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 21900,
+     "forte": 0.751
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 15000,
+     "forte": 0.755
+    },
+    {
+     "code": "37B2",
+     "libelle": "Cadres de l'organisation, du contrôle des services administratifs et financiers",
+     "emploi": 17900,
+     "forte": 0.621
+    },
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 10100,
+     "forte": 0.963
+    },
+    {
+     "code": "37D3",
+     "libelle": "Cadres commerciaux (hors banque et assurance)",
+     "emploi": 17000,
+     "forte": 0.477
+    },
+    {
+     "code": "37C1",
+     "libelle": "Cadres généralistes des services financiers et comptables",
+     "emploi": 10400,
+     "forte": 0.763
+    },
+    {
+     "code": "38G3",
+     "libelle": "Ingénieurs et cadres d'exploitation informatique (réseaux, systèmes, sécurité et support)",
+     "emploi": 12600,
+     "forte": 0.553
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 7100,
+     "forte": 0.968
+    }
+   ],
+   "mesure": "directe"
+  },
+  {
+   "code": "93",
+   "nom": "Seine-Saint-Denis",
+   "emploi": 694700,
+   "score": 0.324,
+   "forte": 0.169,
+   "exposes": 0.365,
+   "femmes": 0.214,
+   "hommes": 0.13,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 12500,
+     "forte": 0.963
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 8700,
+     "forte": 0.968
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 7400,
+     "forte": 0.751
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 7200,
+     "forte": 0.634
+    },
+    {
+     "code": "54A1",
+     "libelle": "Hôtes d'accueil et standardistes",
+     "emploi": 4500,
+     "forte": 0.922
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 3800,
+     "forte": 0.982
+    },
+    {
+     "code": "45A2",
+     "libelle": "Personnels intermédiaires administratifs des collectivités territoriales et des hôpitaux publics",
+     "emploi": 6000,
+     "forte": 0.625
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 4800,
+     "forte": 0.755
+    }
+   ],
+   "mesure": "directe"
+  },
+  {
+   "code": "94",
+   "nom": "Val-de-Marne",
+   "emploi": 642400,
+   "score": 0.353,
+   "forte": 0.199,
+   "exposes": 0.416,
+   "femmes": 0.23,
+   "hommes": 0.169,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 10200,
+     "forte": 0.963
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 11800,
+     "forte": 0.751
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 7700,
+     "forte": 0.968
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 7900,
+     "forte": 0.755
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 4400,
+     "forte": 0.982
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 6600,
+     "forte": 0.634
+    },
+    {
+     "code": "37C1",
+     "libelle": "Cadres généralistes des services financiers et comptables",
+     "emploi": 4900,
+     "forte": 0.763
+    },
+    {
+     "code": "45A2",
+     "libelle": "Personnels intermédiaires administratifs des collectivités territoriales et des hôpitaux publics",
+     "emploi": 5900,
+     "forte": 0.625
+    }
+   ],
+   "mesure": "directe"
+  },
+  {
+   "code": "95",
+   "nom": "Val-d'Oise",
+   "emploi": 550700,
+   "score": 0.34,
+   "forte": 0.191,
+   "exposes": 0.392,
+   "femmes": 0.235,
+   "hommes": 0.15,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 9500,
+     "forte": 0.963
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 6400,
+     "forte": 0.968
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 7000,
+     "forte": 0.751
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 4300,
+     "forte": 0.982
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 6400,
+     "forte": 0.634
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 5200,
+     "forte": 0.755
+    },
+    {
+     "code": "37C1",
+     "libelle": "Cadres généralistes des services financiers et comptables",
+     "emploi": 4600,
+     "forte": 0.763
+    },
+    {
+     "code": "45A2",
+     "libelle": "Personnels intermédiaires administratifs des collectivités territoriales et des hôpitaux publics",
+     "emploi": 5200,
+     "forte": 0.625
+    }
+   ],
+   "mesure": "directe"
+  }
+ ],
+ "territoires": [
+  {
+   "slug": "paris",
+   "nom": "Paris",
+   "type": "Commune et département",
+   "communes": 1,
+   "population": 2113705,
+   "couverture": 1.0,
+   "mesure": "directe",
+   "emploi": 1077200,
+   "score": 0.383,
+   "forte": 0.21,
+   "exposes": 0.465,
+   "metiers": [
+    {
+     "code": "37B2",
+     "libelle": "Cadres de l'organisation, du contrôle des services administratifs et financiers",
+     "emploi": 25200,
+     "forte": 0.621
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 20200,
+     "forte": 0.751
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 19100,
+     "forte": 0.755
+    },
+    {
+     "code": "35B1",
+     "libelle": "Journalistes et professions assimilées",
+     "emploi": 12600,
+     "forte": 1.0
+    },
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 11300,
+     "forte": 0.963
+    },
+    {
+     "code": "37D4",
+     "libelle": "Chefs de produits et autres cadres du marketing",
+     "emploi": 17500,
+     "forte": 0.581
+    },
+    {
+     "code": "37D3",
+     "libelle": "Cadres commerciaux (hors banque et assurance)",
+     "emploi": 17200,
+     "forte": 0.477
+    },
+    {
+     "code": "37C1",
+     "libelle": "Cadres généralistes des services financiers et comptables",
+     "emploi": 9700,
+     "forte": 0.763
+    }
+   ],
+   "departements": [
+    "75"
+   ]
+  },
+  {
+   "slug": "est-ensemble",
+   "nom": "Est Ensemble",
+   "type": "Établissement public territorial",
+   "communes": 9,
+   "population": 441048,
+   "couverture": 1.0,
+   "mesure": "estimation",
+   "emploi": 189000,
+   "score": 0.334,
+   "forte": 0.174,
+   "exposes": 0.376,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 3100,
+     "forte": 0.963
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 2200,
+     "forte": 0.968
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 2600,
+     "forte": 0.751
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 1800,
+     "forte": 0.634
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 1500,
+     "forte": 0.755
+    },
+    {
+     "code": "45A2",
+     "libelle": "Personnels intermédiaires administratifs des collectivités territoriales et des hôpitaux publics",
+     "emploi": 1700,
+     "forte": 0.625
+    }
+   ],
+   "departements": [
+    "93"
+   ]
+  },
+  {
+   "slug": "plaine-commune",
+   "nom": "Plaine Commune",
+   "type": "Établissement public territorial",
+   "communes": 9,
+   "population": 453801,
+   "couverture": 1.0,
+   "mesure": "estimation",
+   "emploi": 181300,
+   "score": 0.314,
+   "forte": 0.16,
+   "exposes": 0.349,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 3400,
+     "forte": 0.963
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 2400,
+     "forte": 0.968
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 1800,
+     "forte": 0.751
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 2000,
+     "forte": 0.634
+    },
+    {
+     "code": "54A1",
+     "libelle": "Hôtes d'accueil et standardistes",
+     "emploi": 1300,
+     "forte": 0.922
+    },
+    {
+     "code": "54A3",
+     "libelle": "Employés des services comptables et financiers",
+     "emploi": 1900,
+     "forte": 0.452
+    }
+   ],
+   "departements": [
+    "93"
+   ]
+  },
+  {
+   "slug": "grand-orly-seine-bievre",
+   "nom": "Grand-Orly Seine Bièvre",
+   "type": "Établissement public territorial",
+   "communes": 24,
+   "population": 725207,
+   "couverture": 0.992,
+   "mesure": "estimation",
+   "emploi": 315200,
+   "score": 0.34,
+   "forte": 0.189,
+   "exposes": 0.392,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 5400,
+     "forte": 0.963
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 4400,
+     "forte": 0.968
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 4800,
+     "forte": 0.751
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 3500,
+     "forte": 0.634
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 2200,
+     "forte": 0.982
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 2400,
+     "forte": 0.755
+    }
+   ],
+   "departements": [
+    "91",
+    "94"
+   ]
+  },
+  {
+   "slug": "cergy-pontoise",
+   "nom": "Cergy-Pontoise",
+   "type": "Communauté d'agglomération",
+   "communes": 13,
+   "population": 217763,
+   "couverture": 0.931,
+   "mesure": "estimation",
+   "emploi": 87100,
+   "score": 0.341,
+   "forte": 0.192,
+   "exposes": 0.39,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 1500,
+     "forte": 0.963
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 1100,
+     "forte": 0.968
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 1200,
+     "forte": 0.751
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 700,
+     "forte": 0.982
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 1000,
+     "forte": 0.634
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 800,
+     "forte": 0.755
+    }
+   ],
+   "departements": [
+    "78",
+    "95"
+   ]
+  },
+  {
+   "slug": "saint-quentin-en-yvelines",
+   "nom": "Saint-Quentin-en-Yvelines",
+   "type": "Communauté d'agglomération",
+   "communes": 12,
+   "population": 233591,
+   "couverture": 0.981,
+   "mesure": "estimation",
+   "emploi": 104100,
+   "score": 0.354,
+   "forte": 0.201,
+   "exposes": 0.414,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 1500,
+     "forte": 0.963
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 1900,
+     "forte": 0.751
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 1200,
+     "forte": 0.968
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 900,
+     "forte": 0.982
+    },
+    {
+     "code": "37E3",
+     "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+     "emploi": 1100,
+     "forte": 0.755
+    },
+    {
+     "code": "37C1",
+     "libelle": "Cadres généralistes des services financiers et comptables",
+     "emploi": 1000,
+     "forte": 0.763
+    }
+   ],
+   "departements": [
+    "78"
+   ]
+  },
+  {
+   "slug": "grand-paris-sud",
+   "nom": "Grand Paris Sud",
+   "type": "Communauté d'agglomération",
+   "communes": 23,
+   "population": 361024,
+   "couverture": 0.927,
+   "mesure": "estimation",
+   "emploi": 142200,
+   "score": 0.326,
+   "forte": 0.177,
+   "exposes": 0.354,
+   "metiers": [
+    {
+     "code": "54A2",
+     "libelle": "Secrétaires, employés de la bureautique",
+     "emploi": 2500,
+     "forte": 0.963
+    },
+    {
+     "code": "52A2",
+     "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+     "emploi": 2100,
+     "forte": 0.968
+    },
+    {
+     "code": "54D2",
+     "libelle": "Employés des autres services administratifs",
+     "emploi": 1800,
+     "forte": 0.634
+    },
+    {
+     "code": "46A1",
+     "libelle": "Assistants, secrétaires de direction (non cadres)",
+     "emploi": 1000,
+     "forte": 0.982
+    },
+    {
+     "code": "38G2",
+     "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+     "emploi": 1200,
+     "forte": 0.751
+    },
+    {
+     "code": "45A2",
+     "libelle": "Personnels intermédiaires administratifs des collectivités territoriales et des hôpitaux publics",
+     "emploi": 1400,
+     "forte": 0.625
+    }
+   ],
+   "departements": [
+    "77",
+    "91"
+   ]
+  }
+ ],
+ "metiers_idf": [
+  {
+   "code": "54A2",
+   "libelle": "Secrétaires, employés de la bureautique",
+   "emploi": 82300,
+   "forte": 0.963
+  },
+  {
+   "code": "38G2",
+   "libelle": "Ingénieurs et cadres d'études, de recherche et développement informatique et de production des données",
+   "emploi": 95600,
+   "forte": 0.751
+  },
+  {
+   "code": "52A2",
+   "libelle": "Employés de la fonction publique (secrétariat, gestion, comptabilité)",
+   "emploi": 58200,
+   "forte": 0.968
+  },
+  {
+   "code": "37E3",
+   "libelle": "Cadres techniques de la banque, des assurances et des organismes de sécurité sociale",
+   "emploi": 70400,
+   "forte": 0.755
+  },
+  {
+   "code": "37B2",
+   "libelle": "Cadres de l'organisation, du contrôle des services administratifs et financiers",
+   "emploi": 69800,
+   "forte": 0.621
+  },
+  {
+   "code": "37C1",
+   "libelle": "Cadres généralistes des services financiers et comptables",
+   "emploi": 49600,
+   "forte": 0.763
+  },
+  {
+   "code": "46A1",
+   "libelle": "Assistants, secrétaires de direction (non cadres)",
+   "emploi": 38200,
+   "forte": 0.982
+  },
+  {
+   "code": "54D2",
+   "libelle": "Employés des autres services administratifs",
+   "emploi": 55200,
+   "forte": 0.634
+  },
+  {
+   "code": "37D3",
+   "libelle": "Cadres commerciaux (hors banque et assurance)",
+   "emploi": 72500,
+   "forte": 0.477
+  },
+  {
+   "code": "38G3",
+   "libelle": "Ingénieurs et cadres d'exploitation informatique (réseaux, systèmes, sécurité et support)",
+   "emploi": 56600,
+   "forte": 0.553
+  },
+  {
+   "code": "38F5",
+   "libelle": "Ingénieurs commerciaux et cadres technico-commerciaux",
+   "emploi": 30200,
+   "forte": 0.938
+  },
+  {
+   "code": "37D4",
+   "libelle": "Chefs de produits et autres cadres du marketing",
+   "emploi": 46500,
+   "forte": 0.581
+  }
+ ],
+ "familles_idf": [
+  {
+   "code": "37",
+   "libelle": "Cadres des services administratifs et commerciaux d'entreprise",
+   "emploi": 675500,
+   "forte": 0.375,
+   "part_des_exposes": 0.226
+  },
+  {
+   "code": "54",
+   "libelle": "Employés administratifs d'entreprise",
+   "emploi": 347000,
+   "forte": 0.691,
+   "part_des_exposes": 0.214
+  },
+  {
+   "code": "46",
+   "libelle": "Professions intermédiaires administratives et commerciales des entreprises",
+   "emploi": 568900,
+   "forte": 0.367,
+   "part_des_exposes": 0.186
+  },
+  {
+   "code": "38",
+   "libelle": "Ingénieurs et cadres techniques d'entreprise",
+   "emploi": 551400,
+   "forte": 0.259,
+   "part_des_exposes": 0.127
+  },
+  {
+   "code": "52",
+   "libelle": "Employés administratifs de la fonction publique, agents de service et auxiliaires de santé",
+   "emploi": 363700,
+   "forte": 0.235,
+   "part_des_exposes": 0.076
+  },
+  {
+   "code": "45",
+   "libelle": "Professions intermédiaires de la fonction publique (administration, sécurité)",
+   "emploi": 95500,
+   "forte": 0.544,
+   "part_des_exposes": 0.046
+  },
+  {
+   "code": "35",
+   "libelle": "Professions de l'information, de l'art et des spectacles",
+   "emploi": 152900,
+   "forte": 0.223,
+   "part_des_exposes": 0.03
+  },
+  {
+   "code": "31",
+   "libelle": "Professions libérales",
+   "emploi": 197400,
+   "forte": 0.148,
+   "part_des_exposes": 0.026
+  }
+ ],
+ "validation": {
+  "ecart_max": 0.011,
+  "departements": [
+   {
+    "code": "75",
+    "nom": "Paris",
+    "mesure": 0.21,
+    "estimation": 0.217
+   },
+   {
+    "code": "77",
+    "nom": "Seine-et-Marne",
+    "mesure": 0.182,
+    "estimation": 0.181
+   },
+   {
+    "code": "78",
+    "nom": "Yvelines",
+    "mesure": 0.204,
+    "estimation": 0.203
+   },
+   {
+    "code": "91",
+    "nom": "Essonne",
+    "mesure": 0.185,
+    "estimation": 0.188
+   },
+   {
+    "code": "92",
+    "nom": "Hauts-de-Seine",
+    "mesure": 0.233,
+    "estimation": 0.222
+   },
+   {
+    "code": "93",
+    "nom": "Seine-Saint-Denis",
+    "mesure": 0.169,
+    "estimation": 0.175
+   },
+   {
+    "code": "94",
+    "nom": "Val-de-Marne",
+    "mesure": 0.199,
+    "estimation": 0.196
+   },
+   {
+    "code": "95",
+    "nom": "Val-d'Oise",
+    "mesure": 0.191,
+    "estimation": 0.188
+   }
+  ]
+ },
+ "carte": {
+  "largeur": 1000,
+  "hauteur": 804,
+  "departements": [
+   {
+    "code": "75",
+    "d": "M464.5,286.7L469.1,287.1L469.5,284.4L470.8,284.6L470.8,283.5L482.4,287.0L484.5,290.2L482.6,293.7L482.3,299.2L480.5,303.3L476.7,304.2L469.2,303.4L465.3,299.5L456.8,298.6L452.6,295.3L433.9,304.9L430.9,305.0L428.9,303.2L426.5,304.9L419.2,304.3L419.5,303.4L400.4,297.0L394.2,293.2L391.3,296.4L388.8,296.5L388.6,293.8L390.0,292.8L388.6,291.6L382.9,291.5L381.3,288.6L381.6,283.9L368.3,278.1L368.4,275.9L371.8,266.9L376.2,264.5L378.4,261.6L383.0,263.2L384.5,258.8L394.6,260.1L395.1,257.1L397.3,254.4L413.9,244.2L444.4,243.3L449.1,245.9L451.6,256.4L456.0,259.0L457.3,262.0L459.2,281.2L457.3,291.7L462.0,290.8L460.7,286.7L461.8,284.6L464.5,286.7Z",
+    "cx": 414,
+    "cy": 275
+   },
+   {
+    "code": "77",
+    "d": "M479.9,792.0L483.5,783.9L486.8,783.4L485.5,779.3L486.4,779.7L487.1,778.2L488.7,779.0L490.9,772.2L501.8,778.0L506.7,770.9L504.7,767.8L506.2,764.8L502.3,761.3L507.4,754.0L505.3,753.6L505.0,751.8L509.8,750.4L509.7,746.4L507.6,745.8L508.8,742.0L506.9,739.7L507.1,736.4L505.5,736.4L505.1,729.3L507.5,726.9L502.1,728.1L501.8,719.1L492.5,718.0L491.3,718.8L487.6,714.9L488.8,711.2L484.2,707.1L475.2,710.8L473.4,707.2L470.5,708.6L465.9,706.9L464.2,703.9L462.6,703.4L459.9,695.0L460.9,692.9L459.9,690.2L462.4,684.0L462.5,678.8L453.5,664.3L452.6,659.5L448.4,655.8L447.9,649.3L452.6,651.4L456.8,648.9L464.1,648.0L467.5,650.3L465.6,640.6L467.9,636.2L470.7,638.0L472.3,633.9L470.7,633.9L469.3,631.5L467.3,632.5L465.6,630.5L471.8,625.2L473.8,626.2L473.8,627.5L475.5,626.9L474.0,622.9L475.8,621.3L484.3,620.2L491.6,615.2L486.4,610.2L490.4,607.4L491.0,605.2L496.0,606.4L498.1,605.6L500.2,608.4L508.7,602.1L509.1,599.8L521.1,602.3L511.8,592.0L507.0,583.5L501.2,581.9L502.3,576.0L498.9,574.2L502.0,570.1L500.5,568.4L502.3,566.8L497.9,562.2L501.6,559.5L499.7,555.3L502.2,553.3L499.9,551.6L501.2,550.1L499.4,547.4L500.9,546.3L499.7,542.5L503.6,539.9L505.1,533.4L504.0,532.4L506.1,527.2L505.4,524.8L503.1,525.8L502.9,519.6L497.7,519.2L498.0,511.8L499.2,512.0L500.0,508.7L501.4,507.9L500.2,506.9L502.1,505.4L503.9,500.7L498.5,500.8L498.5,499.1L500.2,498.6L506.1,488.1L508.2,486.8L507.9,481.3L513.3,480.7L513.8,478.8L509.1,479.1L507.4,471.1L513.0,468.8L515.5,465.2L518.2,464.0L519.6,457.1L518.1,451.7L511.1,450.5L511.5,444.5L506.3,439.1L510.8,436.2L516.1,437.6L516.7,436.1L518.8,436.0L518.2,430.3L519.6,427.1L518.7,426.7L521.5,424.3L521.3,422.8L518.3,422.9L514.7,418.8L516.9,417.1L515.3,415.4L517.7,413.8L520.0,408.8L521.3,408.4L522.2,410.3L523.7,406.6L526.0,405.6L528.4,410.5L531.2,412.0L532.8,410.6L532.5,406.2L536.5,404.0L538.6,404.6L539.4,403.3L536.8,398.0L537.6,395.6L532.8,393.9L532.3,391.8L537.6,390.0L532.0,385.7L531.1,381.7L533.0,378.5L534.5,379.0L536.3,371.9L537.1,372.4L541.6,365.8L543.7,365.4L544.0,362.0L539.3,358.3L542.3,354.0L544.4,354.2L547.3,349.6L545.0,344.7L547.5,345.9L553.5,343.5L549.5,334.8L542.8,337.1L539.9,335.4L539.4,331.8L540.7,332.0L540.7,328.7L542.4,327.0L543.8,327.2L543.4,324.8L546.1,320.1L542.2,318.4L544.5,312.1L542.5,311.1L544.5,308.7L543.6,301.2L542.2,296.6L540.1,298.1L539.7,291.9L533.8,278.2L538.2,276.7L537.5,274.6L539.7,273.4L540.5,270.9L540.2,269.8L535.8,269.7L533.1,267.7L530.8,269.2L532.3,266.7L531.0,263.1L532.6,259.3L527.0,255.3L527.9,252.7L530.5,251.3L532.0,251.6L533.0,250.1L535.1,250.3L538.5,248.4L540.0,249.1L540.1,244.9L538.7,242.4L542.6,239.2L540.9,238.0L541.8,236.2L540.9,229.7L542.5,226.8L547.4,223.7L547.7,217.8L544.2,217.1L541.3,206.4L538.5,203.8L528.4,188.2L528.9,187.1L536.1,188.0L535.2,184.4L537.4,183.1L534.7,172.8L531.5,170.2L531.7,168.9L529.4,169.0L529.3,167.7L532.2,167.5L531.4,165.1L526.4,164.4L523.9,166.0L522.0,162.5L520.2,162.6L520.2,164.6L518.1,164.7L516.5,159.9L515.2,159.7L515.4,156.0L520.2,157.0L530.1,152.5L531.8,147.7L531.0,145.2L535.3,140.0L543.6,139.2L538.9,135.3L539.4,131.6L534.0,134.2L532.4,129.6L538.4,122.7L541.7,115.9L545.2,114.4L550.0,108.4L551.1,105.0L554.2,105.7L557.1,104.5L557.7,101.1L560.7,99.6L561.9,95.3L563.5,96.2L563.1,100.0L565.4,100.6L565.7,102.0L569.9,100.9L582.8,109.7L585.7,114.4L591.2,119.4L588.7,124.6L592.5,126.9L596.7,125.9L603.2,119.3L603.3,116.1L605.1,115.3L605.2,119.0L607.4,119.4L608.9,122.6L610.1,129.7L618.9,129.5L624.9,126.6L629.0,122.3L630.4,122.7L634.7,118.9L625.9,113.3L635.6,113.6L633.3,109.5L638.0,107.9L645.2,103.1L650.3,110.4L654.9,112.9L656.8,113.6L662.1,112.2L667.4,122.8L674.2,122.7L676.9,119.9L678.6,120.2L682.3,116.1L685.8,117.8L688.9,111.8L699.3,117.4L703.9,115.0L707.4,117.7L709.3,114.5L709.9,109.9L715.1,111.8L719.1,107.7L720.8,107.5L720.8,109.1L722.0,109.2L721.2,111.8L722.4,112.0L723.5,119.4L727.4,121.9L729.9,121.1L731.4,112.8L733.9,110.1L736.5,109.5L738.4,111.1L739.6,107.4L742.9,107.6L750.5,111.7L751.1,109.2L759.7,112.0L761.4,111.5L761.6,109.7L762.7,110.6L763.3,109.5L766.8,111.9L765.4,108.1L761.9,103.9L762.2,100.0L763.7,99.7L768.6,88.8L770.2,89.0L773.9,92.9L780.1,93.8L780.4,93.0L786.6,96.0L789.8,96.2L793.1,94.7L795.1,97.0L801.0,96.2L803.7,100.0L807.4,101.4L813.8,101.6L808.3,113.3L814.4,117.2L819.2,123.1L821.6,128.5L821.8,135.5L825.5,135.3L825.9,136.4L825.8,139.5L821.0,141.1L820.6,142.4L822.1,143.1L820.1,145.7L820.8,148.6L819.1,149.4L819.3,151.0L818.0,152.6L816.6,151.7L811.8,155.7L812.7,158.7L814.1,158.2L815.2,161.1L814.8,164.2L821.0,163.7L824.8,166.4L829.1,167.0L828.4,169.6L829.8,168.9L831.7,172.4L833.6,172.6L834.7,177.5L842.0,179.5L842.0,182.1L844.1,181.3L843.1,186.0L844.6,186.4L845.0,189.7L851.2,189.7L853.6,191.4L858.4,206.5L857.3,207.1L860.1,209.6L858.7,212.6L861.1,216.7L864.3,217.8L870.3,215.7L879.9,209.8L883.7,220.6L883.8,229.5L891.9,238.5L893.8,237.0L894.9,238.2L899.6,232.6L900.9,233.6L901.5,231.9L903.0,233.8L906.3,231.6L908.8,228.2L909.6,224.4L911.7,227.5L911.4,231.4L913.8,237.8L911.4,241.0L910.3,249.3L915.4,252.9L917.2,252.7L917.5,253.7L916.0,254.2L917.0,255.8L916.0,256.3L916.2,265.1L921.0,265.7L921.7,262.4L927.7,262.1L927.8,265.7L925.8,266.0L924.4,268.8L926.9,270.6L931.1,270.6L936.3,268.1L939.3,272.9L946.6,273.2L949.7,276.1L947.9,278.5L948.9,281.4L947.1,281.8L946.4,285.5L953.6,287.2L954.7,289.6L958.3,279.9L965.3,279.2L966.1,281.1L968.2,291.6L965.2,298.5L966.2,305.6L963.3,307.7L960.4,302.6L958.3,301.5L953.1,303.5L953.6,305.6L947.7,308.5L944.5,308.2L944.5,307.1L940.2,307.7L932.8,303.7L926.9,309.8L930.2,313.8L934.5,314.0L935.9,315.9L943.0,313.3L944.9,313.9L943.9,317.8L945.8,322.6L944.8,329.1L943.0,327.1L938.9,331.2L936.4,327.9L929.7,328.1L923.0,345.7L924.5,348.7L929.3,350.7L931.7,348.9L937.2,349.1L938.5,346.3L942.3,350.0L942.1,356.9L945.8,361.9L958.0,361.0L956.6,367.5L957.2,376.1L955.9,379.7L956.8,382.0L955.4,382.9L958.3,387.1L959.4,386.9L961.8,389.7L959.3,389.7L958.9,398.5L954.6,398.6L947.5,404.5L948.4,405.6L945.2,407.9L946.8,411.9L944.2,414.2L953.6,421.9L951.3,425.9L951.6,429.6L949.1,435.0L952.4,435.6L957.2,433.4L961.2,433.1L968.9,425.7L980.6,428.8L988.0,426.5L982.3,432.8L980.5,433.2L981.3,435.9L990.3,437.2L998.3,444.1L1000.0,447.7L991.6,448.4L991.3,450.8L988.7,452.5L973.8,456.6L978.1,462.6L979.8,467.2L969.1,466.9L965.3,473.9L959.7,476.5L956.0,481.0L959.0,485.8L960.1,485.4L961.1,494.3L964.6,495.6L965.6,497.7L965.6,499.2L962.4,499.0L963.7,501.9L960.8,501.9L951.9,510.4L949.0,511.0L948.4,509.8L943.9,511.2L940.7,510.7L939.3,509.1L937.5,509.5L936.0,507.5L932.3,508.4L931.7,507.6L927.5,511.5L936.1,521.0L941.6,534.5L941.4,538.6L934.6,537.5L929.5,541.9L928.5,539.7L927.4,539.8L926.7,541.6L924.9,540.6L924.1,541.4L924.6,543.4L921.9,542.8L921.4,544.8L917.1,546.3L919.5,548.0L920.8,552.8L923.0,552.7L924.8,554.8L925.1,555.7L922.2,557.0L922.3,558.3L925.3,560.6L928.0,565.7L927.3,575.0L925.7,577.7L922.7,576.9L923.4,579.8L921.0,586.6L923.8,585.7L925.4,586.1L925.2,587.2L927.2,586.5L930.6,588.0L930.4,590.8L929.1,590.7L928.6,592.2L926.1,590.6L926.1,592.4L931.4,593.2L935.4,591.7L932.0,610.3L928.0,610.6L927.7,609.7L925.9,610.7L919.2,604.5L914.5,603.9L913.3,604.2L912.4,608.0L909.4,607.4L907.3,615.8L908.5,623.2L904.3,624.0L904.4,618.8L901.7,618.6L900.5,622.5L894.9,622.5L894.4,624.7L892.3,622.6L888.2,622.3L883.3,619.6L882.0,619.8L882.8,622.7L880.0,622.8L877.3,620.9L877.7,618.8L872.7,620.6L873.5,617.6L869.5,616.5L869.3,619.4L862.5,619.1L862.0,622.3L859.1,622.7L859.5,626.0L857.1,626.4L856.0,628.4L853.0,626.6L845.4,625.3L845.8,624.6L841.5,624.5L830.4,629.4L828.4,625.9L825.6,624.2L823.1,626.2L820.6,620.7L816.9,619.3L814.5,624.4L807.7,623.8L805.7,624.9L805.0,627.9L802.3,625.6L801.8,623.0L798.3,625.2L796.2,625.1L796.6,626.8L793.5,625.8L791.1,627.2L784.5,639.5L782.7,638.0L783.5,634.5L782.4,633.6L777.6,634.0L772.7,631.1L768.8,633.3L764.2,633.8L761.3,631.6L759.0,632.0L753.1,644.5L754.3,645.2L753.0,646.3L752.9,649.9L756.2,653.2L748.9,659.5L748.4,662.8L742.6,670.6L744.8,672.7L748.6,673.0L747.8,675.5L744.4,678.8L749.7,685.2L747.4,692.2L757.1,696.0L757.4,698.8L755.8,702.3L758.1,711.1L752.4,710.2L750.5,711.7L748.6,717.0L744.4,721.5L745.3,722.2L744.5,723.9L746.4,725.0L740.9,731.8L737.7,741.9L734.1,741.6L732.3,743.5L730.3,740.3L726.1,742.7L722.8,742.8L722.0,746.0L723.1,749.0L721.8,750.9L716.0,753.0L714.5,752.1L707.4,758.9L705.7,758.9L704.6,764.0L705.4,773.0L672.5,778.3L664.5,789.0L660.8,790.7L658.0,794.0L652.3,794.1L650.8,797.2L641.4,795.9L639.4,788.5L641.4,782.9L639.9,781.8L645.1,776.3L646.3,772.7L645.8,771.0L641.7,772.3L640.9,769.6L639.7,770.1L638.6,768.9L637.1,772.2L631.0,770.0L627.5,774.2L625.4,771.9L621.2,773.0L621.8,774.1L619.6,775.4L618.5,773.7L610.8,770.9L612.9,775.5L618.9,780.3L619.7,785.7L603.2,792.0L602.3,794.8L596.0,801.9L591.9,800.4L590.1,801.3L582.8,799.8L576.8,803.7L567.3,791.7L565.0,790.5L547.4,795.9L534.3,796.0L532.2,789.2L526.4,788.6L516.6,789.4L508.1,799.0L509.3,800.4L494.2,799.4L487.5,797.2L485.6,798.2L484.2,797.5L483.7,798.8L482.2,797.6L477.2,802.4L474.8,800.2L472.5,801.1L472.4,795.9L475.9,795.4L476.1,793.8L479.9,792.0Z",
+    "cx": 755,
+    "cy": 446
+   },
+   {
+    "code": "78",
+    "d": "M74.9,405.9L78.3,395.7L75.3,395.9L70.0,391.9L68.5,393.5L64.3,391.0L65.7,388.7L61.7,386.3L70.3,381.5L66.8,380.6L70.4,376.3L71.3,373.1L73.3,373.5L80.2,362.3L82.3,362.4L85.3,353.7L77.3,346.8L76.7,344.6L65.8,343.9L63.9,341.2L66.8,335.4L64.7,333.8L65.2,332.8L63.4,332.6L63.8,330.9L61.6,328.6L61.0,322.8L63.7,320.9L62.1,319.7L63.2,316.5L61.9,312.7L64.9,311.3L63.0,310.1L63.6,308.9L68.5,305.8L65.2,297.4L62.7,295.4L65.3,293.1L69.8,292.3L71.7,288.5L66.4,285.5L61.9,284.7L65.1,273.1L62.3,272.8L58.2,269.4L54.0,267.8L53.2,270.4L51.5,269.8L47.2,264.5L48.3,262.0L49.7,262.6L52.0,257.5L53.7,257.6L55.5,251.5L50.6,249.6L49.0,245.7L43.9,241.2L43.5,238.7L46.8,236.9L46.8,235.4L43.5,228.6L34.2,226.6L31.9,229.1L28.8,225.0L31.0,220.0L26.1,215.3L30.6,206.3L25.9,207.0L23.0,204.0L24.8,203.9L25.0,201.4L21.5,198.6L23.7,195.0L34.1,188.6L31.2,188.4L29.1,184.7L24.6,188.0L17.9,187.6L16.4,188.5L15.2,187.0L13.5,187.7L14.6,189.6L11.6,191.1L9.3,184.6L6.9,182.8L7.2,181.0L11.9,180.4L10.7,177.7L16.1,172.2L15.9,167.6L13.1,166.1L14.9,163.2L14.1,161.2L5.4,154.2L5.4,148.1L0.0,139.8L3.0,136.8L0.4,134.7L4.2,132.0L7.2,127.0L9.3,130.4L10.6,130.0L15.2,135.5L19.4,136.0L22.4,132.2L26.9,130.7L30.1,125.0L32.1,116.1L28.4,112.3L29.1,111.8L32.9,115.1L35.5,124.0L44.9,120.2L49.4,121.0L52.9,123.5L58.1,120.5L60.1,116.8L62.8,116.9L75.1,112.0L76.0,112.7L74.3,113.3L79.5,122.0L86.6,116.9L91.8,116.4L93.6,114.7L100.8,114.7L107.1,116.7L115.8,122.6L118.7,126.6L117.1,132.4L123.9,135.7L126.6,138.9L128.0,137.8L131.2,140.8L135.2,136.9L136.9,138.1L144.3,138.5L143.7,134.7L147.2,131.2L145.2,130.1L148.5,127.6L151.9,131.4L155.0,132.2L164.7,131.3L163.7,129.5L167.3,126.7L165.8,121.2L169.2,120.1L172.4,120.7L174.7,118.3L178.6,118.1L180.9,118.4L186.6,123.3L187.0,126.6L189.6,129.2L192.1,128.1L198.4,131.8L193.7,148.0L192.0,147.8L191.7,149.1L195.3,149.8L195.6,155.9L198.3,157.5L195.5,163.0L200.8,159.2L203.0,160.7L204.0,159.2L206.2,159.0L206.8,148.8L211.9,146.3L210.6,144.9L215.5,142.8L215.2,141.8L218.8,138.6L221.4,140.2L220.6,143.2L226.1,148.1L232.6,157.4L237.7,154.0L238.2,155.5L240.8,155.5L241.8,157.4L245.2,154.7L249.8,159.1L258.2,158.0L267.8,169.6L268.2,171.9L273.3,174.6L275.5,172.0L282.3,172.7L292.6,167.2L296.0,171.8L297.8,171.4L297.5,168.4L300.8,166.6L302.3,162.5L314.3,166.8L319.4,160.1L322.3,166.1L319.3,177.2L320.8,177.6L320.6,179.1L322.4,180.9L335.4,183.3L340.9,186.3L344.1,190.5L347.0,197.6L345.8,203.8L344.1,206.5L345.3,207.5L346.3,205.8L352.1,207.6L351.9,208.6L359.6,209.1L359.7,215.6L358.1,216.2L356.3,219.5L359.4,228.9L356.4,231.2L358.5,234.4L356.0,236.2L357.1,238.5L345.7,244.5L342.3,247.8L339.4,253.0L339.5,256.8L337.0,258.7L332.1,266.7L334.2,267.5L336.5,266.5L333.3,274.9L337.8,282.2L333.6,282.1L331.1,286.5L333.5,303.0L338.4,307.3L341.0,307.6L342.3,305.1L344.9,305.6L348.8,312.7L347.5,313.0L348.2,316.0L350.6,316.0L348.7,318.5L358.0,317.6L362.3,322.7L361.0,325.4L367.8,326.5L369.4,329.7L368.0,330.3L368.2,332.3L370.5,337.7L362.6,336.8L361.5,338.6L359.3,338.2L357.1,336.5L357.3,333.9L352.4,334.4L350.1,336.2L352.1,336.9L353.5,341.8L351.8,349.3L350.2,349.5L347.6,346.2L341.6,347.4L338.3,352.4L333.7,349.1L329.2,355.0L326.9,355.6L328.3,357.9L326.0,361.5L321.8,361.1L321.5,359.5L318.7,357.8L317.1,359.7L310.6,361.2L308.9,363.9L311.2,364.8L310.8,366.4L315.3,371.8L312.4,374.3L314.3,377.9L309.8,386.2L308.0,386.2L308.4,392.5L306.7,392.0L305.2,389.1L304.1,389.5L302.6,392.0L303.8,393.2L301.0,398.6L294.5,395.2L292.7,396.5L292.8,397.9L283.7,397.1L282.2,402.5L278.1,403.0L275.4,418.8L267.5,416.9L266.8,425.2L271.0,427.6L269.8,430.5L276.9,429.4L280.1,430.6L278.6,433.1L279.6,436.1L278.4,437.1L281.3,437.8L281.2,440.1L283.9,442.0L283.9,444.5L287.6,445.0L287.8,447.1L290.6,447.3L290.9,448.7L287.7,451.8L288.0,454.2L278.3,456.1L277.0,464.2L278.4,464.6L279.0,467.9L272.8,474.3L273.1,477.0L269.6,482.2L270.4,490.3L261.4,491.9L260.4,490.8L257.7,491.5L254.8,489.7L252.0,493.1L248.8,489.4L245.7,488.1L239.0,489.1L232.7,486.5L231.0,497.7L235.3,501.3L237.8,500.4L238.2,502.4L247.5,508.5L247.7,506.6L246.6,505.6L249.5,504.8L251.0,506.0L251.9,513.1L246.8,512.8L247.1,511.5L244.6,511.2L241.5,515.3L239.8,514.8L239.5,517.0L236.4,518.8L237.3,521.6L235.6,522.3L236.8,524.1L234.0,526.8L231.0,534.6L230.4,544.9L226.6,545.1L221.9,550.2L221.6,553.5L223.3,553.9L222.4,558.0L223.3,559.8L225.5,560.3L224.6,569.1L220.4,569.1L220.2,570.7L218.1,570.8L216.8,575.6L210.9,574.4L201.3,574.8L197.7,573.2L197.6,571.4L194.7,569.8L188.7,570.3L188.3,566.0L186.1,565.8L184.7,555.2L168.1,556.0L168.9,551.3L163.4,545.1L165.7,542.9L160.6,538.7L163.0,533.9L162.2,531.5L159.4,531.4L157.9,524.7L156.4,524.9L157.2,518.9L155.9,511.7L161.4,493.1L157.1,493.9L156.3,491.8L152.2,489.3L149.7,484.9L149.5,483.1L151.0,481.9L147.2,477.8L141.8,477.0L140.8,479.6L137.5,479.8L135.1,477.4L133.0,479.5L124.4,475.7L124.9,473.3L121.0,470.6L128.9,455.8L127.3,449.9L121.4,451.4L116.5,449.4L113.9,451.9L111.7,448.7L115.7,447.5L112.9,445.7L110.1,446.4L107.9,449.3L104.9,447.6L104.1,450.1L98.8,443.6L100.3,440.1L96.2,436.7L97.1,432.5L90.8,427.5L93.5,425.4L93.2,423.1L87.6,425.1L83.5,423.5L82.7,424.3L74.2,415.1L73.3,410.9L76.5,408.0L74.9,405.9Z",
+    "cx": 209,
+    "cy": 343
+   },
+   {
+    "code": "91",
+    "d": "M252.2,665.9L252.9,661.6L250.0,658.4L253.7,654.7L247.3,645.4L247.7,644.0L250.4,642.9L249.5,635.0L256.1,629.3L254.1,625.7L251.7,625.6L253.6,621.3L252.7,621.4L252.8,618.9L250.9,617.5L246.3,617.4L249.9,610.6L249.5,606.3L251.8,601.9L248.6,602.1L236.7,598.8L230.0,600.9L228.2,599.0L230.2,595.6L227.0,594.2L227.8,591.6L229.9,591.6L230.0,588.7L233.5,589.3L234.0,585.0L232.5,584.4L232.1,581.8L233.3,578.7L231.9,578.3L235.1,573.9L230.3,573.2L230.3,567.7L228.3,566.8L228.7,562.5L225.2,562.0L225.5,560.3L223.3,559.8L222.4,558.0L223.3,553.9L221.6,553.5L221.9,550.2L226.6,545.1L230.4,544.9L231.0,534.6L234.0,526.8L236.8,524.1L235.6,522.3L237.3,521.6L236.4,518.8L239.5,517.0L239.8,514.8L241.5,515.3L244.6,511.2L247.1,511.5L246.8,512.8L251.9,513.1L251.0,506.0L249.5,504.8L246.6,505.6L247.7,506.6L247.5,508.5L238.2,502.4L237.8,500.4L235.3,501.3L231.0,497.7L231.9,488.0L232.7,486.5L239.0,489.1L245.7,488.1L248.8,489.4L252.0,493.1L254.8,489.7L257.7,491.5L260.4,490.8L261.4,491.9L270.4,490.3L269.6,482.2L273.1,477.0L272.8,474.3L279.0,467.9L278.4,464.6L277.0,464.2L278.3,456.1L288.0,454.2L287.7,451.8L290.9,448.7L290.6,447.3L287.8,447.1L287.6,445.0L283.9,444.5L283.9,442.0L281.2,440.1L281.3,437.8L278.4,437.1L279.6,436.1L278.6,433.1L280.1,430.6L276.9,429.4L269.8,430.5L271.0,427.6L266.8,425.2L267.5,416.9L275.4,418.8L278.1,403.0L282.2,402.5L283.7,397.1L292.8,397.9L292.7,396.5L294.5,395.2L301.0,398.6L303.8,393.2L302.6,392.0L304.1,389.5L305.2,389.1L306.7,392.0L308.4,392.5L308.0,386.2L309.8,386.2L314.3,377.9L312.4,374.3L315.3,371.8L310.8,366.4L311.2,364.8L308.8,362.9L310.6,361.2L317.1,359.7L318.7,357.8L321.5,359.5L321.8,361.1L326.0,361.5L328.3,357.9L326.9,355.6L329.2,355.0L333.7,349.1L338.3,352.4L341.6,347.4L347.6,346.2L350.2,349.5L351.8,349.3L353.5,341.8L352.1,336.9L350.1,336.2L352.4,334.4L357.3,333.9L357.1,336.5L361.5,338.6L362.6,336.8L370.5,337.7L369.4,333.6L371.3,335.6L372.3,340.9L375.1,340.5L379.0,344.6L380.1,343.8L386.1,345.3L389.5,343.7L390.4,344.6L389.7,346.8L392.8,347.6L392.3,348.6L397.2,354.1L392.1,359.0L394.6,364.7L405.3,358.9L405.9,367.0L411.0,366.4L413.0,361.6L410.3,360.8L412.2,358.9L410.9,357.1L416.9,351.5L421.7,357.9L423.9,359.2L426.7,358.4L430.9,360.8L433.9,355.1L437.0,355.1L437.6,373.7L440.4,374.3L441.2,373.3L444.4,374.5L447.6,371.9L450.3,373.0L452.5,369.1L456.7,369.5L457.3,372.5L459.0,373.2L458.2,375.4L463.6,371.9L470.5,369.9L472.1,370.6L471.8,373.3L474.6,377.5L475.7,377.5L474.2,375.3L474.4,372.5L477.1,373.5L477.2,370.5L479.9,371.1L482.7,367.0L483.6,369.1L488.8,368.4L500.5,362.9L503.6,363.3L506.3,367.4L507.9,379.1L512.8,382.5L511.5,384.8L513.5,388.3L515.8,387.6L516.0,390.2L518.5,388.1L519.8,389.3L519.8,392.0L520.9,391.6L520.4,393.1L522.9,395.0L522.0,396.0L524.3,396.6L532.8,393.9L537.6,395.6L536.8,398.0L539.4,403.3L538.6,404.6L536.5,404.0L532.5,406.2L532.8,410.6L531.2,412.0L528.4,410.5L525.0,405.4L523.0,409.8L522.2,410.3L521.3,408.4L520.0,408.8L517.7,413.8L515.3,415.4L516.9,417.1L514.7,418.8L518.3,422.9L521.3,422.8L521.5,424.3L518.7,426.7L519.6,427.1L518.2,430.3L518.8,436.0L516.7,436.1L516.1,437.6L510.8,436.2L506.3,439.1L511.5,444.5L511.1,450.5L518.1,451.7L519.6,457.1L518.9,460.6L518.2,464.0L515.5,465.2L514.8,467.4L507.4,471.1L509.1,479.1L513.8,478.8L513.3,480.7L507.9,481.3L508.2,486.8L506.1,488.1L500.2,498.6L498.5,499.1L498.5,500.8L503.9,500.7L502.1,505.4L500.2,506.9L501.4,507.9L500.0,508.7L499.2,512.0L498.0,511.8L497.7,519.2L502.9,519.6L503.1,525.8L505.4,524.8L506.1,527.2L504.0,532.4L505.1,533.4L503.6,539.9L499.7,542.5L500.9,546.3L499.4,547.4L501.2,550.1L499.9,551.6L502.2,553.3L499.7,555.3L501.6,559.5L497.9,562.2L502.3,566.8L500.5,568.4L502.0,570.1L498.9,574.2L502.3,576.0L501.2,581.9L507.0,583.5L511.8,592.0L521.1,602.3L509.1,599.8L508.7,602.1L500.2,608.4L498.1,605.6L496.0,606.4L491.0,605.2L490.4,607.4L486.4,610.2L491.6,615.2L484.3,620.2L475.8,621.3L474.0,622.9L475.5,626.9L473.8,627.5L473.8,626.2L471.8,625.2L465.6,630.5L467.3,632.5L469.3,631.5L470.7,633.9L472.3,633.9L470.7,638.0L467.9,636.2L465.6,640.6L467.5,650.3L464.1,648.0L456.8,648.9L452.6,651.4L448.2,649.0L448.4,655.8L452.7,660.2L450.8,661.6L451.5,663.8L437.3,668.8L435.9,666.4L431.7,668.9L429.4,664.7L425.9,662.6L424.0,663.0L420.6,655.4L417.5,656.1L418.0,651.5L417.2,651.4L416.7,653.8L415.7,653.8L415.3,651.8L412.7,653.4L412.3,652.4L410.1,652.9L410.3,654.3L404.5,663.8L404.2,667.0L402.1,669.2L396.1,666.0L391.0,666.4L391.0,665.1L388.5,664.5L386.4,667.6L387.7,668.3L386.1,670.1L384.7,669.9L382.8,674.0L378.2,676.2L380.1,663.3L374.8,663.3L378.6,652.6L377.1,651.4L376.7,652.6L374.7,652.0L372.6,653.0L373.0,655.0L369.8,653.8L370.3,651.4L368.1,648.9L365.2,651.0L364.3,650.5L364.2,648.4L362.3,647.2L362.7,645.9L360.2,645.0L360.1,642.8L357.8,643.0L357.7,644.1L359.2,644.7L358.1,647.1L351.1,651.8L351.2,654.9L348.3,657.6L348.3,659.6L349.5,658.7L349.6,659.9L347.6,666.6L343.4,663.6L342.1,665.9L334.2,663.6L335.8,671.8L338.3,671.8L339.6,676.1L326.5,675.6L314.5,677.2L315.9,669.8L312.4,669.5L302.5,679.3L287.0,678.3L286.5,682.0L281.6,686.2L279.6,684.8L279.8,683.5L273.9,682.7L271.6,683.8L271.6,685.0L267.6,685.9L257.5,683.8L257.3,684.8L253.3,683.5L250.4,684.2L249.2,683.5L250.0,680.1L252.8,680.6L253.7,678.3L250.5,677.8L248.6,679.7L249.2,677.4L245.6,678.5L244.2,671.0L242.6,670.3L242.8,668.8L249.5,663.6L250.0,666.0L252.2,665.9Z",
+    "cx": 376,
+    "cy": 510
+   },
+   {
+    "code": "92",
+    "d": "M371.3,335.6L368.2,332.3L368.0,330.3L369.4,329.7L367.8,326.5L361.0,325.4L362.3,322.7L358.0,317.6L348.7,318.5L350.6,316.0L348.2,316.0L347.5,313.0L348.8,312.7L344.9,305.6L342.3,305.1L341.0,307.6L333.9,304.3L331.1,286.5L333.6,282.1L337.8,282.2L333.3,274.9L336.5,266.5L334.2,267.5L332.1,266.7L337.0,258.7L339.5,256.8L339.4,253.0L344.6,245.4L359.7,236.9L371.5,224.9L385.6,213.6L399.9,208.2L416.9,212.2L421.0,215.6L421.6,219.4L419.5,225.9L413.5,233.3L410.6,234.7L414.0,241.4L413.5,244.4L397.3,254.4L395.1,257.1L394.6,260.1L384.5,258.8L383.0,263.2L378.4,261.6L376.2,264.5L371.8,266.9L368.3,278.1L381.6,283.9L381.3,288.6L382.9,291.5L388.6,291.6L390.0,292.8L388.6,293.8L388.8,296.5L391.3,296.4L394.2,293.2L400.4,297.0L419.5,303.4L416.2,309.6L413.2,309.3L412.6,310.4L412.8,312.1L415.5,312.6L416.4,311.7L413.0,325.1L416.0,326.3L415.8,331.5L416.7,331.7L408.3,348.4L410.0,351.4L413.9,353.2L410.9,357.1L412.2,358.9L410.3,360.8L413.0,361.6L411.0,366.4L405.9,367.0L405.3,358.9L394.6,364.7L392.1,359.0L397.2,354.1L392.3,348.6L392.8,347.6L389.7,346.8L390.4,344.6L389.5,343.7L386.1,345.3L380.1,343.8L379.0,344.6L375.1,340.5L372.3,340.9L371.3,335.6Z",
+    "cx": 356,
+    "cy": 288
+   },
+   {
+    "code": "93",
+    "d": "M457.8,264.0L456.0,259.0L451.6,256.4L450.4,248.6L446.9,244.0L413.5,244.4L414.0,241.4L410.6,234.7L413.5,233.3L419.5,225.9L421.3,221.6L421.0,215.6L416.9,212.2L399.9,208.2L398.6,202.9L399.3,200.7L403.5,197.2L406.5,200.1L408.4,199.2L414.9,203.5L417.5,202.0L419.9,205.0L425.0,195.8L429.4,197.7L431.9,192.6L435.5,191.5L443.2,193.6L450.5,201.8L455.0,204.5L459.8,202.1L460.4,203.3L464.8,202.4L468.5,205.2L472.9,204.0L475.3,205.4L479.6,205.3L483.4,198.6L484.4,199.5L489.7,194.7L492.6,196.5L495.4,191.3L496.9,192.6L497.9,191.7L496.9,191.0L499.1,190.8L499.8,189.8L499.0,189.0L500.6,187.8L505.8,185.8L504.8,183.2L507.8,181.8L507.7,179.7L509.7,178.8L514.1,169.3L515.6,168.3L515.7,169.3L521.4,169.6L521.9,168.3L524.0,168.2L523.9,166.0L526.4,164.4L531.4,165.1L532.2,167.5L529.3,167.7L529.4,169.0L531.7,168.9L531.5,170.2L534.7,172.8L537.4,183.1L535.2,184.4L536.1,188.0L528.9,187.1L528.4,188.2L538.5,203.8L541.3,206.4L544.2,217.1L547.7,217.8L547.7,222.9L542.5,226.8L540.9,229.7L541.8,236.2L540.9,238.0L542.6,239.2L538.7,242.4L540.1,244.9L540.0,249.1L538.5,248.4L535.1,250.3L533.0,250.1L532.0,251.6L530.5,251.3L527.9,252.7L527.0,255.3L532.6,259.3L531.0,263.1L532.3,266.7L530.8,269.2L533.1,267.7L535.8,269.7L540.2,269.8L539.7,273.4L537.5,274.6L538.2,276.7L533.8,278.2L539.7,291.9L540.1,298.1L542.2,296.6L543.6,301.2L543.9,309.9L542.5,311.1L533.9,307.2L531.3,303.4L533.0,299.5L527.9,297.5L527.4,295.8L521.3,290.6L519.7,291.4L516.9,290.1L516.2,288.9L517.9,288.3L515.1,284.0L512.4,285.1L510.6,281.3L507.8,281.9L506.2,279.6L505.3,280.5L501.4,275.5L497.2,276.2L497.1,273.5L496.0,273.0L483.8,272.9L483.3,275.8L477.0,276.7L473.8,279.8L468.1,278.3L467.8,280.0L465.5,279.9L465.3,281.5L459.2,281.2L457.8,264.0Z",
+    "cx": 477,
+    "cy": 237
+   },
+   {
+    "code": "94",
+    "d": "M433.9,355.1L430.9,360.8L426.7,358.4L423.9,359.2L416.9,351.5L414.9,353.7L410.0,351.4L408.3,348.4L416.7,331.7L415.8,331.5L416.0,326.3L413.0,325.1L416.4,311.7L415.5,312.6L412.8,312.1L413.2,309.3L416.2,309.6L419.2,304.3L426.5,304.9L428.9,303.2L430.9,305.0L433.9,304.9L452.6,295.3L456.8,298.6L465.3,299.5L469.2,303.4L479.4,304.1L482.3,299.2L482.6,293.7L484.5,290.2L481.0,286.0L470.8,283.5L470.8,284.6L469.5,284.4L469.1,287.1L463.1,286.4L461.8,284.6L460.7,286.7L462.0,290.8L457.3,291.7L459.2,281.2L465.3,281.5L465.5,279.9L467.8,280.0L468.1,278.3L473.8,279.8L477.0,276.7L483.3,275.8L483.8,272.9L496.0,273.0L497.1,273.5L497.2,276.2L501.4,275.5L505.3,280.5L506.2,279.6L507.8,281.9L510.6,281.3L512.4,285.1L515.1,284.0L517.9,288.3L516.2,288.9L516.9,290.1L519.7,291.4L521.3,290.6L527.4,295.8L527.9,297.5L533.0,299.5L531.3,303.4L532.0,305.7L544.5,312.1L542.2,318.4L546.1,320.1L543.4,324.8L543.8,327.2L542.4,327.0L540.7,328.7L540.7,332.0L539.4,331.8L539.9,335.4L542.8,337.1L549.5,334.8L553.5,343.5L547.5,345.9L545.0,344.7L547.3,349.6L544.4,354.2L542.3,354.0L539.3,358.3L544.0,362.0L543.7,365.4L541.6,365.8L537.1,372.4L536.3,371.9L534.5,379.0L533.0,378.5L531.1,381.7L532.0,385.7L537.6,390.0L532.3,391.8L532.8,393.9L524.3,396.6L522.0,396.0L522.9,395.0L520.4,393.1L520.9,391.6L519.8,392.0L519.8,389.3L518.5,388.1L516.0,390.2L515.8,387.6L513.5,388.3L511.5,384.8L512.8,382.5L507.9,379.1L506.3,367.4L503.6,363.3L500.5,362.9L488.8,368.4L483.6,369.1L482.7,367.0L479.9,371.1L477.2,370.5L477.1,373.5L474.4,372.5L474.2,375.3L475.7,377.5L473.4,376.0L471.8,373.3L472.1,370.6L470.5,369.9L463.6,371.9L458.2,375.4L459.0,373.2L457.3,372.5L456.7,369.5L452.5,369.1L450.3,373.0L447.6,371.9L444.4,374.5L441.2,373.3L440.4,374.3L437.6,373.7L437.0,355.1L433.9,355.1Z",
+    "cx": 477,
+    "cy": 334
+   },
+   {
+    "code": "95",
+    "d": "M195.6,155.9L195.3,149.8L191.7,149.1L192.0,147.8L193.7,148.0L198.4,131.8L192.1,128.1L188.7,128.6L187.0,126.6L186.6,123.3L180.9,118.4L174.7,118.3L172.4,120.7L169.2,120.1L165.8,121.2L167.3,126.7L163.7,129.5L164.7,131.3L155.0,132.2L151.9,131.4L148.5,127.6L145.2,130.1L147.2,131.2L143.7,134.7L144.3,138.5L136.9,138.1L135.2,136.9L131.2,140.8L128.0,137.8L126.6,138.9L123.9,135.7L117.1,132.4L118.4,125.4L107.1,116.7L97.0,114.4L86.6,116.9L79.5,122.0L77.3,119.4L76.9,117.2L83.7,111.3L81.8,110.1L83.7,107.9L83.6,106.1L81.0,105.6L81.5,103.5L83.1,100.6L85.7,99.1L86.7,94.2L93.8,88.1L94.7,84.1L100.0,78.5L99.5,74.3L98.3,75.1L97.8,73.9L97.8,69.3L103.1,62.6L101.6,59.9L103.3,54.1L105.9,51.5L104.1,46.2L104.7,44.3L106.7,43.3L105.4,39.2L106.2,34.4L108.9,29.5L109.1,27.3L106.9,25.0L108.2,21.4L114.8,16.5L116.1,12.8L119.4,12.0L122.0,8.6L121.3,7.2L122.5,5.0L124.2,4.2L124.5,0.0L126.0,0.1L125.8,5.9L134.1,8.7L139.2,12.8L136.2,14.4L136.0,21.8L130.5,22.4L129.6,24.8L127.0,24.4L127.4,27.7L131.9,29.1L132.3,33.7L137.8,33.5L137.3,34.8L138.9,35.3L139.6,40.0L141.2,41.7L139.4,43.4L146.3,47.8L156.5,40.2L158.4,40.9L160.2,39.8L163.1,44.1L164.7,43.7L165.3,40.2L168.6,40.4L169.1,44.0L173.9,45.4L172.9,48.5L175.0,48.4L180.1,44.2L183.6,47.1L185.1,48.9L183.5,54.6L184.7,55.1L188.5,50.8L193.5,49.7L195.0,51.2L203.7,47.3L203.9,50.1L206.8,53.8L206.5,56.5L229.6,48.1L231.0,48.6L231.3,51.1L236.2,50.1L238.3,50.9L244.4,47.8L249.5,41.2L253.8,42.9L257.5,46.4L263.0,46.9L272.4,37.7L278.0,38.2L284.6,30.6L296.2,26.7L297.6,23.4L300.4,22.1L301.3,25.5L303.8,23.2L305.3,23.5L305.8,28.8L304.8,30.8L305.9,32.8L304.4,32.5L304.4,34.2L305.9,33.8L308.4,37.4L314.0,36.3L315.8,39.3L319.9,37.7L322.7,34.3L324.5,36.3L326.1,35.9L326.9,44.6L328.7,44.7L328.6,39.8L331.7,38.2L332.3,40.5L340.0,44.2L336.8,49.3L342.0,55.5L343.2,52.8L348.4,50.9L344.9,47.5L345.5,46.8L348.2,48.5L354.7,48.9L356.3,47.3L357.4,48.1L361.4,47.2L365.6,43.5L368.1,48.3L373.5,53.3L368.4,56.7L364.5,62.3L370.8,64.6L376.5,64.4L376.6,63.0L382.2,63.6L386.2,59.5L389.0,61.4L397.7,58.4L397.1,54.2L399.2,52.5L398.8,50.6L401.4,50.0L402.6,46.7L403.9,46.9L404.7,41.2L409.1,40.5L409.3,39.4L414.4,40.8L413.4,42.3L426.0,57.0L430.4,63.1L429.5,64.6L432.2,67.4L433.6,63.7L434.8,63.8L437.9,58.8L440.3,59.0L442.2,59.7L447.4,65.9L457.7,63.8L458.7,65.5L470.8,68.5L468.2,77.0L473.8,75.8L479.0,71.8L481.1,73.3L480.6,75.6L485.4,75.9L488.2,79.1L487.2,81.0L498.5,85.4L500.4,88.7L494.8,93.2L494.1,96.8L503.8,98.3L513.5,101.6L514.4,87.4L519.0,85.5L519.5,87.2L517.1,88.0L517.7,89.5L521.2,89.7L522.0,85.6L524.1,83.7L525.8,84.3L525.3,88.7L523.2,92.3L525.2,94.9L526.4,102.5L528.6,103.1L530.4,105.5L533.5,105.5L536.1,107.1L536.2,112.5L538.1,115.2L541.7,115.9L538.4,122.7L532.4,129.6L534.0,134.2L539.4,131.6L538.9,135.3L543.6,139.2L535.3,140.0L531.0,145.2L531.8,147.7L530.1,152.5L520.2,157.0L515.4,156.0L515.2,159.7L516.5,159.9L517.3,163.9L520.2,164.6L520.2,162.6L522.0,162.5L522.5,164.3L524.1,164.6L524.0,168.2L521.9,168.3L521.4,169.6L515.7,169.3L515.6,168.3L514.1,169.3L509.7,178.8L507.7,179.7L507.8,181.8L504.8,183.2L505.8,185.8L500.6,187.8L499.0,189.0L499.8,189.8L499.1,190.8L496.9,191.0L497.9,191.7L496.9,192.6L495.4,191.3L492.6,196.5L489.7,194.7L484.4,199.5L483.4,198.6L479.6,205.3L475.3,205.4L472.9,204.0L468.5,205.2L464.8,202.4L460.4,203.3L459.8,202.1L455.0,204.5L450.5,201.8L443.2,193.6L435.5,191.5L431.9,192.6L429.4,197.7L425.0,195.8L419.9,205.0L417.5,202.0L414.9,203.5L408.4,199.2L406.5,200.1L403.5,197.2L398.7,202.5L400.5,207.9L385.6,213.6L357.1,238.5L356.0,236.2L358.5,234.4L356.4,231.2L359.4,228.9L356.3,219.5L358.1,216.2L359.7,215.6L359.6,209.1L351.9,208.6L352.1,207.6L346.3,205.8L345.3,207.5L344.1,206.5L345.8,203.8L347.0,197.6L344.1,190.5L340.9,186.3L335.4,183.3L322.4,180.9L320.6,179.1L320.8,177.6L319.3,177.2L322.3,166.1L319.4,160.1L314.3,166.8L302.3,162.5L300.8,166.6L297.5,168.4L297.8,171.4L296.0,171.8L292.6,167.2L282.3,172.7L275.5,172.0L273.3,174.6L268.2,171.9L267.8,169.6L258.2,158.0L249.8,159.1L245.2,154.7L241.8,157.4L240.8,155.5L238.2,155.5L237.7,154.0L232.6,157.4L226.1,148.1L220.6,143.2L221.4,140.2L218.8,138.6L215.2,141.8L215.5,142.8L210.6,144.9L211.9,146.3L206.8,148.8L206.2,159.0L204.0,159.2L203.0,160.7L200.8,159.2L195.5,163.0L198.3,157.5L195.6,155.9Z",
+    "cx": 361,
+    "cy": 119
+   }
+  ],
+  "territoires": [
+   {
+    "slug": "paris",
+    "d": "M368.3,278.1L370.1,269.7L371.8,266.9L376.2,264.5L378.4,261.6L382.9,263.3L384.5,258.8L394.5,260.2L395.1,257.1L397.4,254.4L413.9,244.2L444.4,243.3L449.1,245.9L451.5,256.3L456.0,259.0L457.3,262.0L459.2,281.2L457.4,291.8L461.8,290.8L460.7,286.7L461.8,284.6L463.2,286.4L468.9,287.1L469.5,284.4L470.6,284.6L470.8,283.5L481.0,286.0L484.5,290.2L482.6,293.8L482.3,299.2L479.4,304.1L469.2,303.4L465.3,299.5L456.8,298.6L452.6,295.3L433.9,304.9L430.9,305.0L428.9,303.2L426.5,304.9L420.1,304.4L419.2,303.3L400.4,297.0L394.3,293.2L391.3,296.4L388.8,296.5L388.6,293.8L389.6,292.5L388.6,291.6L382.9,291.5L381.3,288.6L381.4,283.9L368.3,278.1Z",
+    "cx": 414,
+    "cy": 275
+   },
+   {
+    "slug": "est-ensemble",
+    "d": "M446.5,243.9L451.6,236.8L455.5,238.8L456.7,236.7L453.5,234.1L455.1,231.9L456.3,232.7L457.9,231.0L467.3,234.9L469.0,235.4L471.0,233.8L478.3,236.9L481.5,236.2L486.8,233.0L487.9,230.3L494.9,232.7L494.3,238.3L495.8,240.6L498.7,241.5L496.8,246.9L498.8,247.8L496.7,252.5L494.5,251.7L492.6,254.1L487.8,252.9L487.2,254.6L484.7,254.4L483.1,257.9L482.3,260.4L484.5,262.8L485.6,268.0L488.7,267.4L490.4,268.4L489.7,273.3L483.8,273.0L483.3,275.8L477.0,276.7L473.8,279.8L468.3,278.3L467.8,280.0L465.5,280.0L465.3,281.5L459.2,281.2L457.3,262.0L455.9,259.0L451.6,256.4L450.3,248.6L449.1,245.9L446.5,243.9Z",
+    "cx": 468,
+    "cy": 256
+   },
+   {
+    "slug": "plaine-commune",
+    "d": "M398.6,202.9L399.3,200.7L403.5,197.2L406.5,200.0L408.4,199.2L414.9,203.5L417.5,202.0L419.9,204.9L425.0,195.8L429.5,197.6L433.2,191.8L443.2,193.6L450.5,201.8L455.0,204.5L455.4,206.6L453.7,208.3L459.6,215.1L459.4,219.2L458.5,219.4L459.4,221.0L457.8,221.8L461.9,223.5L457.9,230.9L456.2,232.8L455.0,232.0L453.7,233.9L456.8,236.8L455.5,238.9L451.5,236.9L446.5,243.9L413.5,244.4L414.0,241.4L410.6,234.7L413.5,233.3L419.5,225.8L421.3,221.5L421.0,215.6L416.9,212.2L399.9,208.2L398.6,202.9Z",
+    "cx": 440,
+    "cy": 218
+   },
+   {
+    "slug": "grand-orly-seine-bievre",
+    "d": "M408.3,348.4L416.6,332.1L415.8,331.5L415.9,326.3L413.0,325.1L416.2,312.6L412.8,312.1L413.2,309.3L416.2,309.6L419.2,304.3L426.4,304.9L428.9,303.2L430.9,305.0L433.9,304.9L446.8,298.0L455.9,304.5L455.8,312.0L461.7,320.5L461.9,325.0L458.8,332.7L464.7,333.7L464.6,337.2L465.9,337.5L466.8,340.3L468.3,339.9L470.9,336.6L478.6,340.7L482.9,340.8L484.1,345.1L483.7,351.1L485.8,350.6L487.5,358.8L486.5,359.8L491.5,367.3L483.6,369.1L482.8,367.2L482.2,368.7L480.2,369.5L479.9,371.1L477.2,370.6L477.1,373.5L474.5,372.6L474.0,374.1L475.7,377.5L473.4,376.0L471.8,373.3L472.0,370.9L470.4,370.0L461.3,373.1L454.5,378.8L451.8,386.9L446.7,394.0L444.8,399.9L445.8,403.6L449.7,407.2L441.9,414.4L435.3,426.8L433.8,424.6L431.7,424.3L435.2,418.8L433.3,417.4L433.7,415.6L431.9,414.7L433.6,412.4L430.8,411.2L430.4,409.2L429.3,408.8L422.2,411.6L420.9,406.5L421.7,405.0L416.6,397.9L417.2,396.8L411.8,393.9L415.1,390.0L413.8,388.6L416.6,383.5L416.0,380.3L421.8,381.3L426.9,373.4L427.9,370.7L426.8,370.2L425.0,363.3L427.7,363.7L429.5,360.4L426.7,358.4L423.9,359.2L421.7,357.9L416.9,351.5L414.9,353.7L410.0,351.4L408.3,348.4Z",
+    "cx": 458,
+    "cy": 362
+   },
+   {
+    "slug": "cergy-pontoise",
+    "d": "M240.5,154.6L242.4,153.7L243.6,148.1L254.3,148.1L256.3,137.0L259.3,129.8L258.7,129.1L261.6,124.6L264.6,126.4L267.2,125.9L269.2,117.5L274.7,121.4L273.0,125.4L275.1,126.3L277.1,124.7L278.4,125.5L278.4,127.9L283.7,113.5L291.4,111.2L296.6,116.4L299.2,112.2L301.9,112.7L303.0,114.4L303.2,119.8L304.8,121.2L307.6,121.4L311.3,124.8L312.4,127.5L311.8,129.6L312.9,130.2L314.7,130.2L319.1,126.6L321.2,126.1L322.3,127.1L325.8,124.8L331.9,125.7L332.7,126.3L331.1,128.1L333.7,129.2L334.8,135.8L333.0,138.3L334.5,141.0L339.3,143.9L323.0,156.6L319.9,152.2L317.1,155.5L319.4,160.1L314.3,166.8L302.3,162.6L300.8,166.6L297.6,168.5L297.8,171.4L296.1,171.9L296.1,177.8L293.7,178.0L293.1,179.3L288.8,178.3L284.0,179.9L283.2,175.4L273.8,176.2L273.2,174.5L268.2,171.9L267.8,169.6L258.3,158.0L249.8,159.1L245.2,154.9L241.8,157.4L240.5,154.6Z",
+    "cx": 296,
+    "cy": 146
+   },
+   {
+    "slug": "saint-quentin-en-yvelines",
+    "d": "M211.3,349.8L212.1,347.8L211.7,341.4L215.0,341.1L215.6,340.1L213.4,336.4L212.7,330.7L215.9,330.6L219.2,326.7L222.9,328.6L224.9,331.7L229.5,328.3L232.0,330.8L233.6,327.3L234.0,322.7L231.5,322.2L231.5,318.6L227.1,318.2L221.8,314.6L223.3,313.7L220.2,307.1L219.8,304.9L221.6,304.2L220.9,302.2L223.0,302.6L225.0,297.7L228.2,299.6L232.6,291.5L235.1,290.8L235.7,289.3L241.6,291.3L254.2,292.4L254.8,288.6L262.8,285.0L264.8,281.0L267.3,282.1L270.0,280.4L270.1,283.3L271.0,283.0L272.9,286.5L278.9,283.8L279.9,285.3L281.8,285.6L279.6,288.0L279.6,289.9L277.4,290.3L276.4,295.5L278.6,297.7L273.3,308.4L268.2,305.6L265.7,307.0L263.4,306.2L260.6,307.1L258.8,316.5L275.5,318.9L282.4,317.1L287.3,317.9L287.5,320.3L292.9,323.1L301.3,324.7L302.0,327.4L310.8,330.7L312.0,330.3L311.0,336.8L312.0,337.4L310.3,341.5L310.1,347.7L305.7,348.4L303.9,350.5L299.6,349.9L303.6,355.7L303.3,358.8L301.1,360.2L303.1,363.5L300.6,366.8L311.4,371.9L312.1,376.3L311.1,377.6L309.7,377.3L301.5,373.0L296.8,378.3L296.3,371.4L294.7,369.1L291.3,367.4L290.8,365.4L288.6,364.6L284.0,365.7L283.4,364.7L279.3,365.8L274.7,360.8L267.1,355.7L264.7,354.5L258.2,354.1L255.2,351.3L248.4,349.5L246.7,347.4L241.7,347.6L241.2,350.2L243.6,352.9L242.9,353.7L241.8,353.1L240.1,354.9L237.4,352.0L235.7,354.6L232.3,353.6L229.8,359.3L227.1,361.4L226.2,360.2L224.2,363.9L222.0,364.2L217.9,362.9L217.7,361.6L212.5,357.6L213.5,355.6L211.3,349.8Z",
+    "cx": 270,
+    "cy": 329
+   },
+   {
+    "slug": "grand-paris-sud",
+    "d": "M431.3,452.2L432.2,446.9L435.3,447.4L435.9,446.0L438.0,447.0L439.1,440.4L440.8,440.7L443.7,438.3L445.6,433.1L447.9,430.5L447.1,428.4L444.7,427.1L439.7,427.7L437.9,426.6L437.0,428.3L435.0,427.7L442.0,414.4L449.7,407.2L465.4,421.4L479.3,410.8L479.7,408.5L481.8,407.6L484.4,409.7L488.9,404.7L495.6,402.0L509.3,418.7L512.5,416.4L514.7,418.7L516.6,417.4L515.3,415.4L517.7,413.8L520.0,408.8L521.3,408.4L522.2,410.2L522.9,409.8L525.0,405.4L526.0,405.6L528.4,410.5L531.2,412.0L532.8,410.5L532.5,406.2L538.2,404.1L539.0,405.6L538.2,410.6L540.0,413.0L543.4,413.6L545.7,412.3L546.7,414.2L552.1,415.3L552.7,414.6L555.5,422.9L553.2,422.2L549.7,425.5L549.7,426.6L553.4,426.3L555.4,430.5L560.0,432.5L560.2,442.0L563.8,443.0L566.5,445.9L567.4,444.9L572.6,444.6L574.7,447.5L576.2,447.7L576.2,449.4L571.1,449.4L570.5,455.5L571.8,457.9L569.8,462.2L567.5,464.4L571.0,465.9L570.4,468.5L571.5,468.8L571.7,471.5L573.0,471.6L570.5,478.1L572.9,479.6L571.8,480.5L572.1,481.6L570.1,482.4L572.1,484.9L571.4,488.2L568.1,488.2L568.2,489.7L564.8,489.1L560.2,492.9L559.5,494.8L557.1,495.4L557.4,498.5L554.5,497.9L550.9,502.1L550.9,506.4L546.6,499.3L541.0,497.1L537.7,498.0L538.5,492.6L530.8,492.0L531.2,487.4L527.4,484.1L526.0,484.4L525.3,480.4L521.5,482.5L519.0,479.7L514.0,478.8L513.3,480.7L508.1,481.3L508.2,486.8L506.1,488.1L500.2,498.6L498.6,499.0L498.5,500.8L492.0,500.8L488.0,502.8L482.3,501.9L484.4,498.0L483.0,495.6L484.4,491.5L477.0,489.7L477.5,486.5L485.7,478.5L486.2,475.7L484.5,475.3L483.8,476.4L479.5,477.0L477.6,475.0L473.0,475.1L471.5,476.2L464.2,477.4L462.0,479.1L459.0,475.7L459.8,474.0L456.0,467.7L455.0,467.9L453.1,465.8L451.1,466.1L450.2,467.7L448.4,467.6L454.8,463.4L454.6,459.7L451.4,458.0L452.1,456.9L450.8,454.8L448.4,454.1L446.5,458.8L440.6,457.7L438.5,458.5L438.2,460.0L433.6,458.8L432.7,457.3L433.3,453.3L431.3,452.2Z",
+    "cx": 510,
+    "cy": 454
+   }
+  ],
+  "cadre": [
+   171,
+   71,
+   445,
+   475
+  ]
+ }
+}
