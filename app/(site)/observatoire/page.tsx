@@ -8,6 +8,8 @@ import { ProduitList } from '@/components/offres';
 import { Barometre } from '@/components/live/Barometre';
 import { GridBg } from '@/components/GridBg';
 import { StudyRequestForm } from '@/components/StudyRequestForm';
+import { etude, pct, ETUDE_PATH } from '@/lib/etudes-idf';
+import { CarteSvg } from '@/components/etude-idf/CarteSvg';
 
 const l = getLigne('observatoire');
 
@@ -37,8 +39,17 @@ export default function Observatoire() {
       <section id="etudes" className="relative scroll-mt-24">
         <GridBg fade="corner" anchor="right" cells={[[1, 0], [0, 2]]} />
         <div className="wrap section-y relative">
-        <SectionHead label="Les études" title={<>Cinq sujets en préparation. <span className="text-steel-500">D’autres selon vos besoins.</span></>} />
-        <ol className="mt-14 border-t border-line">
+        <SectionHead label="Les études" title={<>Une première étude publiée. <span className="text-steel-500">D’autres en préparation.</span></>} />
+        <Link href={ETUDE_PATH} className="group mt-14 grid items-center gap-10 rounded-3xl border border-line bg-white p-8 transition-colors hover:border-ink sm:p-12 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="font-mono text-[13px] text-blue">Étude n° 1 · {etude.millesime}</p>
+            <h3 className="mt-4 text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)] font-semibold leading-tight tracking-tight">IA et emploi en Île-de-France&nbsp;: quels territoires sont les plus exposés&nbsp;?</h3>
+            <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-ink-2">{pct(etude.idf.forte)} des actifs franciliens exercent un métier fortement exposé à l’IA générative, contre {pct(etude.france.forte)} en France. Carte, huit départements, sept fiches territoire, méthode publiée.</p>
+            <span className="btn-primary mt-8">Lire l’étude</span>
+          </div>
+          <CarteSvg vue="territoires" className="h-auto w-full" />
+        </Link>
+        <ol className="mt-10 border-t border-line">
           {l.examples.map((e, i) => (
             <li key={e} className="group flex items-baseline gap-6 border-b border-line py-6">
               <span className="font-mono text-[13px] text-blue">0{i + 1}</span>

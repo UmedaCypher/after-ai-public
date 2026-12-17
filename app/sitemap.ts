@@ -4,6 +4,7 @@ import { rubriques } from '@/lib/rubriques';
 import { publishedCourses as courses } from '@/lib/courses';
 import { formations } from '@/lib/catalogue';
 import { site } from '@/lib/site';
+import { etude, ETUDE_PATH } from '@/lib/etudes-idf';
 
 export const dynamic = 'force-static';
 
@@ -29,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return { url: u(`/actualites/rubrique/${r.slug}/`), lastModified: last ? last.updated ?? last.date : undefined, changeFrequency: 'weekly' as const, priority: 0.5 };
     }),
     ...articles.map((a) => ({ url: u(`/actualites/${a.slug}/`), lastModified: a.updated ?? a.date, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    { url: u(ETUDE_PATH), changeFrequency: 'monthly' as const, priority: 0.9 },
+    ...etude.territoires.map((t) => ({ url: u(`${ETUDE_PATH}${t.slug}/`), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...getMetiers().map((m) => ({ url: u(`/carriere/metiers/${m.slug}/`), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...courses.flatMap((c) => [
       { url: u(`/academie/${c.slug}/`), changeFrequency: 'monthly' as const, priority: 0.8 },
