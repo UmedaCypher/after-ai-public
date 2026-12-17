@@ -1,0 +1,26 @@
+@import "../(site)/globals.css";
+
+/* Études : feuilles A4 à l'écran, une page par feuille à l'impression. */
+.etude-body { background: #e9edf3; }
+.etude { display: flex; flex-direction: column; align-items: center; gap: 10mm; padding: 10mm 0 20mm; }
+.etude-page {
+  width: 210mm; height: 297mm; padding: 14mm 16mm 10mm; background: #fff; color: var(--color-ink);
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 1px 2px rgb(10 12 16 / .06), 0 8px 30px rgb(10 12 16 / .08);
+  font-size: 10pt; print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.etude-page h1, .etude-page h2, .etude-page h3 { letter-spacing: -0.025em; }
+.etude-page-dark { background: var(--color-ground-dark); padding: 18mm 18mm 10mm; }
+.etude-exemple { font-family: var(--font-mono); color: #b45309; }
+
+@media screen and (max-width: 840px) {
+  .etude { zoom: 0.45; }
+}
+
+@page { size: A4; margin: 0; }
+@media print {
+  .etude-body { background: #fff; }
+  .etude-bar { display: none; }
+  .etude { display: block; padding: 0; gap: 0; zoom: 1; }
+  .etude-page { box-shadow: none; break-after: page; page-break-after: always; }
+  .etude-page:last-child { break-after: auto; }
+}

@@ -4,7 +4,7 @@ import { site } from '@/lib/site';
 export const dynamic = 'force-static';
 
 /** Pages privées ou de travail : inutiles dans les résultats de recherche. */
-const prive = ['/api/', '/auth/', '/compte/', '/connexion/', '/attestation/', '/accueil/', '/lancement/'];
+const prive = ['/api/', '/auth/', '/compte/', '/connexion/', '/attestation/', '/accueil/', '/lancement/', '/etudes/'];
 
 /**
  * Moteurs de recherche et moteurs de réponse IA (ChatGPT, Claude, Perplexity, Gemini, Copilot…) sont tous
