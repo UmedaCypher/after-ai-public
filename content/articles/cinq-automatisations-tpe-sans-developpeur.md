@@ -31,4 +31,4 @@ Une photo de chantier ou de produit, trois phrases de contexte, et l'IA propose 
 
 ## La règle d'or
 
-Commencez par une seule automatisation, mesurez le temps gagné pendant un mois, puis passez à la suivante. Et gardez toujours une relecture humaine avant tout envoi à un client.
+Commencez par une seule automatisation, mesurez le temps gagné pendant un mois (notre [calculateur de rentabilité](/outils/calculateur-rentabilite-ia/) vous dit ensuite si l'outil se rembourse), puis passez à la suivante. Et gardez toujours une relecture humaine avant tout envoi à un client.

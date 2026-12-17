@@ -88,6 +88,14 @@ export default function Business() {
         <p className="mt-6 max-w-3xl text-[13px] leading-relaxed text-muted">
           Les gains varient selon les tâches. Repères publiés : +14 % de demandes traitées par heure en support client (Brynjolfsson, Li et Raymond, 2025) ; −40 % de temps sur des tâches de rédaction (Noy et Zhang, 2023).
         </p>
+        <Link href="/outils/calculateur-rentabilite-ia/" className="group mt-10 flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 transition-colors hover:border-line-strong sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <span>
+            <span className="label-mono">Outil gratuit</span>
+            <span className="mt-2 block text-xl font-semibold tracking-tight">Vos licences d’IA sont-elles rentables&nbsp;?</span>
+            <span className="mt-1 block text-[15px] text-ink-2">Coût des licences, temps gagné après relecture, seuil de rentabilité : le calcul en deux minutes.</span>
+          </span>
+          <span className="btn-secondary shrink-0">Faire le calcul <span aria-hidden="true" className="ml-1 transition-transform duration-200 group-hover:translate-x-1">→</span></span>
+        </Link>
       </section>
 
       <section id="offres" className="scroll-mt-24 border-y border-line bg-ground-alt">

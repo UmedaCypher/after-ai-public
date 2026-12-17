@@ -38,6 +38,7 @@ export const photos: Record<string, Photo> = {
   'temoignage-assistante-de-direction': u('temoignage-assistante-de-direction', 'Christin Hume', 'christinhumephoto', 'person-using-macbook-hBuwVLcYTnA'),
   'temoignage-dirigeant-btp-devis': u('temoignage-dirigeant-btp-devis', 'Scott Blake', 'sunburned_surveyor', 'seven-construction-workers-standing-on-white-field-x-ghf9LjrVg'),
   'trier-l-actualite-de-l-ia': u('trier-l-actualite-de-l-ia', 'Priscilla Du Preez', 'priscilladupreez', 'BjhUu6BpUZA'),
+  'rentabilite-ia-entreprise-calcul': u('rentabilite-ia-entreprise-calcul', 'Jakub Żerdzicki', 'jakubzerdzicki', 'a-calculator-sitting-on-top-of-a-table-next-to-a-laptop-8wLZi9OhsWU'),
 };
 
 export const getPhoto = (slug: string): Photo | undefined => photos[slug];

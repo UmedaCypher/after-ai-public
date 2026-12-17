@@ -31,6 +31,6 @@ Un outil que seule une personne maîtrise ne change rien à l'échelle de l'entr
 
 ## 5. Mesurer, puis élargir
 
-Notez le temps passé avant et après sur chaque cas d'usage. Ces chiffres vous serviront à décider de la suite, et à convaincre les plus sceptiques.
+Notez le temps passé avant et après sur chaque cas d'usage. Ces chiffres vous serviront à décider de la suite, et à convaincre les plus sceptiques. Pour vérifier si vos licences sont rentables, utilisez notre [calculateur de rentabilité de l'IA](/outils/calculateur-rentabilite-ia/).
 
 Besoin d'un regard extérieur ? Notre [diagnostic des transformations professionnelles](/business/#offres) repère les tâches automatisables, les compétences à développer et les risques à maîtriser.

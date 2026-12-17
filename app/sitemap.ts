@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const derniereActu = articles[0] ? articles[0].updated ?? articles[0].date : undefined;
   const pages: [string, number][] = [
     ['/', 1], ['/observatoire/', 0.9], ['/academie/', 0.9], ['/business/', 0.9], ['/territoires/', 0.9],
-    ['/carriere/', 0.6], ['/carriere/diagnostic/', 0.8], ['/carriere/reconversion/', 0.8], ['/a-propos/', 0.6], ['/contact/', 0.5],
+    ['/carriere/', 0.6], ['/carriere/diagnostic/', 0.8], ['/carriere/reconversion/', 0.8], ['/outils/', 0.7], ['/outils/calculateur-rentabilite-ia/', 0.8], ['/a-propos/', 0.6], ['/contact/', 0.5],
     ['/mentions-legales/', 0.1], ['/politique-de-confidentialite/', 0.1],
   ];
   return [
