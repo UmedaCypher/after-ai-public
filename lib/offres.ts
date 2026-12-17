@@ -58,7 +58,7 @@ export const lignes: Ligne[] = [
     produits: [
       { t: 'Diagnostic des transformations professionnelles', x: 'Vos métiers et vos process, les tâches automatisables, les économies et le temps gagné estimés, un plan chiffré. Périmètre défini lors du premier appel.', price: 'à partir de 490 € HT', status: 'pilote' },
       { t: 'Formation collective', x: 'Une équipe formée sur ses vraies tâches.', price: 'Sur devis', status: 'pilote' },
-      { t: 'Licence Académie', x: 'Les formations en ligne pour tous vos salariés.', status: 'bientot' },
+      { t: 'Licence Académie', x: 'Les formations en ligne pour vos salariés. Cinq formations ouvertes en pilote, sur demande.', price: 'Sur devis', status: 'pilote' },
       { t: 'Accompagnement stratégique', x: 'Plan de transformation et suivi dans la durée.', price: 'Sur devis', status: 'pilote' },
     ],
     cta: { href: '/contact/?sujet=diagnostic', label: 'Demander un appel de 20 min' },
@@ -72,7 +72,7 @@ export const lignes: Ligne[] = [
       { t: 'Conférence ou atelier', x: 'Pour les élus, les agents ou les habitants.', price: 'Sur devis', status: 'pilote' },
       { t: 'Diagnostic territorial', x: 'Les secteurs et métiers les plus concernés sur votre bassin d’emploi.', price: 'Sur devis', status: 'pilote' },
       { t: 'Programme de 3 à 6 mois', x: 'Diagnostic, sensibilisation, formation, entreprises, bilan.', price: 'Sur devis', status: 'pilote' },
-      { t: 'Licence de la plateforme', x: 'Les formations en ligne pour vos habitants, à l’année.', status: 'bientot' },
+      { t: 'Licence de la plateforme', x: 'Les formations en ligne pour vos agents, vos habitants ou vos publics. Ouvertes en pilote, sur demande.', price: 'Sur devis', status: 'pilote' },
     ],
     cta: { href: '/contact/?sujet=territoire', label: 'Proposer un pilote sur votre territoire' },
   },

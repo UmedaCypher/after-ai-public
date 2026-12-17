@@ -8,12 +8,16 @@ import { NewsletterForm } from '@/components/NewsletterForm';
 import { MiniLesson } from '@/components/live/MiniLesson';
 import { FormationCard } from '@/components/catalogue';
 import { exposition, familles, formations, sourceEtude } from '@/lib/catalogue';
+import { courses, totalMinutes } from '@/lib/courses';
+
+/** Formations complètes, ouvertes en pilote aux organisations (accès par lien, hors catalogue public). */
+const pilotes = courses.filter((c) => c.draft && !c.upcoming?.length);
 
 const l = getLigne('academie');
 
 export const metadata: Metadata = pageMeta({
   title: 'Académie : formations en ligne à l’IA',
-  description: 'Formations en ligne pour comprendre l’IA, s’en servir au travail et préparer une reconversion. Dès 49 € TTC, parcours d’initiation gratuit.',
+  description: 'Formations en ligne pour comprendre l’IA, s’en servir au travail et préparer une reconversion. Parcours d’initiation gratuit, formations ouvertes en pilote aux organisations.',
   path: '/academie/',
 });
 
@@ -45,9 +49,33 @@ export default function Academie() {
         </div>
       </section>
 
+      <section id="pilote" className="wrap scroll-mt-24 pb-20">
+        <div className="rounded-3xl border border-line bg-ground-alt p-6 sm:p-10">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="label-mono">Ouvertes en pilote aux organisations</p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight">{pilotes.length} formations complètes, prêtes à tester avec vos équipes.</h2>
+              <p className="mt-3 max-w-2xl text-[15px] text-ink-2">Collectivités, opérateurs de l’emploi, entreprises et organismes de formation : nous ouvrons ces formations en pilote, sur demande. Formations non certifiantes et non éligibles aux financements de la formation professionnelle à ce jour.</p>
+            </div>
+            <Link href="/contact/?sujet=pilote" className="btn-primary shrink-0">Demander un accès pilote</Link>
+          </div>
+          <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {pilotes.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/academie/${c.slug}/`} className="card group flex h-full flex-col !bg-white transition-colors hover:border-ink/40">
+                  <span className="text-lg font-semibold tracking-tight">{c.title}</span>
+                  <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-2">{c.summary}</span>
+                  <span className="mt-4 font-mono text-[12.5px] text-muted">{c.modules.length} modules · {Math.round(totalMinutes(c) / 5) * 5} min de contenu</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section id="formations" className="wrap scroll-mt-24">
         <SectionHead label={`Catalogue · ${formations.length} formations`} title={<>Comprendre, maîtriser, <span className="text-steel-500">préparer la suite.</span></>}
-          aside={<p className="max-w-xs text-sm text-ink-2">Une formation est ouverte aujourd’hui. Les autres ouvrent progressivement, en commençant par les métiers où l’IA est déjà la plus utilisée.</p>} />
+          aside={<p className="max-w-xs text-sm text-ink-2">Le parcours d’initiation est ouvert à tous. {pilotes.length} formations sont ouvertes en pilote aux organisations ; les autres ouvrent progressivement.</p>} />
         <nav aria-label="Familles de formations" className="mt-10 flex flex-wrap gap-2">
           {familles.map((f) => (
             <a key={f.slug} href={`#${f.slug}`} className="chip transition-colors hover:border-ink hover:text-ink">{f.label} · {formations.filter((x) => x.famille === f.slug).length}</a>
