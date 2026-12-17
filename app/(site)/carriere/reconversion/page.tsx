@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { getMetiers } from '@/lib/content';
 import { chiffres } from '@/lib/chiffres';
@@ -7,10 +8,11 @@ import { Passerelles } from '@/components/live/Passerelles';
 import { Parcours, type Etape } from '@/components/reconversion/Parcours';
 import { Financements } from '@/components/reconversion/Financements';
 
-export const metadata: Metadata = {
-  title: "Se reconvertir à l'ère de l'IA",
-  description: "Ce que vous emportez de votre métier, les passerelles réalistes, un parcours en quatre étapes et les financements selon votre situation.",
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Se reconvertir à l’ère de l’IA',
+  description: 'Reconversion et IA : ce que vous emportez de votre métier, les passerelles réalistes, un parcours en quatre étapes et les financements (CPF, etc.).',
+  path: '/carriere/reconversion/',
+});
 
 const etapes: Etape[] = [
   {

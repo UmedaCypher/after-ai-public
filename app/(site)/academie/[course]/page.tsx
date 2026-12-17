@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
+import { site } from '@/lib/site';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { courses, getCourse, totalMinutes } from '@/lib/courses';
@@ -15,7 +17,7 @@ type Props = { params: Promise<{ course: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCourse((await params).course);
-  return c ? { title: `${c.title} · Académie`, description: c.summary } : {};
+  return c ? pageMeta({ title: `${c.title} · Formation gratuite`, description: c.summary, path: `/academie/${c.slug}/` }) : {};
 }
 
 export default async function CoursePage({ params }: Props) {
@@ -24,9 +26,22 @@ export default async function CoursePage({ params }: Props) {
   const mins = totalMinutes(c);
   const questions = c.modules.reduce((s, m) => s + m.quiz.length, 0);
   const navItems = c.modules.map(({ slug, title, minutes }) => ({ slug, title, minutes }));
+  const ld = ldJson({ '@graph': [
+    {
+      '@type': 'Course', '@id': `${site.url}/academie/${c.slug}/#formation`, url: `${site.url}/academie/${c.slug}/`,
+      name: c.title, description: c.summary, inLanguage: 'fr-FR', isAccessibleForFree: c.free,
+      provider: { '@type': 'Organization', '@id': orgId, name: site.name, sameAs: `${site.url}/` },
+      educationalLevel: c.level, teaches: c.outcomes, timeRequired: `PT${mins}M`, audience: { '@type': 'Audience', audienceType: c.audience },
+      hasPart: c.modules.map((m) => ({ '@type': 'LearningResource', name: m.title, description: m.summary, url: `${site.url}/academie/${c.slug}/${m.slug}/`, timeRequired: `PT${m.minutes}M` })),
+      offers: { '@type': 'Offer', category: c.free ? 'Free' : 'Paid', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: `PT${mins}M`, inLanguage: 'fr-FR' },
+    },
+    breadcrumb([['Académie', '/academie/'], [c.title, `/academie/${c.slug}/`]]),
+  ] });
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <section className="relative overflow-hidden border-b border-line">
         <Glow />
         <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20">

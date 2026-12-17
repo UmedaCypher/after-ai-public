@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { CtaBand, PageHero, SectionHead } from '@/components/ui';
 import { LignesGrid } from '@/components/offres';
 
-export const metadata: Metadata = { title: 'À propos', description: "L’Institut 1801 aide les salariés, les entreprises et les territoires à comprendre l'IA, à s'y préparer et à agir. Notre mission, nos engagements, nos quatre offres." };
+export const metadata: Metadata = pageMeta({
+  title: 'À propos de l’Institut 1801',
+  description: 'L’Institut 1801 aide salariés, entreprises et territoires à comprendre l’IA, à s’y préparer et à agir : notre mission, nos engagements, nos quatre pôles.',
+  path: '/a-propos/',
+});
 
 const engagements = [
   { t: 'L’essentiel reste gratuit', x: 'Actualités, fiches métier et diagnostic simple sont accessibles à tous, sans inscription.' },

@@ -3,11 +3,16 @@ export const site = {
   name: 'Institut 1801',
   tagline: 'Comprendre, se préparer, agir face à l’IA.',
   description:
-    "L’Institut 1801 aide les salariés, les entreprises et les territoires à se préparer à l'IA : études sur les métiers, formations en ligne, diagnostics et programmes d'accompagnement.",
+    "L’Institut 1801 aide salariés, entreprises et territoires à se préparer à l’IA : études sur les métiers, formations en ligne, diagnostics et accompagnement.",
   /** Adresse publique : vide tant qu'aucune boîte n'est opérationnelle. */
   email: '' as string,
   url: 'https://institut1801.fr',
-  indexable: false,
+  /** true : le site est ouvert aux moteurs (robots.txt, balise robots, sitemap). Ouvert le 17/12/2026. */
+  indexable: true,
+  /** Profils officiels (page LinkedIn de l'Institut, etc.) : relient le site à la même entité pour Google et les IA. */
+  sameAs: [] as string[],
+  /** Codes de validation des outils pour webmasters (Search Console validée par DNS : rien à mettre ici). */
+  verification: { other: {} as Record<string, string> } as { google?: string; other?: Record<string, string> },
   /** Lien « Connexion » dans l'en-tête : à passer à true une fois Supabase branché (clés dans wrangler.jsonc). */
   comptes: false,
 };

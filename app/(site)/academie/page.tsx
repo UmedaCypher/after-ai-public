@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { getLigne } from '@/lib/offres';
 import { CtaBand, PageHero, SectionHead } from '@/components/ui';
@@ -10,10 +11,11 @@ import { exposition, familles, formations, sourceEtude } from '@/lib/catalogue';
 
 const l = getLigne('academie');
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Académie : formations en ligne à l’IA',
-  description: 'Institut 1801 Académie : des formations en ligne pour comprendre l’IA, s’en servir au travail et préparer une évolution ou une reconversion. Formations à partir de 49 € TTC, parcours d’initiation gratuit.',
-};
+  description: 'Formations en ligne pour comprendre l’IA, s’en servir au travail et préparer une reconversion. Dès 49 € TTC, parcours d’initiation gratuit.',
+  path: '/academie/',
+});
 
 
 const atouts = [

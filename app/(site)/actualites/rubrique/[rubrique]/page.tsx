@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { getArticlesByRubrique } from '@/lib/content';
 import { getRubrique, rubriques } from '@/lib/rubriques';
@@ -14,7 +15,7 @@ type Props = { params: Promise<{ rubrique: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = getRubrique((await params).rubrique);
-  return r ? { title: `${r.label} · Actualités`, description: r.text } : {};
+  return r ? pageMeta({ title: `${r.label} · Actualités`, description: r.text, path: `/actualites/rubrique/${r.slug}/` }) : {};
 }
 
 export default async function RubriquePage({ params }: Props) {

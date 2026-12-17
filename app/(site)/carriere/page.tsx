@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { getMetiers } from '@/lib/content';
 import { CtaBand, ExposureBadge, PageHero, SectionHead } from '@/components/ui';
 import { MetierMorph } from '@/components/live/MetierMorph';
 
-export const metadata: Metadata = {
-  title: 'Carrière',
-  description: "Diagnostic métier gratuit, plan d'adaptation et passerelles de reconversion : s'adapter à l'IA ou changer de métier, en connaissance de cause.",
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Carrière : s’adapter à l’IA',
+  description: 'Diagnostic métier gratuit, plan d’adaptation et passerelles de reconversion : s’adapter à l’IA ou changer de métier, en connaissance de cause.',
+  path: '/carriere/',
+});
 
 const etapes = [
   { n: '01', t: 'Le diagnostic', x: 'Votre semaine décrite en deux minutes : les heures que l’IA peut vous rendre, sans inscription.', href: '/carriere/diagnostic/#diagnostic', cta: 'Commencer' },

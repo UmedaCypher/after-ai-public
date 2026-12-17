@@ -8,6 +8,7 @@ import { StoryCard } from '@/components/magazine';
 import { CtaBand } from '@/components/ui';
 import { site } from '@/lib/site';
 import { getPhoto } from '@/lib/photos';
+import { ogImage, orgId } from '@/lib/seo';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -29,10 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: url },
     openGraph: {
       type: 'article', url, title: a.title, description: a.description, locale: 'fr_FR', siteName: site.name,
-      ...(photo ? { images: [{ url: photo.src, width: 1200, height: 675 }] } : {}),
+      images: [photo ? { url: photo.src, width: 1200, height: 675 } : ogImage],
       publishedTime: a.date, modifiedTime: a.updated ?? a.date, section: getRubrique(a.rubrique)?.label, authors: [a.author],
     },
-    twitter: { card: 'summary_large_image', title: a.title, description: a.description, ...(photo ? { images: [photo.src] } : {}) },
+    twitter: { card: 'summary_large_image', title: a.title, description: a.description, images: [photo?.src ?? ogImage.url] },
   };
 }
 
@@ -40,16 +41,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function jsonLd(a: NonNullable<ReturnType<typeof getArticle>>) {
   const url = `${site.url}/actualites/${a.slug}/`;
   const r = getRubrique(a.rubrique);
-  const org = { '@type': 'Organization', name: site.name, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/favicon.svg` } };
+  const org = { '@type': 'Organization', '@id': orgId, name: site.name, url: `${site.url}/`, logo: { '@type': 'ImageObject', url: `${site.url}/icon-512.png`, width: 512, height: 512 } };
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'NewsArticle', '@id': `${url}#article`, mainEntityOfPage: url, url,
       headline: a.title, description: a.description, inLanguage: 'fr-FR',
       datePublished: a.date, dateModified: a.updated ?? a.date,
       articleSection: r?.label, keywords: a.keywords?.join(', '),
-      author: { '@type': 'Organization', name: a.author, url: `${site.url}/a-propos/` }, publisher: org,
+      author: a.author === site.name ? org : { '@type': 'Organization', name: a.author, url: `${site.url}/a-propos/` }, publisher: org,
       isAccessibleForFree: true,
-      ...(getPhoto(a.slug) ? { image: `${site.url}${getPhoto(a.slug)!.src}` } : {}),
+      image: `${site.url}${getPhoto(a.slug)?.src ?? ogImage.url}`,
       ...(a.sources?.length ? { citation: a.sources.filter((s) => s.url).map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })) } : {}),
     },
     {

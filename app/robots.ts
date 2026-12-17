@@ -3,9 +3,25 @@ import { site } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
-/** Tant que site.indexable vaut false, le site demande aux moteurs de ne pas l'explorer. */
+/** Pages privées ou de travail : inutiles dans les résultats de recherche. */
+const prive = ['/api/', '/auth/', '/compte/', '/connexion/', '/attestation/', '/accueil/', '/lancement/'];
+
+/**
+ * Moteurs de recherche et moteurs de réponse IA (ChatGPT, Claude, Perplexity, Gemini, Copilot…) sont tous
+ * acceptés : l'Institut veut être lu et cité. Tant que site.indexable vaut false, tout est fermé.
+ */
+const robotsIA = [
+  'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai',
+  'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'DuckAssistBot', 'MistralAI-User', 'CCBot',
+];
+
 export default function robots(): MetadataRoute.Robots {
-  return site.indexable
-    ? { rules: [{ userAgent: '*', allow: '/', disallow: ['/api/'] }], sitemap: `${site.url}/sitemap.xml` }
-    : { rules: [{ userAgent: '*', disallow: '/' }] };
+  if (!site.indexable) return { rules: [{ userAgent: '*', disallow: '/' }] };
+  return {
+    rules: [
+      { userAgent: '*', allow: '/', disallow: prive },
+      { userAgent: robotsIA, allow: '/', disallow: prive },
+    ],
+    sitemap: `${site.url}/sitemap.xml`,
+  };
 }
