@@ -13,7 +13,7 @@ type Props = { params: Promise<{ course: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCourse((await params).course);
-  return c ? { title: `Attestation · ${c.title}` } : {};
+  return c ? { title: `Attestation · ${c.title}`, robots: { index: false, follow: true } } : {};
 }
 
 export default async function AttestationPage({ params }: Props) {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { courses, getCourse } from '@/lib/courses';
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const c = getCourse(p.course);
   const m = c?.modules.find((x) => x.slug === p.module);
-  return c && m ? { title: `${m.title} · ${c.title}`, description: m.summary } : {};
+  return c && m ? pageMeta({ title: m.title, description: m.summary, path: `/academie/${c.slug}/${m.slug}/` }) : {};
 }
 
 export default async function ModulePage({ params }: Props) {

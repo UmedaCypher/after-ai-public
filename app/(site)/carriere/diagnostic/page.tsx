@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { getMetiers } from '@/lib/content';
 import { CtaBand, ExposureBadge, PageHero } from '@/components/ui';
 import { Diagnostic } from '@/components/Diagnostic';
 
-export const metadata: Metadata = {
-  title: "Mon métier et l'IA",
-  description: "Diagnostic gratuit : découvrez quelles tâches de votre métier l'IA transforme, et les compétences à développer.",
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Diagnostic gratuit : mon métier et l’IA',
+  description: 'Diagnostic gratuit en 3 minutes : les tâches de votre métier que l’IA transforme, celles qui restent les vôtres et les compétences à développer.',
+  path: '/carriere/diagnostic/',
+});
 
 export default function Diagnostic_Page() {
   const metiers = getMetiers();

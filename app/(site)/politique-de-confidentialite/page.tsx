@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Politique de confidentialité',
-  description: `Quelles données ${site.name} collecte, pourquoi, combien de temps et comment exercer vos droits.`,
-  alternates: { canonical: '/politique-de-confidentialite/' },
-};
+  description: 'Les données que l’Institut 1801 collecte, pourquoi, combien de temps elles sont gardées et comment exercer vos droits (RGPD).',
+  path: '/politique-de-confidentialite/',
+});
 
 function Todo({ children }: { children: React.ReactNode }) {
   return <span className="rounded bg-blue-soft px-1.5 py-0.5 font-mono text-[13px] text-blue-deep">À compléter : {children}</span>;

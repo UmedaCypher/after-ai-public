@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { getLigne, programmeTerritoire as prog } from '@/lib/offres';
 import { CtaBand, PageHero, SectionHead } from '@/components/ui';
@@ -7,10 +8,11 @@ import { TerritoireBoard } from '@/components/live/TerritoireBoard';
 
 const l = getLigne('territoires');
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Territoires : préparer un territoire à l’IA',
-  description: 'Institut 1801 Territoires : programmes sur mesure pour les communes, intercommunalités, départements, régions et opérateurs de l’emploi. Diagnostic territorial, sensibilisation des habitants, formation, accompagnement des entreprises locales.',
-};
+  description: 'Programmes pour communes, intercommunalités, départements et régions : diagnostic territorial, sensibilisation des habitants, formation, entreprises locales.',
+  path: '/territoires/',
+});
 
 const questions = [
   'Comment accompagner les habitants dont le métier évolue ?',

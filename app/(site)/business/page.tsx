@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { getLigne } from '@/lib/offres';
 import { CtaBand } from '@/components/ui';
@@ -10,10 +11,11 @@ import { PillarLabel } from '@/components/PillarMark';
 
 const l = getLigne('business');
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Business : l’IA dans votre entreprise',
-  description: 'Institut 1801 Business : diagnostic des transformations professionnelles à partir de 490 € HT. Les coûts que l’IA peut réduire, le temps qu’elle peut rendre à vos équipes, un plan de transformation et la formation des salariés, pour les TPE et PME.',
-};
+  description: 'Diagnostic des transformations dès 490 € HT pour TPE et PME : coûts que l’IA peut réduire, temps gagné, plan de transformation et formation des équipes.',
+  path: '/business/',
+});
 
 /** Deux leviers, sans promesse chiffrée : les gains se mesurent chez chaque client. */
 const leviers = [

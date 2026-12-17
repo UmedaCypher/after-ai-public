@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
+import { site } from '@/lib/site';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getMetier, getMetiers } from '@/lib/content';
@@ -14,7 +16,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = getMetier((await params).slug);
-  return m ? { title: `${m.title} et l'IA`, description: m.summary } : {};
+  return m ? pageMeta({ title: `${m.title} et l’IA`, description: m.summary, path: `/carriere/metiers/${m.slug}/` }) : {};
 }
 
 export default async function FicheMetier({ params }: Props) {
@@ -26,8 +28,18 @@ export default async function FicheMetier({ params }: Props) {
     { title: 'Compétences à développer', items: d.skills, dot: 'bg-blue' },
     { title: 'Passerelles possibles', items: d.bridges, dot: 'bg-ink' },
   ];
+  const url = `${site.url}/carriere/metiers/${d.slug}/`;
+  const ld = ldJson({ '@graph': [
+    {
+      '@type': 'WebPage', '@id': `${url}#page`, url, name: `${d.title} et l’IA`, description: d.summary, inLanguage: 'fr-FR',
+      isPartOf: { '@id': `${site.url}/#site` }, publisher: { '@id': orgId },
+      about: { '@type': 'Occupation', name: d.title, ...(d.aliases?.length ? { alternateName: d.aliases } : {}), skills: d.skills.join(', '), occupationalCategory: d.family },
+    },
+    breadcrumb([['Diagnostic métier', '/carriere/diagnostic/'], [d.title, `/carriere/metiers/${d.slug}/`]]),
+  ] });
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <section className="relative overflow-hidden border-b border-line">
         <GridBg fade="right" anchor="right" cells={[[1, 0], [0, 2], [3, 1]]} />
         <div className="wrap section-y relative sm:py-16">

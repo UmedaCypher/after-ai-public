@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Mentions légales',
-  description: `Mentions légales du site ${site.name}.`,
-  alternates: { canonical: '/mentions-legales/' },
-};
+  description: 'Mentions légales du site institut1801.fr : éditeur, hébergement, propriété intellectuelle et crédits.',
+  path: '/mentions-legales/',
+});
 
 function Todo({ children }: { children: React.ReactNode }) {
   return <span className="rounded bg-blue-soft px-1.5 py-0.5 font-mono text-[13px] text-blue-deep">À compléter : {children}</span>;

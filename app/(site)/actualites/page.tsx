@@ -1,4 +1,5 @@
 import { NewsletterForm } from '@/components/NewsletterForm';
+import { pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { formatDate, getArticles, getArticlesByRubrique, getUne } from '@/lib/content';
@@ -11,10 +12,11 @@ import { FloatIndex, type IndexItem } from '@/components/live/FloatIndex';
 import { getRubrique } from '@/lib/rubriques';
 import { getPhoto } from '@/lib/photos';
 
-export const metadata: Metadata = {
-  title: 'Actualités',
-  description: "Le magazine de l'IA au travail : actualité, IA en entreprise, automatisations, témoignages, études sur les métiers, nouveaux modèles.",
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Actualités : l’IA au travail',
+  description: 'Le magazine de l’IA au travail : actualité, IA en entreprise, automatisations, témoignages, études sur les métiers et nouveaux modèles.',
+  path: '/actualites/',
+});
 
 export default function Actualites() {
   const all = getArticles();

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { site } from '@/lib/site';
+import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formations, getFamille, getFormation, sourceEtude } from '@/lib/catalogue';
@@ -15,7 +17,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = getFormation((await params).slug);
-  return f ? { title: `${f.title} · Académie`, description: f.summary } : {};
+  return f ? pageMeta({ title: f.title, description: f.summary, path: `/academie/formations/${f.slug}/` }) : {};
 }
 
 export default async function FormationPage({ params }: Props) {
@@ -24,9 +26,20 @@ export default async function FormationPage({ params }: Props) {
   const famille = getFamille(f.famille);
   const voisines = formations.filter((x) => x.famille === f.famille && x.slug !== f.slug).slice(0, 3);
   const facts: [string, string][] = [['Durée', f.duration], ['Niveau', f.level], ['Format', 'En ligne, à votre rythme'], ['Prix', f.price]];
+  const url = `${site.url}/academie/formations/${f.slug}/`;
+  const ld = ldJson({ '@graph': [
+    {
+      '@type': 'Course', '@id': `${url}#formation`, url, name: f.title, description: f.summary, inLanguage: 'fr-FR',
+      provider: { '@type': 'Organization', '@id': orgId, name: site.name, sameAs: `${site.url}/` },
+      educationalLevel: f.level, teaches: f.objectifs, coursePrerequisites: f.prerequis, audience: { '@type': 'Audience', audienceType: f.public },
+      syllabusSections: f.programme.map((s) => ({ '@type': 'Syllabus', name: s.t, description: s.x })),
+    },
+    breadcrumb([['Académie', '/academie/'], [f.title, `/academie/formations/${f.slug}/`]]),
+  ] });
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <section className="relative overflow-hidden border-b border-line">
         <Glow />
         <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20">

@@ -1,0 +1,53 @@
+import { getArticles, getMetiers } from '@/lib/content';
+import { courses } from '@/lib/courses';
+import { formations } from '@/lib/catalogue';
+import { site } from '@/lib/site';
+
+export const dynamic = 'force-static';
+
+/**
+ * llms.txt (https://llmstxt.org) : un sommaire en Markdown pour les assistants IA (ChatGPT, Claude, Perplexity…),
+ * qui leur dit en quelques lignes qui est l'Institut et quelles pages lire en priorité.
+ */
+export function GET() {
+  const u = (p: string) => `${site.url}${p}`;
+  const articles = [...getArticles()].sort((a, b) => b.date.localeCompare(a.date));
+  const lignes = [
+    `# ${site.name}`,
+    '',
+    `> ${site.description}`,
+    '',
+    `${site.name} est un acteur indépendant français consacré à l’adaptation du travail à l’intelligence artificielle. Quatre pôles : l’Observatoire (études sur les métiers exposés à l’IA), l’Académie (formations en ligne), Business (diagnostics et accompagnement des TPE et PME) et Territoires (programmes pour les collectivités). Le diagnostic métier, les fiches métier et les actualités sont gratuits.`,
+    '',
+    '## Pages principales',
+    '',
+    `- [Observatoire](${u('/observatoire/')}) : études, cartographies des métiers exposés à l’IA et méthode`,
+    `- [Académie](${u('/academie/')}) : catalogue des formations en ligne à l’IA`,
+    `- [Business](${u('/business/')}) : diagnostic des transformations professionnelles pour les entreprises`,
+    `- [Territoires](${u('/territoires/')}) : programmes pour les collectivités et opérateurs de l’emploi`,
+    `- [Diagnostic métier gratuit](${u('/carriere/diagnostic/')}) : ce que l’IA change dans un métier, en 3 minutes`,
+    `- [Se reconvertir](${u('/carriere/reconversion/')}) : passerelles, parcours et financements`,
+    `- [À propos](${u('/a-propos/')}) : mission et engagements`,
+    `- [Contact](${u('/contact/')})`,
+    '',
+    '## Actualités',
+    '',
+    ...articles.map((a) => `- [${a.title}](${u(`/actualites/${a.slug}/`)}) : ${a.description}`),
+    '',
+    '## Fiches métier',
+    '',
+    ...getMetiers().map((m) => `- [${m.title} et l’IA](${u(`/carriere/metiers/${m.slug}/`)}) : ${m.summary}`),
+    '',
+    '## Formations',
+    '',
+    ...courses.map((c) => `- [${c.title}](${u(`/academie/${c.slug}/`)}) (gratuit) : ${c.summary}`),
+    ...formations.filter((f) => !f.href).map((f) => `- [${f.title}](${u(`/academie/formations/${f.slug}/`)}) : ${f.summary}`),
+    '',
+    '## Optional',
+    '',
+    `- [Flux RSS des actualités](${u('/actualites/rss.xml')})`,
+    `- [Plan du site](${u('/sitemap.xml')})`,
+    '',
+  ];
+  return new Response(lignes.join('\n'), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+}

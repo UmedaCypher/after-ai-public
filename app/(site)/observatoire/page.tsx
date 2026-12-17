@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { getArticles } from '@/lib/content';
 import { getLigne } from '@/lib/offres';
@@ -10,10 +11,11 @@ import { StudyRequestForm } from '@/components/StudyRequestForm';
 
 const l = getLigne('observatoire');
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Observatoire : études sur l’IA et les métiers',
-  description: 'Institut 1801 Observatoire : cartographies des métiers exposés à l’IA, baromètres, rapports sectoriels et études sur mesure, avec des données et une méthode documentées.',
-};
+  description: 'Cartographies des métiers exposés à l’IA, baromètres, rapports sectoriels et études sur mesure, avec données et méthode documentées.',
+  path: '/observatoire/',
+});
 
 const principes = [
   ['Des sources nommées', 'Chaque chiffre vient d’une publication identifiée (OIT, OCDE, FMI, INSEE, DARES…), avec sa date.'],
