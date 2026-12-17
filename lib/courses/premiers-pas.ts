@@ -20,6 +20,7 @@ export const premiersPas: Course = {
     // ─────────────────────────────────────────────── Module 1
     {
       slug: 'comprendre',
+      code: 'S1',
       title: "Comprendre l'IA générative",
       minutes: 10,
       summary: "Ce qu'il y a derrière ChatGPT, Claude ou Le Chat, expliqué sans technique.",
@@ -61,6 +62,7 @@ export const premiersPas: Course = {
     // ─────────────────────────────────────────────── Module 2
     {
       slug: 'forces-et-limites',
+      code: 'S2',
       title: "Ce que l'IA sait faire, et ce qu'elle ne sait pas faire",
       minutes: 12,
       summary: 'Les usages où elle vous fait gagner du temps, et les pièges à connaître.',
@@ -114,6 +116,7 @@ export const premiersPas: Course = {
     // ─────────────────────────────────────────────── Module 3
     {
       slug: 'premiers-pas',
+      code: 'S3',
       title: 'Vos premiers pas avec un assistant',
       minutes: 12,
       summary: 'Choisir un outil, ouvrir un compte et mener votre première vraie conversation.',
@@ -167,6 +170,7 @@ export const premiersPas: Course = {
     // ─────────────────────────────────────────────── Module 4
     {
       slug: 'bien-formuler',
+      code: 'S4',
       title: 'Bien formuler sa demande',
       minutes: 14,
       summary: 'La méthode en quatre points pour obtenir des réponses vraiment utiles.',
@@ -216,6 +220,7 @@ export const premiersPas: Course = {
     // ─────────────────────────────────────────────── Module 5
     {
       slug: 'en-securite',
+      code: 'S5',
       title: "Utiliser l'IA en toute sécurité",
       minutes: 12,
       summary: 'Protéger vos données, vérifier les réponses et rester dans les règles.',

@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMeta({
 const atouts = [
   ['Votre poste, vos tâches', 'Chaque formation part de situations réelles de travail.'],
   ['Court et concret', 'Des leçons de 10 minutes, sans jargon, utiles dès le lendemain.'],
-  ['À votre rythme', 'En ligne, sur ordinateur ou téléphone, avec une attestation de suivi.'],
+  ['À votre rythme', 'En ligne, sur ordinateur ou téléphone, avec une attestation de réussite vérifiable.'],
 ];
 
 export default function Academie() {

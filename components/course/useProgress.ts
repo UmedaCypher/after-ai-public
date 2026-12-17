@@ -9,19 +9,27 @@ import { useCallback, useEffect, useState } from 'react';
  * est repris dans le compte, et ce qui est dans le compte revient dans le navigateur.
  */
 const key = (course: string) => `afterai:progress:${course}`;
+/** Modules validés, toutes formations confondues : un module partagé validé une fois compte partout. */
+const GLOBAL = 'afterai:modules';
 const EVENT = 'afterai:progress';
 const API = '/api/progression/';
 
-function read(course: string): string[] {
+function parse(k: string): string[] {
   try {
-    return JSON.parse(localStorage.getItem(key(course)) ?? '[]');
+    const v = JSON.parse(localStorage.getItem(k) ?? '[]');
+    return Array.isArray(v) ? v : [];
   } catch {
     return [];
   }
 }
 
+function read(course: string): string[] {
+  return Array.from(new Set([...parse(key(course)), ...parse(GLOBAL)]));
+}
+
 function write(course: string, modules: string[]) {
-  localStorage.setItem(key(course), JSON.stringify(Array.from(new Set(modules))));
+  localStorage.setItem(key(course), JSON.stringify(Array.from(new Set([...parse(key(course)), ...modules]))));
+  localStorage.setItem(GLOBAL, JSON.stringify(Array.from(new Set([...parse(GLOBAL), ...modules]))));
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -64,7 +72,7 @@ export function useProgress(course: string) {
   }, [course]);
 
   const markDone = useCallback((module: string, score?: number) => {
-    write(course, [...read(course), module]);
+    write(course, [module]);
     // Sans compte, la route répond { connected: false } et rien n'est enregistré côté serveur.
     fetch(API, {
       method: 'POST',
@@ -74,6 +82,9 @@ export function useProgress(course: string) {
   }, [course]);
 
   const reset = useCallback(() => {
+    // Les modules validés dans ce parcours sont oubliés ; ceux validés ailleurs restent acquis.
+    const mine = new Set(parse(key(course)));
+    localStorage.setItem(GLOBAL, JSON.stringify(parse(GLOBAL).filter((m) => !mine.has(m))));
     localStorage.removeItem(key(course));
     window.dispatchEvent(new Event(EVENT));
     fetch(`${API}?cours=${encodeURIComponent(course)}`, { method: 'DELETE' }).catch(() => {});

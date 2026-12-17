@@ -87,7 +87,7 @@ export default async function FormationPage({ params }: Props) {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-sm text-muted">Programme indicatif, susceptible d’évoluer avant l’ouverture. Une attestation de suivi est délivrée à la fin. Cette formation n’est pas certifiante ni éligible au CPF à ce jour.</p>
+            <p className="mt-6 text-sm text-muted">Programme indicatif, susceptible d’évoluer avant l’ouverture. Une attestation de réussite, vérifiable en ligne, est délivrée à la fin. Cette formation n’est pas certifiante ni éligible au CPF à ce jour.</p>
 
             {f.pourquoi && (
               <div className="mt-20 rounded-3xl border border-line bg-ground-alt p-8">
