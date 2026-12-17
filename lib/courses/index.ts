@@ -1,11 +1,11 @@
 import { premiersPas } from './premiers-pas';
-import { utiliserAuTravail } from './utiliser-l-ia-au-travail';
+import { accompagnerPublics, agentsPublics, chercherUnEmploi, comptesRendus, utiliserAuTravail } from './formations';
 import type { Course } from './types';
 
 export * from './types';
 export { library } from './library';
 
-export const courses: Course[] = [premiersPas, utiliserAuTravail];
+export const courses: Course[] = [premiersPas, utiliserAuTravail, agentsPublics, accompagnerPublics, chercherUnEmploi, comptesRendus];
 
 /** Formations publiées (hors brouillons), pour le catalogue et le plan du site. */
 export const publishedCourses = courses.filter((c) => !c.draft);
