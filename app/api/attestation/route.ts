@@ -18,7 +18,9 @@ export async function POST(request: Request) {
   if (!supabase || !admin) return json({ ok: false, error: 'Service indisponible.' }, 503);
   if (!user) return json({ ok: false, connected: false, error: 'Connectez-vous pour obtenir une attestation vérifiable.' }, 401);
 
-  const { data: done } = await supabase.from('course_progress').select('module_slug').eq('course_slug', course.slug).eq('user_id', user.id);
+  if (course.upcoming?.length) return json({ ok: false, error: 'Cette formation n’est pas encore complète.' }, 409);
+  // Un module validé dans une autre formation compte aussi (modules partagés).
+  const { data: done } = await supabase.from('course_progress').select('module_slug').eq('user_id', user.id).in('module_slug', course.modules.map((m) => m.slug));
   const doneSet = new Set((done ?? []).map((r) => r.module_slug));
   if (!course.modules.every((m) => doneSet.has(m.slug))) {
     return json({ ok: false, error: 'Tous les modules doivent être validés dans votre compte.' }, 409);

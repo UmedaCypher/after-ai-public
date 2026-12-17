@@ -1,5 +1,5 @@
 import { getArticles, getMetiers } from '@/lib/content';
-import { courses } from '@/lib/courses';
+import { publishedCourses as courses } from '@/lib/courses';
 import { formations } from '@/lib/catalogue';
 import { site } from '@/lib/site';
 
@@ -40,7 +40,7 @@ export function GET() {
     '',
     '## Formations',
     '',
-    ...courses.map((c) => `- [${c.title}](${u(`/academie/${c.slug}/`)}) (gratuit) : ${c.summary}`),
+    ...courses.map((c) => `- [${c.title}](${u(`/academie/${c.slug}/`)}) ${c.free ? "(gratuit) " : ""}: ${c.summary}`),
     ...formations.filter((f) => !f.href).map((f) => `- [${f.title}](${u(`/academie/formations/${f.slug}/`)}) : ${f.summary}`),
     '',
     '## Optional',

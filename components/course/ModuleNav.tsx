@@ -1,14 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import type { Course } from '@/lib/courses';
+import type { Course, PlannedModule } from '@/lib/courses';
 import { useProgress } from './useProgress';
 
 type Item = Pick<Course['modules'][number], 'slug' | 'title' | 'minutes'>;
 
-export function ModuleNav({ course, modules, current }: { course: string; modules: Item[]; current?: string }) {
+export function ModuleNav({ course, modules, upcoming = [], current }: { course: string; modules: Item[]; upcoming?: PlannedModule[]; current?: string }) {
   const { done } = useProgress(course);
-  const pct = Math.round((done.filter((d) => modules.some((m) => m.slug === d)).length / modules.length) * 100);
+  const total = modules.length + upcoming.length;
+  const pct = Math.round((done.filter((d) => modules.some((m) => m.slug === d)).length / total) * 100);
   return (
     <nav aria-label="Modules du parcours">
       <div className="flex items-center justify-between text-[13px]">
@@ -37,13 +38,22 @@ export function ModuleNav({ course, modules, current }: { course: string; module
             </li>
           );
         })}
+        {upcoming.map((u, i) => (
+          <li key={u.code} className="flex items-start gap-3 px-3 py-3 opacity-60">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-dashed border-line-strong font-mono text-[11px] text-muted">{modules.length + i + 1}</span>
+            <span className="min-w-0">
+              <span className="block text-[15px] leading-snug text-ink-2">{u.title}</span>
+              <span className="label mt-0.5 block">En préparation · {u.minutes} min</span>
+            </span>
+          </li>
+        ))}
         <li>
           <Link href={`/academie/${course}/attestation/`} aria-current={current === 'attestation' ? 'page' : undefined}
             className={`flex items-center gap-3 rounded-xl px-3 py-3 transition-colors ${current === 'attestation' ? 'bg-steel-100' : 'hover:bg-steel-50'}`}>
             <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${pct === 100 ? 'bg-blue text-white' : 'border border-dashed border-line-strong text-muted'}`}>
               <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.2 4.4 13.1l.7-4L2.2 6.3l4-.6z" fill="currentColor" /></svg>
             </span>
-            <span className="text-[15px] text-ink-2">Attestation de suivi</span>
+            <span className="text-[15px] text-ink-2">Attestation de réussite</span>
           </Link>
         </li>
       </ol>

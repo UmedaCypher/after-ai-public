@@ -17,14 +17,17 @@ type Props = { params: Promise<{ course: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCourse((await params).course);
-  return c ? pageMeta({ title: `${c.title} · Formation gratuite`, description: c.summary, path: `/academie/${c.slug}/` }) : {};
+  if (!c) return {};
+  const meta = pageMeta({ title: `${c.title} · ${c.free ? 'Formation gratuite' : 'Formation'}`, description: c.summary, path: `/academie/${c.slug}/` });
+  return c.draft ? { ...meta, robots: { index: false, follow: false } } : meta;
 }
 
 export default async function CoursePage({ params }: Props) {
   const c = getCourse((await params).course);
   if (!c) notFound();
   const mins = totalMinutes(c);
-  const questions = c.modules.reduce((s, m) => s + m.quiz.length, 0);
+  const upcoming = c.upcoming ?? [];
+  const exercises = c.modules.reduce((s, m) => s + m.blocks.filter((b) => ['sort', 'spot', 'rewrite', 'scenario', 'checklist'].includes(b.t)).length, 0);
   const navItems = c.modules.map(({ slug, title, minutes }) => ({ slug, title, minutes }));
   const ld = ldJson({ '@graph': [
     {
@@ -41,7 +44,12 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      {!c.draft && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
+      {c.draft && (
+        <p className="border-b border-line bg-blue-soft py-3 text-center text-[14px] text-blue-deep">
+          Formation en préparation : {c.modules.length} modules publiés sur {c.modules.length + upcoming.length}. Page non référencée.
+        </p>
+      )}
       <section className="relative overflow-hidden border-b border-line">
         <Glow />
         <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20">
@@ -64,7 +72,7 @@ export default async function CoursePage({ params }: Props) {
         <div className="grid gap-16 lg:grid-cols-[1fr_360px]">
           <div>
             <dl className="grid grid-cols-3 border-y border-line">
-              {[[`${c.modules.length}`, 'modules'], [`${mins} min`, 'de contenu'], [`${questions}`, 'questions de quiz']].map(([v, l]) => (
+              {[[`${c.modules.length + upcoming.length}`, 'modules'], [`${mins + upcoming.reduce((s, u) => s + u.minutes, 0)} min`, 'de contenu'], [exercises ? `${exercises}` : `${c.modules.length}`, exercises ? 'exercices pratiques' : 'quiz']].map(([v, l]) => (
                 <div key={l} className="border-r border-line py-6 pr-4 last:border-r-0 [&:not(:first-child)]:pl-6">
                   <dt className="sr-only">{l}</dt>
                   <dd><span className="block text-3xl font-semibold tracking-tight">{v}</span><span className="label">{l}</span></dd>
@@ -92,19 +100,26 @@ export default async function CoursePage({ params }: Props) {
                       <span className="block text-xl font-semibold tracking-tight transition-colors group-hover:text-blue-deep">{m.title}</span>
                       <span className="mt-2 block text-base text-ink-2">{m.summary}</span>
                     </span>
-                    <span className="label">{m.minutes} min · quiz</span>
+                    <span className="label">{m.code ? `${m.code} · ` : ''}{m.minutes} min</span>
                   </Link>
+                </li>
+              ))}
+              {upcoming.map((u, i) => (
+                <li key={u.code} className="grid gap-2 border-b border-line py-7 opacity-60 sm:grid-cols-[56px_1fr_auto] sm:items-baseline">
+                  <span className="font-mono text-[13px] text-muted">{String(c.modules.length + i + 1).padStart(2, '0')}</span>
+                  <span className="block text-xl font-semibold tracking-tight text-ink-2">{u.title}</span>
+                  <span className="label">En préparation · {u.minutes} min</span>
                 </li>
               ))}
             </ol>
 
             <h2 className="t-h2 mt-20">Pour qui ?</h2>
-            <p className="t-lead measure mt-6 text-ink-2">{c.audience} Aucun prérequis technique. À la fin, vous obtenez une attestation de suivi à imprimer.</p>
+            <p className="t-lead measure mt-6 text-ink-2">{c.audience} Aucun prérequis technique. À la fin, vous obtenez une attestation de réussite, à télécharger en PDF ou en image et vérifiable en ligne.</p>
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-3xl border border-line bg-white p-6">
-              <ModuleNav course={c.slug} modules={navItems} />
+              <ModuleNav course={c.slug} modules={navItems} upcoming={upcoming} />
             </div>
           </aside>
         </div>

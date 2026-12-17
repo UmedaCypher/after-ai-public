@@ -3,7 +3,7 @@ import { createAdminClient, currentUser } from '@/lib/supabase/server';
 
 /**
  * Progression dans les parcours de l'Académie, pour une personne connectée.
- * GET  ?cours=slug           → { connected, done: [modules] }
+ * GET  ?cours=slug           → { connected, done: [modules] } (modules validés dans n'importe quelle formation)
  * POST { cours, modules: [{ module, score? }] } → enregistre les modules validés (inscrit au passage)
  * DELETE ?cours=slug         → efface la progression du parcours
  * Sans session, répond { connected: false } : la progression reste alors dans le navigateur.
@@ -15,9 +15,10 @@ export async function GET(request: Request) {
   if (!course) return json({ error: 'Parcours inconnu.' }, 404);
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return json({ connected: false });
-  const { data, error } = await supabase.from('course_progress').select('module_slug').eq('course_slug', course.slug);
+  // Un module validé dans une autre formation compte aussi ici (modules partagés entre formations).
+  const { data, error } = await supabase.from('course_progress').select('module_slug').in('module_slug', course.modules.map((m) => m.slug));
   if (error) return json({ connected: true, done: [], error: 'Lecture impossible.' }, 500);
-  return json({ connected: true, done: data.map((r) => r.module_slug) });
+  return json({ connected: true, done: Array.from(new Set(data.map((r) => r.module_slug))) });
 }
 
 export async function POST(request: Request) {

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getArticles, getMetiers } from '@/lib/content';
 import { rubriques } from '@/lib/rubriques';
-import { courses } from '@/lib/courses';
+import { publishedCourses as courses } from '@/lib/courses';
 import { formations } from '@/lib/catalogue';
 import { site } from '@/lib/site';
 

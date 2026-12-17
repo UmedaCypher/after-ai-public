@@ -1,12 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { Logo } from '../Logo';
+import { useEffect, useRef, useState } from 'react';
+import { canvasToPdf, download, drawCertificate } from '@/lib/academie/certificate';
 import { useProgress } from './useProgress';
 import { site } from '@/lib/site';
 
-export function Certificate({ course, title, duration, modules }: { course: string; title: string; duration: string; modules: string[] }) {
+export function Certificate({ course, title, duration, modules, pending = 0 }: { course: string; title: string; duration: string; modules: string[]; pending?: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [busy, setBusy] = useState(false);
   const { done, ready, reset } = useProgress(course);
   const [name, setName] = useState('');
   const [date, setDate] = useState('');
@@ -24,13 +26,43 @@ export function Certificate({ course, title, duration, modules }: { course: stri
   }, []);
   const remaining = modules.filter((m) => !done.includes(m));
 
+  const host = new URL(site.url).host;
+  const complete = ready && remaining.length === 0 && pending === 0;
+  useEffect(() => {
+    if (!complete || !canvas.current) return;
+    const t = setTimeout(() => {
+      drawCertificate(canvas.current!, { name: name.trim(), title, duration, modules: modules.length, date, code: proof.code, host, org: site.name });
+    }, 150);
+    return () => clearTimeout(t);
+  }, [complete, name, title, duration, modules.length, date, proof.code, host]);
+
+  const file = `attestation-${course}${proof.code ? `-${proof.code}` : ''}`;
+  async function exportAs(kind: 'pdf' | 'png') {
+    if (!canvas.current) return;
+    setBusy(true);
+    await drawCertificate(canvas.current, { name: name.trim(), title, duration, modules: modules.length, date, code: proof.code, host, org: site.name });
+    if (kind === 'pdf') download(canvasToPdf(canvas.current, `Attestation · ${title}`), `${file}.pdf`);
+    else await new Promise<void>((res) => canvas.current!.toBlob((b) => { if (b) download(b, `${file}.png`); res(); }, 'image/png'));
+    setBusy(false);
+  }
+
   if (!ready) return <div className="h-96" />;
+
+  if (ready && pending > 0) {
+    return (
+      <div className="rounded-3xl border border-dashed border-line-strong bg-steel-50 p-8 sm:p-12">
+        <p className="text-xl font-semibold tracking-tight">Formation en préparation</p>
+        <p className="mt-3 text-base text-ink-2">{pending} module{pending > 1 ? 's' : ''} reste{pending > 1 ? 'nt' : ''} à publier. L&apos;attestation s&apos;ouvrira quand la formation sera complète ; les modules que vous validez dès maintenant restent acquis.</p>
+        <Link href={`/academie/${course}/`} className="btn-primary mt-8">Retour à la formation <span aria-hidden="true">→</span></Link>
+      </div>
+    );
+  }
 
   if (remaining.length > 0) {
     return (
       <div className="rounded-3xl border border-dashed border-line-strong bg-steel-50 p-8 sm:p-12">
         <p className="text-xl font-semibold tracking-tight">Encore {remaining.length} module{remaining.length > 1 ? 's' : ''} à valider</p>
-        <p className="mt-3 text-base text-ink-2">L&apos;attestation se débloque quand les quiz des cinq modules sont réussis.</p>
+        <p className="mt-3 text-base text-ink-2">L&apos;attestation se débloque quand les {modules.length} modules sont validés. Un module déjà validé dans une autre formation compte aussi.</p>
         <Link href={`/academie/${course}/${remaining[0]}/`} className="btn-primary mt-8">Continuer le parcours <span aria-hidden="true">→</span></Link>
       </div>
     );
@@ -38,41 +70,27 @@ export function Certificate({ course, title, duration, modules }: { course: stri
 
   return (
     <div>
-      <label className="block max-w-md text-[15px] font-medium print:hidden">
+      <label className="block max-w-md text-[15px] font-medium">
         Votre nom, tel qu&apos;il doit apparaître
         <input value={name} onChange={(e) => { setName(e.target.value); localStorage.setItem('afterai:name', e.target.value); }}
           placeholder="Prénom Nom" autoComplete="name" className="field" />
       </label>
 
-      <div id="attestation" className="relative mt-8 overflow-hidden rounded-3xl border border-line bg-white p-8 sm:p-14 print:mt-0 print:rounded-none print:border-0">
-        <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue/15 blur-3xl print:hidden" />
-        <div className="relative flex items-center justify-between">
-          <Logo />
-          <span className="label-mono">Attestation de suivi</span>
-        </div>
-        <p className="relative mt-16 text-[15px] text-muted">L’Institut 1801 atteste que</p>
-        <p className="relative mt-3 min-h-[1.2em] border-b border-line pb-3 text-[clamp(2rem,1.5rem+2vw,3rem)] font-semibold tracking-tight">{name || 'Votre nom'}</p>
-        <p className="relative mt-6 max-w-xl text-base leading-relaxed text-ink-2">
-          a suivi l&apos;intégralité du parcours <strong className="font-semibold text-ink">« {title} »</strong> de l&apos;Académie de l’Institut 1801 ({duration}, {modules.length} modules) et validé chacun de ses quiz.
-        </p>
-        <div className="relative mt-14 flex flex-wrap items-end justify-between gap-6 text-[14px] text-ink-2">
-          <p>Délivrée le {date}</p>
-          <p className="max-w-xs text-right text-[13px] text-muted">
-            Attestation de suivi, non certifiante.
-            {proof.code && <><br />Vérifiable sur {new URL(site.url).host}/attestation/{proof.code}/</>}
-          </p>
-        </div>
+      <div className="mt-8 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_0_rgba(11,14,20,0.04),0_24px_48px_-24px_rgba(11,14,20,0.18)]">
+        <canvas ref={canvas} role="img" aria-label={`Attestation de réussite de ${name || 'votre nom'} pour la formation ${title}`} className="block h-auto w-full" width={2480} height={1754} />
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row print:hidden">
-        <button type="button" onClick={() => window.print()} disabled={!name.trim()} className="btn-primary disabled:opacity-40">Imprimer ou enregistrer en PDF</button>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <button type="button" onClick={() => exportAs('pdf')} disabled={!name.trim() || busy} className="btn-primary disabled:opacity-40">Télécharger en PDF</button>
+        <button type="button" onClick={() => exportAs('png')} disabled={!name.trim() || busy} className="btn-secondary disabled:opacity-40">Télécharger l&apos;image</button>
         <button type="button" onClick={makeVerifiable} disabled={!name.trim() || proof.status === 'sending' || proof.status === 'ok'} className="btn-secondary disabled:opacity-40">
-          {proof.status === 'ok' ? 'Attestation vérifiable' : 'Rendre vérifiable'}
+          {proof.status === 'ok' ? 'Attestation vérifiable' : 'Rendre vérifiable (QR code)'}
         </button>
         <button type="button" onClick={reset} className="btn-secondary">Recommencer le parcours</button>
       </div>
-      <div className="mt-3 text-sm print:hidden" role="status">
-        {proof.status === 'ok' && <p className="text-ink-2">Code de vérification : <a className="underline underline-offset-2" href={`/attestation/${proof.code}/`}>{proof.code}</a></p>}
+      <div className="mt-3 text-sm" role="status">
+        {proof.status === 'idle' && <p className="text-muted">« Rendre vérifiable » ajoute un code et un QR code : n&apos;importe qui peut alors vérifier l&apos;attestation sur {host}. Compte requis.</p>}
+        {proof.status === 'ok' && <p className="text-ink-2">Code de vérification : <a className="underline underline-offset-2" href={`/attestation/${proof.code}/`}>{proof.code}</a>. Téléchargez à nouveau pour l&apos;inclure.</p>}
         {proof.status === 'error' && <p className="text-red-700">{proof.msg} {proof.login && <a className="underline underline-offset-2" href={`/connexion/?suite=/academie/${course}/attestation/`}>Se connecter</a>}</p>}
       </div>
     </div>

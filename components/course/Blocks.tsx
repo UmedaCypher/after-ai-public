@@ -1,6 +1,12 @@
 import type { Block } from '@/lib/courses';
 import { Inline } from './Inline';
 import { CopyPrompt } from './CopyPrompt';
+import { AudioBlock, VideoBlock } from './Media';
+import { Sort } from './exercises/Sort';
+import { Spot } from './exercises/Spot';
+import { Rewrite } from './exercises/Rewrite';
+import { Scenario } from './exercises/Scenario';
+import { Checklist } from './exercises/Checklist';
 
 const tones = {
   info: { box: 'border-line bg-steel-50', dot: 'bg-ink' },
@@ -80,6 +86,29 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                 ))}
               </div>
             );
+          case 'situation':
+            return (
+              <aside key={i} className="relative my-10 overflow-hidden rounded-2xl border border-line bg-white p-6 sm:p-8">
+                <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-blue" />
+                <p className="label-mono">Situation</p>
+                <p className="mt-3 text-[15px] font-semibold text-ink">{b.who}</p>
+                <p className="mt-2 text-[1.0625rem] leading-relaxed text-ink">{b.text}</p>
+              </aside>
+            );
+          case 'audio':
+            return <AudioBlock key={i} {...b} />;
+          case 'video':
+            return <VideoBlock key={i} {...b} />;
+          case 'sort':
+            return <Sort key={i} {...b} />;
+          case 'spot':
+            return <Spot key={i} {...b} />;
+          case 'rewrite':
+            return <Rewrite key={i} {...b} />;
+          case 'scenario':
+            return <Scenario key={i} {...b} />;
+          case 'checklist':
+            return <Checklist key={i} {...b} />;
           case 'keypoints':
             return (
               <div key={i} className="my-10 rounded-2xl bg-ground-dark p-6 text-steel-200 sm:p-8">
