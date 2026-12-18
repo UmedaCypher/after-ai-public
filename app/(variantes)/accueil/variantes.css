@@ -21,3 +21,47 @@
 /* Sans WebGL : une lumière fixe en CSS */
 .eclipse-fallback { background: radial-gradient(circle at 82% 30%, #0b0e14 11%, rgb(207 220 255 / 0.7) 12.5%, rgb(47 107 255 / 0.4) 17%, rgb(20 40 110 / 0.3) 30%, #0b0e14 60%); }
 .horizon-fallback { background: radial-gradient(40% 35% at 70% 78%, rgb(47 107 255 / 0.45), rgb(207 220 255 / 0.5) 50%, transparent 80%), linear-gradient(#fff, #eceff5 78%, #e3e7ee 78.3%, #f6f8fb); }
+
+/*
+ * Piste « Le fil » : couleur d'accent qui tranche (--accent, --accent-mark, --accent-line posées par la page)
+ * et héros centré avec un fil où pendent des fiches métier. Texte toujours à l'encre sur l'accent.
+ */
+.fil-mark {
+  color: var(--color-ink);
+  background: linear-gradient(var(--accent-mark), var(--accent-mark)) 0 88% / 0 0.42em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding: 0 .08em;
+  animation: fil-mark 900ms 500ms var(--ease-out-soft) forwards;
+}
+@keyframes fil-mark { to { background-size: 100% 0.42em; } }
+
+.fil-line { clip-path: inset(0 100% 0 0); animation: fil-draw 1600ms 300ms var(--ease-out-soft) forwards; }
+@keyframes fil-draw { to { clip-path: inset(0 0 0 0); } }
+
+.fil-clip { background: var(--accent); box-shadow: inset 0 0 0 1px rgb(11 14 20 / 0.25), 0 2px 4px rgb(11 14 20 / 0.15); }
+.fil-card { transform-origin: 50% 0; rotate: var(--tilt); animation: fil-in 700ms var(--ease-out-soft) both, fil-sway 7s ease-in-out infinite alternate; }
+.fil-card:nth-child(1) { animation-delay: 700ms, -1s; } .fil-card:nth-child(2) { animation-delay: 780ms, -3s; }
+.fil-card:nth-child(3) { animation-delay: 860ms, -5s; } .fil-card:nth-child(4) { animation-delay: 940ms, -2s; }
+.fil-card:nth-child(5) { animation-delay: 1020ms, -4s; } .fil-card:nth-child(6) { animation-delay: 1100ms, -6s; }
+@keyframes fil-in { from { opacity: 0; translate: -50% -24px; } to { opacity: 1; translate: -50% 0; } }
+@keyframes fil-sway { from { rotate: calc(var(--tilt) - 1.6deg); } to { rotate: calc(var(--tilt) + 1.6deg); } }
+.fil-card { translate: -50% 0; }
+
+.fil-float { animation: fil-float 9s ease-in-out infinite alternate; }
+.fil-float-2 { animation-duration: 11s; animation-delay: -4s; }
+@keyframes fil-float { from { translate: 0 -6px; } to { translate: 0 8px; } }
+
+.fil-scroll { scrollbar-width: none; } .fil-scroll::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fil-mark { animation: none; background-size: 100% 0.42em; }
+  .fil-line { animation: none; clip-path: none; }
+  .fil-card, .fil-float { animation: none; }
+}
+
+/* L'accent dans le reste de l'accueil : quelques points seulement */
+.piste-fil .home-dot { background: var(--accent); }
+.piste-fil .home-chiffre { color: var(--accent); }
+.piste-fil[data-accent="sans"] .home-chiffre { color: inherit; }
+.piste-fil .rounded-3xl.bg-ground-dark .btn-inverse { background: var(--accent); color: var(--color-ink); }
+.piste-fil[data-accent="sans"] .rounded-3xl.bg-ground-dark .btn-inverse { background: #fff; }
