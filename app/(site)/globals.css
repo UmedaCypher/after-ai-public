@@ -368,7 +368,6 @@
 /* L'accent dans le reste de l'accueil : quelques points seulement */
 .accueil .home-dot { background: var(--accent); }
 /* Chiffres sur la bande bleue : restent blancs  */
-.accueil .rounded-3xl.bg-ground-dark .btn-inverse { background: var(--accent); color: var(--color-ink); }
 
 /* Lavis de couleur du héros « Le fil » : bleu en haut à droite, bleu glacier en bas à gauche, sous le quadrillage */
 .fil-halo {
@@ -432,7 +431,6 @@
   --color-pole-territoires: #39424f; --color-pole-territoires-ink: #39424f;
 }
 .accueil .pole-academie .pole-ico { background: var(--accent); color: var(--color-ink); }
-.accueil .pole-academie .pole-pill { background: color-mix(in srgb, #9eeaff 35%, white); border-color: #9eeaff; color: var(--color-ink); }
 
 /* Navigation : barre qui se fond dans la page, liens dans une gélule en verre */
 .site-header { transition: background-color .3s, box-shadow .3s, backdrop-filter .3s; }
@@ -454,3 +452,6 @@
 /* Le héros de l'accueil passe sous la barre pour que la navigation s'y fonde */
 .hero-fil { margin-top: -4rem; padding-top: 4rem; }
 @media (min-width: 1024px) { .hero-fil { margin-top: -72px; padding-top: 72px; } }
+
+/* Textes et liens bleus de l'accueil : bleu principal foncé (jamais de glacier en texte ni en bouton) */
+.accueil .text-blue { color: var(--color-blue-deep); }
