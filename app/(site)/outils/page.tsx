@@ -15,7 +15,7 @@ const demos: Record<string, () => React.JSX.Element> = {
 
 export const metadata: Metadata = pageMeta({
   title: 'Outils gratuits pour se préparer à l’IA',
-  description: 'Diagnostic métier, calculateur de rentabilité de l’IA, droits CPF : des outils gratuits et sans inscription pour décider sur des chiffres, pas sur des impressions.',
+  description: 'Diagnostic métier, calculateur de rentabilité de l’IA, droits CPF : des outils gratuits et sans inscription pour décider sur des chiffres et non des impressions.',
   path: '/outils/',
 });
 
