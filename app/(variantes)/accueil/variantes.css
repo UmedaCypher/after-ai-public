@@ -64,12 +64,12 @@
 .piste-fil .home-chiffre { color: var(--accent); }
 .piste-fil .rounded-3xl.bg-ground-dark .btn-inverse { background: var(--accent); color: var(--color-ink); }
 
-/* Lavis de couleur du héros « Le fil » : bleu en haut à droite, lime en bas à gauche, sous le quadrillage */
+/* Lavis de couleur du héros « Le fil » : bleu en haut à droite, bleu glacier en bas à gauche, sous le quadrillage */
 .fil-halo {
   background:
     radial-gradient(75% 95% at 100% 10%, rgb(47 107 255 / 0.22), transparent 75%),
-    radial-gradient(70% 90% at 0% 80%, rgb(212 255 63 / 0.28), transparent 75%),
-    radial-gradient(60% 50% at 50% 100%, rgb(212 255 63 / 0.10), transparent 75%);
+    radial-gradient(70% 90% at 0% 80%, rgb(110 220 255 / 0.30), transparent 75%),
+    radial-gradient(60% 50% at 50% 100%, rgb(110 220 255 / 0.10), transparent 75%);
   filter: blur(24px);
 }
 
@@ -85,3 +85,8 @@
 .fil-seg { animation: fil-seg 900ms 600ms var(--ease-out-soft) both; transform-origin: 0 50%; }
 @keyframes fil-seg { from { transform: scaleX(0); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fil-bar, .fil-seg { animation: none; } }
+
+/* Écrans P3 : accent glacier plus lumineux que le sRGB */
+@media (color-gamut: p3) {
+  .piste-fil { --accent: color(display-p3 0.62 0.92 1) !important; --accent-mark: color(display-p3 0.7 0.94 1) !important; --accent-line: color(display-p3 0.35 0.84 1) !important; }
+}
