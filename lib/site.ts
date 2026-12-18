@@ -67,6 +67,7 @@ export const nav: NavItem[] = [
     href: '/business/',
     label: 'Business',
     pillar: { slug: 'business', n: '03' },
+    match: ['/outils/calculateur-rentabilite-ia/'],
     links: [
       { href: '/business/#offres', label: 'Diagnostic des transformations', text: 'Vos tâches automatisables et un plan chiffré' },
       { href: '/business/#offres', label: 'Former vos équipes', text: 'Formation collective et licence Académie' },
@@ -121,6 +122,7 @@ export const footerNav = [
       { href: '/carriere/diagnostic/#fiches', label: 'Fiches métier' },
       { href: '/carriere/reconversion/', label: 'Se reconvertir' },
       { href: '/academie/l-ia-par-ou-commencer/', label: 'Parcours gratuit' },
+      { href: '/outils/', label: 'Outils gratuits' },
     ],
   },
   {

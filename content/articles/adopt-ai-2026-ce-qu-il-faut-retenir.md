@@ -24,7 +24,7 @@ Pour sa deuxième édition, les 3 et 4 décembre 2026 au Grand Palais à Paris, 
 
 ## Combien coûte vraiment l'IA en production ?
 
-C'est le thème qui a dominé les échanges, selon le compte rendu publié par le cabinet SFEIR. Une fois les projets sortis de la phase pilote, les entreprises découvrent des coûts moins visibles : le **coût d'inférence** (chaque requête au modèle est facturée), l'orchestration des agents et leur **supervision humaine**. Plusieurs intervenants ont décrit une forte pression des conseils d'administration pour obtenir des résultats rapides.
+C'est le thème qui a dominé les échanges, selon le compte rendu publié par le cabinet SFEIR. Une fois les projets sortis de la phase pilote, les entreprises découvrent des coûts moins visibles : le **coût d'inférence** (chaque requête au modèle est facturée), l'orchestration des agents et leur **supervision humaine**. Plusieurs intervenants ont décrit une forte pression des conseils d'administration pour obtenir des résultats rapides. Pour une PME, une première estimation reste simple à faire : voir notre article [Rentabilité de l'IA : comment la calculer](/actualites/rentabilite-ia-entreprise-calcul/).
 
 ## Que signifie la souveraineté pour une entreprise ?
 

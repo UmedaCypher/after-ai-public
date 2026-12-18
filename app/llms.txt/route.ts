@@ -27,6 +27,8 @@ export function GET() {
     `- [Territoires](${u('/territoires/')}) : programmes pour les collectivités et opérateurs de l’emploi`,
     `- [Diagnostic métier gratuit](${u('/carriere/diagnostic/')}) : ce que l’IA change dans un métier, en 3 minutes`,
     `- [Se reconvertir](${u('/carriere/reconversion/')}) : passerelles, parcours et financements`,
+    `- [Outils gratuits](${u('/outils/')}) : diagnostic métier, calculateur de rentabilité de l’IA, droits CPF`,
+    `- [Calculateur de rentabilité de l’IA](${u('/outils/calculateur-rentabilite-ia/')}) : coût des licences, temps gagné après relecture, seuil de rentabilité, rendement à 3 et 12 mois`,
     `- [À propos](${u('/a-propos/')}) : mission et engagements`,
     `- [Contact](${u('/contact/')})`,
     '',
