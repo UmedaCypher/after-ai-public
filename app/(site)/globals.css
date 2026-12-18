@@ -453,8 +453,6 @@
 .hero-fil { margin-top: -4rem; padding-top: 4rem; }
 @media (min-width: 1024px) { .hero-fil { margin-top: -72px; padding-top: 72px; } }
 
-/* Textes et liens bleus de l'accueil : bleu principal foncé (jamais de glacier en texte ni en bouton) */
-.accueil .text-blue { color: var(--color-blue-deep); }
 
 /* Cartes des pôles (accueil) : au survol, aplat bleu du site (#2f6bff, celui de la bande des chiffres) sur toute la carte, textes en blanc */
 .accueil .pole-card::before { display: none; }
