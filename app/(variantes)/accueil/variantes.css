@@ -61,7 +61,7 @@
 
 /* L'accent dans le reste de l'accueil : quelques points seulement */
 .piste-fil .home-dot { background: var(--accent); }
-.piste-fil .home-chiffre { color: var(--accent); }
+/* Chiffres sur la bande bleue : restent blancs (demande de Quentin) */
 .piste-fil .rounded-3xl.bg-ground-dark .btn-inverse { background: var(--accent); color: var(--color-ink); }
 
 /* Lavis de couleur du héros « Le fil » : bleu en haut à droite, bleu glacier en bas à gauche, sous le quadrillage */
