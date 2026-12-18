@@ -456,12 +456,12 @@
 /* Textes et liens bleus de l'accueil : bleu principal foncé (jamais de glacier en texte ni en bouton) */
 .accueil .text-blue { color: var(--color-blue-deep); }
 
-/* Cartes des pôles (accueil) : au survol, aplat bleu électrique foncé sur toute la carte, textes en blanc */
+/* Cartes des pôles (accueil) : au survol, aplat bleu du site (#2f6bff, celui de la bande des chiffres) sur toute la carte, textes en blanc */
 .accueil .pole-card::before { display: none; }
 .accueil .pole-card { transition: background-color .25s ease, color .25s ease; }
-.accueil .pole-card:hover, .accueil .pole-card:focus-visible { background: var(--color-blue-deep); color: #fff; }
+.accueil .pole-card:hover, .accueil .pole-card:focus-visible { background: var(--color-blue); color: #fff; }
 .accueil .pole-card:hover h3, .accueil .pole-card:focus-visible h3,
 .accueil .pole-card:hover .text-ink-2, .accueil .pole-card:focus-visible .text-ink-2,
 .accueil .pole-card:hover .pole-text, .accueil .pole-card:focus-visible .pole-text { color: #fff; }
 .accueil .pole-card:hover .pole-pill, .accueil .pole-card:focus-visible .pole-pill { background: rgb(255 255 255 / 0.14); border-color: rgb(255 255 255 / 0.4); color: #fff; }
-.accueil .pole-card:hover .pole-ico, .accueil .pole-card:focus-visible .pole-ico { background: #fff; color: var(--color-blue-deep); }
+.accueil .pole-card:hover .pole-ico, .accueil .pole-card:focus-visible .pole-ico { background: #fff; color: var(--color-blue); }
