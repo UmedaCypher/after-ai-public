@@ -65,3 +65,16 @@
 .piste-fil[data-accent="sans"] .home-chiffre { color: inherit; }
 .piste-fil .rounded-3xl.bg-ground-dark .btn-inverse { background: var(--accent); color: var(--color-ink); }
 .piste-fil[data-accent="sans"] .rounded-3xl.bg-ground-dark .btn-inverse { background: #fff; }
+
+/* Halo bleu électrique du héros « Le fil » (plus dense que le halo du site) */
+.fil-halo {
+  background:
+    radial-gradient(38% 46% at 84% 30%, rgb(28 68 255 / 0.55), transparent 70%),
+    radial-gradient(30% 40% at 12% 58%, rgb(0 130 255 / 0.32), transparent 70%),
+    radial-gradient(46% 30% at 52% 96%, rgb(40 76 255 / 0.38), transparent 75%);
+  filter: blur(30px) saturate(1.25);
+  animation: fil-halo 16s ease-in-out infinite alternate;
+}
+@keyframes fil-halo { from { transform: translate3d(-1.5%, 0, 0) scale(1); } to { transform: translate3d(1.5%, -2%, 0) scale(1.05); } }
+.fil-glow .glow { background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), rgb(30 80 255 / 0.28), transparent 60%); }
+@media (prefers-reduced-motion: reduce) { .fil-halo { animation: none; } }

@@ -35,7 +35,8 @@ const niveauBar = { 'élevé': 'w-[78%]', moyen: 'w-1/2', faible: 'w-1/5' } as c
 export function HeroFil() {
   return (
     <section className="hero-fil relative overflow-hidden border-b border-line">
-      <Glow />
+      <div aria-hidden="true" className="fil-halo pointer-events-none absolute inset-0" />
+      <Glow className="fil-glow" />
       <div className="wrap relative pt-12 text-center lg:pt-16">
         {/* Repères flottants, reliés au titre par un trait pointillé */}
         <div aria-hidden="true" className="fil-float pointer-events-none absolute left-[1%] top-[50%] hidden w-[230px] xl:block">
