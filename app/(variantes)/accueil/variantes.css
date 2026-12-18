@@ -79,3 +79,8 @@
   mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, #000 55%, transparent 100%);
 }
 .fil-cross { mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%); }
+.fil-bar { transform-origin: 50% 100%; animation: fil-bar 700ms var(--ease-out-soft) both; }
+@keyframes fil-bar { from { transform: scaleY(0); } }
+.fil-seg { animation: fil-seg 900ms 600ms var(--ease-out-soft) both; transform-origin: 0 50%; }
+@keyframes fil-seg { from { transform: scaleX(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fil-bar, .fil-seg { animation: none; } }

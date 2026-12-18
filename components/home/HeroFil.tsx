@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Glow } from '@/components/Glow';
+import { presets, taskById, level, type TaskId } from '@/lib/diagnostic';
 
 /**
  * Héros centré « Le fil » (piste de charte) : titre au centre, deux repères flottants,
@@ -44,24 +45,13 @@ export function HeroFil() {
       </svg>
       <div className="wrap relative pt-12 text-center lg:pt-16">
         {/* Repères flottants, reliés au titre par un trait pointillé */}
-        <div aria-hidden="true" className="fil-float pointer-events-none absolute left-[1%] top-[50%] hidden w-[230px] xl:block">
-          <div className="rounded-2xl border border-line bg-white/90 p-4 text-left shadow-[0_18px_40px_-24px_rgb(11_14_20/0.35)] backdrop-blur">
-            <p className="font-mono text-[11.5px] text-muted">Diagnostic · gratuit</p>
-            <p className="mt-1.5 text-[15px] font-semibold">Votre semaine, vue par l’IA</p>
-            <div className="mt-3 flex items-end gap-1">
-              {[40, 64, 28, 52, 18].map((h, i) => <span key={i} className="w-3 rounded-sm bg-steel-200" style={{ height: h / 2.2 }}><span className="block w-full rounded-sm bg-[var(--accent)]" style={{ height: `${[70, 45, 20, 60, 10][i]}%` }} /></span>)}
-              <span className="ml-2 font-mono text-[11.5px] text-muted">3 min</span>
-            </div>
-          </div>
-          <svg className="absolute -left-6 top-full h-[80px] w-[460px]" viewBox="0 0 460 80" fill="none"><path d="M240 2 C 240 50, 300 66, 432 66" stroke="var(--color-steel-300)" strokeWidth="1.5" strokeDasharray="4 5" /><circle cx="434" cy="66" r="3.5" fill="var(--accent)" stroke="var(--color-ink)" strokeWidth="1" /></svg>
+        <div aria-hidden="true" className="fil-float pointer-events-none absolute left-[1%] top-[50%] hidden w-[236px] xl:block">
+          <CarteSemaine />
+          <svg className="absolute left-full top-[55%] h-[80px] w-[180px]" viewBox="0 0 180 80" fill="none"><path d="M2 2 C 90 2, 100 70, 172 70" stroke="var(--color-steel-300)" strokeWidth="1.5" strokeDasharray="4 5" /><circle cx="174" cy="70" r="3.5" fill="var(--accent)" stroke="var(--color-ink)" strokeWidth="1" /></svg>
         </div>
-        <div aria-hidden="true" className="fil-float fil-float-2 pointer-events-none absolute right-[1%] top-[62%] hidden w-[230px] xl:block">
-          <div className="rounded-2xl border border-line bg-white/90 px-4 py-3 text-left shadow-[0_18px_40px_-24px_rgb(11_14_20/0.35)] backdrop-blur">
-            <p className="flex items-center gap-2 font-mono text-[11.5px] text-muted"><span className="h-2 w-2 rounded-full bg-[var(--accent)] ring-1 ring-ink/20" />Observatoire</p>
-            <p className="mt-1.5 text-[15px] font-semibold">22 fiches métier</p>
-            <p className="text-[13px] text-ink-2">tâches qui changent, tâches qui restent</p>
-          </div>
-          <svg className="absolute right-full top-[70%] h-[80px] w-[190px]" viewBox="0 0 190 80" fill="none"><path d="M188 4 C 110 4, 90 66, 6 72" stroke="var(--color-steel-300)" strokeWidth="1.5" strokeDasharray="4 5" /><circle cx="6" cy="72" r="3.5" fill="var(--accent)" stroke="var(--color-ink)" strokeWidth="1" /></svg>
+        <div aria-hidden="true" className="fil-float fil-float-2 pointer-events-none absolute right-[1%] top-[62%] hidden w-[236px] xl:block">
+          <CarteObservatoire />
+          <svg className="absolute right-full top-[50%] h-[40px] w-[182px]" viewBox="0 0 182 40" fill="none"><path d="M180 2 C 110 2, 80 31, 8 31" stroke="var(--color-steel-300)" strokeWidth="1.5" strokeDasharray="4 5" /><circle cx="6" cy="31" r="3.5" fill="var(--accent)" stroke="var(--color-ink)" strokeWidth="1" /></svg>
         </div>
 
         <div className="enter mx-auto max-w-[54rem]">
@@ -109,5 +99,67 @@ export function HeroFil() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* ---------- Cartes flottantes : un bloc de couleur et un graphique tiré du diagnostic ---------- */
+
+const cardShell = 'overflow-hidden rounded-2xl border border-line bg-white text-left shadow-[0_22px_48px_-26px_rgb(11_14_20/0.45)]';
+
+/** Semaine type d'un comptable, découpée par familles de tâches et colorée par niveau d'exposition. */
+function CarteSemaine() {
+  const alloc = presets.comptable as Record<TaskId, number>;
+  const parts = (Object.entries(alloc) as [TaskId, number][])
+    .map(([id, share]) => ({ id, share, lvl: level(taskById[id]) }))
+    .sort((x, y) => ['élevé', 'moyen', 'faible'].indexOf(x.lvl) - ['élevé', 'moyen', 'faible'].indexOf(y.lvl) || y.share - x.share);
+  const parLvl = (l: string) => Math.round(parts.filter((p) => p.lvl === l).reduce((t, p) => t + p.share, 0) * 100);
+  const tone = { 'élevé': 'bg-ink', moyen: 'bg-ink/45', faible: 'bg-white/70' } as const;
+  return (
+    <div className={cardShell}>
+      <div className="bg-[var(--accent)] p-4">
+        <div className="flex items-center justify-between font-mono text-[11px] text-ink/70"><span className="whitespace-nowrap">Diagnostic</span><span className="whitespace-nowrap">ex. comptable</span></div>
+        <p className="mt-2 text-[15px] font-semibold leading-tight text-ink">Votre semaine, vue par l’IA</p>
+        <div className="mt-3 flex h-7 gap-[3px]">
+          {parts.map((p) => <span key={p.id} className={`fil-seg rounded-[4px] ${tone[p.lvl]}`} style={{ flexGrow: p.share }} />)}
+        </div>
+        <div className="mt-1 flex justify-between font-mono text-[10px] text-ink/60"><span>0 h</span><span>sa semaine</span><span>35 h</span></div>
+      </div>
+      <ul className="space-y-1.5 px-4 py-3 text-[12.5px] text-ink-2">
+        {(['élevé', 'moyen', 'faible'] as const).map((l) => (
+          <li key={l} className="flex items-center gap-2">
+            <span className={`h-2.5 w-2.5 rounded-[3px] ${l === 'faible' ? 'border border-line-strong bg-white' : tone[l]}`} />
+            <span className="flex-1">Exposition {({ 'élevé': 'élevée', moyen: 'moyenne', faible: 'faible' } as const)[l]}</span>
+            <span className="font-mono text-[11.5px] text-ink">{parLvl(l)} %</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const nom = (slug: string) => slug.replace(/-/g, ' ').replace('agent immobilier', 'agent immo.').replace('video', 'vidéo');
+
+/** Les 22 fiches de l'Observatoire, classées par part de la semaine passée sur des tâches très exposées. */
+function CarteObservatoire() {
+  const rows = Object.entries(presets).map(([slug, alloc]) => ({
+    slug,
+    v: (Object.entries(alloc) as [TaskId, number][]).reduce((t, [id, sh]) => t + (level(taskById[id]) === 'élevé' ? sh : 0), 0),
+  })).sort((x, y) => y.v - x.v);
+  return (
+    <div className={cardShell}>
+      <div className="bg-blue p-4 text-white">
+        <div className="flex items-center justify-between font-mono text-[11px] text-white/75"><span>Observatoire</span><span>{rows.length} métiers</span></div>
+        <div className="mt-3 flex h-20 items-end gap-[3px]">
+          {rows.map((r, i) => (
+            <span key={r.slug} className="fil-bar flex-1 rounded-t-[3px]" style={{ height: `${Math.max(6, r.v * 100)}%`, background: i < 3 ? 'var(--accent)' : 'rgb(255 255 255 / 0.55)', animationDelay: `${600 + i * 35}ms` }} />
+          ))}
+        </div>
+        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-white/75"><span>{nom(rows[0].slug)}</span><span>{nom(rows[rows.length - 1].slug)}</span></div>
+      </div>
+      <div className="px-4 py-3">
+        <p className="text-[15px] font-semibold leading-tight">{rows.length} fiches métier</p>
+        <p className="mt-1 text-[12.5px] leading-snug text-ink-2">Part de la semaine sur des tâches très exposées, par métier. Indicatif.</p>
+      </div>
+    </div>
   );
 }
