@@ -368,7 +368,6 @@
 /* L'accent dans le reste de l'accueil : quelques points seulement */
 .accueil .home-dot { background: var(--accent); }
 /* Chiffres sur la bande bleue : restent blancs  */
-.accueil .rounded-3xl.bg-ground-dark .btn-inverse { background: var(--accent); color: var(--color-ink); }
 
 /* Lavis de couleur du héros « Le fil » : bleu en haut à droite, bleu glacier en bas à gauche, sous le quadrillage */
 .fil-halo {
@@ -428,8 +427,39 @@
 .accueil {
   --color-pole-observatoire: #2f6bff; --color-pole-observatoire-ink: #1d4fd6;
   --color-pole-academie: #2f6bff; --color-pole-academie-ink: #1d4fd6;
-  --color-pole-business: #0b0e14; --color-pole-business-ink: #0b0e14;
-  --color-pole-territoires: #39424f; --color-pole-territoires-ink: #39424f;
+  --color-pole-business: #2f6bff; --color-pole-business-ink: #1d4fd6;
+  --color-pole-territoires: #2f6bff; --color-pole-territoires-ink: #1d4fd6;
 }
 .accueil .pole-academie .pole-ico { background: var(--accent); color: var(--color-ink); }
-.accueil .pole-academie .pole-pill { background: color-mix(in srgb, #9eeaff 35%, white); border-color: #9eeaff; color: var(--color-ink); }
+
+/* Navigation : barre qui se fond dans la page, liens dans une gélule en verre */
+.site-header { transition: background-color .3s, box-shadow .3s, backdrop-filter .3s; }
+.site-header.is-glass {
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 1px 0 rgb(11 14 20 / 0.06);
+}
+.nav-pill {
+  background: rgb(255 255 255 / 0.55); border: 1px solid rgb(255 255 255 / 0.95);
+  backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgb(11 14 20 / 0.06), 0 10px 30px -18px rgb(11 14 20 / 0.35), inset 0 1px 0 #fff;
+}
+.nav-on { background: #fff; box-shadow: 0 1px 2px rgb(11 14 20 / 0.08), 0 0 0 1px rgb(11 14 20 / 0.06); }
+.mega-panel {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(11 14 20 / 0.06), 0 30px 60px -30px rgb(11 14 20 / 0.35);
+}
+/* Le héros de l'accueil passe sous la barre pour que la navigation s'y fonde */
+.hero-fil { margin-top: -4rem; padding-top: 4rem; }
+@media (min-width: 1024px) { .hero-fil { margin-top: -72px; padding-top: 72px; } }
+
+
+/* Cartes des pôles (accueil) : au survol, aplat bleu du site (#2f6bff, celui de la bande des chiffres) sur toute la carte, textes en blanc */
+.accueil .pole-card::before { display: none; }
+.accueil .pole-card { transition: background-color .25s ease, color .25s ease; }
+.accueil .pole-card:hover, .accueil .pole-card:focus-visible { background: var(--color-blue); color: #fff; }
+.accueil .pole-card:hover h3, .accueil .pole-card:focus-visible h3,
+.accueil .pole-card:hover .text-ink-2, .accueil .pole-card:focus-visible .text-ink-2,
+.accueil .pole-card:hover .pole-text, .accueil .pole-card:focus-visible .pole-text { color: #fff; }
+.accueil .pole-card:hover .pole-pill, .accueil .pole-card:focus-visible .pole-pill { background: rgb(255 255 255 / 0.14); border-color: rgb(255 255 255 / 0.4); color: #fff; }
+.accueil .pole-card:hover .pole-ico, .accueil .pole-card:focus-visible .pole-ico { background: #fff; color: var(--color-blue); }

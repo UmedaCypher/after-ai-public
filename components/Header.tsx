@@ -17,8 +17,8 @@ function Chevron({ open }: { open: boolean }) {
 
 function MegaPanel({ item, id, onLeave }: { item: NavItem; id: string; onLeave: () => void }) {
   return (
-    <div id={id} className="mega-panel absolute inset-x-0 top-full border-b border-line bg-white" onMouseLeave={onLeave}>
-      <div className="wrap grid grid-cols-12 gap-8 py-10">
+    <div id={id} className="mega-panel absolute left-1/2 top-[calc(100%+6px)] w-[min(1180px,calc(100vw-2rem))] -translate-x-1/2 rounded-3xl border border-white/90" onMouseLeave={onLeave}>
+      <div className="grid grid-cols-12 gap-8 px-10 py-10">
         <div className="col-span-3">
           <p className="label-mono flex items-center gap-2">
             {item.pillar && <><PillarGlyph slug={item.pillar.slug} size={13} className="text-blue" /><span className="text-blue">{item.pillar.n}</span></>}
@@ -63,11 +63,17 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeItem = activeNavItem(pathname);
   const isActive = (href: string) => activeItem?.href === href;
 
   useEffect(() => { setOpen(false); setMega(null); }, [pathname]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on(); window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
   useEffect(() => {
     document.documentElement.style.overflow = open ? 'hidden' : '';
   }, [open]);
@@ -88,9 +94,11 @@ export function Header() {
   const keep = () => { if (timer.current) clearTimeout(timer.current); };
 
   const current = nav.find((i) => i.href === mega && i.links);
+  // Sur l'accueil, la barre se fond dans le héros tant qu'on n'a pas défilé ; ailleurs elle reste en verre.
+  const glass = scrolled || pathname !== '/';
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-line bg-white lg:h-[72px]">
+    <header className={`site-header fixed inset-x-0 top-0 z-50 h-16 lg:h-[72px] ${glass ? 'is-glass' : ''}`}>
       <div className="wrap flex h-full items-center justify-between gap-4 xl:gap-8">
         <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
           Aller au contenu
@@ -106,18 +114,17 @@ export function Header() {
           )}
         </div>
 
-        <nav className="hidden h-full lg:block" aria-label="Navigation principale" onMouseLeave={closeSoon}>
-          <ul className="flex h-full items-center xl:gap-1">
+        <nav className="hidden lg:block" aria-label="Navigation principale" onMouseLeave={closeSoon}>
+          <ul className="nav-pill flex items-center gap-0.5 rounded-full p-1">
             {nav.map((item) => {
               const active = isActive(item.href);
               const expanded = mega === item.href;
-              const base = `group relative flex h-10 items-center gap-1 rounded-full px-2.5 text-[14px] xl:gap-1.5 xl:text-[15px] xl:px-3.5 font-medium transition-colors ${active || expanded ? 'text-ink' : 'text-muted hover:text-ink'} ${expanded ? 'bg-steel-50' : ''}`;
+              const base = `group relative flex h-9 items-center gap-1 rounded-full px-2.5 text-[14px] xl:gap-1.5 xl:text-[15px] xl:px-3.5 font-medium transition-[color,background-color,box-shadow] ${active ? 'nav-on text-ink' : expanded ? 'bg-white/70 text-ink' : 'text-ink-2 hover:bg-white/60 hover:text-ink'}`;
               const glyph = item.pillar && (
                 <PillarGlyph slug={item.pillar.slug} size={13} className={`hidden xl:block transition-colors ${active ? 'text-blue' : 'text-steel-300 group-hover:text-steel-500'}`} />
               );
-              const bar = active && <span className="absolute inset-x-2.5 -bottom-[16px] h-[2px] rounded-full bg-blue xl:inset-x-3.5" aria-hidden="true" />;
               return (
-                <li key={item.href} className="flex h-full items-center">
+                <li key={item.href} className="flex items-center">
                   {item.links ? (
                     <button
                       type="button"
@@ -129,13 +136,11 @@ export function Header() {
                     >
                       {glyph}{item.label}<Chevron open={expanded} />
                       {active && <span className="sr-only"> (rubrique actuelle)</span>}
-                      {bar}
-                    </button>
+                                          </button>
                   ) : (
                     <Link href={item.href} aria-current={active ? 'page' : undefined} className={base} onMouseEnter={closeSoon}>
                       {glyph}{item.label}
-                      {bar}
-                    </Link>
+                                          </Link>
                   )}
                 </li>
               );
@@ -155,7 +160,7 @@ export function Header() {
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-line lg:hidden"
+          className="nav-pill flex h-11 w-11 items-center justify-center rounded-full lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -169,7 +174,7 @@ export function Header() {
         </button>
       </div>
 
-      {current && <div className="mega-scrim fixed inset-x-0 bottom-0 top-[72px] -z-10 hidden bg-ink/10 lg:block" aria-hidden="true" onMouseEnter={closeSoon} onClick={() => setMega(null)} />}
+      {current && <div className="mega-scrim fixed inset-x-0 bottom-0 top-0 -z-10 hidden bg-ink/10 lg:block" aria-hidden="true" onMouseEnter={closeSoon} onClick={() => setMega(null)} />}
 
       {open && (
         <div id="menu-mobile" className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-white px-6 pb-8 pt-4 lg:hidden">
