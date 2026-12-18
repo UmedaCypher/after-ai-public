@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
-import { HomeHero, HomeSections } from '@/components/home/Home';
+import { HomeSections } from '@/components/home/Home';
+import { HeroFil } from '@/components/home/HeroFil';
 
 export const metadata: Metadata = pageMeta({
   title: `${site.name} · L’IA et l’avenir des métiers`,
@@ -12,9 +13,9 @@ export const metadata: Metadata = pageMeta({
 
 export default function Home() {
   return (
-    <>
-      <HomeHero />
+    <div className="accueil">
+      <HeroFil />
       <HomeSections />
-    </>
+    </div>
   );
 }

@@ -10,6 +10,7 @@ const versions = [
   { href: '/accueil/faisceaux/', label: 'Faisceaux' },
   { href: '/accueil/caracteres/', label: 'Caractères' },
   { href: '/accueil/portraits/', label: 'Portraits' },
+  { href: '/accueil/fil/', label: 'Le fil' },
 ];
 
 /** Bascule entre les versions, le temps de choisir une direction. */

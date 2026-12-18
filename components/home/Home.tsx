@@ -107,7 +107,7 @@ export function HomeSections({ avantMetiers }: { avantMetiers?: ReactNode } = {}
           <dl className="mt-16 grid border-t border-on-blue-line md:grid-cols-3">
             {chiffres.map((c) => (
               <div key={c.n} className="border-b border-on-blue-line py-10 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
-                <dt className="text-[clamp(2.75rem,2rem+3vw,4.5rem)] font-semibold leading-none tracking-[-0.04em]">{c.n}</dt>
+                <dt className="home-chiffre text-[clamp(2.75rem,2rem+3vw,4.5rem)] font-semibold leading-none tracking-[-0.04em]">{c.n}</dt>
                 <dd className="mt-5 text-lg leading-snug text-on-blue">{c.t}</dd>
                 <dd className="mt-4 font-mono text-[12.5px] text-on-blue">Source : {c.s}</dd>
               </div>
@@ -144,7 +144,7 @@ export function HomeSections({ avantMetiers }: { avantMetiers?: ReactNode } = {}
           <div className="marquee">
             {[...metiers, ...metiers].map((m, i) => (
               <span key={i} className="flex items-center gap-8 pr-8 text-[clamp(1.75rem,1.2rem+2vw,3.25rem)] font-semibold tracking-tight">
-                {m}<span className="h-2.5 w-2.5 rounded-full bg-blue" />
+                {m}<span className="home-dot h-2.5 w-2.5 rounded-full bg-blue" />
               </span>
             ))}
           </div>
