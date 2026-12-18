@@ -95,7 +95,7 @@ export function Header() {
 
   const current = nav.find((i) => i.href === mega && i.links);
   // Sur l'accueil, la barre se fond dans le héros tant qu'on n'a pas défilé ; ailleurs elle reste en verre.
-  const glass = scrolled || open || !!current || pathname !== '/';
+  const glass = scrolled || pathname !== '/';
 
   return (
     <header className={`site-header fixed inset-x-0 top-0 z-50 h-16 lg:h-[72px] ${glass ? 'is-glass' : ''}`}>
@@ -174,7 +174,7 @@ export function Header() {
         </button>
       </div>
 
-      {current && <div className="mega-scrim fixed inset-x-0 bottom-0 top-[72px] -z-10 hidden bg-ink/10 lg:block" aria-hidden="true" onMouseEnter={closeSoon} onClick={() => setMega(null)} />}
+      {current && <div className="mega-scrim fixed inset-x-0 bottom-0 top-0 -z-10 hidden bg-ink/10 lg:block" aria-hidden="true" onMouseEnter={closeSoon} onClick={() => setMega(null)} />}
 
       {open && (
         <div id="menu-mobile" className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-white px-6 pb-8 pt-4 lg:hidden">
