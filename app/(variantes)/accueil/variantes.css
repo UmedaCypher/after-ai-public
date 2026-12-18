@@ -67,11 +67,10 @@
 /* Lavis de couleur du héros « Le fil » : jaune-orange et violet, doux, sous le quadrillage */
 .fil-halo {
   background:
-    radial-gradient(40% 60% at 94% 20%, rgb(150 90 255 / 0.30), transparent 72%),
-    radial-gradient(26% 36% at 72% 2%, rgb(190 140 255 / 0.20), transparent 70%),
-    radial-gradient(44% 56% at 6% 70%, rgb(255 196 60 / 0.32), transparent 72%),
-    radial-gradient(30% 40% at 26% 96%, rgb(255 140 60 / 0.18), transparent 70%);
-  filter: blur(28px);
+    radial-gradient(75% 95% at 100% 10%, rgb(150 90 255 / 0.26), transparent 75%),
+    radial-gradient(70% 90% at 0% 80%, rgb(255 196 60 / 0.28), transparent 75%),
+    radial-gradient(60% 50% at 50% 100%, rgb(255 140 60 / 0.10), transparent 75%);
+  filter: blur(24px);
 }
 
 /* Essai « violet partout » : le bleu du site devient violet sur toute la page de la piste */
