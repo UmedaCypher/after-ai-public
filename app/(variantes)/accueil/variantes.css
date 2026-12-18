@@ -62,19 +62,20 @@
 /* L'accent dans le reste de l'accueil : quelques points seulement */
 .piste-fil .home-dot { background: var(--accent); }
 .piste-fil .home-chiffre { color: var(--accent); }
-.piste-fil[data-accent="sans"] .home-chiffre { color: inherit; }
 .piste-fil .rounded-3xl.bg-ground-dark .btn-inverse { background: var(--accent); color: var(--color-ink); }
-.piste-fil[data-accent="sans"] .rounded-3xl.bg-ground-dark .btn-inverse { background: #fff; }
 
-/* Halo bleu électrique du héros « Le fil » (plus dense que le halo du site) */
+/* Lavis de couleur du héros « Le fil » : doux, sous le quadrillage (réf. lavis pastel derrière une grille) */
 .fil-halo {
   background:
-    radial-gradient(38% 46% at 84% 30%, rgb(28 68 255 / 0.55), transparent 70%),
-    radial-gradient(30% 40% at 12% 58%, rgb(0 130 255 / 0.32), transparent 70%),
-    radial-gradient(46% 30% at 52% 96%, rgb(40 76 255 / 0.38), transparent 75%);
-  filter: blur(30px) saturate(1.25);
-  animation: fil-halo 16s ease-in-out infinite alternate;
+    radial-gradient(42% 58% at 92% 14%, rgb(47 107 255 / 0.20), transparent 72%),
+    radial-gradient(30% 40% at 78% 4%, rgb(120 110 255 / 0.12), transparent 70%),
+    radial-gradient(40% 52% at 4% 72%, rgb(212 255 63 / 0.28), transparent 72%);
+  filter: blur(24px);
 }
-@keyframes fil-halo { from { transform: translate3d(-1.5%, 0, 0) scale(1); } to { transform: translate3d(1.5%, -2%, 0) scale(1.05); } }
-.fil-glow .glow { background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), rgb(30 80 255 / 0.28), transparent 60%); }
-@media (prefers-reduced-motion: reduce) { .fil-halo { animation: none; } }
+.hero-fil .grid-ground {
+  background-image:
+    linear-gradient(to right, rgb(11 14 20 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 14 20 / 0.07) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, #000 55%, transparent 100%);
+}
+.fil-cross { mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%); }
