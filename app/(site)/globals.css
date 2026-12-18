@@ -327,3 +327,118 @@
   .prog-rail { transform: scaleY(1); }
   .prog-step .prog-x { opacity: 1; transform: none; }
 }
+
+/*
+ * Accueil « Le fil » (charte du 18/12/2026 : bleu #2f6bff + bleu glacier, noir, blanc, gris) : héros centré, accent bleu glacier
+ * et un fil où pendent des fiches métier. Texte toujours à l'encre sur l'accent.
+ */
+.fil-mark {
+  color: var(--color-ink);
+  background: linear-gradient(var(--accent-mark), var(--accent-mark)) 0 88% / 0 0.42em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding: 0 .08em;
+  animation: fil-mark 900ms 500ms var(--ease-out-soft) forwards;
+}
+@keyframes fil-mark { to { background-size: 100% 0.42em; } }
+
+.fil-line { clip-path: inset(0 100% 0 0); animation: fil-draw 1600ms 300ms var(--ease-out-soft) forwards; }
+@keyframes fil-draw { to { clip-path: inset(0 0 0 0); } }
+
+.fil-clip { background: var(--color-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 2px 4px rgb(11 14 20 / 0.25); }
+.fil-card { transform-origin: 50% 0; rotate: var(--tilt); animation: fil-in 700ms var(--ease-out-soft) both, fil-sway 7s ease-in-out infinite alternate; }
+.fil-card:nth-child(1) { animation-delay: 700ms, -1s; } .fil-card:nth-child(2) { animation-delay: 780ms, -3s; }
+.fil-card:nth-child(3) { animation-delay: 860ms, -5s; } .fil-card:nth-child(4) { animation-delay: 940ms, -2s; }
+.fil-card:nth-child(5) { animation-delay: 1020ms, -4s; } .fil-card:nth-child(6) { animation-delay: 1100ms, -6s; }
+@keyframes fil-in { from { opacity: 0; translate: -50% -24px; } to { opacity: 1; translate: -50% 0; } }
+@keyframes fil-sway { from { rotate: calc(var(--tilt) - 1.6deg); } to { rotate: calc(var(--tilt) + 1.6deg); } }
+.fil-card { translate: -50% 0; }
+
+.fil-float { animation: fil-float 9s ease-in-out infinite alternate; }
+.fil-float-2 { animation-duration: 11s; animation-delay: -4s; }
+@keyframes fil-float { from { translate: 0 -6px; } to { translate: 0 8px; } }
+
+.fil-scroll { scrollbar-width: none; } .fil-scroll::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fil-mark { animation: none; background-size: 100% 0.42em; }
+  .fil-line { animation: none; clip-path: none; }
+  .fil-card, .fil-float { animation: none; }
+}
+
+/* L'accent dans le reste de l'accueil : quelques points seulement */
+.accueil .home-dot { background: var(--accent); }
+/* Chiffres sur la bande bleue : restent blancs  */
+.accueil .rounded-3xl.bg-ground-dark .btn-inverse { background: var(--accent); color: var(--color-ink); }
+
+/* Lavis de couleur du héros « Le fil » : bleu en haut à droite, bleu glacier en bas à gauche, sous le quadrillage */
+.fil-halo {
+  background:
+    radial-gradient(75% 95% at 100% 10%, rgb(47 107 255 / 0.22), transparent 75%),
+    radial-gradient(70% 90% at 0% 80%, rgb(110 220 255 / 0.30), transparent 75%),
+    radial-gradient(60% 50% at 50% 100%, rgb(110 220 255 / 0.10), transparent 75%);
+  filter: blur(24px);
+}
+
+.hero-fil .grid-ground {
+  background-image:
+    linear-gradient(to right, rgb(11 14 20 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 14 20 / 0.07) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, #000 55%, transparent 100%);
+}
+.fil-cross { mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%); }
+.fil-bar { transform-origin: 50% 100%; animation: fil-bar 700ms var(--ease-out-soft) both; }
+@keyframes fil-bar { from { transform: scaleY(0); } }
+.fil-seg { animation: fil-seg 900ms 600ms var(--ease-out-soft) both; transform-origin: 0 50%; }
+@keyframes fil-seg { from { transform: scaleX(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fil-bar, .fil-seg { animation: none; } }
+
+/* Accent de l'accueil : bleu glacier ; texte toujours à l'encre dessus */
+.accueil { --accent: #9eeaff; --accent-mark: #b4efff; --accent-line: #39424f; }
+
+/* Écrans P3 : accent glacier plus lumineux que le sRGB */
+@media (color-gamut: p3) {
+  .accueil { --accent: color(display-p3 0.62 0.92 1); --accent-mark: color(display-p3 0.7 0.94 1); }
+}
+
+/* Contrastes élevés  : textes clairs sur bleu au plus près du blanc, labels pleins */
+.accueil { --color-on-blue-muted: #eef3ff; }
+.accueil .section-blue .text-steel-500 { color: #eef3ff; }
+.accueil .hero-fil .label-mono, .accueil .hero-fil .text-muted { color: #4a5366; }
+
+
+/* Verre dépoli de l'accueil : cadres translucides qui adoucissent les cartes (réf. glassmorphism) */
+.glass-frame {
+  padding: 7px; border-radius: 25px;
+  background: rgb(255 255 255 / 0.4); border: 1px solid rgb(255 255 255 / 0.8);
+  backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 24px 60px -32px rgb(11 14 20 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+.glass-chip, .glass-btn {
+  background: rgb(255 255 255 / 0.5); border-color: rgb(255 255 255 / 0.9);
+  backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 8px 24px -14px rgb(11 14 20 / 0.3), inset 0 1px 0 #fff;
+}
+.glass-btn:hover { border-color: var(--color-ink); }
+.glass-card {
+  background: rgb(255 255 255 / 0.74); border: 1px solid rgb(255 255 255 / 0.95);
+  backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 24px 50px -28px rgb(11 14 20 / 0.45), inset 0 1px 0 #fff;
+}
+/* Chiffres sur la bande bleue : trois plaques de verre */
+.accueil .section-blue dl { border-top: 0; gap: 16px; }
+.accueil .section-blue dl > div {
+  border: 1px solid rgb(255 255 255 / 0.3); border-radius: 24px; padding: 32px;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05));
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+/* Pôles de l'accueil dans la charte : noir, gris et les deux bleus */
+.accueil {
+  --color-pole-observatoire: #2f6bff; --color-pole-observatoire-ink: #1d4fd6;
+  --color-pole-academie: #2f6bff; --color-pole-academie-ink: #1d4fd6;
+  --color-pole-business: #0b0e14; --color-pole-business-ink: #0b0e14;
+  --color-pole-territoires: #39424f; --color-pole-territoires-ink: #39424f;
+}
+.accueil .pole-academie .pole-ico { background: var(--accent); color: var(--color-ink); }
+.accueil .pole-academie .pole-pill { background: color-mix(in srgb, #9eeaff 35%, white); border-color: #9eeaff; color: var(--color-ink); }
