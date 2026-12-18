@@ -366,7 +366,7 @@
 }
 
 /* L'accent dans le reste de l'accueil : quelques points seulement */
-.accueil .home-dot { background: var(--accent); }
+.accueil .home-dot { background: var(--color-blue); }
 /* Chiffres sur la bande bleue : restent blancs  */
 
 /* Lavis de couleur du héros « Le fil » : bleu en haut à droite, bleu glacier en bas à gauche, sous le quadrillage */
