@@ -433,3 +433,24 @@
 }
 .accueil .pole-academie .pole-ico { background: var(--accent); color: var(--color-ink); }
 .accueil .pole-academie .pole-pill { background: color-mix(in srgb, #9eeaff 35%, white); border-color: #9eeaff; color: var(--color-ink); }
+
+/* Navigation : barre qui se fond dans la page, liens dans une gélule en verre */
+.site-header { transition: background-color .3s, box-shadow .3s, backdrop-filter .3s; }
+.site-header.is-glass {
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 1px 0 rgb(11 14 20 / 0.06);
+}
+.nav-pill {
+  background: rgb(255 255 255 / 0.55); border: 1px solid rgb(255 255 255 / 0.95);
+  backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgb(11 14 20 / 0.06), 0 10px 30px -18px rgb(11 14 20 / 0.35), inset 0 1px 0 #fff;
+}
+.nav-on { background: #fff; box-shadow: 0 1px 2px rgb(11 14 20 / 0.08), 0 0 0 1px rgb(11 14 20 / 0.06); }
+.mega-panel {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(11 14 20 / 0.06), 0 30px 60px -30px rgb(11 14 20 / 0.35);
+}
+/* Le héros de l'accueil passe sous la barre pour que la navigation s'y fonde */
+.hero-fil { margin-top: -4rem; padding-top: 4rem; }
+@media (min-width: 1024px) { .hero-fil { margin-top: -72px; padding-top: 72px; } }
