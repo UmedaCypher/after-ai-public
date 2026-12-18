@@ -5,6 +5,13 @@ import { site } from '@/lib/site';
 import { outils, outilsAVenir } from '@/lib/outils';
 import { CtaBand, PageHero } from '@/components/ui';
 import { PillarGlyph } from '@/components/PillarMark';
+import { DemoCalculateur, DemoDiagnostic, DemoFinancements } from '@/components/outils/Demos';
+
+const demos: Record<string, () => React.JSX.Element> = {
+  'diagnostic-metier': DemoDiagnostic,
+  'calculateur-rentabilite-ia': DemoCalculateur,
+  'estimateur-cpf': DemoFinancements,
+};
 
 export const metadata: Metadata = pageMeta({
   title: 'Outils gratuits pour se préparer à l’IA',
@@ -33,26 +40,33 @@ export default function Outils() {
       />
 
       <section className="wrap section-y">
-        <ul className="grid gap-5 md:grid-cols-3">
-          {outils.map((o, i) => (
-            <li key={o.slug} className={`pole-${o.pole}`}>
-              <Link href={o.href} className="card-link group flex h-full flex-col">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[12.5px] text-[var(--pole-ink)]">0{i + 1}</span>
-                  <PillarGlyph slug={o.pole} className="text-[var(--pole)]" />
+        <ol className="space-y-24 sm:space-y-32">
+          {outils.map((o, i) => {
+            const Demo = demos[o.slug];
+            return (
+              <li key={o.slug} className={`pole-${o.pole} grid items-center gap-10 lg:grid-cols-2 lg:gap-20`}>
+                <div className={i % 2 ? 'lg:order-2' : 'lg:order-1'}>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-[13px] text-[var(--pole-ink)]">0{i + 1}</span>
+                    <PillarGlyph slug={o.pole} className="text-[var(--pole)]" />
+                    <span className="label-mono">{o.pourQui} · {o.duree}</span>
+                  </div>
+                  <h2 className="t-h2 mt-6">{o.titre}</h2>
+                  <p className="t-lead mt-5 max-w-xl text-ink-2">{o.resume}</p>
+                  <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Link href={o.href} className="btn-primary">{o.action}</Link>
+                    <Link href={o.suite.href} className="text-[15px] font-medium text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">{o.suite.label}</Link>
+                  </div>
                 </div>
-                <h2 className="mt-8 text-2xl font-semibold leading-tight tracking-tight">{o.titre}</h2>
-                <p className="mt-2 text-[14px] text-muted">{o.pourQui} · {o.duree}</p>
-                <p className="mt-4 flex-1 text-[15px] leading-relaxed text-ink-2">{o.resume}</p>
-                <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-medium">
-                  Ouvrir l’outil <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                <Link href={o.href} tabIndex={-1} aria-hidden="true" className={`block transition-transform duration-300 hover:-translate-y-1 order-first ${i % 2 ? 'lg:order-1' : 'lg:order-2'}`}>
+                  {Demo && <Demo />}
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
 
-        <div className="mt-16 grid gap-8 border-t border-line pt-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="mt-28 grid gap-8 border-t border-line pt-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="label-mono">En préparation</p>
             <p className="mt-4 max-w-md text-ink-2">D’autres outils suivront, au rythme des études de l’Observatoire.</p>

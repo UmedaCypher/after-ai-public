@@ -9,6 +9,8 @@ export interface Outil {
   pourQui: string;
   resume: string;
   duree: string;
+  /** Libellé du bouton principal. */
+  action: string;
   /** Offre vers laquelle l'outil oriente. */
   suite: { label: string; href: string };
   pole: 'observatoire' | 'academie' | 'business' | 'territoires';
@@ -22,6 +24,7 @@ export const outils: Outil[] = [
     pourQui: 'Salariés, demandeurs d’emploi',
     resume: 'Votre semaine, tâche par tâche : ce que l’IA peut prendre en charge, ce qui reste à vous et les compétences à développer.',
     duree: '3 minutes',
+    action: 'Tester mon métier',
     suite: { label: 'Les formations de l’Académie', href: '/academie/' },
     pole: 'academie',
   },
@@ -32,6 +35,7 @@ export const outils: Outil[] = [
     pourQui: 'Dirigeants, DAF, TPE et PME',
     resume: 'Coût des licences, temps réellement gagné après relecture, seuil de rentabilité et rendement à 3 et 12 mois.',
     duree: '2 minutes',
+    action: 'Faire le calcul',
     suite: { label: 'Le diagnostic Business', href: '/business/#offres' },
     pole: 'business',
   },
@@ -42,6 +46,7 @@ export const outils: Outil[] = [
     pourQui: 'Personnes en reconversion',
     resume: 'Les dispositifs ouverts selon votre situation et une estimation de vos droits CPF pour vous former.',
     duree: '1 minute',
+    action: 'Estimer mes droits',
     suite: { label: 'Se reconvertir', href: '/carriere/reconversion/' },
     pole: 'academie',
   },
