@@ -435,13 +435,13 @@
 /* Hors du haut de page : pas de bloc, un fondu de flou qui s'efface vers le bas (le flou sort de la barre) */
 .site-header::before {
   content: ""; position: absolute; inset: 0 0 -24px 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(to bottom, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.25) 70%, rgb(255 255 255 / 0));
-  backdrop-filter: blur(16px) saturate(1.4);
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.35) 70%, rgb(255 255 255 / 0));
+  backdrop-filter: blur(6px);
   mask-image: linear-gradient(to bottom, #000 55%, transparent);
   opacity: 0; transition: opacity .3s ease;
 }
 .site-header.is-glass::before { opacity: 1; }
-.site-header.is-glass .nav-pill { background: rgb(255 255 255 / 0.78); }
+.site-header.is-glass .nav-pill { background: rgb(255 255 255 / 0.78); box-shadow: 0 0 0 1px rgb(11 14 20 / 0.06), inset 0 1px 0 #fff; }
 .nav-pill {
   background: rgb(255 255 255 / 0.55); border: 1px solid rgb(255 255 255 / 0.95);
   backdrop-filter: blur(14px) saturate(1.4);
