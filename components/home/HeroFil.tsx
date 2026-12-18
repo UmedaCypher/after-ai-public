@@ -151,7 +151,7 @@ function CarteObservatoire() {
         <div className="flex items-center justify-between font-mono text-[11px] text-white"><span>Observatoire</span><span>{rows.length} métiers</span></div>
         <div className="mt-3 flex h-20 items-end gap-[3px]">
           {rows.map((r, i) => (
-            <span key={r.slug} className="fil-bar flex-1 rounded-t-[3px]" style={{ height: `${Math.max(6, r.v * 100)}%`, background: i < 3 ? 'var(--accent)' : 'rgb(255 255 255 / 0.55)', animationDelay: `${600 + i * 35}ms` }} />
+            <span key={r.slug} className="fil-bar flex-1 rounded-t-[3px]" style={{ height: `${Math.max(6, r.v * 100)}%`, background: i < 3 ? '#fff' : 'rgb(255 255 255 / 0.55)', animationDelay: `${600 + i * 35}ms` }} />
           ))}
         </div>
         <div className="mt-1.5 flex justify-between font-mono text-[10px] text-white"><span>{nom(rows[0].slug)}</span><span>{nom(rows[rows.length - 1].slug)}</span></div>
