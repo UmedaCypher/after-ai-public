@@ -117,12 +117,12 @@ function CarteSemaine() {
   return (
     <div className={cardShell}>
       <div className="bg-[var(--accent)] p-4">
-        <div className="flex items-center justify-between font-mono text-[11px] text-ink/70"><span className="whitespace-nowrap">Diagnostic</span><span className="whitespace-nowrap">ex. comptable</span></div>
+        <div className="flex items-center justify-between font-mono text-[11px] text-ink"><span className="whitespace-nowrap">Diagnostic</span><span className="whitespace-nowrap">ex. comptable</span></div>
         <p className="mt-2 text-[15px] font-semibold leading-tight text-ink">Votre semaine, vue par l’IA</p>
         <div className="mt-3 flex h-7 gap-[3px]">
           {parts.map((p) => <span key={p.id} className={`fil-seg rounded-[4px] ${tone[p.lvl]}`} style={{ flexGrow: p.share }} />)}
         </div>
-        <div className="mt-1 flex justify-between font-mono text-[10px] text-ink/60"><span>0 h</span><span>sa semaine</span><span>35 h</span></div>
+        <div className="mt-1 flex justify-between font-mono text-[10px] text-ink"><span>0 h</span><span>sa semaine</span><span>35 h</span></div>
       </div>
       <ul className="space-y-1.5 px-4 py-3 text-[12.5px] text-ink-2">
         {(['élevé', 'moyen', 'faible'] as const).map((l) => (
@@ -148,13 +148,13 @@ function CarteObservatoire() {
   return (
     <div className={cardShell}>
       <div className="bg-blue p-4 text-white">
-        <div className="flex items-center justify-between font-mono text-[11px] text-white/75"><span>Observatoire</span><span>{rows.length} métiers</span></div>
+        <div className="flex items-center justify-between font-mono text-[11px] text-white"><span>Observatoire</span><span>{rows.length} métiers</span></div>
         <div className="mt-3 flex h-20 items-end gap-[3px]">
           {rows.map((r, i) => (
             <span key={r.slug} className="fil-bar flex-1 rounded-t-[3px]" style={{ height: `${Math.max(6, r.v * 100)}%`, background: i < 3 ? 'var(--accent)' : 'rgb(255 255 255 / 0.55)', animationDelay: `${600 + i * 35}ms` }} />
           ))}
         </div>
-        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-white/75"><span>{nom(rows[0].slug)}</span><span>{nom(rows[rows.length - 1].slug)}</span></div>
+        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-white"><span>{nom(rows[0].slug)}</span><span>{nom(rows[rows.length - 1].slug)}</span></div>
       </div>
       <div className="px-4 py-3">
         <p className="text-[15px] font-semibold leading-tight">{rows.length} fiches métier</p>

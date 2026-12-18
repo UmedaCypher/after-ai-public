@@ -88,5 +88,10 @@
 
 /* Écrans P3 : accent glacier plus lumineux que le sRGB */
 @media (color-gamut: p3) {
-  .piste-fil { --accent: color(display-p3 0.62 0.92 1) !important; --accent-mark: color(display-p3 0.7 0.94 1) !important; --accent-line: color(display-p3 0.35 0.84 1) !important; }
+  .piste-fil { --accent: color(display-p3 0.62 0.92 1) !important; --accent-mark: color(display-p3 0.7 0.94 1) !important; --accent-line: color(display-p3 0.05 0.62 0.95) !important; }
 }
+
+/* Contrastes élevés (demande de Quentin) : textes clairs sur bleu au plus près du blanc, labels pleins */
+.piste-fil { --color-on-blue-muted: #eef3ff; }
+.piste-fil .section-blue .text-steel-500 { color: #eef3ff; }
+.piste-fil .hero-fil .label-mono, .piste-fil .hero-fil .text-muted { color: #4a5366; }
