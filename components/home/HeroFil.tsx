@@ -39,7 +39,7 @@ export function HeroFil() {
       {/* Lavis de couleur, puis le quadrillage par-dessus (avec des repères en croix) */}
       <div aria-hidden="true" className="fil-halo pointer-events-none absolute inset-0" />
       <Glow />
-      <svg aria-hidden="true" className="fil-cross pointer-events-none absolute inset-0 h-full w-full">
+      <svg aria-hidden="true" className="fil-cross pointer-events-none absolute inset-0 hidden h-full w-full md:block">
         <defs><pattern id="fil-cross" width="192" height="192" patternUnits="userSpaceOnUse"><path d="M56 64h16M64 56v16" stroke="rgb(11 14 20 / 0.28)" strokeWidth="1" /></pattern></defs>
         <rect width="100%" height="100%" fill="url(#fil-cross)" />
       </svg>
