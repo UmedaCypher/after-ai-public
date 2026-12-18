@@ -430,7 +430,6 @@
   --color-pole-business: #2f6bff; --color-pole-business-ink: #1d4fd6;
   --color-pole-territoires: #2f6bff; --color-pole-territoires-ink: #1d4fd6;
 }
-.accueil .pole-academie .pole-ico { background: var(--accent); color: var(--color-ink); }
 
 /* Navigation : barre qui se fond dans la page, liens dans une gélule en verre */
 .site-header { transition: background-color .3s, box-shadow .3s, backdrop-filter .3s; }
