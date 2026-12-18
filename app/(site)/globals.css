@@ -427,8 +427,8 @@
 .accueil {
   --color-pole-observatoire: #2f6bff; --color-pole-observatoire-ink: #1d4fd6;
   --color-pole-academie: #2f6bff; --color-pole-academie-ink: #1d4fd6;
-  --color-pole-business: #0b0e14; --color-pole-business-ink: #0b0e14;
-  --color-pole-territoires: #39424f; --color-pole-territoires-ink: #39424f;
+  --color-pole-business: #2f6bff; --color-pole-business-ink: #1d4fd6;
+  --color-pole-territoires: #2f6bff; --color-pole-territoires-ink: #1d4fd6;
 }
 .accueil .pole-academie .pole-ico { background: var(--accent); color: var(--color-ink); }
 
