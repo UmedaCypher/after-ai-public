@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'Accueil, piste Le fil' };
  */
 export default function FilPage() {
   return (
-    <div className="piste-fil" style={{ ['--accent' as string]: '#9eeaff', ['--accent-mark' as string]: '#b4efff', ['--accent-line' as string]: '#0b9fe6' }}>
+    <div className="piste-fil" style={{ ['--accent' as string]: '#9eeaff', ['--accent-mark' as string]: '#b4efff', ['--accent-line' as string]: '#39424f' }}>
       <HeroFil />
       <HomeSections />
     </div>
