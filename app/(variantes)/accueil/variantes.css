@@ -64,31 +64,15 @@
 .piste-fil .home-chiffre { color: var(--accent); }
 .piste-fil .rounded-3xl.bg-ground-dark .btn-inverse { background: var(--accent); color: var(--color-ink); }
 
-/* Lavis de couleur du héros « Le fil » : jaune-orange et violet, doux, sous le quadrillage */
+/* Lavis de couleur du héros « Le fil » : bleu en haut à droite, lime en bas à gauche, sous le quadrillage */
 .fil-halo {
   background:
-    radial-gradient(75% 95% at 100% 10%, rgb(150 90 255 / 0.26), transparent 75%),
-    radial-gradient(70% 90% at 0% 80%, rgb(255 196 60 / 0.28), transparent 75%),
-    radial-gradient(60% 50% at 50% 100%, rgb(255 140 60 / 0.10), transparent 75%);
+    radial-gradient(75% 95% at 100% 10%, rgb(47 107 255 / 0.22), transparent 75%),
+    radial-gradient(70% 90% at 0% 80%, rgb(212 255 63 / 0.28), transparent 75%),
+    radial-gradient(60% 50% at 50% 100%, rgb(212 255 63 / 0.10), transparent 75%);
   filter: blur(24px);
 }
 
-/* Essai « violet partout » : le bleu du site devient violet sur toute la page de la piste */
-html:has(.piste-fil) {
-  --color-blue: #6d3cff;
-  --color-blue-deep: #5228e0;
-  --color-blue-soft: #f1ebff;
-  --color-blue-ice: #ddd0ff;
-  --color-on-blue-muted: #e6dcff;
-  --color-pole-observatoire: #6d3cff;
-  --color-pole-observatoire-ink: #5228e0;
-}
-html:has(.piste-fil) [fill="#2f6bff"] { fill: #6d3cff; }
-html:has(.piste-fil) [stroke="#2f6bff"] { stroke: #6d3cff; }
-html:has(.piste-fil) .glow { background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 30%), rgb(109 60 255 / 0.12), transparent 60%); }
-html:has(.piste-fil) .misreg { text-shadow: .045em .03em 0 rgb(109 60 255 / .85); }
-html:has(.piste-fil) .live-dot, html:has(.piste-fil) .typing { background: #6d3cff; }
-html:has(.piste-fil) .stamp { box-shadow: 0 20px 50px -15px rgb(109 60 255 / 0.7); }
 .hero-fil .grid-ground {
   background-image:
     linear-gradient(to right, rgb(11 14 20 / 0.07) 1px, transparent 1px),
