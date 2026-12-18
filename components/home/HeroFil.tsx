@@ -113,7 +113,7 @@ function CarteSemaine() {
     .map(([id, share]) => ({ id, share, lvl: level(taskById[id]) }))
     .sort((x, y) => ['élevé', 'moyen', 'faible'].indexOf(x.lvl) - ['élevé', 'moyen', 'faible'].indexOf(y.lvl) || y.share - x.share);
   const parLvl = (l: string) => Math.round(parts.filter((p) => p.lvl === l).reduce((t, p) => t + p.share, 0) * 100);
-  const tone = { 'élevé': 'bg-ink', moyen: 'bg-ink/45', faible: 'bg-white/70' } as const;
+  const tone = { 'élevé': 'bg-white', moyen: 'bg-white/55', faible: 'bg-white/20' } as const;
   return (
     <div className="glass-frame"><div className={cardShell}>
       <div className="bg-blue p-4">
@@ -127,7 +127,7 @@ function CarteSemaine() {
       <ul className="space-y-1.5 px-4 py-3 text-[12.5px] text-ink-2">
         {(['élevé', 'moyen', 'faible'] as const).map((l) => (
           <li key={l} className="flex items-center gap-2">
-            <span className={`h-2.5 w-2.5 rounded-[3px] ${l === 'faible' ? 'border border-line-strong bg-white' : tone[l]}`} />
+            <span className="h-3 w-3 rounded-[3px] bg-blue p-[2px]"><span className={`block h-full w-full rounded-[2px] ${tone[l]}`} /></span>
             <span className="flex-1">Exposition {({ 'élevé': 'élevée', moyen: 'moyenne', faible: 'faible' } as const)[l]}</span>
             <span className="font-mono text-[11.5px] text-ink">{parLvl(l)} %</span>
           </li>
