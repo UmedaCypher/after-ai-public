@@ -72,7 +72,7 @@ export function Orbit() {
       canvas.style.cssText =
         'position:absolute;left:210px;top:0;width:780px;height:442px;pointer-events:none;z-index:' + z;
       canvas.setAttribute('aria-hidden', 'true');
-      el.append(canvas);
+      el.appendChild(canvas);
       return canvas.getContext('2d')!;
     }
     const far = layer(1),
