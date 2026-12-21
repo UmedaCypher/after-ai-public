@@ -1,0 +1,125 @@
+.ac-intro, .ac-spectre {
+  color: #091734;
+  --ac-spectrum: linear-gradient(110deg,#0964ce,#2843de 52%,#6528cd);
+}
+.ac-intro section {
+  background:
+    radial-gradient(ellipse 32% 57% at 82% 63%,#9984fc42,transparent),
+    radial-gradient(ellipse 34% 64% at 68% 47%,#98ddff66,transparent),
+    radial-gradient(ellipse 50% 42% at 69% 97%,#b1ceff46,transparent),white;
+}
+.ac-intro section > [aria-hidden] {display:none}
+.ac-intro section::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(#1b39641a 1px,transparent 1px) center / 64px 64px,
+    linear-gradient(90deg,#1b39641a 1px,transparent 1px) center / 64px 64px;
+  mask-image:radial-gradient(ellipse 42% 73% at 28% 49%,#0002 20%,#0004 49%,#000 100%);
+}
+@media(max-width:1023px){
+  .ac-intro section {
+    background:
+      radial-gradient(ellipse 65% 28% at 79% 77%,#9984fc42,transparent),
+      radial-gradient(ellipse 73% 30% at 32% 69%,#98ddff66,transparent),white;
+  }
+  .ac-intro section::before {
+    background-size:48px 48px;
+    mask-image:linear-gradient(#0008,#0003 9%,#0003 38%,#000 59%);
+  }
+}
+.ac-intro .label-mono,.ac-spectre .label-mono {
+  font:500 12px/1.5 "Geist Mono Variable",monospace;text-transform:uppercase;letter-spacing:.085em;color:#354b70;
+}
+.ac-intro .label-mono span {color:#2655c8}
+.ac-intro h1,.ac-spectre h2 {
+  font-size:clamp(36px,4.35vw,72px);line-height:1.04;font-weight:560;letter-spacing:-.058em;text-wrap:balance;
+}
+.ac-intro h1 span,.ac-spectre h2 span {
+  color:#2542d3;
+}
+@supports (background-clip:text) {
+  .ac-intro h1 span,.ac-spectre h2 span {
+    background:var(--ac-spectrum);background-clip:text;color:transparent;
+  }
+}
+.ac-intro h1 span {display:block}
+.ac-intro .t-lead {font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:#394b68}
+.ac-intro .enter > .flex {flex-wrap:wrap}
+.ac-intro .btn-primary {background:#0b1c40;color:white}
+.ac-intro .btn-primary:hover {background:#234bd8}
+.ac-intro .btn-secondary {background:#ffffff80;border-color:#acbcd4;color:#0b1c40}
+.ac-intro .btn-secondary:hover {background:white}
+.ac-spectre {--color-ink:#091734;--color-ink-2:#394b68;--color-muted:#52627c;--color-line:#dce4f1}
+.ac-intro .wrap {padding-block:clamp(44px,5vw,86px)}
+.ac-lab {max-width:520px;margin:auto;color:#091734}
+.ac-steps {width:100%;margin:-5% 0 -1%;color:#5268dc}
+.ac-ball {transition:transform .65s cubic-bezier(.22,.85,.25,1.21)}
+.ac-lab[data-done=true] .ac-ball {transform:translate(79px,-19px)}
+.ac-ball circle {animation:ac-float 3.2s ease-in-out infinite}
+@keyframes ac-float{50%{transform:translateY(-7px)}}
+.ac-sheet {position:relative;padding:clamp(18px,2vw,30px);border:1px solid white;border-radius:24px;background:linear-gradient(125deg,#fffffff5,#f7faffdb);box-shadow:0 24px 64px -32px #2236956b,0 0 0 5px #ffffff60;backdrop-filter:blur(14px)}
+.ac-module {display:flex;align-items:center;justify-content:space-between;gap:12px;color:#394e76;font:500 12px/1.45 "Geist Mono Variable",monospace}
+.ac-module span:last-child{white-space:nowrap;color:#2048c8}
+.ac-rail {height:5px;border-radius:8px;background:#dfe6f5;margin:12px 0 20px}
+.ac-rail div {height:100%;border-radius:8px;width:40%;background:var(--ac-spectrum);transition:width .6s}
+.ac-lab[data-done=true] .ac-rail div {width:60%}
+.ac-sheet>p {font-size:clamp(20px,1.65vw,25px);font-weight:600;line-height:1.16;letter-spacing:-.043em;text-wrap:balance}
+.ac-answers {display:grid;gap:8px;margin-top:18px}
+.ac-answers button {cursor:pointer;text-align:left;background:#ffffffba;border:1px solid #d5deef;border-radius:13px;font-size:14px;line-height:1.36;display:flex;gap:11px;align-items:center;padding:11px 13px;color:#263957;transition:background .2s,border-color .2s}
+.ac-answers button span {display:grid;place-items:center;flex:none;border-radius:50%;width:26px;height:26px;background:#eaf0fc;color:#2046b9;font:500 12px "Geist Mono Variable",monospace}
+.ac-answers button:hover,.ac-answers button:focus-visible {border-color:#688dea;background:#f6f9ff}
+.ac-answers button[aria-pressed=true] {border-color:#c97156;background:#fff6f1;color:#853311}
+.ac-lab[data-done=true] button[aria-pressed=true] {background:#e8efff;border-color:#3569ee;color:#1139a1}
+.ac-answers button[aria-pressed=true] span {background:#112651;color:white}
+.ac-answers b {margin-left:auto;font-size:17px}
+.ac-feedback:not(:empty) {padding:12px 15px;background:#0d2046;color:#eef6ff;font-size:14px;line-height:1.45;margin-top:12px;border-radius:12px}
+.ac-spectre h2 {font-size:clamp(32px,3.55vw,56px);line-height:1.1}
+.ac-spectre .ac-perks {padding-block:clamp(52px,6vw,104px)}
+.ac-perk {--tint:#e1f3ff;--tone:#1264c9;padding:clamp(20px,2.2vw,34px);border:1px solid #dfe7f3;border-radius:22px;background:linear-gradient(125deg,#ffffff98,transparent),linear-gradient(var(--tint),#fafcff)}
+.ac-perk:nth-child(2){--tint:#e5eaff;--tone:#2e49d9}
+.ac-perk:nth-child(3){--tint:#eee6ff;--tone:#683cd2}
+.ac-perk svg {color:var(--tone);margin:0 0 22px -8px}
+.ac-perk h2 {font-size:clamp(21px,1.65vw,27px);letter-spacing:-.04em;text-wrap:initial}
+.ac-perk p {font-size:16px;line-height:1.58}
+.ac-spectre>section .label-mono:before,.ac-spectre #formations h3:before {content:"";display:inline-block;width:7px;height:7px;background:var(--ac-spectrum);margin-right:12px;vertical-align:middle}
+.ac-spectre #formations h3 {font-size:clamp(23px,2.2vw,34px);letter-spacing:-.045em;line-height:1.14}
+.ac-spectre #formations .chip {padding:10px 18px;font-size:14px;color:#213b72;background:#f6f9ff}
+.ac-spectre #formations .chip:hover {background:#0d2046;color:white}
+.ac-spectre #formations .card {border-radius:20px;background:linear-gradient(135deg,#fff,#f8faff);border-color:#dbe4f3;transition:transform .25s,border-color .25s}
+.ac-spectre #formations .card:hover {transform:translateY(-3px);border-color:#6984da}
+.ac-spectre #formations .card h4 {font-size:clamp(21px,1.6vw,25px);line-height:1.18;letter-spacing:-.038em}
+.ac-spectre #formations .card[href="/academie/l-ia-par-ou-commencer/"] {background:linear-gradient(120deg,#effbff,#e6ebff);border-color:#90b6ff}
+.ac-spectre #formations .card[href="/academie/l-ia-par-ou-commencer/"] h4 {color:#143cb5}
+@media(min-width:1024px){
+ .ac-spectre #formations #fondamentaux .grid,.ac-spectre #formations #automatiser .grid,.ac-spectre #formations #carriere .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.ac-spectre #priorites {margin-top:76px;padding-block:64px;border-block:1px solid #dce4f1}
+.ac-spectre #priorites figure {border-radius:22px;background:#f5f8fe;padding:clamp(16px,2vw,32px);align-self:center}
+.ac-spectre #priorites [role=img]>.bg-blue {background:var(--ac-spectrum)}
+.ac-spectre #priorites [role=img]>.bg-steel-200 {background:#d7e1f5}
+.ac-spectre #lancement {background:linear-gradient(108deg,#f6fcff,#e9eefe 70%,#f0ebff)}
+.ac-spectre #lancement h2 {font-size:clamp(30px,2.6vw,44px)}
+.ac-spectre .section-blue {background:radial-gradient(ellipse at 98% 105%,#523ace,transparent 65%),linear-gradient(110deg,#081634,#153f94)}
+.ac-spectre .section-blue :is(h2,p) {color:white}
+@media(max-width:1023px){
+ .ac-intro .wrap {gap:36px}
+ .ac-intro h1 {font-size:clamp(36px,7vw,58px)}
+ .ac-lab {max-width:600px;width:100%}
+ .ac-steps {margin-top:0}
+ .ac-spectre #priorites {padding-block:44px}
+}
+@media(max-width:700px){
+ .ac-perks>.grid {grid-template-columns:1fr}
+ .ac-intro h1 {font-size:clamp(33px,9vw,50px)}
+ .ac-spectre #priorites li {grid-template-columns:43% 1fr;gap:8px;font-size:12px}
+ .ac-spectre #priorites [role=img] {margin-right:18px}
+ .ac-spectre #formations .chip {padding:8px 12px;font-size:13px}
+ .ac-answers button {padding:10px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ac-lab *,.ac-spectre #formations .card {animation:none!important;transition:none!important}
+ .ac-spectre #formations .card:hover {transform:none}
+}
