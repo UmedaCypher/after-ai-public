@@ -1,3 +1,4 @@
+import * as React from 'react';
 import Link from 'next/link';
 import { PillarGlyph } from '@/components/PillarMark';
 import { lignes, statusLabel, type Ligne } from '@/lib/offres';
@@ -26,7 +27,7 @@ export function ProduitList({ ligne, dark = false }: { ligne: Ligne; dark?: bool
 
 /** Les quatre lignes, côte à côte (accueil, à propos). */
 /** Les quatre lignes d'offre. `colored` (test couleurs v3, accueil) : pastille et lueur à la couleur du pôle. */
-export function LignesGrid({ colored = false }: { colored?: boolean }) {
+export function LignesGrid({ colored = false, emblems }: { colored?: boolean; emblems?: Array<() => React.ReactNode> }) {
   return (
     <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
       {lignes.map((l, i) => (
@@ -38,6 +39,7 @@ export function LignesGrid({ colored = false }: { colored?: boolean }) {
               <span className="font-mono text-[12.5px] text-blue">0{i + 1} · {l.pillar}</span>
             )}
           </div>
+          {emblems?.[i] && React.createElement(emblems[i])}
           <h3 className="mt-10 text-3xl font-semibold tracking-tight">{l.brand}</h3>
           <p className="mt-2 text-[15px] font-medium text-ink-2">{l.public}</p>
           <p className="mt-4 flex-1 text-base leading-relaxed text-ink-2">{l.claim}</p>

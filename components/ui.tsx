@@ -39,10 +39,10 @@ export function SectionHead({ label, title, aside }: { label?: string; title: Re
 }
 
 /** Bande d'appel à l'action. `tone="blue"` : fond bleu, à réserver à une section par page au plus. */
-export function CtaBand(props: { title: ReactNode; text: string; href: string; label: string; secondaryHref?: string; secondaryLabel?: string; tone?: 'dark' | 'blue' }) {
+export function CtaBand(props: { homeStyle?: boolean; title: ReactNode; text: string; href: string; label: string; secondaryHref?: string; secondaryLabel?: string; tone?: 'dark' | 'blue' }) {
   const blue = props.tone === 'blue';
   return (
-    <section className="wrap section-y">
+    <section className={props.homeStyle ? 'wrap section-y conclusion' : 'wrap section-y'}>
       <div className={`relative overflow-hidden rounded-3xl px-8 py-16 sm:px-16 sm:py-24 ${blue ? 'section-blue' : 'bg-ground-dark'}`}>
         {blue ? (
           <>
@@ -52,7 +52,7 @@ export function CtaBand(props: { title: ReactNode; text: string; href: string; l
         ) : (
           <>
             <div aria-hidden="true" className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-blue/25 blur-[120px]" />
-            <GridBg tone="white" fade="right" anchor="right" cells={[[1, 1], [3, 4]]} />
+            <GridBg tone="white" fade="right" anchor="right" cells={props.homeStyle ? [[1,1],[3,4],[5,1],[2,2],[0,4],[4,5],[1,6],[4,3]] : [[1,1],[3,4]]} />
           </>
         )}
         <div className="relative max-w-2xl">

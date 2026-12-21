@@ -1,3 +1,5 @@
+import { HomeMotion } from '@/components/home/HomeMotion';
+import '@/components/home/home.css';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -13,9 +15,11 @@ export const metadata: Metadata = pageMeta({
 
 export default function Home() {
   return (
-    <div className="accueil">
-      <HeroFil />
-      <HomeSections />
-    </div>
+    <HomeMotion>
+      <div className="accueil">
+        <HeroFil />
+        <HomeSections />
+      </div>
+    </HomeMotion>
   );
 }

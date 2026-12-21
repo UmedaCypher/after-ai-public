@@ -1,0 +1,209 @@
+.mag1801 {
+  --ink-mag: #091734;
+  --blue-mag: #204fd3;
+  --rule-mag: #d8e2f5;
+  --spectre-mag: linear-gradient(112deg, #096dcf, #2744e2 52%, #6528cd);
+  color: var(--ink-mag);
+  background: linear-gradient(180deg, #f9fcff, #fff 830px);
+}
+.mag1801 > header.wrap {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(50px, 5.6vw, 88px) clamp(36px, 4vw, 60px);
+}
+.mag1801 > header::before,
+.mag1801 > header::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc((100% - 99vw) / 2);
+  z-index: -1;
+  pointer-events: none;
+}
+.mag1801 > header::before {
+  background:
+    radial-gradient(ellipse at 86% 105%, #cccaff 0%, transparent 49%),
+    radial-gradient(ellipse at 55% 78%, #c8eeff, transparent 58%), linear-gradient(115deg, #fff, #eaf2ff);
+}
+.mag1801 > header::after {
+  background:
+    linear-gradient(90deg, #4970d519 1px, transparent 1px) right top/56px 56px,
+    linear-gradient(#4970d519 1px, transparent 1px) right top/56px 56px,
+    linear-gradient(#8aa6ff44, #8aa6ff44) right 112px top 56px/56px 56px no-repeat,
+    linear-gradient(#588aff2b, #588aff2b) right 280px top 112px/56px 56px no-repeat,
+    linear-gradient(#9773ff2b, #9773ff2b) right 392px top 0/56px 56px no-repeat;
+  mask-image: linear-gradient(90deg, transparent 18%, black);
+}
+.mag1801 > header h1 {
+  width: fit-content;
+  font-size: clamp(3.2rem, 7.2vw, 7.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.068em;
+  font-weight: 570;
+  margin-top: 16px;
+  padding-right: 0.06em;
+  background: linear-gradient(110deg, #081633 12%, #1644bb 58%, #5636c5);
+  background-clip: text;
+  color: transparent;
+}
+.mag1801 > header > p {
+  font-size: 14px;
+  max-width: 38ch;
+  line-height: 1.6;
+  color: #293d66;
+  padding-bottom: 0.3em;
+  text-wrap: balance;
+}
+.mag1801 .label-mono {
+  letter-spacing: 0.075em;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mag1801 :is(header, aside) > p.label-mono,
+.mag1801 h2.label-mono {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #314b79;
+}
+.mag1801 :is(header, aside) > p.label-mono::before,
+.mag1801 h2.label-mono::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--spectre-mag);
+}
+.mag1801 > nav {
+  background: #ffffffed;
+  backdrop-filter: blur(16px);
+  border-color: var(--rule-mag);
+}
+.mag1801 > nav a {
+  height: 54px;
+  color: #40516d;
+}
+.mag1801 > nav a:has(span),
+.mag1801 > nav a:hover {
+  color: var(--blue-mag);
+}
+.mag1801 > nav a > span {
+  background: var(--spectre-mag);
+}
+.mag1801 .ticker {
+  background: var(--ink-mag);
+}
+.mag1801 .ticker > span:first-child {
+  background: var(--spectre-mag);
+}
+.mag1801 > section.grid {
+  padding-block: clamp(32px, 4.2vw, 68px) clamp(60px, 6.6vw, 100px);
+}
+.mag1801 .story .cover {
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px #0f30550d;
+}
+.mag1801 > section.grid > div > .story .cover {
+  border-radius: 24px;
+}
+.mag1801 .story :is(h2, h3),
+.mag1801 h2.t-h2 {
+  letter-spacing: -0.044em;
+  line-height: 1.13;
+  font-weight: 570;
+  text-wrap: balance;
+}
+.mag1801 > section.grid > div > .story h2 {
+  font-size: clamp(2rem, 3.55vw, 3.45rem);
+  letter-spacing: -0.052em;
+  line-height: 1.07;
+}
+.mag1801 .story .label-mono.text-blue {
+  color: var(--blue-mag);
+}
+.mag1801 .story:is(:hover, :focus-visible) :is(h2, h3):not(.text-white) {
+  color: var(--blue-mag);
+}
+.mag1801 > section.grid aside {
+  border-color: var(--rule-mag);
+}
+.mag1801 aside .story .cover {
+  border-radius: 14px;
+}
+.mag1801 aside .story > div > span.block {
+  letter-spacing: -0.025em;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.mag1801 :is(aside > div.bg-ground-dark, section.bg-ground-dark, section:last-child > div.bg-ground-dark) {
+  background:
+    radial-gradient(ellipse at 95% 120%, #4736bf, transparent 64%), linear-gradient(115deg, #081636, #103881);
+  color: #fff;
+}
+.mag1801 aside > div.bg-ground-dark {
+  border-radius: 21px;
+  padding: 26px;
+}
+.mag1801 :is(input[type='email'], .btn-primary, .btn-secondary, .btn-inverse) {
+  border-radius: 99px;
+}
+.mag1801 section.bg-ground-dark .story .cover {
+  background: linear-gradient(145deg, #8dd9ff3b, #8d79ff21);
+}
+.mag1801 section.bg-ground-dark .story .cover-art {
+  color: #c3d7ff;
+}
+.mag1801 section.bg-ground-dark .story p {
+  color: #d1dffa !important;
+}
+.mag1801 > div > section.border-y {
+  background: linear-gradient(120deg, #edf9ff, #f7f8ff 55%, #edeaff);
+}
+.mag1801 > section.border-t {
+  border-color: var(--rule-mag);
+  background: linear-gradient(#f5f8ff, white 460px);
+}
+.mag1801 > section.border-t h2 {
+  font-size: clamp(2rem, 3vw, 3.25rem);
+}
+.mag1801 :focus-visible {
+  outline: 3px solid #3772f7;
+  outline-offset: 4px;
+}
+@media (min-width: 1024px) {
+  .mag1801 > header > p {
+    text-align: right;
+  }
+}
+@media (max-width: 639px) {
+  .mag1801 > header.wrap {
+    padding-block: 40px 30px;
+  }
+  .mag1801 > header::after {
+    opacity: 0.6;
+  }
+  .mag1801 > section.grid > div > .story .cover {
+    border-radius: 17px;
+  }
+  .mag1801 aside .story > div > span.block {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mag1801 > header::after {
+    animation: mag-entrance 1.65s ease-out backwards;
+  }
+  .mag1801 .story :is(h2, h3) {
+    transition: color 0.25s;
+  }
+  @keyframes mag-entrance {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+}
+@media (forced-colors: active) {
+  .mag1801 > header h1 {
+    color: CanvasText;
+  }
+}
