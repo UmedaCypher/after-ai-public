@@ -5,7 +5,7 @@ import { getArticles } from '@/lib/content';
 import { getLigne } from '@/lib/offres';
 import { ArticleCard, CtaBand, PageHero, SectionHead } from '@/components/ui';
 import { ProduitList } from '@/components/offres';
-import { Barometre } from '@/components/live/Barometre';
+import { Atlas } from './Atlas';
 import { GridBg } from '@/components/GridBg';
 import { StudyRequestForm } from '@/components/StudyRequestForm';
 
@@ -41,34 +41,14 @@ function Relief() {
             strokeDasharray={i%8 ? '0.1 4.7' : undefined} opacity={.45+.45*Math.sin(Math.PI*y)} />
         </g>;
       })}
-      {[[.28,.52,59],[.62,.34,50],[.89,.58,54]].map(([x,y,h],i)=>{
+      {[[.28,.52,105,104],[.62,.34,320,43],[.89,.58,530,151]].map(([x,y,a,b],i)=>{
         const [u,v]=point(x,y);
-        return <g key={i} transform={`translate(${u} ${v})`} stroke="#204dda">
-          <path d={`M0 0V-${h}`} />
-          <circle r="5" fill="#204dda" stroke="white" strokeWidth="2"/>
-          <circle cy={-h} r="12" className="obs-ping" style={{animationDelay:`-${i*1.45}s`}} />
-          <circle cy={-h} r="6" fill="#fff" strokeWidth="2"/>
-          <circle cy={-h} r="2" fill="#204dda"/>
+        return <g key={i} stroke="#3158d1">
+          <path d={`M${u} ${v}L${a} ${b+28}V${b}`} strokeWidth="1.25"/>
+          <circle cx={u} cy={v} r="5" fill="#204dda" stroke="white" strokeWidth="2"/>
         </g>;
       })}
     </svg>
-  );
-}
-
-function Atlas() {
-  return (
-    <div className="obs-atlas">
-      <details>
-        <summary aria-label="Baromètre" title="Baromètre">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-            <path d="M4 16V9M10 16V3M16 16V6"/>
-            <path d="M4 4L16 16M4 16L16 4"/>
-          </svg>
-        </summary>
-        <div className="obs-meter"><Barometre /></div>
-      </details>
-      <Relief />
-    </div>
   );
 }
 
@@ -130,7 +110,7 @@ export default function Observatoire() {
       <div className="obs-intro">
       <PageHero pillar="observatoire" label={l.brand} title={<>Ce que l&apos;IA change dans les métiers, <span className="text-steel-500">étudié secteur par secteur.</span></>}
         lead="Cartographies des métiers exposés, baromètres d’adoption, rapports sectoriels et études sur mesure. Les synthèses sont gratuites ; les études approfondies se commandent."
-        aside={<Atlas />}>
+        aside={<Atlas><Relief /></Atlas>}>
         <Link href={l.cta.href} className="btn-primary">{l.cta.label}</Link>
         <Link href="/actualites/" className="btn-secondary">Lire les synthèses gratuites</Link>
       </PageHero>
