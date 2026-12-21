@@ -9,6 +9,45 @@ import { Barometre } from '@/components/live/Barometre';
 import { GridBg } from '@/components/GridBg';
 import { StudyRequestForm } from '@/components/StudyRequestForm';
 
+import './observatoire.css';
+
+function Figure({ index }: { index: number }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 240 120" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
+      <path d="M12 60H228M120 2V118" strokeDasharray="2 5" opacity=".32" />
+      {index === 0 ? (
+        <g>
+          {[38,19,0].map(y => (
+            <g key={y} transform={`translate(0 ${y})`}>
+              <path d="M54 39L120 8 186 39 120 70Z" fill="white" fillOpacity=".87" />
+              <path d="M54 39L120 70 186 39V43L120 74 54 43Z" fill="currentColor" fillOpacity=".24" />
+            </g>
+          ))}
+          <path d="M90 39L120 25M102 45L132 31M114 51L132 42" strokeWidth="3" />
+        </g>
+      ) : index === 1 ? (
+        <g>
+          <path d="M46 96V20M46 96H200" />
+          {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M${46+i*10} 96v${i%5 ? 4 : 9}`} />)}
+          <path d="M46 84C116 84 114 28 196 28" strokeWidth="3" />
+          <path d="M46 56H120V96" strokeDasharray="4 3" />
+          <circle cx="120" cy="56" r="13" fill="currentColor" opacity=".14" />
+          <circle cx="120" cy="56" r="6" fill="currentColor" stroke="white" />
+        </g>
+      ) : (
+        <g>
+          <rect x="73" y="13" width="94" height="94" rx="18" strokeDasharray="3 4" />
+          {Array.from({ length: 9 }, (_, i) => (
+            <rect key={i} x={i===2 ? 161 : 86+i%3*24} y={i===2 ? 8 : 26+Math.floor(i/3)*24}
+              width="20" height="20" rx="4" fill="currentColor" fillOpacity={i===2 ? 1 : .12} />
+          ))}
+          <path d="M135 46L156 25" strokeDasharray="3 3" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
 const l = getLigne('observatoire');
 
 export const metadata: Metadata = pageMeta({
@@ -27,12 +66,14 @@ export default function Observatoire() {
   const articles = getArticles().slice(0, 3);
   return (
     <>
+      <div className="obs-intro">
       <PageHero pillar="observatoire" label={l.brand} title={<>Ce que l&apos;IA change dans les métiers, <span className="text-steel-500">étudié secteur par secteur.</span></>}
         lead="Cartographies des métiers exposés, baromètres d’adoption, rapports sectoriels et études sur mesure. Les synthèses sont gratuites ; les études approfondies se commandent."
-        aside={<div className="lg:rotate-[-1.2deg]"><Barometre /></div>}>
+        aside={<div className="obs-meter"><Barometre /></div>}>
         <Link href={l.cta.href} className="btn-primary">{l.cta.label}</Link>
         <Link href="/actualites/" className="btn-secondary">Lire les synthèses gratuites</Link>
       </PageHero>
+      </div>
 
       <section id="etudes" className="relative scroll-mt-24">
         <GridBg fade="corner" anchor="right" cells={[[1, 0], [0, 2]]} />
@@ -62,17 +103,18 @@ export default function Observatoire() {
         </div>
       </section>
 
-      <section id="methode" className="wrap section-y scroll-mt-24">
-        <SectionHead label="La méthode" title="Ce qu’une étude de l’Institut 1801 garantit." />
-        <div className="mt-14 grid gap-10 md:grid-cols-3">
-          {principes.map(([t, x]) => (
-            <div key={t} className="border-l-2 border-blue pl-6">
+      <section id="methode" className="obs-method wrap section-y scroll-mt-24">
+        <SectionHead label="La méthode" title={<>Ce qu’une étude de l’Institut 1801 <span>garantit.</span></>} />
+        <div className="obs-principles">
+          {principes.map(([t, x], index) => (
+            <div key={t} className="obs-principle">
+              <Figure index={index} />
               <h3 className="text-xl font-semibold tracking-tight">{t}</h3>
               <p className="mt-3 text-base leading-relaxed text-ink-2">{x}</p>
             </div>
           ))}
         </div>
-        <p className="mt-10 max-w-2xl text-[15px] text-ink-2">Le diagnostic individuel en ligne est un outil indicatif d’orientation. Il n’est jamais présenté comme une étude.</p>
+        <p className="obs-note">Le diagnostic individuel en ligne est un outil indicatif d’orientation. Il n’est jamais présenté comme une étude.</p>
       </section>
 
       <section id="demande-etude" className="wrap section-y scroll-mt-24 pt-0">
