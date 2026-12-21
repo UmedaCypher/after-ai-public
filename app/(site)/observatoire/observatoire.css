@@ -2,23 +2,33 @@
   color: #091734;
   --obs-spectrum: linear-gradient(110deg,#0964ce,#2843de 52%,#6528cd);
 }
-.obs-intro section {background:#fff}
+.obs-intro section {
+  background:
+    radial-gradient(ellipse 32% 57% at 82% 63%,#9984fc42,transparent),
+    radial-gradient(ellipse 34% 64% at 68% 47%,#98ddff66,transparent),
+    radial-gradient(ellipse 50% 42% at 69% 97%,#b1ceff46,transparent),white;
+}
 .obs-intro section > [aria-hidden] {display:none}
-.obs-map::before {
+.obs-intro section::before {
   content:"";
   position:absolute;
-  inset:-25% -22%;
+  inset:0;
   pointer-events:none;
   background:
-    linear-gradient(#36589b19 1px,transparent 1px) center / 56px 56px,
-    linear-gradient(90deg,#36589b19 1px,transparent 1px) center / 56px 56px,
-    radial-gradient(ellipse 32% 35% at 63% 55%,#8064ff21,transparent),
-    radial-gradient(ellipse 32% 36% at 40% 43%,#56bcff26,transparent);
-  mask-image:radial-gradient(ellipse closest-side,#000 22%,transparent 100%);
+    linear-gradient(#1b39641a 1px,transparent 1px) center / 64px 64px,
+    linear-gradient(90deg,#1b39641a 1px,transparent 1px) center / 64px 64px;
+  mask-image:radial-gradient(ellipse 42% 73% at 28% 49%,#0002 20%,#0004 49%,#000 100%);
 }
-.obs-relief {position:relative}
-@media(max-width:620px){
-  .obs-map::before {background-size:38px 38px,38px 38px,auto,auto}
+@media(max-width:1023px){
+  .obs-intro section {
+    background:
+      radial-gradient(ellipse 65% 28% at 79% 77%,#9984fc42,transparent),
+      radial-gradient(ellipse 73% 30% at 32% 69%,#98ddff66,transparent),white;
+  }
+  .obs-intro section::before {
+    background-size:48px 48px;
+    mask-image:linear-gradient(#0008,#0003 9%,#0003 38%,#000 59%);
+  }
 }
 .obs-atlas {position:relative;width:110%;margin-left:-5%;max-width:660px;min-height:470px;container-type:inline-size}
 .obs-map {position:relative;width:100%;aspect-ratio:640/490}
@@ -136,3 +146,5 @@
  .obs-pop[data-panel="1"] {top:36cqw;--rise:calc(27.28cqw - 11px)}
  .obs-pop[data-panel="2"] {--rise:calc(9.18cqw - 11px)}
 }
+
+.obs-relief polygon {clip-path:polygon(24px 0,598px 0,598px 290px,319px 432px,24px 292px) view-box}
