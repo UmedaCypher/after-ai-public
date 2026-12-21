@@ -3,12 +3,23 @@
   --obs-spectrum: linear-gradient(110deg,#0964ce,#2843de 52%,#6528cd);
 }
 .obs-intro section {background:#fff}
-.obs-intro section > [aria-hidden] {
-  background:linear-gradient(#2b47730a 1px,transparent 1px) center/64px 64px,
-    linear-gradient(90deg,#2b47730a 1px,transparent 1px) center/64px 64px;
-  mask-image:radial-gradient(ellipse 42% 76% at 75% 48%,black,transparent);
+.obs-intro section > [aria-hidden] {display:none}
+.obs-map::before {
+  content:"";
+  position:absolute;
+  inset:-25% -22%;
+  pointer-events:none;
+  background:
+    linear-gradient(#36589b19 1px,transparent 1px) center / 56px 56px,
+    linear-gradient(90deg,#36589b19 1px,transparent 1px) center / 56px 56px,
+    radial-gradient(ellipse 32% 35% at 63% 55%,#8064ff21,transparent),
+    radial-gradient(ellipse 32% 36% at 40% 43%,#56bcff26,transparent);
+  mask-image:radial-gradient(ellipse closest-side,#000 22%,transparent 100%);
 }
-.obs-intro section > [aria-hidden] > div {display:none}
+.obs-relief {position:relative}
+@media(max-width:620px){
+  .obs-map::before {background-size:38px 38px,38px 38px,auto,auto}
+}
 .obs-atlas {position:relative;width:110%;margin-left:-5%;max-width:660px;min-height:470px;container-type:inline-size}
 .obs-map {position:relative;width:100%;aspect-ratio:640/490}
 .obs-relief {width:100%;height:auto;display:block}
