@@ -1,0 +1,723 @@
+.prisme .i-letter {
+  background:
+    radial-gradient(ellipse at 98% 140%, #523ace, transparent 58%),
+    linear-gradient(119deg, #081636, #103682);
+  padding: clamp(24px, 3vw, 42px);
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 36px;
+  align-items: center;
+  margin-block: 34px;
+  border-radius: 19px;
+  color: white;
+}
+.prisme .i-letter h2 {
+  font-size: clamp(25px, 2.5vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  font-weight: 560;
+}
+.prisme .i-letter p {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #d9e7ff;
+  max-width: 42ch;
+}
+.prisme .i-letter input[type="email"],
+.prisme .i-letter button {
+  border-radius: 99px;
+}
+.prisme .i-letter form {
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .prisme .i-letter {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+.prisme {
+  --ink: #091932;
+  --blue: #174bdb;
+  --line: #dce3ed;
+  color: var(--ink);
+  padding-bottom: 64px;
+}
+.prisme .wrap {
+  width: min(90%, 1300px);
+  margin: auto;
+}
+.prisme nav {
+  background: #fff;
+  border-block: 1px solid var(--line);
+  position: sticky;
+  top: 72px;
+  z-index: 9;
+}
+.prisme nav .wrap,
+.prisme .tabs,
+.prisme .mast,
+.prisme .bar,
+.prisme .cap,
+.prisme .figure label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.prisme .tabs {
+  gap: clamp(20px, 2.4vw, 48px);
+  overflow: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  justify-content: start;
+}
+.prisme .tabs button,
+.prisme .loupe {
+  height: 52px;
+  font-weight: 550;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+.prisme button:hover,
+.prisme .tabs button[aria-pressed="true"] {
+  color: var(--blue);
+}
+.prisme .tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--blue);
+}
+.prisme .loupe {
+  padding-left: 20px;
+  flex-shrink: 0;
+}
+.prisme input[type="search"] {
+  width: 100%;
+  margin-top: 32px;
+  padding: 14px 0;
+  font-size: 24px;
+  border-bottom: 1px solid var(--blue);
+}
+.prisme .mast {
+  padding: 27px 0 20px;
+  gap: 22px;
+}
+.prisme .mast span,
+.prisme h2 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: clamp(26px, 2.5vw, 39px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+}
+.prisme .mast span:before,
+.prisme h2:before {
+  content: "";
+  width: 0.34em;
+  height: 0.34em;
+  background: linear-gradient(135deg, #05ccef, #284bfb 60%, #8557ff);
+}
+.prisme .mast:after,
+.prisme h2:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.14;
+}
+.prisme .mast time {
+  order: 2;
+  color: #51627a;
+  font:
+    13px "IBM Plex Mono",
+    monospace;
+}
+.prisme .opening,
+.prisme .jobs,
+.prisme .economy {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: clamp(18px, 2vw, 32px);
+}
+.prisme .item,
+.prisme .figure,
+.prisme .atlas {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.prisme .pic {
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+.prisme .pic > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s;
+}
+.prisme .item:hover .pic > * {
+  transform: scale(1.035);
+}
+.prisme .item label,
+.prisme .reader label,
+.prisme .figure label,
+.prisme .cap strong {
+  display: block;
+  color: var(--blue);
+  font:
+    500 12px/1.35 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  cursor: inherit;
+}
+.prisme h3 {
+  margin: 10px 0 14px;
+  font-size: clamp(21px, 1.8vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.044em;
+  line-height: 1.14;
+  text-wrap: pretty;
+  transition: color 0.25s;
+}
+.prisme small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #57677d;
+}
+.prisme a:not(.lead):hover h3 {
+  color: var(--blue);
+}
+.prisme .lead,
+.prisme .atlas,
+.prisme .figure {
+  min-height: clamp(418px, 33vw, 480px);
+  overflow: hidden;
+  border-radius: 22px;
+}
+.prisme .lead {
+  display: flex;
+  align-items: end;
+  color: white;
+  isolation: isolate;
+  padding: clamp(25px, 2.65vw, 44px);
+}
+.prisme .lead .pic,
+.prisme .lead:after {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  margin: 0;
+  z-index: -2;
+}
+.prisme .lead:after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #030f1f00 7%,
+    #06142c45 27%,
+    #061328a8 52%,
+    #061328f2 95%
+  );
+}
+.prisme .lead h3 {
+  font-size: clamp(34px, 3.35vw, 54px);
+  max-width: 19em;
+  line-height: 1.035;
+  margin: 14px 0 20px;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+  color: white;
+}
+.prisme .lead label,
+.prisme .lead small {
+  color: white;
+}
+.prisme .lead label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.prisme .lead label:before {
+  content: "";
+  background: #79edff;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+}
+.prisme i,
+.prisme .atlas button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #cad6eb;
+  transition: 0.24s;
+}
+.prisme .lead i {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  background: #ffffff30;
+  backdrop-filter: blur(8px);
+  color: white;
+  width: 44px;
+  height: 44px;
+}
+.prisme .lead:hover i {
+  background: white;
+  color: var(--ink);
+}
+.prisme .atlas {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(155deg, #e1faff, #e1eaff 50%, #f6f7ff 82%);
+  border: 1px solid #d5e0fc;
+}
+.prisme .relief {
+  position: relative;
+  flex: 1;
+  min-height: 212px;
+  background:
+    linear-gradient(90deg, #5072b613 1px, transparent 1px),
+    linear-gradient(#5072b613 1px, transparent 1px);
+  background-size: 45px 45px;
+}
+.prisme .relief canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(#000 75%, transparent);
+}
+.prisme .cap {
+  position: absolute;
+  inset: 16px 5.5% auto;
+}
+.prisme .cap strong {
+  color: #102d6d;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+.prisme .cap button {
+  width: 29px;
+  height: 29px;
+  font-size: 13px;
+}
+.prisme .atlas .pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fffffff5;
+  border: 1px solid #fff;
+  box-shadow: 0 3px 14px #25398830;
+  font: 500 12px monospace;
+  color: #173c91;
+}
+.prisme .pin:before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  height: 27px;
+  width: 1px;
+  background: #214ee8;
+}
+.prisme .pin:after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 24px);
+  width: 7px;
+  height: 7px;
+  background: #214ee8;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+.prisme .pin[aria-pressed="true"],
+.prisme .atlas button:hover {
+  background: #174bdb;
+  color: white;
+  box-shadow: 0 0 0 6px #3765fe25;
+  border-color: #174bdb;
+}
+.prisme .reader {
+  padding: 0 6% 6%;
+}
+.prisme .reader .bar > div {
+  display: flex;
+  gap: 6px;
+}
+.prisme .reader a {
+  display: block;
+  animation: fadeStory 0.35s ease-out;
+}
+.prisme .reader h3 {
+  font-size: clamp(21px, 1.88vw, 28px);
+  min-height: 3.42em;
+}
+.prisme .reader h3 svg {
+  display: inline;
+  color: var(--blue);
+}
+@keyframes fadeStory {
+  from {
+    transform: translateY(4px);
+    opacity: 0.4;
+  }
+}
+.prisme .trio {
+  display: grid;
+  grid-template-columns: 1.08fr 0.84fr 1.08fr;
+  gap: 3%;
+  margin-top: 36px;
+}
+.prisme .figure {
+  background: linear-gradient(140deg, #f3fbff, #eaedff);
+  padding: clamp(21px, 2.1vw, 36px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.prisme .figure label {
+  display: flex;
+}
+.prisme .figure b {
+  font-size: clamp(60px, 6.6vw, 102px);
+  letter-spacing: -0.09em;
+  font-weight: 550;
+  line-height: 1.1;
+  background: linear-gradient(125deg, #092046, #154fe7 48%, #7543dc);
+  background-clip: text;
+  color: transparent;
+}
+.prisme .figure h3 {
+  font-size: clamp(19px, 1.58vw, 24px);
+}
+.prisme h2 {
+  margin: 60px 0 28px;
+  gap: 18px;
+}
+.prisme .jobs {
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+}
+.prisme .report h3 {
+  font-size: clamp(26px, 2.3vw, 39px);
+}
+.prisme .report p {
+  color: #53607a;
+  margin-bottom: 14px;
+}
+.prisme .rank,
+.prisme .mini {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid #98aaca55;
+}
+.prisme .rank:first-child,
+.prisme .economy .mini:first-child {
+  border: 0;
+  padding-top: 0;
+}
+.prisme .rank label {
+  display: none;
+}
+.prisme .rank h3,
+.prisme .mini h3 {
+  font-size: clamp(17px, 1.42vw, 22px);
+  margin: 5px 0 10px;
+}
+.prisme .index {
+  color: var(--blue);
+  font-size: 32px;
+  align-self: start;
+  letter-spacing: -0.06em;
+  font-weight: 450;
+}
+.prisme .rank i {
+  flex: none;
+  margin-left: auto;
+}
+.prisme .pair,
+.prisme .field,
+.prisme .results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4%;
+  margin-top: 24px;
+}
+.prisme .mini .pic {
+  flex: 0 0 32%;
+  margin: 0;
+  border-radius: 10px;
+}
+.prisme .mini label {
+  font-size: 11px;
+}
+.prisme .night {
+  background: linear-gradient(115deg, #06142b, #0d2151 65%, #202c72);
+  color: white;
+  padding: 1px 0 34px;
+  margin-top: 45px;
+}
+.prisme .night label,
+.prisme .night a:not(.lead):hover h3 {
+  color: #86d9ff;
+}
+.prisme .night small,
+.prisme .night .report p {
+  color: #c1d3f0;
+}
+.prisme .economy {
+  grid-template-columns: 1.23fr 1fr;
+}
+.prisme .economy .lead h3 {
+  font-size: clamp(28px, 2.7vw, 41px);
+}
+.prisme .pair .mini:last-child:nth-child(odd),
+.prisme .results .mini:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.prisme .pair .mini:last-child:nth-child(odd) .pic,
+.prisme .results .mini:last-child:nth-child(odd) .pic {
+  flex-basis: 15.5%;
+}
+@media (max-width: 1023px) {
+  .prisme nav {
+    top: 64px;
+  }
+  .prisme .opening {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .prisme .wrap {
+    width: 93%;
+  }
+  .prisme .rank i {
+    display: none;
+  }
+  .prisme .trio {
+    gap: 18px;
+  }
+  .prisme .reader h3 {
+    font-size: 20px;
+  }
+  .prisme .pair,
+  .prisme .results {
+    display: block;
+  }
+  .prisme .mini .pic,
+  .prisme .pair .mini:last-child:nth-child(odd) .pic,
+  .prisme .results .mini:last-child:nth-child(odd) .pic {
+    flex-basis: 24%;
+  }
+}
+@media (max-width: 760px) {
+  .prisme .wrap {
+    width: 90%;
+  }
+  .prisme .opening,
+  .prisme .trio,
+  .prisme .jobs,
+  .prisme .economy,
+  .prisme .field {
+    grid-template-columns: 100%;
+    gap: 22px;
+  }
+  .prisme .mast {
+    gap: 10px;
+    padding: 20px 0 16px;
+  }
+  .prisme .mast time {
+    font-size: 11px;
+  }
+  .prisme .lead {
+    padding: 21px;
+    min-height: 345px;
+  }
+  .prisme .lead h3 {
+    font-size: 31px;
+  }
+  .prisme .atlas {
+    min-height: 405px;
+  }
+  .prisme .trio {
+    margin-top: 24px;
+  }
+  .prisme .figure {
+    min-height: 245px;
+  }
+  .prisme .figure b {
+    font-size: 70px;
+  }
+  .prisme .mini {
+    gap: 13px;
+  }
+  .prisme .mini .pic,
+  .prisme .pair .mini:last-child:nth-child(odd) .pic,
+  .prisme .results .mini:last-child:nth-child(odd) .pic {
+    flex-basis: 29%;
+  }
+  .prisme .mini small {
+    font-size: 11px;
+  }
+  .prisme h2 {
+    margin: 36px 0 22px;
+  }
+  .prisme .reader label {
+    font-size: 10px;
+  }
+  .prisme .pin {
+    font-size: 11px;
+  }
+  .prisme .night {
+    margin-top: 20px;
+  }
+  .prisme .rank {
+    gap: 14px;
+  }
+  .prisme .index {
+    font-size: 24px;
+  }
+  .prisme .mini h3 {
+    letter-spacing: -0.03em;
+  }
+  .prisme .reader h3 {
+    min-height: 3.42em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prisme * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.prisme .wrap {
+  padding-inline: 0;
+  width: min(88%, 1300px);
+}
+@media (max-width: 1023px) {
+  .prisme .wrap {
+    width: 91%;
+  }
+}
+.prisme .rank {
+  flex: 1;
+}
+.prisme .jobs > div:last-child,
+.prisme .economy > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.prisme .economy .mini {
+  flex: 1;
+}
+.prisme .figure label {
+  justify-content: space-between;
+  align-items: center;
+}
+.prisme a label {
+  pointer-events: none;
+}
+@media (min-width: 761px) {
+  .prisme .reader {
+    min-height: 202px;
+  }
+  .prisme .reader h3 {
+    font-size: clamp(20px, 1.8vw, 27px);
+  }
+}
+@media (max-width: 420px) {
+  .prisme .reader h3 {
+    min-height: 4.56em;
+  }
+  .prisme .atlas .pin {
+    width: 32px;
+    height: 32px;
+  }
+  .prisme .cap strong {
+    font-size: 10px;
+  }
+}
+@media (max-width: 1023px) {
+  .prisme .opening .lead img {
+    object-position: 30% center;
+  }
+}
+
+/* Surfaces sombres de l’édition Prisme */
+.prisme a.lead h3,
+.prisme a.lead:is(:hover, :focus-visible, :active) h3,
+.prisme .night :is(h2, h3),
+.prisme .i-letter h2 {
+  color: #fff;
+}
+.prisme .lead > div:last-of-type {
+  text-shadow: 0 1px 5px #03102280;
+}
+.prisme .night .item:is(:hover, :focus-visible) h3 {
+  color: #a7eaff;
+}
+.prisme .i-letter h2 {
+  margin: 0 0 14px;
+}
+.prisme .i-letter form label {
+  color: #f2f6ff;
+  font-family: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+.prisme .i-letter form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.prisme .i-letter form label a,
+.prisme .i-letter input[type="email"] {
+  color: white;
+}
+.prisme .i-letter input[type="email"]::placeholder {
+  color: #dfebff;
+  opacity: 1;
+}
+.prisme .i-letter input[type="email"] {
+  background: #061a4659;
+  border-color: #a8bdea;
+}
+.prisme .i-letter button,
+.prisme .i-letter button:hover {
+  background: #fff;
+  color: #091932;
+}
+.prisme :is(.night, .i-letter) :focus-visible,
+.prisme a.lead:focus-visible {
+  outline: 3px solid #89eaff;
+  outline-offset: 3px;
+}
+
+.prisme .i-letter {
+  scroll-margin-top: 145px;
+}
+.prisme .i-letter [role="alert"] {
+  color: #fff;
+}
+.prisme .trio:not(:has(.figure)),
+.prisme .opening:not(:has(.atlas)),
+.prisme .jobs:not(:has(.rank)),
+.prisme .economy:not(:has(.mini)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
