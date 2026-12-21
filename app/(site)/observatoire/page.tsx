@@ -5,11 +5,52 @@ import { getArticles } from '@/lib/content';
 import { getLigne } from '@/lib/offres';
 import { ArticleCard, CtaBand, PageHero, SectionHead } from '@/components/ui';
 import { ProduitList } from '@/components/offres';
-import { Barometre } from '@/components/live/Barometre';
+import { Atlas } from './Atlas';
 import { GridBg } from '@/components/GridBg';
 import { StudyRequestForm } from '@/components/StudyRequestForm';
 
 import './observatoire.css';
+
+function Relief() {
+  const peak = (x: number, y: number, a: number, b: number, w: number, h: number) =>
+    Math.exp(-(((x-a)/w)**2 + ((y-b)/h)**2));
+  function point(x: number, y: number) {
+    const z = 179*peak(x,y,.62,.34,.155,.245) + 99*peak(x,y,.28,.52,.153,.20)
+      + 77*peak(x,y,.81,.69,.17,.14) + 22*peak(x,y,.49,.5,.36,.4);
+    return [+(303+295*x-279*y).toFixed(1), +(150+140*x+142*y-z).toFixed(1)];
+  }
+  return (
+    <svg viewBox="0 0 640 490" className="obs-relief" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="obs-ink" x1="10%" y1="0%" x2="95%" y2="60%">
+          <stop stopColor="#177aba"/><stop offset=".54" stopColor="#164ed6"/><stop offset="1" stopColor="#6640cd"/>
+        </linearGradient>
+      </defs>
+      <g stroke="#9cafd2" strokeWidth=".85">
+        <path d="M24 313L303 171 598 311 319 453Z" />
+        {Array.from({length:11},(_,i)=><path key={i} opacity=".42" d={`M${24+29.5*i} ${313+14*i}l279 -142M${24+27.9*i} ${313-14.2*i}l295 140`}/>)}
+        {Array.from({length:61},(_,i)=><path key={i} d={`M${24+295*i/60} ${313+140*i/60}l${i%5 ? '-2 3':'-5 8'}M${319+279*i/60} ${453-142*i/60}l${i%5 ? '2 3':'5 8'}`}/>)}
+        <path d="M24 313v-80M598 311v-80M319 453v-21M303 171V56" strokeDasharray="3 5"/>
+      </g>
+      {Array.from({length:65},(_,i)=>{
+        const y=i/64;
+        const d=Array.from({length:71},(_,j)=>point(j/70,y).join(',')).join(' ');
+        return <g key={i}>
+          {i%2===0 && <polygon points={d+' '+point(1,y)[0]+',480 '+point(0,y)[0]+',480'} fill="white" opacity=".27" />}
+          <polyline points={d} stroke="url(#obs-ink)" strokeWidth={i%8 ? 2.45 : 1.1} strokeLinecap="round"
+            strokeDasharray={i%8 ? '0.1 4.7' : undefined} opacity={.45+.45*Math.sin(Math.PI*y)} />
+        </g>;
+      })}
+      {[[.28,.52,105,104],[.62,.34,320,43],[.89,.58,530,151]].map(([x,y,a,b],i)=>{
+        const [u,v]=point(x,y);
+        return <g key={i} stroke="#3158d1">
+          <path d={`M${u} ${v}L${a} ${b+28}V${b}`} strokeWidth="1.25"/>
+          <circle cx={u} cy={v} r="5" fill="#204dda" stroke="white" strokeWidth="2"/>
+        </g>;
+      })}
+    </svg>
+  );
+}
 
 function Figure({ index }: { index: number }) {
   return (
@@ -69,7 +110,7 @@ export default function Observatoire() {
       <div className="obs-intro">
       <PageHero pillar="observatoire" label={l.brand} title={<>Ce que l&apos;IA change dans les métiers, <span className="text-steel-500">étudié secteur par secteur.</span></>}
         lead="Cartographies des métiers exposés, baromètres d’adoption, rapports sectoriels et études sur mesure. Les synthèses sont gratuites ; les études approfondies se commandent."
-        aside={<div className="obs-meter"><Barometre /></div>}>
+        aside={<Atlas><Relief /></Atlas>}>
         <Link href={l.cta.href} className="btn-primary">{l.cta.label}</Link>
         <Link href="/actualites/" className="btn-secondary">Lire les synthèses gratuites</Link>
       </PageHero>
@@ -140,3 +181,4 @@ export default function Observatoire() {
     </>
   );
 }
+
