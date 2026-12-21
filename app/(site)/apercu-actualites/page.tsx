@@ -1,18 +1,12 @@
 import type { Metadata } from 'next';
-import Actualites from '../actualites/page';
-import './magazine-preview.css';
+import { Magazine } from './Magazine';
 
 export const metadata: Metadata = {
-  title: 'Aperçu · Actualités',
+  title: 'Actualités · La Une',
   robots: { index: false, follow: false },
   alternates: { canonical: '/actualites/' },
 };
 
-// The published magazine owns all queries, ordering, links and forms.
-export default function MagazinePreview() {
-  return (
-    <div className="mag1801">
-      <Actualites />
-    </div>
-  );
+export default function Preview() {
+  return <Magazine edition="une" />;
 }
