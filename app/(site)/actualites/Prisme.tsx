@@ -52,15 +52,13 @@ function Arrow({ dir = 0 }) {
     </svg>
   );
 }
+const shortDate = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
+});
 function Note({ a }: { a: Story }) {
   return (
     <small>
-      {new Date(a.date).toLocaleDateString("fr-FR", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC",
-      })}
+      {shortDate.format(new Date(a.date))}
       　·　{a.readingTime} min
       {a.count > 0 && "　·　" + a.count + " source" + (a.count > 1 ? "s" : "")}
     </small>
@@ -77,7 +75,7 @@ function Item({
 }) {
   if (!a) return null;
   return (
-    <Link href={href(a)} className={"item " + mode}>
+    <Link prefetch={false} href={href(a)} className={"item " + mode}>
       {rank ? (
         <b className="index">{num(rank)}</b>
       ) : (
@@ -267,7 +265,7 @@ function Atlas({ items }: { items: Story[] }) {
             ))}
           </div>
         </div>
-        <Link href={href(a)} key={j} aria-live="polite">
+        <Link prefetch={false} href={href(a)} key={j} aria-live="polite">
           <h3>
             {a.title} <Arrow dir={-45} />
           </h3>
@@ -419,7 +417,7 @@ export function Prisme({
             <div className="trio">
               <Item a={left} />
               {fig && (
-                <Link className="figure" href={href(fig)}>
+                <Link prefetch={false} className="figure" href={href(fig)}>
                   <label>
                     Le chiffre <Arrow dir={-45} />
                   </label>
