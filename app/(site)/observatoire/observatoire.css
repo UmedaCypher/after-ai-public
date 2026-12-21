@@ -2,22 +2,33 @@
   color: #091734;
   --obs-spectrum: linear-gradient(110deg,#0964ce,#2843de 52%,#6528cd);
 }
-.obs-intro section {
-  background: radial-gradient(ellipse at 99% 100%,#cecaff,transparent 52%),
-    radial-gradient(ellipse at 69% 35%,#c9edff,transparent 58%),#fbfdff;
-}
+.obs-intro section {background:#fff}
 .obs-intro section > [aria-hidden] {
-  background: linear-gradient(#3657a41a 1px, transparent 1px) center / 64px 64px,
-    linear-gradient(90deg,#3657a41a 1px,transparent 1px) center / 64px 64px;
-  mask-image: linear-gradient(95deg,transparent 4%,#000 85%);
+  background:linear-gradient(#2b47730a 1px,transparent 1px) center/64px 64px,
+    linear-gradient(90deg,#2b47730a 1px,transparent 1px) center/64px 64px;
+  mask-image:radial-gradient(ellipse 42% 76% at 75% 48%,black,transparent);
 }
 .obs-intro section > [aria-hidden] > div {display:none}
-.obs-intro section > [aria-hidden]::after {
-  content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;
-  background:#3164ec18;box-shadow:192px -256px #4686ed25,384px 192px #654dec24,-64px 128px #4ba8ff18,512px -128px #4f58de20,128px 256px #4877ff29,640px 0 #644aff1c;
-  animation:obs-light 5s ease-in-out infinite alternate;
+.obs-atlas {position:relative;display:grid;align-items:center;min-height:450px}
+.obs-atlas details,.obs-relief {grid-area:1/1;min-width:0}
+.obs-atlas details:not([open]) {position:absolute;inset:0;pointer-events:none}
+.obs-atlas summary {pointer-events:auto;position:absolute;right:0;top:0;z-index:2;display:grid;place-items:center;list-style:none;border-radius:50%;width:44px;height:44px;color:#2343a5;background:white;border:1px solid #d6dfef;cursor:pointer}
+.obs-atlas summary::-webkit-details-marker {display:none}
+.obs-atlas summary:hover,.obs-atlas summary:focus-visible {background:#edf4ff}
+.obs-atlas details[open] {position:relative}
+.obs-atlas details[open] summary {right:-8px;top:-20px}
+.obs-atlas details[open] + svg,.obs-atlas details[open] summary path:first-child,.obs-atlas details:not([open]) summary path:last-child {display:none}
+.obs-relief {width:112%;max-width:none;margin-left:-6%;pointer-events:none}
+.obs-ping {transform-box:fill-box;transform-origin:center;opacity:.34}
+@media(prefers-reduced-motion:no-preference) {
+  .obs-ping {animation:obs-pulse 4.8s ease-out infinite}
+  @keyframes obs-pulse {0%{transform:scale(.55);opacity:.7}65%,100%{transform:scale(1.95);opacity:0}}
 }
-@keyframes obs-light {from{opacity:.42}to{opacity:1}}
+@media(max-width:1023px){
+  .obs-atlas {min-height:0}
+  .obs-relief {width:100%;max-width:620px;margin:auto}
+  .obs-intro section > [aria-hidden] {mask-image:radial-gradient(ellipse 80% 42% at 50% 75%,black,transparent)}
+}
 .obs-intro .label-mono,.obs-method .label-mono {
   font:500 12px/1.5 "Geist Mono Variable",monospace;text-transform:uppercase;letter-spacing:.085em;color:#354b70;
 }
