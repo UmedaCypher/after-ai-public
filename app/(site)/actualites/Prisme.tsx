@@ -449,7 +449,7 @@ export function Prisme({
             <section className="night">
               <div className="wrap">
                 <Head>Sur le terrain</Head>
-                <div className="field">
+                <div className="prisme-terrain-grid">
                   {entries(practice.slice(0, 2), "report")}
                 </div>
                 <div className="pair">{entries(practice.slice(2), "mini")}</div>

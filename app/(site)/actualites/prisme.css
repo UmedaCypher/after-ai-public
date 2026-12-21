@@ -449,7 +449,7 @@
   margin-left: auto;
 }
 .prisme .pair,
-.prisme .field,
+.prisme .prisme-terrain-grid,
 .prisme .results {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -529,7 +529,7 @@
   .prisme .trio,
   .prisme .jobs,
   .prisme .economy,
-  .prisme .field {
+  .prisme .prisme-terrain-grid {
     grid-template-columns: 100%;
     gap: 22px;
   }
