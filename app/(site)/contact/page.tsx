@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/ui';
@@ -13,7 +14,7 @@ export const metadata: Metadata = pageMeta({
 export default function Contact() {
   return (
     <>
-      <PageHero label="Contact" title="Parlons-en." lead="Un projet d'entreprise, une étude, un programme pour votre territoire ou une simple question : écrivez-nous, nous revenons vers vous rapidement." />
+      <PageHero aside={<Planche sujet="contact" />} label="Contact" title="Parlons-en." lead="Un projet d'entreprise, une étude, un programme pour votre territoire ou une simple question : écrivez-nous, nous revenons vers vous rapidement." />
       <section className="wrap section-y">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
           <ContactForm />

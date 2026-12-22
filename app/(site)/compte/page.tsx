@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -32,7 +33,7 @@ export default async function Compte() {
 
   return (
     <>
-      <PageHero label="Mon compte" title="Bonjour." lead={user.email ? `Connecté avec ${user.email}.` : 'Vous êtes connecté.'} />
+      <PageHero aside={<Planche sujet="reseau" />} label="Mon compte" title="Bonjour." lead={user.email ? `Connecté avec ${user.email}.` : 'Vous êtes connecté.'} />
       <section className="wrap section-y">
         <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
           <div className="space-y-12">
@@ -68,7 +69,7 @@ export default async function Compte() {
                         )}
                         {total > 0 && (
                           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-steel-100" role="progressbar" aria-label="Progression" aria-valuemin={0} aria-valuemax={total} aria-valuenow={count}>
-                            <div className="h-full rounded-full bg-blue" style={{ width: `${Math.round((count / total) * 100)}%` }} />
+                            <div className="h-full rounded-full bg-spectre" style={{ width: `${Math.round((count / total) * 100)}%` }} />
                           </div>
                         )}
                       </li>

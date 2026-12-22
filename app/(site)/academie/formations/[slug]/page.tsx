@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { site } from '@/lib/site';
 import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
@@ -42,7 +43,8 @@ export default async function FormationPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <section className="relative overflow-hidden border-b border-line">
         <Glow />
-        <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20">
+        <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20 grid pl-split">
+          <div>
           <Link href={`/academie/#${f.famille}`} className="text-[15px] text-muted transition-colors hover:text-ink">← Académie · {famille.label}</Link>
           <div className="mt-10 flex flex-wrap items-center gap-2">
             <FormationStatus f={f} />
@@ -55,10 +57,12 @@ export default async function FormationPage({ params }: Props) {
             <a href="#ouverture" className="btn-primary">Être prévenu de l’ouverture</a>
             <Link href="/academie/l-ia-par-ou-commencer/" className="btn-secondary">Commencer par le parcours gratuit</Link>
           </div>
+          </div>
+          <Planche sujet="livre" />
         </div>
       </section>
 
-      <section className="wrap section-y">
+      <section className="wrap section-y pl-course">
         <div className="grid gap-16 lg:grid-cols-[1fr_360px]">
           <div>
             <h2 className="t-h2">Pour qui ?</h2>

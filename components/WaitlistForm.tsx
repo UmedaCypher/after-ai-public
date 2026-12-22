@@ -48,7 +48,7 @@ export function WaitlistForm({ dark = false }: { dark?: boolean }) {
   }
 
   const fieldCls = dark
-    ? 'h-12 w-full rounded-full border border-white/15 bg-white/5 px-5 text-base text-white placeholder:text-steel-500 focus:border-blue focus:outline-none'
+    ? 'h-12 w-full rounded-full border border-white/15 bg-white/5 px-5 text-base text-white placeholder:text-steel-300 focus:border-blue focus:outline-none'
     : 'h-12 w-full rounded-full border border-line-strong bg-white px-5 text-base text-ink placeholder:text-muted focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue-soft';
 
   return (

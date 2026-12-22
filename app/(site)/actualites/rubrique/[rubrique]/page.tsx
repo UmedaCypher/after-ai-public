@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { notFound } from 'next/navigation';
@@ -24,10 +25,11 @@ export default async function RubriquePage({ params }: Props) {
   const [lead, ...rest] = getArticlesByRubrique(r.slug);
   return (
     <>
-      <header className="wrap pb-6 pt-10 lg:pt-12">
+      <header className="wrap pl-split pl-index"><div>
         <p className="label-mono">Actualités</p>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{r.label}</h1>
         <p className="mt-3 max-w-2xl text-ink-2">{r.text}</p>
+      </div><Planche sujet="edition" />
       </header>
       <RubriqueBar active={r.slug} />
       <section className="wrap py-12 lg:py-16">

@@ -119,7 +119,7 @@ export function ContactForm() {
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div>
         <label className="flex gap-3 text-[14px] leading-relaxed text-ink-2">
-          <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 shrink-0 accent-[#2f6bff]" {...a11y('consent')} />
+          <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 shrink-0 accent-[#2154d5]" {...a11y('consent')} />
           <span>J&apos;ai pris connaissance du fait que les informations saisies sont utilisées uniquement pour répondre à ma demande et assurer son suivi. Elles ne sont ni vendues ni cédées. <Link href="/politique-de-confidentialite/" className="underline underline-offset-2 hover:text-ink">Politique de confidentialité</Link></span>
         </label>
         {err('consent')}

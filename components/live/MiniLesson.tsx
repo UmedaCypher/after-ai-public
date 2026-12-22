@@ -25,7 +25,7 @@ export function MiniLesson() {
         <span className="font-mono text-[12.5px] tabular-nums text-muted">{progress} %</span>
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-steel-100">
-        <div className="h-full rounded-full bg-blue transition-[width] duration-700" style={{ width: `${progress}%` }} />
+        <div className="h-full rounded-full bg-spectre transition-[width] duration-700" style={{ width: `${progress}%` }} />
       </div>
       <p className="mt-7 text-xl font-semibold tracking-tight">Quelle demande donnera la meilleure réponse ?</p>
       <ul className="mt-5 space-y-2.5">
@@ -36,7 +36,7 @@ export function MiniLesson() {
               <span className="mr-2 font-mono text-[12.5px] text-muted">{String.fromCharCode(65 + n)}</span>{o}
               {(hover === n || (isChosen && s === 4)) && (
                 <svg width="18" height="18" viewBox="0 0 18 18" className={`absolute -bottom-2 right-8 drop-shadow ${s === 3 ? 'scale-90' : ''} transition-transform`} aria-hidden="true">
-                  <path d="M3 2l11 6.5-5 1.2L6.8 15z" fill="#0b0e14" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+                  <path d="M3 2l11 6.5-5 1.2L6.8 15z" fill="#091734" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
                 </svg>
               )}
             </li>

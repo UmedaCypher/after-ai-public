@@ -431,16 +431,6 @@
   font-size: 18px;
   max-width: 44ch;
 }
-body:has(.continuite) footer {
-  background: #07142c;
-}
-body:has(.continuite) footer .btn-inverse,
-body:has(.continuite) footer input {
-  border-radius: 100px;
-}
-body:has(.continuite) footer input {
-  padding-inline: 16px;
-}
 @media (max-width: 900px) {
   :where(.continuite) .conviction .max-w-5xl {
     max-width: 68%;

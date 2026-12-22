@@ -31,8 +31,8 @@ export function LoginForm({ suite }: { suite: string }) {
       <fieldset>
         <legend className="text-sm font-medium">Vous êtes</legend>
         <div className="mt-2 flex flex-wrap gap-4 text-[15px]">
-          <label className="flex items-center gap-2"><input type="radio" name="account_type" value="particulier" defaultChecked className="accent-[#2f6bff]" /> Un particulier</label>
-          <label className="flex items-center gap-2"><input type="radio" name="account_type" value="pro" className="accent-[#2f6bff]" /> Une organisation</label>
+          <label className="flex items-center gap-2"><input type="radio" name="account_type" value="particulier" defaultChecked className="accent-[#2154d5]" /> Un particulier</label>
+          <label className="flex items-center gap-2"><input type="radio" name="account_type" value="pro" className="accent-[#2154d5]" /> Une organisation</label>
         </div>
         <p className="mt-1.5 text-[13px] text-muted">Utile seulement à la création du compte. Modifiable ensuite.</p>
       </fieldset>

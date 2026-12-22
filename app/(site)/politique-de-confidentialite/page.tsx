@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
@@ -15,7 +16,7 @@ function Todo({ children }: { children: React.ReactNode }) {
 
 export default function Confidentialite() {
   return (
-    <section className="wrap max-w-3xl py-16 sm:py-24">
+    <section className="wrap pl-legal py-16 sm:py-24"><div>
       <p className="kicker"><span className="h-px w-6 bg-blue" aria-hidden="true" />Informations</p>
       <h1 className="mt-6 text-4xl sm:text-5xl">Politique de confidentialité</h1>
       <p className="mt-6 border-l-2 border-blue pl-5 text-[15px] leading-relaxed text-ink-2">
@@ -54,6 +55,7 @@ export default function Confidentialite() {
         <p>Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, de limitation et d&apos;opposition, ainsi que du droit de retirer votre consentement à tout moment. Pour les exercer : <Todo>adresse de contact dédiée</Todo>. En attendant, vous pouvez utiliser le <Link href="/contact/">formulaire de contact</Link>.</p>
         <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr).</p>
       </div>
+    </div><Planche sujet="prive" />
     </section>
   );
 }

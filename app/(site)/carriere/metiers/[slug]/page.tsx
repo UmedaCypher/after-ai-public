@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -42,7 +43,8 @@ export default async function FicheMetier({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <section className="relative overflow-hidden border-b border-line">
         <GridBg fade="right" anchor="right" cells={[[1, 0], [0, 2], [3, 1]]} />
-        <div className="wrap section-y relative sm:py-16">
+        <div className="wrap section-y relative sm:py-16 grid pl-split">
+          <div>
           <Link href="/carriere/diagnostic/#fiches" className="text-sm text-ink-2 hover:text-ink">← Toutes les fiches métier</Link>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="text-sm text-ink-2">{d.family}</span>
@@ -50,13 +52,18 @@ export default async function FicheMetier({ params }: Props) {
           </div>
           <h1 className="mt-4 t-h1">{d.title}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">{d.summary}</p>
+          </div>
+          <Planche sujet="metier" />
         </div>
       </section>
 
-      <section className="wrap section-y">
+      <section className="wrap section-y pl-work">
         <div className="grid gap-5 md:grid-cols-2">
-          {blocks.map((b) => (
+          {blocks.map((b, i) => (
             <div key={b.title} className="card !p-7">
+              <svg className="pl-symbol" viewBox="0 0 56 40" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                <path d={['M4 28H14Q24 28 30 18T52 8M4 34H14Q24 34 30 24T52 14','M6 20H50M16 10V30M28 4V36M40 11V29','M8 28L28 5L48 28ZM18 28L28 16L38 28','M5 30L22 13L32 23L50 5M37 5H50V18'][i]} />
+              </svg>
               <h2 className="text-xl">{b.title}</h2>
               <ul className="mt-5 space-y-3">
                 {b.items.map((it) => (

@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/ui';
 import { createAdminClient } from '@/lib/supabase/server';
@@ -17,7 +18,7 @@ export default async function Verifier({ params }: { params: Promise<{ code: str
     : null;
   return (
     <>
-      <PageHero label="Académie" title="Vérifier une attestation." lead={`Attestations délivrées par l’${site.name}.`} />
+      <PageHero aside={<Planche sujet="attestation" />} label="Académie" title="Vérifier une attestation." lead={`Attestations délivrées par l’${site.name}.`} />
       <section className="wrap section-y">
         <div className="card mx-auto max-w-lg">
           {cert ? (

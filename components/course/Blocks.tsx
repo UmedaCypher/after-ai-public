@@ -111,12 +111,12 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             return <Checklist key={i} {...b} />;
           case 'keypoints':
             return (
-              <div key={i} className="my-10 rounded-2xl bg-ground-dark p-6 text-steel-200 sm:p-8">
-                <p className="font-mono text-[12.5px] text-steel-500">L&apos;essentiel</p>
+              <div key={i} className="my-10 rounded-2xl bg-night p-6 text-steel-200 sm:p-8">
+                <p className="font-mono text-[12.5px] text-steel-300">L&apos;essentiel</p>
                 <ul className="mt-4 space-y-3">
                   {b.items.map((it, j) => (
                     <li key={j} className="flex gap-3 text-base">
-                      <svg width="16" height="16" viewBox="0 0 16 16" className="mt-1.5 shrink-0 text-blue" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <svg width="16" height="16" viewBox="0 0 16 16" className="mt-1.5 shrink-0 text-[#8fb8ff]" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       <span><Inline text={it} /></span>
                     </li>
                   ))}

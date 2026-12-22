@@ -16,7 +16,7 @@ export function ModuleNav({ course, modules, upcoming = [], current }: { course:
         <span className="font-medium text-ink">Progression</span>
         <span className="font-mono text-muted">{pct} %</span>
       </div>
-      <div className="mt-2 h-1.5 rounded-full bg-steel-100"><div className="h-1.5 rounded-full bg-blue transition-[width] duration-500" style={{ width: `${pct}%` }} /></div>
+      <div className="mt-2 h-1.5 rounded-full bg-steel-100"><div className="h-1.5 rounded-full bg-spectre transition-[width] duration-500" style={{ width: `${pct}%` }} /></div>
       <ol className="mt-6 space-y-1">
         {modules.map((m, i) => {
           const isDone = done.includes(m.slug);

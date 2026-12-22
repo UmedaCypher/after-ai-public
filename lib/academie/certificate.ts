@@ -19,7 +19,7 @@ export interface CertificateData {
 
 export const W = 2480;
 export const H = 1754;
-const C = { ink: '#0b0e14', ink2: '#3d4658', muted: '#7d889c', line: '#e3e7ee', blue: '#2f6bff', soft: '#eaf0ff' };
+const C = { ink: '#091734', ink2: '#394b68', muted: '#52627c', line: '#dce4f1', blue: '#2154d5', soft: '#e8efff' };
 const SANS = '"Geist Variable", ui-sans-serif, system-ui, sans-serif';
 const MONO = '"Geist Mono Variable", ui-monospace, monospace';
 
@@ -54,12 +54,17 @@ export async function drawCertificate(canvas: HTMLCanvasElement, d: CertificateD
 
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, W, H);
-  // Halo bleu discret, comme sur le site.
-  const g = ctx.createRadialGradient(W - 220, 160, 0, W - 220, 160, 900);
-  g.addColorStop(0, 'rgba(47,107,255,0.16)');
-  g.addColorStop(1, 'rgba(47,107,255,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, H);
+  // Grille fine et halos cyan et lavande, comme sur le site.
+  ctx.fillStyle = 'rgba(27,57,100,0.05)';
+  for (let x = 60; x < W; x += 118) ctx.fillRect(x, 60, 2, H - 120);
+  for (let y = 60; y < H; y += 118) ctx.fillRect(60, y, W - 120, 2);
+  for (const [x, y, r, rgb, a] of [[W - 260, 260, 900, '153,132,252', 0.26], [W - 900, 120, 800, '152,221,255', 0.36], [M, H / 2 + 60, 1300, '255,255,255', 1]] as const) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb},${a})`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
   // Filet de cadre.
   ctx.strokeStyle = C.line;
   ctx.lineWidth = 3;
@@ -68,7 +73,7 @@ export async function drawCertificate(canvas: HTMLCanvasElement, d: CertificateD
   // Logo : disque + arc bleu, nom.
   ctx.fillStyle = C.ink;
   ctx.beginPath(); ctx.arc(M + 36, M + 36, 36, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = C.blue; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.strokeStyle = '#5b8cff'; ctx.lineWidth = 7; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.arc(M + 36, M + 36 + 18, 20, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
   ctx.textBaseline = 'middle';
   const [word, num] = [d.org.replace(/\s*\d+$/, ''), d.org.match(/\d+$/)?.[0] ?? ''];
@@ -93,7 +98,9 @@ export async function drawCertificate(canvas: HTMLCanvasElement, d: CertificateD
   fit(ctx, d.name || 'Votre nom', 600, 150, W - 2 * M);
   ctx.fillStyle = C.ink;
   ctx.fillText(d.name || 'Votre nom', M, 740);
-  ctx.fillStyle = C.blue;
+  const trait = ctx.createLinearGradient(M, 0, M + 220, 0);
+  trait.addColorStop(0, '#095fc5'); trait.addColorStop(0.52, '#2843de'); trait.addColorStop(1, '#6528cd');
+  ctx.fillStyle = trait;
   ctx.fillRect(M, 800, 220, 8);
   ctx.fillStyle = C.line;
   ctx.fillRect(M + 220, 803, W - 2 * M - 220, 2);

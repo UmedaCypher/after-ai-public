@@ -1,7 +1,9 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { CtaBand, PageHero, SectionHead } from '@/components/ui';
 import { LignesGrid } from '@/components/offres';
+import { emblemes } from '@/components/Embleme';
 
 export const metadata: Metadata = pageMeta({
   title: 'À propos de l’Institut 1801',
@@ -19,7 +21,7 @@ const engagements = [
 export default function APropos() {
   return (
     <>
-      <PageHero label="Notre mission" title="Le travail change vite. Personne ne devrait le subir seul."
+      <PageHero aside={<Planche sujet="reseau" />} label="Notre mission" title="Le travail change vite. Personne ne devrait le subir seul."
         lead="L’Institut 1801 est né d'un constat simple : l'IA transforme les métiers plus vite que les dispositifs de formation et d'orientation. Il n'y aura pas de retour en arrière. Il faut donc aider chacun à s'adapter, au plus tôt." />
       <section className="wrap section-y">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
@@ -41,7 +43,7 @@ export default function APropos() {
       <section className="border-t border-line bg-ground-alt">
         <div className="wrap section-y">
           <SectionHead label="Ce que nous faisons" title={<>Connaissance, préparation, action. <span className="text-steel-500">Quatre offres, un même but.</span></>} />
-          <div className="mt-16"><LignesGrid /></div>
+          <div className="mt-16"><LignesGrid colored emblems={emblemes} /></div>
         </div>
       </section>
       <section id="pourquoi-1801" className="scroll-mt-24 border-t border-line">

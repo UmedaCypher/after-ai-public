@@ -91,7 +91,7 @@ export function DemoCalculateur() {
         <span className="font-mono tabular-nums">{m} min</span>
       </div>
       <div className="relative mt-3 h-1.5 rounded-full bg-steel-200">
-        <div className="absolute inset-y-0 left-0 rounded-full bg-blue transition-[width] duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${(m / 30) * 100}%` }} />
+        <div className="absolute inset-y-0 left-0 rounded-full bg-spectre transition-[width] duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${(m / 30) * 100}%` }} />
         <div className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-blue shadow transition-[left] duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ left: `${(m / 30) * 100}%` }} />
       </div>
       <div className="mt-7 grid grid-cols-[1fr_auto] items-end gap-4">
@@ -146,7 +146,7 @@ export function DemoFinancements() {
           <p className="whitespace-nowrap text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">{droits.toLocaleString('fr-FR')} €</p>
         </div>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-steel-200">
-          <div className="h-full rounded-full bg-blue transition-[width] duration-1000 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${(droits / sit.plafond) * 100}%` }} />
+          <div className="h-full rounded-full bg-spectre transition-[width] duration-1000 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${(droits / sit.plafond) * 100}%` }} />
         </div>
       </div>
     </div>

@@ -1,18 +1,7 @@
 /* Spectre · pages publiques et espace personnel. Les quatre compositions
    déjà dédiées conservent leurs propres règles. */
 @media screen {
-:where(#contenu:not(:has(.accueil,.prisme,.ac-spectre,.obs-intro)),body > .min-h-svh) {
-  --color-ink:#091734;
-  --color-ink-2:#394b68;
-  --color-ground-dark:#091939;
-  --color-ground-alt:#f6f9ff;
-  --color-line:#dce4f1;
-  --color-line-strong:#bdcbe1;
-  --color-muted:#52627c;
-  --color-blue:#2154d5;
-  --sp-ink:linear-gradient(110deg,#095fc5,#2843de 52%,#6528cd);
-  --sp-paper:linear-gradient(135deg,#fff 8%,#f4f8ff);
-  --sp-night:radial-gradient(ellipse at 98% 105%,#4835b6,transparent 65%),linear-gradient(110deg,#07152f,#103879);
+:where(#contenu:not(:has(.accueil,.prisme,.ac-spectre)),body > .min-h-svh) {
   --sp-halo:radial-gradient(ellipse 32% 57% at 82% 63%,#9984fc42,transparent),
     radial-gradient(ellipse 34% 64% at 68% 47%,#98ddff66,transparent),
     radial-gradient(ellipse 50% 42% at 69% 97%,#b1ceff46,transparent),white;

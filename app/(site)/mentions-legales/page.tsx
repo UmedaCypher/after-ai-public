@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
@@ -15,7 +16,7 @@ function Todo({ children }: { children: React.ReactNode }) {
 
 export default function MentionsLegales() {
   return (
-    <section className="wrap max-w-3xl py-16 sm:py-24">
+    <section className="wrap pl-legal py-16 sm:py-24"><div>
       <p className="kicker"><span className="h-px w-6 bg-blue" aria-hidden="true" />Informations</p>
       <h1 className="mt-6 text-4xl sm:text-5xl">Mentions légales</h1>
       <p className="mt-6 border-l-2 border-blue pl-5 text-[15px] leading-relaxed text-ink-2">
@@ -34,6 +35,7 @@ export default function MentionsLegales() {
         <h2>Données personnelles</h2>
         <p>Voir la <Link href="/politique-de-confidentialite/">politique de confidentialité</Link>.</p>
       </div>
+    </div><Planche sujet="dossier" />
     </section>
   );
 }

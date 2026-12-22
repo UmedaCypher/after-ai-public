@@ -38,6 +38,11 @@ export const photos: Record<string, Photo> = {
   'temoignage-assistante-de-direction': u('temoignage-assistante-de-direction', 'Christin Hume', 'christinhumephoto', 'person-using-macbook-hBuwVLcYTnA'),
   'temoignage-dirigeant-btp-devis': u('temoignage-dirigeant-btp-devis', 'Scott Blake', 'sunburned_surveyor', 'seven-construction-workers-standing-on-white-field-x-ghf9LjrVg'),
   'trier-l-actualite-de-l-ia': u('trier-l-actualite-de-l-ia', 'Priscilla Du Preez', 'priscilladupreez', 'BjhUu6BpUZA'),
+  'austin-lau-figma-publicites-claude-code': u('austin-lau-figma-publicites-claude-code', 'Bernd Dittrich', 'hdbernd', 'computer-screen-displaying-code-and-terminal-output-fmH6yLBwEPw'),
+  'chatgpt-travail-mail-client-confidentiel': u('chatgpt-travail-mail-client-confidentiel', 'Kaitlyn Baker', 'kaitlynbaker', 'person-using-laptop-vZJdYl5JVXY'),
+  'ia-tpe-pme-usages-france-num': u('ia-tpe-pme-usages-france-num', 'Omar Lopez', 'omarlopez1', 'a-woman-standing-in-front-of-a-counter-oovoC0zQjxw'),
+  'portland-trail-blazers-ia-avis-clients': u('portland-trail-blazers-ia-avis-clients', 'Markus Spiske', 'markusspiske', 'BfphcCvhl6E'),
+  'preparer-entretien-embauche-chatgpt': u('preparer-entretien-embauche-chatgpt', 'Vitaly Gariev', 'silverkblack', 'woman-in-suit-interviews-man-across-table-Hl1HIQ0fmQk'),
   'rentabilite-ia-entreprise-calcul': u('rentabilite-ia-entreprise-calcul', 'Jakub Żerdzicki', 'jakubzerdzicki', 'a-calculator-sitting-on-top-of-a-table-next-to-a-laptop-8wLZi9OhsWU'),
 };
 

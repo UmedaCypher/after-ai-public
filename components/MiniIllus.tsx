@@ -1,84 +1,58 @@
-/** Petites illustrations au trait, pour ne pas laisser que du texte.
- *  Trait encre, un seul accent bleu, fond de grille discret. Décoratives (aria-hidden). */
-type Name = 'economies' | 'productivite' | 'connaissance' | 'preparation' | 'action' | 'adapter' | 'reconvertir';
+/** Petites illustrations isométriques de la charte Spectre : verre clair, un seul élément en dégradé.
+ *  Décoratives (aria-hidden), sans aucun chiffre. */
+type Name = 'economies' | 'productivite';
 
-const ink = 'var(--color-ink)';
-const blue = 'var(--color-blue)';
-const soft = 'var(--color-steel-200)';
-const s = { fill: 'none', stroke: ink, strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+const trait = '#6984ca';
 
-const art: Record<Name, React.ReactNode> = {
-  // Coût par dossier qui baisse : barres décroissantes, la dernière en bleu.
-  economies: (
-    <>
-      <path d="M20 92h120" {...s} />
-      <rect x="30" y="28" width="18" height="64" rx="3" fill={soft} />
-      <rect x="58" y="42" width="18" height="50" rx="3" fill={soft} />
-      <rect x="86" y="56" width="18" height="36" rx="3" fill={soft} />
-      <rect className="mi-bar" x="114" y="68" width="18" height="24" rx="3" fill={blue} />
-      <path d="M36 18c30 4 58 18 86 40" {...s} strokeDasharray="3 5" />
-      <path d="m114 52 8 6-10 2" {...s} />
-    </>
-  ),
-  // Temps rendu : un cadran dont un quart repasse en bleu.
-  productivite: (
-    <>
-      <circle cx="80" cy="56" r="36" {...s} />
-      <path d="M80 20a36 36 0 0 1 36 36" fill="none" stroke={blue} strokeWidth="6" strokeLinecap="round" />
-      <path d="M80 56V34M80 56l14 10" {...s} />
-      <circle cx="80" cy="56" r="2.5" fill={ink} />
-      <path d="M128 30h14M135 23v14" fill="none" stroke={blue} strokeWidth="1.5" strokeLinecap="round" />
-    </>
-  ),
-  connaissance: (
-    <>
-      <rect x="44" y="18" width="56" height="72" rx="6" {...s} />
-      <path d="M56 36h32M56 48h32M56 60h20" {...s} stroke={soft} strokeWidth="4" />
-      <circle cx="100" cy="72" r="14" {...s} fill="var(--color-white)" />
-      <path d="m110 82 12 12" {...s} />
-      <circle cx="100" cy="72" r="5" fill={blue} />
-    </>
-  ),
-  preparation: (
-    <>
-      <path d="M30 92h28V72h28V52h28V32h16" {...s} />
-      <circle className="mi-step" cx="44" cy="84" r="5" fill={blue} />
-      <path d="M30 92h100" {...s} stroke={soft} />
-    </>
-  ),
-  action: (
-    <>
-      <rect x="28" y="40" width="34" height="34" rx="6" {...s} />
-      <path d="M38 57h14" {...s} />
-      <path d="M66 57h26m-7-7 7 7-7 7" {...s} />
-      <rect x="98" y="40" width="34" height="34" rx="6" fill={blue} />
-      <path d="m107 57 6 6 11-12" fill="none" stroke="var(--color-white)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </>
-  ),
-  // Même chemin, qui monte.
-  adapter: (
-    <>
-      <path d="M20 80h50c20 0 30-36 70-44" {...s} />
-      <path d="M20 80h120" {...s} stroke={soft} strokeDasharray="3 5" />
-      <circle cx="140" cy="36" r="6" fill={blue} />
-    </>
-  ),
-  // Une bifurcation vers un autre métier.
-  reconvertir: (
-    <>
-      <path d="M20 60h50" {...s} />
-      <path d="M70 60c20 0 30-28 70-28" {...s} stroke={soft} />
-      <path d="M70 60c20 0 30 28 70 28" {...s} />
-      <circle cx="70" cy="60" r="4" {...s} fill="var(--color-white)" />
-      <circle cx="140" cy="88" r="6" fill={blue} />
-    </>
-  ),
-};
+/** Prisme isométrique posé au sol. (x, y) = coin avant, w = demi-largeur, h = hauteur. */
+function Prisme({ x, y, w, h, plein, id, className }: { x: number; y: number; w: number; h: number; plein?: boolean; id: string; className?: string }) {
+  const d = w / 2;
+  return (
+    <g className={className} strokeWidth="1.1" strokeLinejoin="round" stroke={plein ? '#2843de' : trait}>
+      <path d={`M${x - w} ${y - d}V${y - d - h}L${x} ${y - h}V${y}Z`} fill={plein ? `url(#${id}-plein)` : `url(#${id}-verre)`} />
+      <path d={`M${x + w} ${y - d}V${y - d - h}L${x} ${y - h}V${y}Z`} fill={plein ? '#3a2fc0' : '#dfe8ff'} fillOpacity={plein ? 1 : 0.85} />
+      <path d={`M${x} ${y - h}l${-w} ${-d} ${w} ${-d} ${w} ${d}Z`} fill={plein ? '#8fb4ff' : '#fff'} />
+    </g>
+  );
+}
 
 export function MiniIllus({ name, className = '' }: { name: Name; className?: string }) {
+  const id = `mi-${name}`;
   return (
-    <svg viewBox="0 0 160 110" className={`h-auto w-full max-w-[160px] ${className}`} aria-hidden="true" focusable="false">
-      {art[name]}
+    <svg viewBox="0 0 170 124" className={`h-auto w-full max-w-[180px] ${className}`} aria-hidden="true" focusable="false" fill="none">
+      <defs>
+        <linearGradient id={`${id}-plein`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#1482d3" /><stop offset=".52" stopColor="#2843de" /><stop offset="1" stopColor="#6528cd" /></linearGradient>
+        <linearGradient id={`${id}-verre`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff" /><stop offset="1" stopColor="#cfdcff" /></linearGradient>
+        <pattern id={`${id}-trame`} width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="#5870b7" opacity=".3" /></pattern>
+      </defs>
+      <rect width="170" height="124" fill={`url(#${id}-trame)`} />
+      {name === 'economies' ? (
+        // Le coût d'un dossier qui baisse : quatre colonnes, la dernière en dégradé.
+        <>
+          <Prisme id={id} x={32} y={82} w={17} h={56} />
+          <Prisme id={id} x={66} y={93} w={17} h={46} />
+          <Prisme id={id} x={100} y={104} w={17} h={34} />
+          <Prisme id={id} x={134} y={115} w={17} h={18} plein className="mi-bar" />
+          <path d="M44 14C84 18 118 40 134 74" stroke="#2843de" strokeWidth="1.4" strokeDasharray="3 5" />
+          <circle cx="134" cy="78" r="8" fill="#2843de" opacity=".16" /><circle cx="134" cy="78" r="3.5" fill="#2843de" stroke="#fff" strokeWidth="1.2" />
+        </>
+      ) : (
+        // Le temps rendu : un cadran posé à plat, un quart en relief et en dégradé.
+        <>
+          <path d="M25 66v14c0 17 27 31 60 31s60-14 60-31V66" fill={`url(#${id}-verre)`} stroke={trait} strokeWidth="1.1" />
+          <ellipse cx="85" cy="66" rx="60" ry="31" fill="#fff" stroke={trait} strokeWidth="1.1" />
+          {Array.from({ length: 12 }, (_, i) => {
+            const a = (i * Math.PI) / 6, c = Math.cos(a), s = Math.sin(a), p = (n: number) => n.toFixed(1);
+            return <path key={i} d={`M${p(85 + 53 * c)} ${p(66 + 27.4 * s)}L${p(85 + 47 * c)} ${p(66 + 24.3 * s)}`} stroke={trait} strokeWidth="1.2" />;
+          })}
+          <g className="mi-quart">
+            <path d="M85 54v12h60V54Z" fill={`url(#${id}-plein)`} />
+            <path d="M85 54V23c33 0 60 14 60 31Z" fill="#8fb4ff" stroke="#2843de" strokeWidth="1.1" strokeLinejoin="round" />
+            <path d="M85 54h60v12H85Z" fill={`url(#${id}-plein)`} stroke="#2843de" strokeWidth="1.1" strokeLinejoin="round" />
+          </g>
+          <path d="M85 66L58 80" stroke="#091734" strokeWidth="2" strokeLinecap="round" /><circle cx="85" cy="66" r="3.2" fill="#091734" />
+        </>
+      )}
     </svg>
   );
 }

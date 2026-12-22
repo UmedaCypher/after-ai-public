@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -47,7 +48,7 @@ export default async function Organisation() {
 
   return (
     <>
-      <PageHero label="Mon compte" title="Mon organisation." lead="Invitez vos équipes, attribuez les formations et suivez leur progression." />
+      <PageHero aside={<Planche sujet="reseau" />} label="Mon compte" title="Mon organisation." lead="Invitez vos équipes, attribuez les formations et suivez leur progression." />
       <section className="wrap section-y space-y-16">
         <p><Link href="/compte/" className="text-[15px] text-muted hover:text-ink">← Mon compte</Link></p>
 
@@ -120,7 +121,7 @@ export default async function Organisation() {
                       <p className="font-medium">Inviter une personne</p>
                       <input type="hidden" name="org" value={org.id} />
                       <label className="block"><span className="text-sm font-medium">Adresse e-mail</span><input name="email" type="email" required className={input} /></label>
-                      <label className="flex items-center gap-2 text-[14px]"><input type="checkbox" name="role" value="admin" className="accent-[#2f6bff]" /> Responsable (peut inviter et attribuer)</label>
+                      <label className="flex items-center gap-2 text-[14px]"><input type="checkbox" name="role" value="admin" className="accent-[#2154d5]" /> Responsable (peut inviter et attribuer)</label>
                     </ActionForm>
                     <ActionForm action={assignSeat} submit="Attribuer la place" done="Place attribuée.">
                       <p className="font-medium">Attribuer une formation</p>

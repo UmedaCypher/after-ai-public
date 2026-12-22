@@ -81,16 +81,19 @@ export default function Reconversion() {
         <h2 id="sait-t" className="t-h2 mt-5 max-w-3xl">Le doute est légitime. Il n’est pas une fatalité.</h2>
         <ul className="mt-12 grid gap-10 md:grid-cols-3">
           <li className="border-t border-ink pt-6">
+            <svg className="pl-symbol" viewBox="0 0 86 40" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 32C24 32 22 7 44 7H83M3 22C24 22 22 17 44 17H83M3 12C24 12 22 27 44 27H83" /></svg>
             <p className="text-xl font-semibold leading-snug tracking-tight">La plupart des emplois seront transformés, plutôt que rendus superflus.</p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2">L’intervention humaine reste nécessaire dans la grande majorité des métiers exposés.</p>
             <a href={oit.url} target="_blank" rel="noopener noreferrer" className="mt-4 block text-[13px] text-muted hover:text-ink">{oit.source}, {oit.date}</a>
           </li>
           <li className="border-t border-line-strong pt-6">
+            <svg className="pl-symbol" viewBox="0 0 86 40" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M23 3A17 17 0 1 0 23 37ZM30 3A17 17 0 1 1 30 37Z" /></svg>
             <p className="text-xl font-semibold leading-snug tracking-tight">Environ la moitié des emplois exposés pourraient y gagner.</p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2">L’IA y prend des tâches et augmente la productivité de ceux qui savent s’en servir.</p>
             <a href={fmi.url} target="_blank" rel="noopener noreferrer" className="mt-4 block text-[13px] text-muted hover:text-ink">{fmi.source}, {fmi.date}</a>
           </li>
           <li className="border-t border-line-strong pt-6">
+            <svg className="pl-symbol" viewBox="0 0 86 40" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 20H26C44 20 41 5 64 5H80M26 20C44 20 41 35 64 35H80M26 20H80" /></svg>
             <p className="text-xl font-semibold leading-snug tracking-tight">Près de 40 % des compétences évolueront d’ici 2030.</p>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2">Se former n’est pas un aveu de retard : c’est ce que la plupart des actifs auront à faire.</p>
             <a href={wef.url} target="_blank" rel="noopener noreferrer" className="mt-4 block text-[13px] text-muted hover:text-ink">{wef.source}, {wef.date}</a>

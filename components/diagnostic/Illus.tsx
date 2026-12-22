@@ -12,8 +12,8 @@ export const swatch: Record<TaskId, string> = {
   questions: 'bg-steel-500',
   synthese: 'bg-steel-300',
   recherche: 'bg-steel-200',
-  creation: 'bg-[#566073]',
-  code: 'bg-[#9ea8b8]',
+  creation: 'bg-[#4b5f86]',
+  code: 'bg-[#93a6c8]',
   reunions: 'bg-steel-100 border border-steel-200',
   relation: 'dg-hatch',
   terrain: 'dg-dots',
@@ -45,7 +45,7 @@ export function WeekBoard({ hours, alloc, ai, caption }: { hours: number; alloc:
                 const a = ai?.[t.id] ?? 0;
                 return (
                   <div key={t.id} className={`dg-seg relative ${swatch[t.id]}`} style={{ flexGrow: h, flexBasis: 0 }}>
-                    <div className="dg-ai absolute inset-x-0 bottom-0 bg-blue" style={{ height: `${a * 100}%`, transitionDelay: `${300 + n * 60}ms` }} />
+                    <div className="dg-ai absolute inset-x-0 bottom-0 bg-spectre" style={{ height: `${a * 100}%`, transitionDelay: `${300 + n * 60}ms` }} />
                   </div>
                 );
               })}
@@ -81,7 +81,7 @@ function Search() {
         {['Tâches exposées', 'Tâches préservées', 'Compétences à acquérir'].map((t, n) => (
           <li key={t} className="flex items-center justify-between rounded-lg bg-steel-50 px-3 py-2.5 text-[14px]">
             <span>{t}</span>
-            <span className="h-1.5 rounded-full bg-steel-200" style={{ width: `${70 - n * 18}px` }}><span key={i} className="block h-full rounded-full bg-blue transition-[width] duration-700" style={{ width: `${[78, 30, 55][(n + i) % 3]}%` }} /></span>
+            <span className="h-1.5 rounded-full bg-steel-200" style={{ width: `${70 - n * 18}px` }}><span key={i} className="block h-full rounded-full bg-spectre transition-[width] duration-700" style={{ width: `${[78, 30, 55][(n + i) % 3]}%` }} /></span>
           </li>
         ))}
       </ul>
@@ -127,7 +127,7 @@ function Screen() {
             </div>
           ))}
         </div>
-        <svg className="dg-cursor absolute left-0 top-0" width="16" height="20" viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z" fill="#0b0e14" stroke="#fff" strokeWidth="1.2" /></svg>
+        <svg className="dg-cursor absolute left-0 top-0" width="16" height="20" viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z" fill="#091734" stroke="#fff" strokeWidth="1.2" /></svg>
       </div>
     </div>
   );
@@ -189,11 +189,11 @@ function Fork() {
     <div className={frame}>
       <p className="label-mono">Deux chemins</p>
       <svg viewBox="0 0 320 200" className="mt-3 h-[180px] w-full sm:h-[210px]" fill="none">
-        <path className="dg-path" d="M10 100 H120 C170 100 170 40 220 40 H310" stroke="#2f6bff" strokeWidth="2.5" />
-        <path className="dg-path" d="M10 100 H120 C170 100 170 160 220 160 H310" stroke="#0b0e14" strokeWidth="2.5" />
-        <circle cx="120" cy="100" r="5" fill="#0b0e14" />
-        <text className="dg-fade" x="220" y="28" fontSize="12.5" fill="#3d4658" fontFamily="inherit">Même métier, augmenté</text>
-        <text className="dg-fade" x="220" y="186" fontSize="12.5" fill="#3d4658" fontFamily="inherit">Nouveau métier</text>
+        <path className="dg-path" d="M10 100 H120 C170 100 170 40 220 40 H310" stroke="#2843de" strokeWidth="2.5" />
+        <path className="dg-path" d="M10 100 H120 C170 100 170 160 220 160 H310" stroke="#091734" strokeWidth="2.5" />
+        <circle cx="120" cy="100" r="5" fill="#091734" />
+        <text className="dg-fade" x="220" y="28" fontSize="12.5" fill="#394b68" fontFamily="inherit">Même métier, augmenté</text>
+        <text className="dg-fade" x="220" y="186" fontSize="12.5" fill="#394b68" fontFamily="inherit">Nouveau métier</text>
       </svg>
     </div>
   );

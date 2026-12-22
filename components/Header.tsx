@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from './Logo';
+import { Embleme } from './Embleme';
 import { PillarGlyph } from './PillarMark';
 import { activeNavItem, nav, primaryAction, site, type NavItem } from "@/lib/site";
 
@@ -27,6 +28,7 @@ function MegaPanel({ item, id, onLeave }: { item: NavItem; id: string; onLeave: 
           <Link href={item.href} className="mt-3 inline-flex items-center gap-2 text-[15px] font-medium text-ink hover:text-blue">
             Voir la rubrique <span aria-hidden="true">→</span>
           </Link>
+          {item.pillar && <div className={`pole-${item.pillar.slug} mt-6 max-w-[190px]`}><Embleme slug={item.pillar.slug} /></div>}
         </div>
         <ul className="col-span-5 flex flex-col [&>li:first-child>a]:pt-0">
           {item.links?.map((l) => (
@@ -42,8 +44,7 @@ function MegaPanel({ item, id, onLeave }: { item: NavItem; id: string; onLeave: 
           ))}
         </ul>
         {item.feature && (
-          <Link href={item.feature.href} className="group relative col-span-4 flex flex-col justify-between overflow-hidden rounded-2xl bg-ground-dark p-6 text-white">
-            <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue/40 blur-3xl" aria-hidden="true" />
+          <Link href={item.feature.href} className="group relative col-span-4 flex flex-col justify-between overflow-hidden rounded-2xl bg-night p-6 text-white">
             <span className="label-mono relative text-steel-300">{item.feature.label}</span>
             <span className="relative mt-10">
               <span className="block text-xl font-medium tracking-tight">{item.feature.title}</span>
@@ -121,7 +122,7 @@ export function Header() {
               const expanded = mega === item.href;
               const base = `group relative flex h-9 items-center gap-1 rounded-full px-2.5 text-[14px] xl:gap-1.5 xl:text-[15px] xl:px-3.5 font-medium transition-[color,background-color,box-shadow] ${active ? 'nav-on text-ink' : expanded ? 'bg-white/70 text-ink' : 'text-ink-2 hover:bg-white/60 hover:text-ink'}`;
               const glyph = item.pillar && (
-                <PillarGlyph slug={item.pillar.slug} size={13} className={`hidden xl:block transition-colors ${active ? 'text-blue' : 'text-steel-300 group-hover:text-steel-500'}`} />
+                <PillarGlyph slug={item.pillar.slug} size={13} className={`hidden xl:block transition-colors ${active ? 'text-blue' : 'text-steel-500 group-hover:text-blue'}`} />
               );
               return (
                 <li key={item.href} className="flex items-center">
@@ -186,7 +187,7 @@ export function Header() {
                 {active && <span className="absolute -left-6 top-4 h-9 w-[3px] rounded-r-full bg-blue" aria-hidden="true" />}
                 <Link href={item.href} aria-current={active ? 'page' : undefined} className={`flex h-11 items-center gap-3 text-2xl font-medium tracking-tight ${active ? 'text-ink' : ''}`}>
                   {item.pillar
-                    ? <PillarGlyph slug={item.pillar.slug} size={18} className={active ? 'text-blue' : 'text-steel-300'} />
+                    ? <PillarGlyph slug={item.pillar.slug} size={18} className={active ? 'text-blue' : 'text-steel-500'} />
                     : <span className="w-[18px]" aria-hidden="true" />}
                   <span className="flex-1">{item.label}</span>
                   {active

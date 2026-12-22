@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -52,7 +53,8 @@ export default async function CoursePage({ params }: Props) {
       )}
       <section className="relative overflow-hidden border-b border-line">
         <Glow />
-        <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20">
+        <div className="wrap enter relative pb-20 pt-16 sm:pb-24 sm:pt-20 grid pl-split">
+          <div>
           <Link href="/academie/#formations" className="text-[15px] text-muted transition-colors hover:text-ink">← Académie de l’Institut 1801</Link>
           <div className="mt-10 flex flex-wrap items-center gap-2">
             <span className="chip">{c.level}</span>
@@ -65,10 +67,12 @@ export default async function CoursePage({ params }: Props) {
             <StartButton course={c.slug} modules={c.modules.map((m) => m.slug)} />
             <span className="label">Sans inscription · progression enregistrée sur cet appareil</span>
           </div>
+          </div>
+          <Planche sujet="livre" />
         </div>
       </section>
 
-      <section className="wrap section-y">
+      <section className="wrap section-y pl-course">
         <div className="grid gap-16 lg:grid-cols-[1fr_360px]">
           <div>
             <dl className="grid grid-cols-3 border-y border-line">
