@@ -38,7 +38,7 @@ export function Atelier(){
           <span>{String.fromCharCode(65+i)}</span>{o}
           {i===picked && <b aria-label={done?'Bonne réponse':'Réessayer'}>{done?'✓':'×'}</b>}
         </button>)}</div>
-      <div className="ac-feedback" role="status">{done && <span><strong>Bonne réponse.</strong> Un rôle, un contexte, un format : l&apos;IA sait exactement quoi produire.</span>}</div>
+      <div className="ac-feedback" role="status" hidden={!done}><span><span aria-hidden="true">✓</span> <strong>Bonne réponse.</strong> Un rôle, un contexte, un format : l&apos;IA sait exactement quoi produire.</span></div>
     </div>
   </div>;
 }
