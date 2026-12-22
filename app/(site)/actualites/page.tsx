@@ -21,7 +21,6 @@ export default function Actualites() {
       description,
       readingTime,
       sources,
-      une,
       exemple,
     }) => ({
       slug,
@@ -31,9 +30,8 @@ export default function Actualites() {
       description,
       readingTime,
       count: sources?.length ?? 0,
-      une,
       exemple,
     }),
   );
-  return <Prisme articles={articles} leadSlug={getUne()[0]?.slug} />;
+  return <Prisme articles={articles} leadSlug={getUne()?.slug} />;
 }

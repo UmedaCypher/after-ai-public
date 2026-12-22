@@ -5,7 +5,6 @@ description: "Anthropic compare, métier par métier, les tâches que l'IA pourr
 date: 2026-12-08
 rubrique: metiers
 readingTime: 7
-une: 4
 type: Décryptage
 author: "Rédaction Institut 1801"
 sources:

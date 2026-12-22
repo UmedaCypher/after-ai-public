@@ -37,7 +37,7 @@ const articles = read('articles')
     ...(data.essentiel ? { essentiel: fr(data.essentiel) } : {}),
     ...(data.keywords ? { keywords: data.keywords } : {}),
     ...(data.faq ? { faq: data.faq.map(({ q, a }) => ({ q: fr(q), a: fr(a) })) } : {}),
-    ...(data.une ? { une: data.une } : {}),
+    ...(data.epingle === true ? { epingle: true } : {}),
     ...(data.exemple ? { exemple: true } : {}),
     html: fr(marked.parse(content)),
   }))

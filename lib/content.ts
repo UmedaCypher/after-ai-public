@@ -37,8 +37,8 @@ export interface Article {
   keywords?: string[];
   /** Questions fréquentes affichées en fin d'article et balisées en FAQPage. */
   faq?: { q: string; a: string }[];
-  /** Position à la une (1 = article principal). */
-  une?: number;
+  /** Épinglé à la une d'Actualités, devant les plus récents (`epingle: true`). */
+  epingle?: boolean;
   /** Contenu d'exemple à remplacer par un vrai récit. */
   exemple?: boolean;
   html: string;
@@ -51,7 +51,9 @@ export const getMetier = (slug: string) => getMetiers().find((m) => m.slug === s
 export const getArticles = () => data.articles as Article[];
 export const getArticle = (slug: string) => getArticles().find((a) => a.slug === slug);
 export const getArticlesByRubrique = (r: string) => getArticles().filter((a) => a.rubrique === r);
-export const getUne = () => getArticles().filter((a) => a.une).sort((a, b) => (a.une ?? 99) - (b.une ?? 99));
+// Article à la une : l'article épinglé s'il y en a un, sinon le plus récent (hors récits d'exemple).
+// getArticles() est trié du plus récent au plus ancien : si plusieurs sont épinglés, le plus récent l'emporte.
+export const getUne = () => getArticles().find((a) => a.epingle) ?? getArticles().find((a) => !a.exemple);
 
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
