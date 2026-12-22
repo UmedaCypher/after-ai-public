@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
+@import "./spectre-site.css";
 
 /* Institut 1801 — système visuel v2 : monochrome, gris bleutés, un seul accent bleu. */
 @theme {
