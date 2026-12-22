@@ -18,8 +18,8 @@ export function ProfileForm({ profile }: { profile: Profile }) {
       <fieldset>
         <legend className="text-sm font-medium">Type de compte</legend>
         <div className="mt-2 flex flex-wrap gap-4 text-[15px]">
-          <label className="flex items-center gap-2"><input type="radio" name="account_type" value="particulier" defaultChecked={profile.account_type === 'particulier'} className="accent-[#2f6bff]" /> Particulier</label>
-          <label className="flex items-center gap-2"><input type="radio" name="account_type" value="pro" defaultChecked={profile.account_type === 'pro'} className="accent-[#2f6bff]" /> Organisation</label>
+          <label className="flex items-center gap-2"><input type="radio" name="account_type" value="particulier" defaultChecked={profile.account_type === 'particulier'} className="accent-[#2154d5]" /> Particulier</label>
+          <label className="flex items-center gap-2"><input type="radio" name="account_type" value="pro" defaultChecked={profile.account_type === 'pro'} className="accent-[#2154d5]" /> Organisation</label>
         </div>
       </fieldset>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -33,7 +33,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         </label>
       </div>
       <label className="flex gap-2.5 text-[14px] leading-snug text-ink-2">
-        <input type="checkbox" name="newsletter" defaultChecked={profile.newsletter} className="mt-0.5 h-4 w-4 shrink-0 accent-[#2f6bff]" />
+        <input type="checkbox" name="newsletter" defaultChecked={profile.newsletter} className="mt-0.5 h-4 w-4 shrink-0 accent-[#2154d5]" />
         <span>Recevoir la lettre de l’Institut 1801 par e-mail.</span>
       </label>
       <div className="flex items-center gap-4">

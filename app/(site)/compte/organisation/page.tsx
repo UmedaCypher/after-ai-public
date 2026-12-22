@@ -121,7 +121,7 @@ export default async function Organisation() {
                       <p className="font-medium">Inviter une personne</p>
                       <input type="hidden" name="org" value={org.id} />
                       <label className="block"><span className="text-sm font-medium">Adresse e-mail</span><input name="email" type="email" required className={input} /></label>
-                      <label className="flex items-center gap-2 text-[14px]"><input type="checkbox" name="role" value="admin" className="accent-[#2f6bff]" /> Responsable (peut inviter et attribuer)</label>
+                      <label className="flex items-center gap-2 text-[14px]"><input type="checkbox" name="role" value="admin" className="accent-[#2154d5]" /> Responsable (peut inviter et attribuer)</label>
                     </ActionForm>
                     <ActionForm action={assignSeat} submit="Attribuer la place" done="Place attribuée.">
                       <p className="font-medium">Attribuer une formation</p>

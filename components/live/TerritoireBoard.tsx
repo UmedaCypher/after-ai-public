@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 /** Illustration vivante du programme territorial : un tableau de bord qui avance sur trois mois. Exemple fictif. */
 const steps = ['Diagnostic', 'Sensibilisation', 'Académie', 'Entreprises', 'Bilan'];
+const contour = 'M30 46C46 20 92 14 124 22S206 14 238 36s54 40 46 72-22 62-62 72-68-2-104 6-76-4-94-34S16 70 30 46Z';
 const communes = [[48, 60], [110, 40], [160, 92], [92, 120], [210, 58], [236, 128], [140, 150], [58, 150], [190, 170], [260, 86]] as const;
 
 function useTick(max: number, ms: number) {
@@ -33,11 +34,18 @@ export function TerritoireBoard() {
       </div>
       <div className="mt-5 grid gap-5 sm:grid-cols-[1fr_170px]">
         <svg viewBox="0 0 300 200" className="w-full rounded-xl bg-steel-50" role="img" aria-label="Carte d'exemple : les communes rejointes par le programme s'allument.">
-          <path d="M30 40 L120 18 L230 30 L285 90 L262 170 L150 188 L40 172 L14 100 Z" fill="#fff" stroke="#dce2ec" strokeWidth="1.5" />
+          <defs>
+            <linearGradient id="tb-trait" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#1482d3" /><stop offset=".52" stopColor="#2843de" /><stop offset="1" stopColor="#6528cd" /></linearGradient>
+            <linearGradient id="tb-fond" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff" /><stop offset="1" stopColor="#dfe5ff" /></linearGradient>
+          </defs>
+          <path d={contour} fill="url(#tb-fond)" stroke="url(#tb-trait)" strokeWidth="1.5" />
+          {[0.87, 0.74, 0.61, 0.48, 0.35, 0.22].map((k) => (
+            <path key={k} d={contour} fill="none" stroke="url(#tb-trait)" strokeOpacity={0.55 - k * 0.32} strokeWidth="1.1" vectorEffect="non-scaling-stroke" transform={`translate(${(1 - k) * 178} ${(1 - k) * 84}) scale(${k})`} />
+          ))}
           {communes.map(([x, y], i) => (
             <g key={i}>
-              {i < reached && <circle cx={x} cy={y} r="13" fill="rgb(47 107 255 / .12)" />}
-              <circle cx={x} cy={y} r={i < reached ? 5 : 3.5} fill={i < reached ? '#2f6bff' : '#c2cbd9'} style={{ transition: 'all .4s' }} />
+              {i < reached && <circle cx={x} cy={y} r="13" fill="rgb(72 104 240 / .18)" />}
+              <circle cx={x} cy={y} r={i < reached ? 5 : 3.5} fill={i < reached ? '#2843de' : '#a9bbde'} stroke="#fff" strokeWidth={1.5} style={{ transition: 'all .4s' }} />
             </g>
           ))}
         </svg>
@@ -54,7 +62,7 @@ export function TerritoireBoard() {
         {steps.map((s, n) => (
           <li key={s}>
             <span className="block h-1.5 overflow-hidden rounded-full bg-steel-100">
-              <span className={`block h-full rounded-full ${n < step ? 'bg-ink' : n === step ? 'bg-blue' : ''}`} style={{ width: n < step ? '100%' : n === step ? `${(p * steps.length - n) * 100}%` : '0%' }} />
+              <span className={`block h-full rounded-full ${n < step ? 'bg-ink' : n === step ? 'bg-spectre' : ''}`} style={{ width: n < step ? '100%' : n === step ? `${(p * steps.length - n) * 100}%` : '0%' }} />
             </span>
             <span className={`mt-1.5 block truncate text-[11.5px] ${n <= step ? 'text-ink' : 'text-muted'}`}>{s}</span>
           </li>

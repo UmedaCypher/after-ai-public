@@ -38,13 +38,13 @@ export function MetierMorph() {
               <span className="font-mono text-[13px] tabular-nums text-muted">{on ? v : 0} %</span>
             </div>
             <div className="relative h-2 overflow-hidden rounded-full bg-steel-100">
-              <div className="absolute inset-y-0 left-0 rounded-full bg-blue transition-[width] duration-[900ms] ease-[cubic-bezier(.7,0,.2,1)]" style={{ width: on ? `${v}%` : '0%', transitionDelay: `${n * 90}ms` }} />
+              <div className="absolute inset-y-0 left-0 rounded-full bg-spectre transition-[width] duration-[900ms] ease-[cubic-bezier(.7,0,.2,1)]" style={{ width: on ? `${v}%` : '0%', transitionDelay: `${n * 90}ms` }} />
             </div>
           </div>
         ))}
       </div>
       <div className="mt-7 flex items-center gap-5 border-t border-line pt-5 text-[13px] text-muted">
-        <span className="flex items-center gap-2"><span className="h-2 w-5 rounded-full bg-blue" />Part que l&apos;IA peut prendre</span>
+        <span className="flex items-center gap-2"><span className="h-2 w-5 rounded-full bg-spectre" />Part que l&apos;IA peut prendre</span>
         <span className="flex items-center gap-2"><span className="h-2 w-5 rounded-full bg-steel-100" />Reste humain</span>
       </div>
       <div className="mt-5 flex gap-1.5" aria-hidden="true">

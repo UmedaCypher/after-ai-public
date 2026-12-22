@@ -4,30 +4,30 @@
 @import "./spectre-site.css";
 @import "./planches.css";
 
-/* Institut 1801 — système visuel v2 : monochrome, gris bleutés, un seul accent bleu. */
+/* Institut 1801, charte « Spectre » : encre marine, gris bleutés, dégradé bleu vers violet. */
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --color-white: #ffffff;
   --color-ground: #ffffff;
-  --color-ground-alt: #f4f6f9;
-  --color-ground-dark: #0a0c10;
-  --color-ink: #0b0e14;
-  --color-ink-2: #3d4658;      /* texte courant secondaire, 9:1 sur blanc */
-  --color-muted: #646d80;      /* labels et méta, 5:1 sur blanc */
-  --color-line: #e3e7ee;
-  --color-line-strong: #cfd5df;
-  --color-steel-50: #f6f8fb;
-  --color-steel-100: #eceff5;
-  --color-steel-200: #dce2ec;
-  --color-steel-300: #c2cbd9;
-  --color-steel-500: #7d889c;
-  --color-steel-700: #39424f;
-  --color-blue: #2f6bff;
-  --color-blue-deep: #1d4fd6;
-  --color-blue-soft: #eaf0ff;
-  --color-blue-ice: #cfdcff;
+  --color-ground-alt: #f6f9ff;
+  --color-ground-dark: #091939;
+  --color-ink: #091734;
+  --color-ink-2: #394b68;      /* texte courant secondaire, 9:1 sur blanc */
+  --color-muted: #52627c;      /* labels et méta, 5:1 sur blanc */
+  --color-line: #dce4f1;
+  --color-line-strong: #bdcbe1;
+  --color-steel-50: #f5f8fe;
+  --color-steel-100: #eaf0fa;
+  --color-steel-200: #d7e1f1;
+  --color-steel-300: #bccbe2;
+  --color-steel-500: #64779a;
+  --color-steel-700: #2b3d60;
+  --color-blue: #2154d5;
+  --color-blue-deep: #1a41ad;
+  --color-blue-soft: #e8efff;
+  --color-blue-ice: #c9d8ff;
   /* Sections à fond bleu : texte et filets sur --color-blue */
   --color-on-blue: #ffffff;
   --color-on-blue-muted: #d6e2ff; /* uniquement en grand corps (titres) */
@@ -54,6 +54,20 @@
   :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; border-radius: 6px; }
 }
 
+/* Dégradés de la charte, communs à toutes les pages */
+:root {
+  --sp-ink: linear-gradient(110deg, #095fc5, #2843de 52%, #6528cd);
+  --sp-paper: linear-gradient(135deg, #fff 8%, #f4f8ff);
+  --sp-night: radial-gradient(ellipse at 98% 105%, #4835b6, transparent 65%), linear-gradient(110deg, #07152f, #103879);
+}
+@utility bg-spectre { background-image: var(--sp-ink); }
+@utility bg-night { background: var(--sp-night); }
+
+/* Emblèmes des pôles (components/Embleme.tsx) ; l'accueil garde ses propres réglages */
+:where(.embleme) { width: 100%; height: 124px; margin-top: 20px; color: var(--pole-ink, var(--color-blue)); transition: transform .8s var(--ease-out-soft); }
+:where(.group:hover) :where(.embleme) { transform: rotate(9deg) scale(1.05); }
+@media (prefers-reduced-motion: reduce) { :where(.group:hover) :where(.embleme) { transform: none; } }
+
 /* Mise en page */
 @utility wrap { @apply mx-auto w-full max-w-[1280px] px-6 sm:px-12 lg:px-20; }
 @utility section-y { @apply py-24 sm:py-32; }
@@ -74,7 +88,7 @@
   transition: transform 160ms var(--ease-out-soft), background-color 160ms, border-color 160ms, color 160ms;
   &:active { transform: scale(0.97); }
 }
-@utility btn-primary { @apply btn bg-ink text-white hover:bg-steel-700; }
+@utility btn-primary { @apply btn bg-ink text-white hover:bg-blue; }
 @utility btn-secondary { @apply btn border border-line-strong bg-white text-ink hover:border-ink; }
 @utility btn-inverse { @apply btn bg-white text-ink hover:bg-steel-100; }
 
@@ -93,7 +107,7 @@
 }
 @utility card-link {
   @apply card;
-  &:hover { transform: translateY(-2px); border-color: var(--color-line-strong); box-shadow: 0 12px 32px -16px rgb(11 14 20 / 0.18); }
+  &:hover { transform: translateY(-2px); border-color: var(--color-line-strong); box-shadow: 0 12px 32px -16px rgb(9 23 52 / 0.18); }
 }
 @utility chip { @apply inline-flex h-7 items-center rounded-full border border-line bg-white px-3 text-[13px] font-medium text-ink-2; }
 @utility field {
@@ -105,13 +119,13 @@
 /* Fond « reflet » : grille fine + halo bleu (suivi du curseur dans le héros) */
 .grid-ground {
   background-image:
-    linear-gradient(to right, rgb(11 14 20 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(11 14 20 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgb(9 23 52 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(9 23 52 / 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
 }
 .glow {
-  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 30%), rgb(47 107 255 / 0.16), transparent 60%);
+  background: radial-gradient(600px circle at var(--mx, 70%) var(--my, 30%), rgb(33 84 213 / 0.16), transparent 60%);
   transition: background 120ms linear;
 }
 
@@ -166,7 +180,7 @@
 /* Méga menu */
 @keyframes mega-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.mega-panel { animation: mega-in .22s cubic-bezier(.2,.7,.2,1) both; box-shadow: 0 24px 48px -24px rgb(11 14 20 / .18); }
+.mega-panel { animation: mega-in .22s cubic-bezier(.2,.7,.2,1) both; box-shadow: 0 24px 48px -24px rgb(9 23 52 / .18); }
 .mega-scrim { animation: fade-in .2s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .mega-panel, .mega-scrim { animation: none; } }
 
@@ -184,14 +198,14 @@
 .rotator-word.is-off { transform: translateY(-140%); }
 .rotator-word:not(.is-on) { opacity: 0; transition: transform .6s cubic-bezier(.7,0,.2,1), opacity .3s .3s; }
 .rotator-word.is-on { opacity: 1; transition: transform .6s cubic-bezier(.7,0,.2,1), opacity 0s; }
-.live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #2f6bff; box-shadow: 0 0 0 0 rgb(47 107 255 / .6); animation: live 1.6s infinite; }
-@keyframes live { 70% { box-shadow: 0 0 0 7px rgb(47 107 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(47 107 255 / 0); } }
+.live-dot { width: 7px; height: 7px; border-radius: 9999px; background: var(--color-blue); box-shadow: 0 0 0 0 rgb(33 84 213 / .6); animation: live 1.6s infinite; }
+@keyframes live { 70% { box-shadow: 0 0 0 7px rgb(33 84 213 / 0); } 100% { box-shadow: 0 0 0 0 rgb(33 84 213 / 0); } }
 .live-row { animation: row-in .45s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.typing { width: 6px; height: 6px; border-radius: 9999px; background: #2f6bff; animation: blink .8s infinite alternate; }
+.typing { width: 6px; height: 6px; border-radius: 9999px; background: var(--color-blue); animation: blink .8s infinite alternate; }
 @keyframes blink { to { opacity: .2; } }
 .scanline { position: absolute; left: -8px; right: -8px; height: 44px; top: 0; pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgb(47 107 255 / .08) 60%, rgb(47 107 255 / .5) 100%); border-bottom: 1px solid rgb(47 107 255 / .6);
+  background: linear-gradient(to bottom, transparent, rgb(33 84 213 / .08) 60%, rgb(33 84 213 / .5) 100%); border-bottom: 1px solid rgb(33 84 213 / .6);
   animation: scan 3.9s cubic-bezier(.6,0,.4,1) infinite; }
 @keyframes scan { 0% { transform: translateY(-44px); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(300px); opacity: 0; } }
 .stamp-ring { animation: spin 14s linear infinite; }
@@ -199,7 +213,7 @@
 .marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
 .marquee.rev { animation-direction: reverse; animation-duration: 55s; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-.misreg { text-shadow: .045em .03em 0 rgb(47 107 255 / .85); }
+.misreg { text-shadow: .045em .03em 0 rgb(33 84 213 / .85); }
 @media (prefers-reduced-motion: reduce) { .marquee, .stamp-ring, .scanline, .swap-in { animation: none; } .grid-cell { animation: none; opacity: .7; } }
 .swap-in { animation: swap-in .5s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes swap-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
@@ -246,12 +260,11 @@
 @keyframes dg-fade { 0%, 45% { opacity: 0; } 58%, 90% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dg-type { width: var(--w, 10ch); } .dg-stamp, .dg-msg1, .dg-msg3, .dg-fade, .dg-card { opacity: 1; } .dg-path { stroke-dashoffset: 0; } }
 
-/* Petites illustrations au trait (components/MiniIllus.tsx) : un seul mouvement lent au survol */
-.mi-bar, .mi-step { transition: transform .6s var(--ease-out-soft); transform-box: fill-box; }
-.mi-bar { transform-origin: bottom; }
-.group:hover .mi-bar { transform: scaleY(.7); }
-.group:hover .mi-step { transform: translate(28px, -20px); }
-@media (prefers-reduced-motion: reduce) { .group:hover .mi-bar, .group:hover .mi-step { transform: none; } }
+/* Petites illustrations isométriques (components/MiniIllus.tsx) : un seul mouvement lent au survol */
+.mi-bar, .mi-quart { transition: transform .6s var(--ease-out-soft); }
+.group:hover .mi-bar { transform: translateY(5px); }
+.group:hover .mi-quart { transform: translateY(-7px); }
+@media (prefers-reduced-motion: reduce) { .group:hover .mi-bar, .group:hover .mi-quart { transform: none; } }
 
 /* Magazine : sommaire à vignette flottante (components/live/FloatIndex.tsx) */
 .findex-row { transition: opacity .35s ease; }
@@ -262,7 +275,7 @@
 }
 .findex-float { position: fixed; left: 0; top: 0; z-index: 40; width: 300px; aspect-ratio: 4 / 3; pointer-events: none; opacity: 0; scale: .85; transition: opacity .3s ease, scale .45s cubic-bezier(.2,.7,.2,1); }
 .findex-float.is-on { opacity: 1; scale: 1; }
-.findex-img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 60px -20px rgb(11 14 20 / .45); animation: fade-in .3s ease-out both; }
+.findex-img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 60px -20px rgb(9 23 52 / .45); animation: fade-in .3s ease-out both; }
 @media (hover: none), (pointer: coarse) { .findex-float { display: none; } }
 @media (prefers-reduced-motion: reduce) { .findex-title, .findex-float { transition: none; } .findex li.is-hover .findex-title { transform: none; } .findex-img { animation: none; } }
 
@@ -280,20 +293,18 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   ACCENTS DE PÔLE (test, accueil seulement, décembre 2026)
-   Une couleur par pôle, en pastilles et lueur au survol (grille des offres).
-   Pour revenir en arrière : annuler la PR, ou retirer `colored` de <LignesGrid />.
+   ACCENTS DE PÔLE : une teinte de la charte Spectre par pôle (emblèmes, pastilles, liens).
    ───────────────────────────────────────────────────────────────────────────── */
 @theme {
   /* Teinte vive (points, fonds) et teinte « ink » (texte, ≥ 5:1 sur blanc) */
-  --color-pole-observatoire: #2f6bff;
-  --color-pole-observatoire-ink: #1d4fd6;
-  --color-pole-academie: #3ab4f2;
-  --color-pole-academie-ink: #0a6c9e;
-  --color-pole-business: #7c5cff;
-  --color-pole-business-ink: #6340e6;
-  --color-pole-territoires: #1fae6e;
-  --color-pole-territoires-ink: #0c7a4c;
+  --color-pole-observatoire: #2462e6;
+  --color-pole-observatoire-ink: #2462e6;
+  --color-pole-academie: #6040dc;
+  --color-pole-academie-ink: #6040dc;
+  --color-pole-business: #0677ad;
+  --color-pole-business-ink: #0677ad;
+  --color-pole-territoires: #3c50d8;
+  --color-pole-territoires-ink: #3c50d8;
 }
 .pole-observatoire { --pole: var(--color-pole-observatoire); --pole-ink: var(--color-pole-observatoire-ink); }
 .pole-academie { --pole: var(--color-pole-academie); --pole-ink: var(--color-pole-academie-ink); }
@@ -346,7 +357,7 @@
 .fil-line { clip-path: inset(0 100% 0 0); animation: fil-draw 1600ms 300ms var(--ease-out-soft) forwards; }
 @keyframes fil-draw { to { clip-path: inset(0 0 0 0); } }
 
-.fil-clip { background: var(--color-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 2px 4px rgb(11 14 20 / 0.25); }
+.fil-clip { background: var(--color-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 2px 4px rgb(9 23 52 / 0.25); }
 .fil-card { transform-origin: 50% 0; rotate: var(--tilt); animation: fil-in 700ms var(--ease-out-soft) both, fil-sway 7s ease-in-out infinite alternate; }
 .fil-card:nth-child(1) { animation-delay: 700ms, -1s; } .fil-card:nth-child(2) { animation-delay: 780ms, -3s; }
 .fil-card:nth-child(3) { animation-delay: 860ms, -5s; } .fil-card:nth-child(4) { animation-delay: 940ms, -2s; }
@@ -374,7 +385,7 @@
 /* Lavis de couleur du héros « Le fil » : bleu en haut à droite, bleu glacier en bas à gauche, sous le quadrillage */
 .fil-halo {
   background:
-    radial-gradient(75% 95% at 100% 10%, rgb(47 107 255 / 0.22), transparent 75%),
+    radial-gradient(75% 95% at 100% 10%, rgb(33 84 213 / 0.22), transparent 75%),
     radial-gradient(70% 90% at 0% 80%, rgb(110 220 255 / 0.30), transparent 75%),
     radial-gradient(60% 50% at 50% 100%, rgb(110 220 255 / 0.10), transparent 75%);
   filter: blur(24px);
@@ -382,8 +393,8 @@
 
 .hero-fil .grid-ground {
   background-image:
-    linear-gradient(to right, rgb(11 14 20 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(11 14 20 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(9 23 52 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(9 23 52 / 0.07) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, #000 55%, transparent 100%);
 }
 .fil-cross { mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%); }
@@ -412,18 +423,18 @@
   padding: 7px; border-radius: 25px;
   background: rgb(255 255 255 / 0.4); border: 1px solid rgb(255 255 255 / 0.8);
   backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 24px 60px -32px rgb(11 14 20 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  box-shadow: 0 24px 60px -32px rgb(9 23 52 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 .glass-chip, .glass-btn {
   background: rgb(255 255 255 / 0.5); border-color: rgb(255 255 255 / 0.9);
   backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow: 0 8px 24px -14px rgb(11 14 20 / 0.3), inset 0 1px 0 #fff;
+  box-shadow: 0 8px 24px -14px rgb(9 23 52 / 0.3), inset 0 1px 0 #fff;
 }
 .glass-btn:hover { border-color: var(--color-ink); }
 .glass-card {
   background: rgb(255 255 255 / 0.74); border: 1px solid rgb(255 255 255 / 0.95);
   backdrop-filter: blur(16px) saturate(1.3);
-  box-shadow: 0 24px 50px -28px rgb(11 14 20 / 0.45), inset 0 1px 0 #fff;
+  box-shadow: 0 24px 50px -28px rgb(9 23 52 / 0.45), inset 0 1px 0 #fff;
 }
 /* Pôles de l'accueil dans la charte : noir, gris et les deux bleus */
 .accueil {
@@ -443,16 +454,16 @@
   opacity: 0; transition: opacity .3s ease;
 }
 .site-header.is-glass::before { opacity: 1; }
-.site-header.is-glass .nav-pill { background: rgb(255 255 255 / 0.78); box-shadow: 0 0 0 1px rgb(11 14 20 / 0.06), inset 0 1px 0 #fff; }
+.site-header.is-glass .nav-pill { background: rgb(255 255 255 / 0.78); box-shadow: 0 0 0 1px rgb(9 23 52 / 0.06), inset 0 1px 0 #fff; }
 .nav-pill {
   background: rgb(255 255 255 / 0.55); border: 1px solid rgb(255 255 255 / 0.95);
   backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 0 0 1px rgb(11 14 20 / 0.06), 0 10px 30px -18px rgb(11 14 20 / 0.35), inset 0 1px 0 #fff;
+  box-shadow: 0 0 0 1px rgb(9 23 52 / 0.06), 0 10px 30px -18px rgb(9 23 52 / 0.35), inset 0 1px 0 #fff;
 }
-.nav-on { background: #fff; box-shadow: 0 1px 2px rgb(11 14 20 / 0.08), 0 0 0 1px rgb(11 14 20 / 0.06); }
+.nav-on { background: #fff; box-shadow: 0 1px 2px rgb(9 23 52 / 0.08), 0 0 0 1px rgb(9 23 52 / 0.06); }
 .mega-panel {
   background: #fff;
-  box-shadow: 0 0 0 1px rgb(11 14 20 / 0.06), 0 30px 60px -30px rgb(11 14 20 / 0.35);
+  box-shadow: 0 0 0 1px rgb(9 23 52 / 0.06), 0 30px 60px -30px rgb(9 23 52 / 0.35);
 }
 /* Le héros de l'accueil passe sous la barre pour que la navigation s'y fonde */
 .hero-fil { margin-top: -4rem; padding-top: 4rem; }

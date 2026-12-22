@@ -7,7 +7,7 @@ type Tone = 'ink' | 'white' | 'blue';
 type Fade = 'center' | 'right' | 'left' | 'top' | 'corner' | 'none';
 
 const lines: Record<Tone, string> = {
-  ink: 'rgb(11 14 20 / 0.05)',
+  ink: 'rgb(27 57 100 / 0.09)',
   white: 'rgb(255 255 255 / 0.06)',
   blue: 'rgb(255 255 255 / 0.2)',
 };

@@ -85,7 +85,7 @@ export function Diagnostic({ metiers }: { metiers: Metier[] }) {
         <div className="mb-8 flex items-center gap-4">
           <button type="button" onClick={back} className="label-mono -ml-1 rounded-md px-1 hover:text-ink">← Retour</button>
           <div className="h-1 flex-1 overflow-hidden rounded-full bg-steel-100" role="progressbar" aria-valuemin={1} aria-valuemax={counted.length} aria-valuenow={pos + 1} aria-label="Progression">
-            <div className="h-full rounded-full bg-ink transition-[width] duration-500 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${((pos + 1) / counted.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-spectre transition-[width] duration-500 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${((pos + 1) / counted.length) * 100}%` }} />
           </div>
           <span className="label-mono tabular-nums">{String(pos + 1).padStart(2, '0')} / {String(counted.length).padStart(2, '0')}</span>
         </div>
@@ -147,7 +147,7 @@ export function Diagnostic({ metiers }: { metiers: Metier[] }) {
               <p className="w-28 text-center text-5xl font-semibold tabular-nums tracking-tight">{hours}<span className="text-2xl text-muted"> h</span></p>
               <Stepper onClick={() => setHours((h) => Math.min(70, h + 1))} label="Une heure de plus">+</Stepper>
             </div>
-            <input type="range" min={5} max={70} value={hours} onChange={(e) => setHours(Number(e.target.value))} className="mt-8 w-full max-w-md accent-[#0b0e14]" aria-label="Heures par semaine" />
+            <input type="range" min={5} max={70} value={hours} onChange={(e) => setHours(Number(e.target.value))} className="mt-8 w-full max-w-md accent-[#091734]" aria-label="Heures par semaine" />
             <div className="mt-8"><button type="button" onClick={next} className="btn-primary">Continuer <span aria-hidden="true">→</span></button></div>
           </Layout>
         )}
@@ -388,7 +388,7 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
             ))}
           </ul>
           <p className="mt-5 text-[14px] font-medium">Ce qui repose sur vous</p>
-          <ul className="mt-2 space-y-1.5">{human.map((h) => <li key={h} className="flex gap-3 text-[14px] text-ink-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink" />{h}</li>)}</ul>
+          <ul className="mt-2 space-y-1.5">{human.map((h) => <li key={h} className="flex gap-3 text-[14px] text-ink-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-spectre" />{h}</li>)}</ul>
         </Block>
         <Block n="05" title="Les compétences à renforcer">
           <ul className="space-y-2">{skills.map((k) => <li key={k} className="flex gap-3 text-[15px]"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-blue" />{k}</li>)}</ul>
@@ -406,7 +406,7 @@ function ResultView({ r, hours, alloc, picks, metier, onRestart }: {
         </Block>
         <Block n="08" title="Des pistes d’évolution à explorer">
           {metier?.bridges.length ? (
-            <ul className="space-y-2">{metier.bridges.map((b) => <li key={b} className="flex gap-3 text-[15px]"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-ink" />{b}</li>)}</ul>
+            <ul className="space-y-2">{metier.bridges.map((b) => <li key={b} className="flex gap-3 text-[15px]"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-spectre" />{b}</li>)}</ul>
           ) : <p className="text-[15px] text-ink-2">Choisissez votre métier dans la liste pour voir des passerelles indicatives, ou consultez notre ressource sur la reconversion.</p>}
           <Link href="/carriere/reconversion/" className="link mt-4 inline-block text-[14px]">Anticiper une reconversion</Link>
         </Block>

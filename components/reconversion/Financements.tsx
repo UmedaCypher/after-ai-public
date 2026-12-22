@@ -127,7 +127,7 @@ export function Financements() {
               <p className="font-mono text-[12px] text-muted">Droits estimés</p>
               <p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums" aria-live="polite">{euro(shown)}</p>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-steel-200" aria-hidden="true">
-                <div className="h-full rounded-full bg-blue transition-[width] duration-500 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${(droits / plafond) * 100}%` }} />
+                <div className="h-full rounded-full bg-spectre transition-[width] duration-500 ease-[cubic-bezier(.22,1,.36,1)]" style={{ width: `${(droits / plafond) * 100}%` }} />
               </div>
               <p className="mt-2 text-[13px] text-muted">{euro(par)} par an, plafond {euro(plafond)}</p>
             </div>

@@ -69,7 +69,7 @@ export default async function Compte() {
                         )}
                         {total > 0 && (
                           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-steel-100" role="progressbar" aria-label="Progression" aria-valuemin={0} aria-valuemax={total} aria-valuenow={count}>
-                            <div className="h-full rounded-full bg-blue" style={{ width: `${Math.round((count / total) * 100)}%` }} />
+                            <div className="h-full rounded-full bg-spectre" style={{ width: `${Math.round((count / total) * 100)}%` }} />
                           </div>
                         )}
                       </li>

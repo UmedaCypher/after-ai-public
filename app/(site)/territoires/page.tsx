@@ -46,7 +46,7 @@ export default function Territoires() {
 
       <section id="programme" className="scroll-mt-24 bg-ground-dark text-white">
         <div className="wrap section-y">
-          <p className="font-mono text-[12.5px] text-steel-500">Exemple de programme · {prog.duration}</p>
+          <p className="font-mono text-[12.5px] text-[#c5d8ff]">Exemple de programme · {prog.duration}</p>
           <h2 className="t-h2 mt-5 max-w-3xl text-white">{prog.name}</h2>
           <p className="t-lead mt-6 max-w-2xl text-steel-300">Un programme clé en main pour préparer le territoire aux mutations du travail, et pas seulement une formation. {prog.note}</p>
           <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-5">

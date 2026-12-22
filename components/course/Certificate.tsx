@@ -76,7 +76,7 @@ export function Certificate({ course, title, duration, modules, pending = 0 }: {
           placeholder="Prénom Nom" autoComplete="name" className="field" />
       </label>
 
-      <div className="mt-8 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_0_rgba(11,14,20,0.04),0_24px_48px_-24px_rgba(11,14,20,0.18)]">
+      <div className="mt-8 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_1px_0_rgba(9,23,52,0.04),0_24px_48px_-24px_rgba(9,23,52,0.18)]">
         <canvas ref={canvas} role="img" aria-label={`Attestation de réussite de ${name || 'votre nom'} pour la formation ${title}`} className="block h-auto w-full" width={2480} height={1754} />
       </div>
 

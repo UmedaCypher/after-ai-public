@@ -130,7 +130,7 @@
   order: 2;
   color: #51627a;
   font:
-    13px "IBM Plex Mono",
+    13px "Geist Mono Variable",
     monospace;
 }
 .prisme .opening,
@@ -172,7 +172,7 @@
   display: block;
   color: var(--blue);
   font:
-    500 12px/1.35 "IBM Plex Mono",
+    500 12px/1.35 "Geist Mono Variable",
     monospace;
   letter-spacing: 0.045em;
   text-transform: uppercase;
