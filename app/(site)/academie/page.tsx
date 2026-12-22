@@ -5,9 +5,19 @@ import { getLigne } from '@/lib/offres';
 import { CtaBand, PageHero, SectionHead } from '@/components/ui';
 import { ProduitList } from '@/components/offres';
 import { NewsletterForm } from '@/components/NewsletterForm';
-import { MiniLesson } from '@/components/live/MiniLesson';
+import { Atelier } from './Atelier';
+import './academie.css';
 import { FormationCard } from '@/components/catalogue';
 import { exposition, familles, formations, sourceEtude } from '@/lib/catalogue';
+
+function Pictogram({index}:{index:number}) {
+  return <svg viewBox="0 0 96 64" width="96" height="64" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 32H94M48 2V62" opacity=".3" strokeDasharray="1 4"/>
+    {index===0 ? <g><path d="M16 40L48 25 80 40 48 55Z" fill="currentColor" fillOpacity=".15"/><path d="M16 29L48 14 80 29 48 44Z" fill="white"/><path d="M32 29L48 21 64 29 48 37Z" fill="currentColor"/></g>
+      : index===1 ? <g><circle cx="48" cy="32" r="23"/><path d="M48 9A23 23 0 0 1 68 20L48 32Z" fill="currentColor" fillOpacity=".18"/><path d="M48 15V32L62 24M16 25H8M20 33H4M16 41H10"/><circle cx="48" cy="32" r="2" fill="currentColor"/></g>
+      : <g><path d="M12 49H34V33H56V17H80" strokeWidth="2"/><path d="M12 41L32 20 57 9" strokeDasharray="2 4"/><circle cx="34" cy="33" r="4" fill="white"/><circle cx="56" cy="17" r="5" fill="currentColor"/></g>}
+  </svg>;
+}
 
 const l = getLigne('academie');
 
@@ -26,18 +36,21 @@ const atouts = [
 
 export default function Academie() {
   return (
-    <>
-      <PageHero pillar="academie" label={l.brand} title="Prenez de l'avance sur vos collègues avec l'IA."
+    <div className="ac-spectre">
+      <div className="ac-intro">
+      <PageHero pillar="academie" label={l.brand} title={<>Prenez de l&apos;avance sur vos collègues <span>avec l&apos;IA.</span></>}
         lead="Des formations en ligne pour comprendre l’IA, s’en servir dans votre métier et préparer la suite de votre carrière. Le parcours d’initiation est gratuit."
-        aside={<div className="lg:rotate-[1.5deg]"><MiniLesson /></div>}>
+        aside={<Atelier />}>
         <Link href="/academie/l-ia-par-ou-commencer/" className="btn-primary">Commencer gratuitement</Link>
         <a href="#formations" className="btn-secondary">Voir les formations</a>
       </PageHero>
+      </div>
 
-      <section className="wrap section-y">
+      <section className="wrap section-y ac-perks">
         <div className="grid gap-5 sm:grid-cols-3">
-          {atouts.map(([t, x]) => (
-            <div key={t} className="border-l-2 border-blue pl-5">
+          {atouts.map(([t, x], i) => (
+            <div key={t} className="ac-perk">
+              <Pictogram index={i} />
               <h2 className="font-sans text-base font-semibold">{t}</h2>
               <p className="mt-2 text-sm text-ink-2">{x}</p>
             </div>
@@ -122,6 +135,7 @@ export default function Academie() {
 
       <CtaBand title="Par quelle formation commencer ?" text="Le diagnostic montre quelles tâches de votre métier l'IA peut accélérer, et par où commencer."
         href="/carriere/diagnostic/#diagnostic" label="Tester mon métier" secondaryHref="/business/" secondaryLabel="Former une équipe" tone="blue" />
-    </>
+    </div>
   );
 }
+
