@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { PageHero } from '@/components/ui';
@@ -23,7 +24,7 @@ export default async function Connexion({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <PageHero label="Mon compte" title="Connexion." lead="Retrouvez vos formations, votre progression et vos diagnostics." />
+      <PageHero aside={<Planche sujet="prive" />} label="Mon compte" title="Connexion." lead="Retrouvez vos formations, votre progression et vos diagnostics." />
       <section className="wrap section-y">
         <div className="mx-auto max-w-md space-y-4">
           {erreur && erreurs[erreur] && <p role="alert" className="card text-sm text-red-700">{erreurs[erreur]}</p>}

@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { breadcrumb, ldJson, pageMeta } from '@/lib/seo';
@@ -33,7 +34,7 @@ export default function Outils() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <PageHero
+      <PageHero aside={<Planche sujet="outils" />}
         label="Outils gratuits"
         title={<>Décider sur des chiffres, <span className="text-steel-500">pas sur des impressions.</span></>}
         lead="Des outils gratuits, sans inscription, construits à partir de sources publiques. Chacun dit ce qu’il mesure, d’où viennent ses chiffres et où s’arrête sa précision."

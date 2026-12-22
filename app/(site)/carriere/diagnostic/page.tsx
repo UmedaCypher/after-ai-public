@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
@@ -15,7 +16,7 @@ export default function Diagnostic_Page() {
   const metiers = getMetiers();
   return (
     <>
-      <PageHero
+      <PageHero aside={<Planche sujet="diagnostic" />}
         label="Carrière · Diagnostic"
         title="Que change l'IA pour votre métier ?"
         lead="Décrivez votre semaine de travail en quelques écrans. Vous saurez combien d'heures l'IA peut vous rendre, ce qui reste humain chez vous, et par où commencer."

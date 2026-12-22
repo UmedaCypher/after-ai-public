@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { CtaBand, PageHero, SectionHead } from '@/components/ui';
@@ -19,7 +20,7 @@ const engagements = [
 export default function APropos() {
   return (
     <>
-      <PageHero label="Notre mission" title="Le travail change vite. Personne ne devrait le subir seul."
+      <PageHero aside={<Planche sujet="reseau" />} label="Notre mission" title="Le travail change vite. Personne ne devrait le subir seul."
         lead="L’Institut 1801 est né d'un constat simple : l'IA transforme les métiers plus vite que les dispositifs de formation et d'orientation. Il n'y aura pas de retour en arrière. Il faut donc aider chacun à s'adapter, au plus tôt." />
       <section className="wrap section-y">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">

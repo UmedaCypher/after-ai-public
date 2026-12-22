@@ -76,8 +76,9 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(a) }} />
-      <article>
-        <header className="wrap max-w-3xl pb-10 pt-10 sm:pt-14">
+      <article className="pl-story">
+        <div className="wrap pl-mast">
+        <header className="pl-copy">
           <nav aria-label="Fil d'Ariane" className="flex items-center gap-2 text-sm text-muted">
             <Link href="/actualites/" className="hover:text-ink">Actualités</Link><span aria-hidden="true">/</span>
             <Link href={`/actualites/rubrique/${r.slug}/`} className="font-medium text-blue hover:text-blue-deep">{r.label}</Link>
@@ -91,9 +92,9 @@ export default async function ArticlePage({ params }: Props) {
             {a.updated && <><span aria-hidden="true">·</span><span>Mis à jour le <time dateTime={a.updated}>{formatDate(a.updated)}</time></span></>}
           </p>
         </header>
-        <div className="wrap max-w-5xl">
+        <div className="pl-photo">
           <figure>
-            <Cover slug={a.slug} rubrique={a.rubrique} fit="meet" eager className="aspect-[21/9] rounded-2xl" />
+            <Cover slug={a.slug} rubrique={a.rubrique} fit="meet" eager className="aspect-[16/10] rounded-2xl" />
             {photo && (
               <figcaption className="mt-2 text-right text-xs text-muted">
                 Photo : <a href={photo.authorUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">{photo.author}</a>
@@ -101,6 +102,7 @@ export default async function ArticlePage({ params }: Props) {
               </figcaption>
             )}
           </figure>
+        </div>
         </div>
         <div className="wrap max-w-3xl py-10">
           {a.essentiel && (

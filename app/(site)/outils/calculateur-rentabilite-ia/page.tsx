@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
@@ -35,7 +36,7 @@ export default function CalculateurPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-      <PageHero
+      <PageHero aside={<Planche sujet="calcul" />}
         pillar="business"
         label="Outil gratuit · Business"
         title={<>Vos licences d’IA sont-elles rentables&nbsp;? <span className="text-steel-500">Faites le calcul.</span></>}

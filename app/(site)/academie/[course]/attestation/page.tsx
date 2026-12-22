@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -21,11 +22,13 @@ export default async function AttestationPage({ params }: Props) {
   if (!c) notFound();
   return (
     <div className="wrap max-w-5xl pb-24 pt-14">
-      <div className="print:hidden">
+      <div className="print:hidden pl-split"><div>
         <Link href={`/academie/${c.slug}/`} className="text-[15px] text-muted transition-colors hover:text-ink">← {c.title}</Link>
         <p className="label-mono mt-8">Fin du parcours</p>
         <h1 className="mt-5 text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] leading-[1.06]">Votre attestation de réussite</h1>
         <p className="t-lead mt-6 text-ink-2">Bravo. Indiquez votre nom, puis téléchargez l&apos;attestation en PDF ou en image, par exemple pour l&apos;ajouter à votre profil LinkedIn.</p>
+      </div>
+      <Planche sujet="attestation" />
       </div>
       <div className="mt-10 print:mt-0">
         <Certificate course={c.slug} title={c.title} duration={c.duration} modules={c.modules.map((m) => m.slug)} pending={c.upcoming?.length ?? 0} />

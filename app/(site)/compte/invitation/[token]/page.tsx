@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/ui';
 import { acceptInvitation } from '../../organisation/actions';
@@ -10,7 +11,7 @@ export default async function Invitation({ params, searchParams }: { params: Pro
   const { erreur } = await searchParams;
   return (
     <>
-      <PageHero label="Mon compte" title="Rejoindre une organisation." lead="Acceptez l’invitation pour accéder aux formations que votre organisation vous attribue." />
+      <PageHero aside={<Planche sujet="reseau" />} label="Mon compte" title="Rejoindre une organisation." lead="Acceptez l’invitation pour accéder aux formations que votre organisation vous attribue." />
       <section className="wrap section-y">
         <form action={acceptInvitation} className="card mx-auto max-w-md space-y-4">
           <input type="hidden" name="token" value={token} />

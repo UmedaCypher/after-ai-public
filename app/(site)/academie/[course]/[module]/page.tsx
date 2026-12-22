@@ -38,7 +38,7 @@ export default async function ModulePage({ params }: Props) {
   const upcoming = c.upcoming ?? [];
 
   return (
-    <div className="wrap pb-24 pt-10 sm:pt-14">
+    <div className="wrap pl-module pb-24 pt-10 sm:pt-14">
       <div className="grid gap-12 lg:grid-cols-[280px_minmax(0,1fr)] xl:gap-20">
         <aside className="order-2 lg:order-none lg:sticky lg:top-28 lg:self-start">
           <Link href={`${base}/`} className="text-[15px] font-medium text-ink">{c.title}</Link>
@@ -47,6 +47,9 @@ export default async function ModulePage({ params }: Props) {
 
         <article className="min-w-0 max-w-[720px]">
           <Link href={`${base}/`} className="text-[15px] text-muted transition-colors hover:text-ink lg:hidden">← Sommaire du parcours</Link>
+          <div className="pl-steps" aria-hidden="true">
+            {Array.from({ length: c.modules.length + upcoming.length }, (_, i) => <i key={i} data-current={i === idx} />)}
+          </div>
           <p className="label-mono mt-6 lg:mt-0">Module {idx + 1} sur {c.modules.length + upcoming.length} · {m.minutes} min</p>
           <h1 className="mt-5 text-[clamp(2.25rem,1.6rem+2.4vw,3.5rem)] leading-[1.06]">{m.title}</h1>
           <p className="t-lead mt-6 text-ink-2">{m.summary}</p>

@@ -1,3 +1,4 @@
+import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -47,7 +48,7 @@ export default async function Organisation() {
 
   return (
     <>
-      <PageHero label="Mon compte" title="Mon organisation." lead="Invitez vos équipes, attribuez les formations et suivez leur progression." />
+      <PageHero aside={<Planche sujet="reseau" />} label="Mon compte" title="Mon organisation." lead="Invitez vos équipes, attribuez les formations et suivez leur progression." />
       <section className="wrap section-y space-y-16">
         <p><Link href="/compte/" className="text-[15px] text-muted hover:text-ink">← Mon compte</Link></p>
 
