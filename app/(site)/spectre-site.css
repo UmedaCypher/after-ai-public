@@ -1,0 +1,164 @@
+/* Spectre · pages publiques et espace personnel. Les quatre compositions
+   déjà dédiées conservent leurs propres règles. */
+@media screen {
+:where(#contenu:not(:has(.accueil,.prisme,.ac-spectre,.obs-intro)),body > .min-h-svh) {
+  --color-ink:#091734;
+  --color-ink-2:#394b68;
+  --color-ground-dark:#091939;
+  --color-ground-alt:#f6f9ff;
+  --color-line:#dce4f1;
+  --color-line-strong:#bdcbe1;
+  --color-muted:#52627c;
+  --color-blue:#2154d5;
+  --sp-ink:linear-gradient(110deg,#095fc5,#2843de 52%,#6528cd);
+  --sp-paper:linear-gradient(135deg,#fff 8%,#f4f8ff);
+  --sp-night:radial-gradient(ellipse at 98% 105%,#4835b6,transparent 65%),linear-gradient(110deg,#07152f,#103879);
+  --sp-halo:radial-gradient(ellipse 32% 57% at 82% 63%,#9984fc42,transparent),
+    radial-gradient(ellipse 34% 64% at 68% 47%,#98ddff66,transparent),
+    radial-gradient(ellipse 50% 42% at 69% 97%,#b1ceff46,transparent),white;
+  color:var(--color-ink);
+  overflow-wrap:break-word;
+
+  /* Fond d'ouverture. La trame se dissipe derrière le texte. */
+  & > section.relative.overflow-hidden:has(h1) {
+    background:var(--sp-halo);
+    isolation:isolate;
+    & > [aria-hidden=true]:first-child {display:none}
+    &::before {
+      content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+      background:linear-gradient(var(--sp-line,#1b39641a) 1px,transparent 1px) center/64px 64px,
+        linear-gradient(90deg,var(--sp-line,#1b39641a) 1px,transparent 1px) center/64px 64px;
+      mask-image:radial-gradient(ellipse 42% 73% at 28% 49%,#0002 20%,#0004 49%,#000 100%);
+    }
+    & > .wrap:not(header) {padding-block:clamp(54px,6.6vw,104px)}
+    & > .wrap.grid {gap:clamp(36px,4.4vw,70px)}
+    & .enter > .flex {flex-wrap:wrap}
+    & .t-lead {font-size:clamp(17px,1.3vw,20px);line-height:1.6}
+    & .enter > .label-mono, & .enter > p > .label-mono {color:#364e73}
+    & .enter > p > .label-mono span {color:#214caf}
+    & .enter.relative .rounded-2xl.border:not(.bg-ground-dark) {
+      border-radius:24px;
+      box-shadow:0 24px 64px -32px #2236956b,0 0 0 5px #ffffff60;
+    }
+    & .enter.relative > .rounded-2xl.bg-white {
+      background:linear-gradient(125deg,#fffffff7,#f7faffdf);border-color:white;
+    }
+    & .enter.relative > .rounded-2xl.bg-white svg[role=img] {background:linear-gradient(145deg,#e3f7ff,#e6eaff)}
+    & .enter.relative > .rounded-2xl.bg-white li.rounded-lg {background:#fff9;border-radius:14px}
+    &.bg-ground-dark {
+      --sp-line:#ffffff1a;background:var(--sp-night);
+      & .text-steel-500,& .label-mono,& .label-mono span {color:#c5d8ff}
+      & h1 .text-steel-500 {color:#adc9ff}
+      & .wrap > .backdrop-blur {background:#09193980;border-radius:26px;border-color:#ffffff38;box-shadow:0 24px 60px -28px #030e37}
+      & svg text[fill="#7d889c"] {fill:#d7e5ff}
+    }
+  }
+  & h1 {letter-spacing:-.052em;line-height:1.065;font-weight:560;text-wrap:balance}
+  & h1.t-h1 {font-size:clamp(36px,4.4vw,72px)}
+  & h1.t-h1-long {font-size:clamp(35px,3.8vw,60px)}
+  & h2.t-h2 {font-size:clamp(32px,3.5vw,55px);font-weight:550;letter-spacing:-.052em;line-height:1.1}
+  & :is(h1,h2).t-h1 > .text-steel-500, & h2.t-h2:not(.text-white) > .text-steel-500 {color:#2349c4}
+  @supports (background-clip:text) {
+    & h1.t-h1 > .text-steel-500, & h2.t-h2:not(.text-white) > .text-steel-500 {
+      background:var(--sp-ink);background-clip:text;color:transparent;
+      -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    }
+  }
+  & .label-mono {font-size:12px;line-height:1.5;letter-spacing:.065em;text-transform:uppercase}
+  & p.label-mono:not(.flex)::before {content:"";display:inline-block;width:7px;height:7px;margin-right:11px;background:var(--sp-ink);vertical-align:1px}
+  & :is(.card,.card-link) {border-radius:21px;border-color:var(--color-line)}
+  & :is(.card,.card-link).bg-white, & a.card-link, & div.card:not([class*="bg-"]) {background:var(--sp-paper)}
+  & a.card-link:is(:hover,:focus-visible) {border-color:#799ae4;box-shadow:0 18px 34px -23px #263e875c}
+  & .grid > :nth-child(3n+2) > a.card-link {background:linear-gradient(145deg,#fff,#edf1ff)}
+  & .grid > :nth-child(3n) > a.card-link {background:linear-gradient(145deg,#fff,#f3efff)}
+  & .card-link > .label-mono:first-child, & .border-line > li.flex > span.font-mono.text-blue:first-child {
+    display:inline-grid;place-items:center;align-self:flex-start;flex:none;
+    min-width:34px;min-height:34px;padding:4px 8px;border-radius:18px;background:#10254c;color:white;
+  }
+  & .btn-primary:not(:disabled):hover {background:#204bc9}
+  & .btn-secondary {background:#ffffffc9;border-color:#acbcd4}
+  & .btn-secondary:hover {background:#fff;border-color:#1d49cc}
+  & .field {border-radius:14px}
+  & :is(.btn-primary,.btn-secondary,.btn-inverse,.btn) {white-space:normal;height:auto;min-height:44px;text-align:center;padding-block:10px;max-width:100%}
+  & .section-blue, & .wrap > .bg-ground-dark.rounded-3xl, & #programme {background:var(--sp-night)}
+  & :is(.section-blue,.bg-ground-dark).rounded-3xl h2, & #programme :is(h2,h3) {color:white}
+  & :is(.section-blue,.bg-ground-dark).rounded-3xl h2 .text-steel-500, & #programme .text-steel-500 {color:#c2d7ff}
+  & #programme ol {background:transparent;gap:12px;border:0;overflow:visible}
+  & #programme li {background:#0b1c42a8;border:1px solid #ffffff36;border-radius:18px;padding:clamp(16px,1.5vw,24px)}
+  & #programme li > span {color:#10254c;background:#d6e7ff;align-self:flex-start;padding:7px 9px;border-radius:50%}
+  & #programme li p {color:#e2ebff}
+  & #programme li h3 {margin-top:20px;overflow-wrap:anywhere}
+  & :is(#offres,#diagnostic,#calculateur) .rounded-2xl {border-radius:22px}
+
+  /* Ouvertures des articles, rubriques, cours, attestations et pages légales */
+  &:has(> article > header.wrap, > header.wrap, > .wrap h1) {
+    background:radial-gradient(ellipse 38% 350px at 89% 120px,#e6eaff,transparent),
+      radial-gradient(ellipse 45% 290px at 68% 0,#e4f6ff,transparent);
+  }
+  & > article header h1, & > header.wrap h1, & > .wrap h1 {color:#091734;letter-spacing:-.047em;line-height:1.1}
+  & > header.wrap h1, & > section.max-w-3xl h1 {color:#183ea9}
+  & > article header nav {flex-wrap:wrap}
+  & > article aside.bg-steel-50 {background:linear-gradient(115deg,#eefaff,#eef0ff);border-radius:20px}
+  & .prose-aa {color:#34445f}
+  & .prose-aa h2 {letter-spacing:-.035em;line-height:1.17}
+  & .prose-aa a {text-decoration-color:#8aa3db;text-underline-offset:.2em}
+  & .prose-aa blockquote {color:#182e60;border-color:#345fe2}
+  & .prose-aa table {display:block;overflow-x:auto;max-width:100%}
+  @media (max-width:1100px) {
+    & #programme ol {grid-template-columns:repeat(2,minmax(0,1fr))}
+    & #programme li:last-child {grid-column:1/-1}
+    & .wrap.grid > *, & .grid > .card-link {min-width:0}
+  }
+  @media (max-width:1023px) {
+    & > section.relative.overflow-hidden:has(h1)::before {background-size:48px 48px;mask-image:linear-gradient(#0006,#0003 12%,#0003 40%,#000 75%)}
+    & > section.relative.overflow-hidden:has(.wrap.grid h1):not(.bg-ground-dark) {
+      background:radial-gradient(ellipse 65% 32% at 79% 77%,#9984fc42,transparent),radial-gradient(ellipse 73% 35% at 32% 69%,#98ddff66,transparent),white;
+    }
+    & h1.t-h1 {font-size:clamp(34px,7vw,58px)}
+  }
+  @media (max-width:640px) {
+    & #programme ol {grid-template-columns:1fr}
+    & .label-mono {letter-spacing:.035em;font-size:11px}
+    & .card, & .card-link {padding:21px}
+    & .wrap > .rounded-3xl {padding-inline:22px}
+    & .btn-primary, & .btn-secondary, & .btn-inverse {padding-inline:16px}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    & .enter, & .swap-in {animation:none;opacity:1;transform:none}
+    & a.card-link {transition:none;transform:none}
+  }
+  @media (forced-colors:active) {
+    & h1.t-h1 > .text-steel-500, & h2.t-h2 > .text-steel-500 {color:CanvasText}
+  }
+}
+}
+
+/* Sur les ouvertures sans tableau, la trame se prolonge en points de mesure. */
+@media screen and (min-width:1024px) {
+  #contenu > section.relative.overflow-hidden > .wrap:not(.grid):has(> .enter h1) {
+    padding-right:clamp(345px,34vw,440px);
+  }
+  #contenu > section.relative.overflow-hidden > .wrap:not(.grid):has(> .enter h1)::after {
+    content:"";position:absolute;pointer-events:none;
+    right:5%;top:50%;width:27%;aspect-ratio:1.2;transform:translateY(-50%);
+    background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 360 300%22 fill=%22none%22%3E%0A%3Cdefs%3E%3Cpattern id=%22a%22 width=%2212%22 height=%2212%22 patternUnits=%22userSpaceOnUse%22%3E%3Ccircle cx=%226%22 cy=%226%22 r=%221.3%22 fill=%22%23435fd2%22 opacity=%22.42%22/%3E%3C/pattern%3E%3ClinearGradient id=%22l%22%3E%3Cstop stop-color=%22%231482d3%22/%3E%3Cstop offset=%221%22 stop-color=%22%236540db%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect x=%2218%22 y=%2212%22 width=%22324%22 height=%22276%22 fill=%22url%28%23a%29%22/%3E%0A%3Cpath d=%22M18 222H342M78 42V258M174 42V258M282 42V258%22 stroke=%22%236984ca%22 stroke-dasharray=%222 5%22/%3E%0A%3Cpath d=%22M18 222H78V150H174V102H282V54H342%22 stroke=%22%237595d8%22 stroke-opacity=%22.65%22/%3E%0A%3Cpath d=%22M18 222C78 222 102 102 174 102S258 150 282 102L318 30%22 stroke=%22url%28%23l%29%22 stroke-width=%222.5%22/%3E%0A%3Cpath d=%22M18 222C78 222 102 102 174 102S258 150 282 102L318 30%22 stroke=%22white%22 stroke-width=%22.7%22/%3E%0A%3Cg transform=%22translate%2878 180%29%22 stroke=%22%23167bce%22%3E%3Ccircle r=%2224%22 opacity=%22.35%22/%3E%3Ccircle r=%2213%22 fill=%22white%22/%3E%3Ccircle r=%226%22 fill=%22%23167bce%22/%3E%3C/g%3E%3Cg transform=%22translate%28174 102%29%22 stroke=%22%23244de0%22%3E%3Ccircle r=%2224%22 opacity=%22.35%22/%3E%3Ccircle r=%2213%22 fill=%22white%22/%3E%3Ccircle r=%226%22 fill=%22%23244de0%22/%3E%3C/g%3E%3Cg transform=%22translate%28282 102%29%22 stroke=%22%236238d8%22%3E%3Ccircle r=%2224%22 opacity=%22.35%22/%3E%3Ccircle r=%2213%22 fill=%22white%22/%3E%3Ccircle r=%226%22 fill=%22%236238d8%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #contenu > section.relative.overflow-hidden > .wrap:not(.grid):has(> .enter h1)::after {
+    animation:sp-appear .9s ease-out both;
+  }
+  @keyframes sp-appear {from {opacity:0;translate:0 10px} to {opacity:1;translate:0 0}}
+}
+@media screen and (max-width:920px) {
+  #contenu .card.flex.items-start:has(> .shrink-0) {flex-direction:column;gap:16px}
+}
+@media screen and (max-width:520px) {
+  #contenu > section:has(h1) .enter.relative .backdrop-blur > .items-start:first-child {flex-wrap:wrap}
+  #contenu > section:has(h1) .enter.relative .truncate {white-space:normal}
+}
+@media screen and (max-width:640px) {
+  #contenu .grid > a.order-first {min-width:0}
+  #contenu a.order-first .items-baseline:has(.whitespace-nowrap) {flex-wrap:wrap}
+  #contenu a.order-first .rounded-full {white-space:normal}
+}
