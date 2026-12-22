@@ -13,7 +13,6 @@ type Story = Pick<
   | "description"
   | "readingTime"
   | "rubrique"
-  | "une"
   | "exemple"
 > & { count: number };
 const href = (a: Story) => "/actualites/" + a.slug + "/";
@@ -320,8 +319,8 @@ export function Prisme({
           a.slug === "etats-unis-ia-28-pourcent-suppressions-novembre" &&
           /28\s*%/.test(a.title),
       ) ?? take((a) => /\d+\s*%/.test(a.title)),
-    left = take((a) => a.une === 2) ?? pool.shift(),
-    right = take((a) => a.une === 4) ?? pool.shift();
+    left = pool.shift(),
+    right = pool.shift();
   let jobs = pool.filter((a) => a.rubrique === "metiers"),
     practice = pool.filter((a) =>
       ["temoignages", "automatisation", "tech"].includes(a.rubrique),
