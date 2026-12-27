@@ -1,6 +1,7 @@
 ---
 title: "Mon métier va-t-il disparaître avec l'IA ?"
-description: "La bonne question n'est pas de savoir si un métier disparaît, mais quelles tâches changent. Une méthode simple pour faire le point sur le vôtre."
+seoTitle: "L'IA va-t-elle remplacer mon métier ?"
+description: "L'IA remplace rarement un métier entier, elle en change les tâches. Faites le point sur le vôtre en trois étapes, puis avec un diagnostic gratuit."
 date: 2026-12-01
 rubrique: metiers
 readingTime: 6

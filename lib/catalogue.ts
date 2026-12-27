@@ -34,6 +34,12 @@ export interface Formation {
   pourquoi?: string;
   /** Fiche métier liée (/carriere/metiers/[slug]/). */
   metiers?: { slug: string; label: string }[];
+  /** Titre pour Google (44 caractères au plus), si différent du titre affiché. */
+  seoTitle?: string;
+  /** Description pour Google (120 à 160 caractères), si différente du résumé. */
+  seoDescription?: string;
+  /** Guide gratuit lié, proposé sous le titre de la fiche. */
+  guide?: { label: string; href: string };
   /** Lien vers le contenu, pour une formation disponible. */
   href?: string;
 }
@@ -289,6 +295,9 @@ export const formations: Formation[] = [
     slug: 'automatiser-ses-taches-administratives', title: 'Automatiser ses tâches administratives', famille: 'automatiser', status: 'bientot', vague: 1,
     price: '99 € TTC', duration: '4 h', level: 'Intermédiaire',
     summary: 'Courriers, comptes rendus, relances, classement : des automatisations simples, sans développeur.',
+    seoTitle: 'Formation automatisation administrative',
+    seoDescription: 'Formation en ligne de 4 h pour automatiser courriers, relances et classement, sans développeur. Consultez le programme et soyez prévenu de l’ouverture.',
+    guide: { label: 'Lire le guide gratuit', href: '/actualites/automatiser-taches-administratives-guide/' },
     public: 'Indépendants, dirigeants de TPE, assistants et gestionnaires qui répètent les mêmes tâches chaque semaine.',
     prerequis: 'Utiliser un assistant IA régulièrement.',
     objectifs: ['Repérer les tâches qui valent la peine d’être automatisées', 'Construire une automatisation avec des outils sans code', 'Relier messagerie, tableur et assistant IA', 'Surveiller et corriger une automatisation'],
