@@ -16,6 +16,7 @@ export const photos: Record<string, Photo> = {
   'ai-act-2-decembre-2026-ce-qui-change': u('ai-act-2-decembre-2026-ce-qui-change', 'Guillaume Périgois', 'guillaumeperigois', 'row-of-european-union-flags-0NRkVddA2fw'),
   'ai-act-ce-que-les-entreprises-doivent-verifier': u('ai-act-ce-que-les-entreprises-doivent-verifier', 'Carl Gruner', 'squads_cap', 'three-european-flags-flying-in-front-of-a-building-dxQ6ISn7_tQ'),
   'anthropic-exposition-theorique-usage-reel': u('anthropic-exposition-theorique-usage-reel', 'Luke Chesser', 'lukechesser', 'graphs-of-performance-analytics-on-a-laptop-screen-JKUTrJ4vK00'),
+  'automatiser-taches-administratives-guide': u('automatiser-taches-administratives-guide', '2H Media', '2hmedia', 'a-laptop-computer-sitting-on-top-of-a-wooden-desk-3q4V539j_bw'),
   'banque-de-france-adoption-ia-entreprises': u('banque-de-france-adoption-ia-entreprises', 'Francisco Mamani', 'impressed', 'gray-and-beige-buildings-YGH2qAQIbCc'),
   'charte-ia-interne-modele': u('charte-ia-interne-modele', 'Scott Graham', 'amstram', 'man-writing-on-paper-OQMZwNd3ThU'),
   'cinq-automatisations-tpe-sans-developpeur': u('cinq-automatisations-tpe-sans-developpeur', 'Ellicia', 'ellicia_', 'woman-standing-beside-the-table-24HcJhf0u6M'),

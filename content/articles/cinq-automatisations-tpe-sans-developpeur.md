@@ -7,7 +7,7 @@ rubrique: automatisation
 readingTime: 6
 ---
 
-Automatiser ne veut pas dire tout réinventer. Dans une petite structure, les meilleurs gains viennent souvent de tâches répétitives que personne n'aime faire. Voici cinq idées qui ne demandent aucune compétence technique.
+Automatiser ne veut pas dire tout réinventer. Dans une petite structure, les meilleurs gains viennent souvent de tâches répétitives que personne n'aime faire. Voici cinq idées qui ne demandent aucune compétence technique. Pour choisir la première et la tester, suivez notre [guide pour automatiser ses tâches administratives](/actualites/automatiser-taches-administratives-guide/).
 
 ## 1. Le premier jet des devis
 

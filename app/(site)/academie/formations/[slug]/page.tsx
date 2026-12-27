@@ -18,7 +18,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = getFormation((await params).slug);
-  return f ? pageMeta({ title: f.title, description: f.summary, path: `/academie/formations/${f.slug}/` }) : {};
+  return f ? pageMeta({ title: f.seoTitle ?? f.title, description: f.seoDescription ?? f.summary, path: `/academie/formations/${f.slug}/` }) : {};
 }
 
 export default async function FormationPage({ params }: Props) {
@@ -55,7 +55,7 @@ export default async function FormationPage({ params }: Props) {
           <p className="t-lead measure mt-7 text-ink-2">{f.summary}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href="#ouverture" className="btn-primary">Être prévenu de l’ouverture</a>
-            <Link href="/academie/l-ia-par-ou-commencer/" className="btn-secondary">Commencer par le parcours gratuit</Link>
+            <Link href={f.guide?.href ?? '/academie/l-ia-par-ou-commencer/'} className="btn-secondary">{f.guide?.label ?? 'Commencer par le parcours gratuit'}</Link>
           </div>
           </div>
           <Planche sujet="livre" />
