@@ -9,6 +9,7 @@ import { NextResponse, type NextRequest } from 'next/server';
  * aux pages publiques, servies en statique.
  */
 export async function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith('/api/stripe/webhook')) return NextResponse.next();
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return NextResponse.next({ request });
@@ -41,5 +42,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/compte/:path*', '/connexion/:path*', '/auth/:path*', '/api/:path*'],
+  matcher: ['/compte/:path*', '/connexion/:path*', '/auth/:path*', '/api/:path*', '/academie/:course/:path*'],
 };

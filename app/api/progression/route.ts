@@ -1,3 +1,4 @@
+import { inscrit } from '@/lib/paiement/acces';
 import { getCourse } from '@/lib/courses';
 import { createAdminClient, currentUser } from '@/lib/supabase/server';
 
@@ -15,6 +16,7 @@ export async function GET(request: Request) {
   if (!course) return json({ error: 'Parcours inconnu.' }, 404);
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return json({ connected: false });
+  if (!course.free && !(await inscrit(course.slug))) return json({ error:'Inscription requise.' },403);
   // Un module validé dans une autre formation compte aussi ici (modules partagés entre formations).
   const { data, error } = await supabase.from('course_progress').select('module_slug').in('module_slug', course.modules.map((m) => m.slug));
   if (error) return json({ connected: true, done: [], error: 'Lecture impossible.' }, 500);
@@ -39,9 +41,10 @@ export async function POST(request: Request) {
 
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return json({ connected: false });
+  if (!course.free && !(await inscrit(course.slug))) return json({ error:'Inscription requise.' },403);
 
   // Inscription au parcours (autorisée par RLS pour les formations gratuites ; déjà présente sinon).
-  await supabase.from('enrollments').upsert(
+  if (course.free) await supabase.from('enrollments').upsert(
     { user_id: user.id, course_slug: course.slug, source: 'free' },
     { onConflict: 'user_id,course_slug', ignoreDuplicates: true },
   );
@@ -77,6 +80,7 @@ export async function DELETE(request: Request) {
   if (!course) return json({ error: 'Parcours inconnu.' }, 404);
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return json({ connected: false });
+  if (!course.free && !(await inscrit(course.slug))) return json({ error:'Inscription requise.' },403);
   await supabase.from('course_progress').delete().eq('course_slug', course.slug).eq('user_id', user.id);
   await createAdminClient()?.from('enrollments').update({ completed_at: null }).eq('user_id', user.id).eq('course_slug', course.slug);
   return json({ connected: true, done: [] });
