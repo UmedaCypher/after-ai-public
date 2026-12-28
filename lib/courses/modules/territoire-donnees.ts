@@ -1,0 +1,117 @@
+import type { Module } from '../types';
+
+/** P7 · IA et emploi sur un territoire : lire les données sans les sur-interpréter. */
+export const territoireDonnees: Module = {
+  slug: 'ia-emploi-territoire-donnees',
+  code: 'P7',
+  title: 'IA et emploi sur un territoire : lire les données',
+  minutes: 15,
+  updated: '2026-12-28',
+  summary: 'Croiser l’exposition des métiers à l’IA avec la structure de l’emploi local et les besoins de recrutement, sans conclure plus que les données ne le permettent.',
+  objectives: [
+    'Comprendre ce que mesure, et ce que ne mesure pas, un indicateur d’exposition à l’IA',
+    'Connaître les sources publiques sur l’emploi local : INSEE, DARES, France Travail',
+    'Ramener une exposition par métier à la structure de l’emploi d’un territoire',
+    'Repérer les sur-interprétations dans une note ou un article',
+  ],
+  blocks: [
+    {
+      t: 'situation',
+      who: 'Florence, vice-présidente d’une Région chargée du développement économique',
+      text: 'Un article titre : « 40 % des emplois de la région menacés par l’IA ». Florence doit présenter la semaine suivante la stratégie emploi-formation en assemblée. Elle demande à ses services ce que vaut ce chiffre, et ce que l’on sait vraiment de l’effet de l’IA sur les emplois de son territoire.',
+    },
+    { t: 'p', text: 'Pour parler sérieusement de l’IA et de l’emploi sur un territoire, il faut croiser trois couches d’information, qui viennent de sources différentes et ne répondent pas à la même question.' },
+    { t: 'cards', items: [
+      { title: '1. L’exposition des métiers', text: 'Quelle part des tâches d’un métier un système d’IA pourrait réaliser ou assister ? Ces indicateurs sont construits à l’échelle nationale ou internationale, à partir de descriptions de tâches.' },
+      { title: '2. La structure de l’emploi local', text: 'Combien de personnes exercent chaque métier sur le territoire ? C’est ce qui permet de passer d’une exposition par métier à une exposition du territoire.' },
+      { title: '3. La dynamique du marché du travail', text: 'Où les employeurs recrutent-ils, sur quels métiers les difficultés sont-elles fortes ? Ce sont les besoins d’aujourd’hui, que l’IA ne fait pas disparaître.' },
+    ] },
+    { t: 'h', text: 'Exposé ne veut pas dire supprimé' },
+    { t: 'p', text: 'L’Organisation internationale du travail estime qu’**un travailleur sur quatre** dans le monde occupe un métier présentant un certain degré d’exposition à l’IA générative, et que la plupart des emplois seront **transformés plutôt que rendus superflus**, parce que l’intervention humaine reste nécessaire (OIT, « Generative AI and Jobs: 2025 Update », mai 2025). Une exposition mesure un potentiel technique sur des tâches. Elle ne dit ni si les employeurs adopteront l’IA, ni à quel rythme, ni si l’emploi baissera, se transformera ou augmentera.' },
+    { t: 'callout', tone: 'warn', title: 'Le glissement à éviter', text: '« 40 % des emplois sont exposés » devient vite « 40 % des emplois vont disparaître ». Ce sont deux affirmations différentes. La première décrit des tâches ; la seconde est une prévision que presque aucune étude sérieuse ne fait.' },
+    { t: 'h', text: 'Les sources publiques à connaître' },
+    { t: 'list', items: [
+      '**INSEE, zones d’emploi** : le zonage de 2020 découpe le territoire en espaces où la plupart des actifs résident et travaillent. C’est l’échelle pertinente pour lire un marché du travail local, plus que la commune ou le département. Le recensement de la population donne la répartition des emplois par profession.',
+      '**DARES** : le service statistique du ministère du Travail publie des données par famille professionnelle et des travaux de prospective, comme « Les métiers en 2030 », réalisé avec France Stratégie et publié en 2022.',
+      '**France Travail, enquête Besoins en main-d’œuvre (BMO)** : chaque année, les employeurs déclarent leurs projets de recrutement par métier et par bassin. L’édition 2026 en recense **2,28 millions** au niveau national. Ce sont des intentions, pas des embauches réalisées. Les statistiques d’offres d’emploi complètent ce tableau.',
+      '**Observatoire de l’Institut 1801** (rubrique Observatoire du site) : des synthèses sur l’IA et les métiers, fondées sur l’analyse des tâches, où chaque chiffre est daté et sourcé, avec la méthode et les limites de chaque étude.',
+    ] },
+    { t: 'h', text: 'Ramener l’exposition au territoire' },
+    { t: 'list', ordered: true, items: [
+      '**Partir des métiers** présents sur la zone d’emploi, avec leurs effectifs (recensement).',
+      '**Associer à chaque métier un niveau d’exposition** issu d’une étude identifiée, en vérifiant que les nomenclatures correspondent (les professions de l’INSEE, les familles professionnelles de la DARES et le répertoire ROME de France Travail ne se recoupent pas parfaitement).',
+      '**Comparer à la moyenne nationale** : un territoire n’est plus ou moins exposé que s’il compte davantage de métiers exposés que la moyenne.',
+      '**Croiser avec les besoins de recrutement** : un métier exposé peut rester en tension.',
+      '**Écrire les limites** : année des données, petits effectifs, correspondance approximative des nomenclatures, hypothèses de l’étude d’exposition.',
+    ] },
+    {
+      t: 'compare',
+      bad: { label: 'Note qui sur-interprète', text: '« Selon une étude, 40 % des emplois de notre région vont disparaître avec l’IA. Les métiers administratifs sont condamnés. Il faut réorienter dès maintenant les formations vers le numérique. »' },
+      good: { label: 'Note qui informe', text: '« Les métiers administratifs et de secrétariat, parmi les plus exposés à l’IA générative selon l’OIT (2025), représentent une part de l’emploi de notre zone proche de la moyenne nationale (recensement INSEE). L’exposition signifie qu’une partie des tâches peut être assistée, pas que les emplois disparaissent. Ces métiers restent présents dans les projets de recrutement de l’enquête BMO 2026. Priorité proposée : accompagner l’évolution des compétences des salariés en poste. »' },
+    },
+    {
+      t: 'spot',
+      title: 'Exercice 1 · Trouvez les quatre sur-interprétations',
+      instructions: 'Voici un extrait de note remis à Florence. Touchez les phrases qui concluent plus que les données ne le permettent.',
+      segments: [
+        { text: 'Notre zone d’emploi compte une part de métiers administratifs supérieure de deux points à la moyenne nationale, selon le recensement de l’INSEE.' },
+        { text: 'Notre territoire perdra donc davantage d’emplois que le reste du pays dans les cinq prochaines années.', wrong: 'Une exposition plus forte ne permet pas de prévoir des pertes d’emplois ni un calendrier. Il s’agit d’un potentiel technique sur des tâches.' },
+        { text: 'D’après l’OIT, un travailleur sur quatre dans le monde occupe un métier présentant un certain degré d’exposition à l’IA générative.' },
+        { text: 'Ce taux s’applique tel quel à notre département : un salarié sur quatre y sera remplacé.', wrong: 'Double erreur : une moyenne mondiale ne se transpose pas à un territoire, et l’exposition ne signifie pas le remplacement.' },
+        { text: 'L’enquête BMO 2026 montre que les employeurs locaux prévoient encore des recrutements dans les métiers de l’accueil et du secrétariat.' },
+        { text: 'Ces projets de recrutement garantissent que ces postes seront pourvus en 2026.', wrong: 'L’enquête BMO recense des intentions de recrutement, pas des embauches réalisées.' },
+        { text: 'Dans une commune de 800 habitants, la part des emplois exposés a doublé entre deux recensements : c’est le signe d’une transformation rapide.', wrong: 'Sur de très petits effectifs, quelques emplois suffisent à faire varier fortement une part. L’échelle pertinente est la zone d’emploi.' },
+        { text: 'Ces données invitent à suivre l’évolution des compétences dans les métiers administratifs et à en discuter avec les employeurs du territoire.' },
+      ],
+      lesson: 'Une note solide décrit ce que mesurent les données, à quelle échelle et à quelle date, et distingue clairement le constat de la recommandation.',
+    },
+    {
+      t: 'sort',
+      title: 'Exercice 2 · Ce que la donnée dit, ce qu’elle ne dit pas',
+      instructions: 'Rangez chaque affirmation selon qu’elle peut être tirée directement de la source citée ou non.',
+      columns: ['La source permet de l’affirmer', 'La source ne permet pas de l’affirmer'],
+      items: [
+        { text: 'Recensement INSEE : « Les secrétaires représentent 3 % des emplois de notre zone d’emploi. »', col: 0, why: 'C’est exactement ce que mesure la répartition des emplois par profession.' },
+        { text: 'Étude d’exposition : « La moitié des tâches de ce métier pourraient être assistées par l’IA. »', col: 0, why: 'C’est l’objet d’une étude d’exposition, à condition d’en citer l’auteur et l’année.' },
+        { text: 'Étude d’exposition : « Ce métier aura disparu en 2030. »', col: 1, why: 'Une exposition ne dit rien de l’adoption réelle, de son rythme ni de l’effet sur l’emploi.' },
+        { text: 'Enquête BMO : « Les employeurs du bassin déclarent 1 200 projets de recrutement d’aides-soignants. »', col: 0, why: 'C’est une donnée de l’enquête : des intentions déclarées.' },
+        { text: 'Enquête BMO : « L’IA explique la baisse des projets de recrutement de comptables. »', col: 1, why: 'L’enquête mesure des intentions, pas leurs causes. Bien d’autres facteurs jouent : conjoncture, démographie, organisation.' },
+        { text: 'OIT 2025 : « La plupart des emplois seront transformés plutôt que rendus superflus, au niveau mondial. »', col: 0, why: 'C’est la conclusion de l’étude, à son échelle.' },
+        { text: 'OIT 2025 : « Notre ville est moins exposée que la moyenne. »', col: 1, why: 'Une étude mondiale ne donne pas de résultat local. Il faut la croiser avec la structure d’emploi de la zone.' },
+      ],
+    },
+    { t: 'keypoints', items: [
+      'Trois couches à croiser : exposition des métiers, structure de l’emploi local, besoins de recrutement.',
+      'Une exposition mesure un potentiel technique sur des tâches, pas une suppression d’emplois.',
+      'La zone d’emploi de l’INSEE est l’échelle pertinente ; les petits effectifs trompent.',
+      'Une moyenne mondiale ou nationale ne se transpose pas telle quelle à un territoire.',
+      'Toute note cite la source, l’année, l’échelle et les limites des données.',
+    ] },
+  ],
+  quiz: [
+    {
+      q: 'Selon l’OIT (2025), quelle proportion des travailleurs dans le monde occupe un métier présentant un certain degré d’exposition à l’IA générative ?',
+      options: ['Un sur dix', 'Un sur quatre', 'Un sur deux', 'Trois sur quatre'],
+      answer: 1,
+      explain: 'Un sur quatre, avec la conclusion que la plupart des emplois seront transformés plutôt que supprimés.',
+    },
+    {
+      q: 'Quelle échelle est la plus pertinente pour lire un marché du travail local ?',
+      options: ['La commune', 'La zone d’emploi de l’INSEE', 'Le pays', 'La circonscription électorale'],
+      answer: 1,
+      explain: 'La zone d’emploi regroupe les communes où la plupart des actifs résident et travaillent.',
+    },
+    {
+      q: 'Que recense l’enquête Besoins en main-d’œuvre de France Travail ?',
+      options: ['Les embauches réalisées', 'Les suppressions d’emplois dues à l’IA', 'Les projets de recrutement déclarés par les employeurs', 'Le nombre de demandeurs d’emploi'],
+      answer: 2,
+      explain: 'Ce sont des intentions de recrutement par métier et par bassin, publiées chaque année.',
+    },
+    {
+      q: 'Un territoire compte davantage de métiers administratifs que la moyenne nationale. Que peut-on en conclure ?',
+      options: ['Il perdra plus d’emplois que les autres', 'Une plus grande part de ses emplois comporte des tâches exposées à l’IA, ce qui justifie de suivre l’évolution des compétences', 'Il faut fermer les formations administratives', 'Rien, les données ne sont pas fiables'],
+      answer: 1,
+      explain: 'On peut parler d’exposition plus forte et en tirer des priorités d’accompagnement, pas une prévision de pertes d’emplois.',
+    },
+  ],
+};

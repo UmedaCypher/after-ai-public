@@ -1,0 +1,113 @@
+import type { Module } from '../types';
+
+/** P6 · Acheter un outil IA, y compris en commande publique. Seuils vérifiés au 28 décembre 2026. */
+export const acheterOutil: Module = {
+  slug: 'acheter-un-outil-ia',
+  code: 'P6',
+  title: 'Acheter un outil IA, y compris en commande publique',
+  minutes: 15,
+  updated: '2026-12-28',
+  summary: 'Partir du besoin, choisir la bonne voie d’achat et poser à l’éditeur les questions qui protègent vos données et votre liberté de changer d’outil.',
+  objectives: [
+    'Formuler un besoin avant de comparer des outils',
+    'Connaître les voies d’achat public : dispense de procédure, centrale d’achat, outils de l’État',
+    'Poser à un éditeur les questions décisives sur l’hébergement, les données et la réversibilité',
+    'Construire une grille de choix réutilisable',
+  ],
+  blocks: [
+    {
+      t: 'situation',
+      who: 'Mathieu, responsable du numérique d’une commune de 25 000 habitants',
+      text: 'Trois éditeurs ont démarché le maire en un mois, chacun avec une démonstration convaincante d’assistant IA « pour tous les agents ». Le maire demande à Mathieu de choisir avant le budget. Mathieu ne sait ni quelle procédure suivre, ni comment comparer des offres qui se ressemblent toutes. Une dirigeante de PME qui reçoit les mêmes démarchages a les mêmes questions, sans les règles de la commande publique.',
+    },
+    { t: 'p', text: 'La démonstration d’un outil d’IA est presque toujours réussie : elle est préparée sur des cas favorables. Ce qui distingue les offres se joue ailleurs : **ce que l’outil fait de vos données**, **où elles sont hébergées et sous quelle loi**, **ce qu’il vous en coûtera de partir**, et **si l’outil répond à un besoin précis**.' },
+    { t: 'h', text: 'Étape 1 : écrire le besoin' },
+    {
+      t: 'compare',
+      bad: { label: 'Besoin flou', text: '« Un assistant IA pour moderniser les services et gagner en productivité. »' },
+      good: { label: 'Besoin exploitable', text: '« Aider 40 agents des services population et urbanisme à rédiger des premiers jets de courriers et à retrouver des informations dans nos délibérations et règlements. Données traitées : courriers d’usagers, pouvant contenir des données personnelles. Durée : essai de six mois, puis deux ans. Exigences : hébergement dans l’Union européenne, aucune réutilisation de nos données pour entraîner les modèles, export complet des données en fin de contrat. »' },
+    },
+    { t: 'p', text: 'Le second texte permet de comparer les offres, d’estimer le montant total et de justifier le choix. Il oblige aussi à se demander si un outil déjà disponible suffit.' },
+    { t: 'h', text: 'Étape 2 : choisir la voie d’achat (acheteurs publics)' },
+    { t: 'list', items: [
+      '**Dispense de procédure** : depuis le 1er avril 2026, un marché de fournitures ou de services dont la valeur estimée est inférieure à **60 000 € HT** peut être passé sans publicité ni mise en concurrence préalables (décret n° 2025-1386 du 29 décembre 2025 ; le seuil était de 40 000 € HT). L’acheteur doit tout de même choisir une offre pertinente, faire bon usage des deniers publics et ne pas contracter systématiquement avec le même opérateur (article R2122-8 du code de la commande publique).',
+      '**Valeur estimée sur toute la durée** : on additionne licences, abonnements, formation et options sur toute la durée du contrat, reconductions comprises. Un abonnement de 2 000 € par mois sur trois ans dépasse le seuil. Découper artificiellement un besoin pour rester sous le seuil est interdit.',
+      '**Centrale d’achat** : un acheteur qui passe par une centrale d’achat comme l’**UGAP** est considéré comme ayant respecté ses obligations de publicité et de mise en concurrence pour les achats concernés (article L2113-4 du code de la commande publique). Vérifiez ce que contient réellement l’offre référencée et à quelles conditions.',
+      '**Outils de l’État** : pour les administrations de l’État, la direction interministérielle du numérique (**DINUM**) met à disposition des agents des outils, dont l’assistant **Albert**. Les collectivités ont intérêt à se renseigner sur ce qui est mutualisé ou ouvert avant de lancer un achat.',
+    ] },
+    { t: 'callout', tone: 'info', title: 'Hébergement et données sensibles', text: 'La qualification **SecNumCloud**, délivrée par l’ANSSI, atteste qu’une offre d’hébergement respecte des exigences de sécurité élevées, dont une protection contre l’application de lois extra-européennes. La loi du 21 mai 2024 visant à sécuriser et réguler l’espace numérique (article 31) impose ce niveau de protection pour les données sensibles des administrations de l’État et de certains organismes publics ; la direction des affaires juridiques du ministère de l’Économie a publié une fiche technique sur sa mise en œuvre en mai 2026. Pour une collectivité ou une entreprise, ce n’est pas toujours obligatoire, mais c’est un critère pertinent dès que les données sont sensibles.' },
+    { t: 'h', text: 'Étape 3 : les questions à poser à l’éditeur' },
+    { t: 'cards', items: [
+      { title: 'Hébergement', text: 'Où sont stockées et traitées les données, y compris les requêtes envoyées au modèle ? Par quelle société, soumise à quelle juridiction ? Quels sous-traitants interviennent ?' },
+      { title: 'Réutilisation des données', text: 'Vos documents et vos requêtes servent-ils à entraîner ou améliorer les modèles ? Le contrat l’exclut-il par écrit, et pas seulement dans un paramètre modifiable ?' },
+      { title: 'Conformité', text: 'L’éditeur signe-t-il un contrat de sous-traitance conforme à l’article 28 du RGPD ? Fournit-il la documentation utile à une analyse d’impact ? Quel est son rôle au regard du règlement européen sur l’IA ?' },
+      { title: 'Réversibilité', text: 'Pouvez-vous exporter toutes vos données, paramétrages et historiques dans un format ouvert ? Dans quel délai, à quel coût ? Que deviennent les données après la fin du contrat ?' },
+      { title: 'Sécurité et traçabilité', text: 'Gestion des accès, journalisation des usages, chiffrement, notification des incidents, certifications existantes.' },
+      { title: 'Coût complet', text: 'Prix par utilisateur, plafonds d’usage, hausses prévues, coût de la formation et de l’accompagnement, durée d’engagement.' },
+    ] },
+    {
+      t: 'sort',
+      title: 'Exercice 1 · Réponse rassurante ou réponse à creuser ?',
+      instructions: 'Voici des réponses d’éditeurs. Rangez-les selon qu’elles apportent une garantie vérifiable ou qu’elles appellent des précisions.',
+      columns: ['Garantie vérifiable', 'Réponse à creuser'],
+      items: [
+        { text: '« Vos données sont en sécurité dans le cloud. »', col: 1, why: 'Aucune information sur le lieu, l’hébergeur, la juridiction ni les sous-traitants.' },
+        { text: '« Le contrat exclut toute réutilisation de vos données et requêtes pour l’entraînement des modèles (article 7.2). »', col: 0, why: 'Engagement écrit, contractuel, que vous pouvez vérifier et opposer.' },
+        { text: '« Nous sommes conformes au RGPD. »', col: 1, why: 'Affirmation générale. Demandez le contrat de sous-traitance, la liste des sous-traitants et le lieu de traitement.' },
+        { text: '« Export complet des documents et historiques au format ouvert, sous 30 jours, sans frais, puis suppression certifiée. »', col: 0, why: 'Réversibilité précise : format, délai, coût, sort des données.' },
+        { text: '« Vous pouvez désactiver l’amélioration du modèle dans les paramètres. »', col: 1, why: 'Un paramètre peut changer avec une mise à jour. Exigez l’engagement dans le contrat.' },
+        { text: '« Hébergement en France chez un prestataire dont l’offre est qualifiée SecNumCloud ; liste des sous-traitants en annexe. »', col: 0, why: 'Information précise et vérifiable sur la liste publiée par l’ANSSI.' },
+        { text: '« Notre IA ne se trompe jamais sur les questions juridiques. »', col: 1, why: 'Aucun système génératif ne peut garantir cela. Une telle promesse doit plutôt inquiéter.' },
+      ],
+    },
+    {
+      t: 'checklist',
+      title: 'Exercice 2 · Votre grille de choix',
+      instructions: 'Avant votre prochain achat d’outil IA, vérifiez chaque point. Une case non cochée est une question à poser, ou une raison de ne pas signer.',
+      items: [
+        'Le besoin est écrit : utilisateurs, tâches, données traitées, durée',
+        'J’ai vérifié si un outil déjà disponible (interne, mutualisé, de l’État ou d’une centrale d’achat) répond au besoin',
+        'La valeur estimée est calculée sur toute la durée du contrat, reconductions comprises, et la procédure est choisie en conséquence',
+        'Le lieu d’hébergement, l’hébergeur, la juridiction et les sous-traitants sont connus',
+        'Le contrat exclut par écrit la réutilisation de nos données pour l’entraînement',
+        'Un contrat de sous-traitance conforme à l’article 28 du RGPD est prévu, et le délégué à la protection des données a été consulté',
+        'Les conditions de réversibilité (format, délai, coût, suppression) sont écrites',
+        'Un essai sur des cas réels, mesuré avant et après, est prévu avant le déploiement général',
+        'La formation des utilisateurs et les règles d’usage sont prévues dès le départ',
+      ],
+    },
+    { t: 'keypoints', items: [
+      'Un besoin écrit précède toute comparaison d’outils.',
+      'Depuis le 1er avril 2026, la dispense de procédure s’applique sous 60 000 € HT pour les fournitures et services, en valeur estimée sur toute la durée.',
+      'Une centrale d’achat comme l’UGAP dispense de publicité et de mise en concurrence, pas d’examiner l’offre.',
+      'Les questions décisives : hébergement, réutilisation des données, contrat RGPD, réversibilité, coût complet.',
+      'Une garantie vaut quand elle est écrite dans le contrat, pas dans une démonstration.',
+    ] },
+  ],
+  quiz: [
+    {
+      q: 'Depuis le 1er avril 2026, en dessous de quel montant un marché de fournitures ou de services peut-il être passé sans publicité ni mise en concurrence préalables ?',
+      options: ['40 000 € HT', '100 000 € HT', '60 000 € HT', '25 000 € HT'],
+      answer: 2,
+      explain: 'Le décret n° 2025-1386 du 29 décembre 2025 a porté ce seuil de 40 000 à 60 000 € HT. Le seuil de 100 000 € HT concerne les travaux.',
+    },
+    {
+      q: 'Un abonnement coûte 1 500 € HT par mois, pour un contrat d’un an reconductible deux fois. Quelle valeur retenir pour choisir la procédure ?',
+      options: ['18 000 € HT', '54 000 € HT', '1 500 € HT', '36 000 € HT'],
+      answer: 1,
+      explain: 'On retient la valeur totale sur la durée maximale, reconductions comprises : 1 500 × 36 mois.',
+    },
+    {
+      q: 'Quelle réponse d’éditeur offre la meilleure garantie sur la réutilisation des données ?',
+      options: ['« Nous respectons votre vie privée »', '« Vous pouvez désactiver cette option dans les paramètres »', '« Nos serveurs sont sécurisés »', '« Le contrat exclut toute réutilisation pour l’entraînement »'],
+      answer: 3,
+      explain: 'Seul un engagement contractuel écrit est opposable et stable dans le temps.',
+    },
+    {
+      q: 'Qu’apporte le recours à l’UGAP ?',
+      options: ['Il dispense l’acheteur de ses obligations de publicité et de mise en concurrence pour les achats concernés', 'Il garantit la conformité RGPD de l’outil', 'Il supprime le besoin d’un contrat de sous-traitance', 'Il est obligatoire pour tout achat d’IA'],
+      answer: 0,
+      explain: 'L’article L2113-4 du code de la commande publique produit cet effet. Les vérifications sur l’outil (données, hébergement, réversibilité) restent à faire.',
+    },
+  ],
+};

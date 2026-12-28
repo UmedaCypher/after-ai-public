@@ -13,7 +13,9 @@
  * Prix : hypothèses de travail (décision de Quentin, 8 décembre 2026 : formations dès 49 € TTC). À ajuster ici.
  */
 
-export type Famille = 'fondamentaux' | 'metiers' | 'automatiser' | 'carriere';
+import { getCourse } from './courses';
+
+export type Famille = 'fondamentaux' | 'taches' | 'metiers' | 'automatiser' | 'decideurs' | 'carriere';
 
 export interface Formation {
   slug: string;
@@ -42,12 +44,16 @@ export interface Formation {
   guide?: { label: string; href: string };
   /** Lien vers le contenu, pour une formation disponible. */
   href?: string;
+  /** Formation de lib/courses à laquelle la fiche est reliée, si son slug diffère. */
+  course?: string;
 }
 
 export const familles: { slug: Famille; label: string; title: string; text: string }[] = [
   { slug: 'fondamentaux', label: 'Fondamentaux', title: 'Comprendre et utiliser l’IA', text: 'Le socle commun, quel que soit le métier.' },
+  { slug: 'taches', label: 'Par tâche', title: 'Une tâche, une formation courte', text: 'Des formats de moins d’une heure pour progresser sur une tâche précise.' },
   { slug: 'metiers', label: 'Par métier', title: 'L’IA dans votre métier', text: 'Les tâches de votre poste, une par une, avec les bons outils.' },
   { slug: 'automatiser', label: 'Automatiser', title: 'Gagner du temps sur les tâches répétitives', text: 'Des automatisations simples, sans développeur.' },
+  { slug: 'decideurs', label: 'Décideurs', title: 'Piloter, encadrer, accompagner', text: 'Pour les dirigeants, les élus, les managers et les professionnels qui accompagnent les autres.' },
   { slug: 'carriere', label: 'Carrière', title: 'Préparer la suite', text: 'Évoluer dans son poste, en changer, ou y entrer.' },
 ];
 
@@ -77,7 +83,7 @@ export const exposition = [
   { famille: 'Construction', observe: 3, theorique: 18 },
 ];
 
-export const formations: Formation[] = [
+const fiches: Formation[] = [
   // ─────────────────────────────── Fondamentaux
   {
     slug: 'l-ia-par-ou-commencer', title: 'L’IA, par où commencer ?', famille: 'fondamentaux', status: 'disponible', vague: 1,
@@ -112,7 +118,7 @@ export const formations: Formation[] = [
     pourquoi: 'L’étude d’Anthropic montre un écart important entre ce que l’IA peut faire en théorie et ce qui se fait déjà : 90 % des tâches du support administratif sont théoriquement concernées, environ 42 % le sont déjà en pratique. Savoir où se situe son propre métier est le premier pas.',
   },
   {
-    slug: 'maitriser-les-outils-ia', title: 'Maîtriser les outils IA au quotidien', famille: 'fondamentaux', status: 'bientot', vague: 1,
+    slug: 'maitriser-les-outils-ia', course: 'utiliser-l-ia-au-travail', title: 'Maîtriser les outils IA au quotidien', famille: 'fondamentaux', status: 'bientot', vague: 1,
     price: '49 € TTC', duration: '3 h', level: 'Débutant',
     summary: 'ChatGPT, Claude, Copilot, Le Chat : lequel pour quoi, et comment les intégrer à sa journée.',
     public: 'Toute personne qui travaille sur ordinateur et veut passer de l’essai occasionnel à un usage régulier.',
@@ -128,7 +134,7 @@ export const formations: Formation[] = [
   },
   {
     slug: 'utiliser-l-ia-en-securite', title: 'Utiliser l’IA en sécurité au travail', famille: 'fondamentaux', status: 'bientot', vague: 2,
-    price: '49 € TTC', duration: '1 h 30', level: 'Tous niveaux',
+    price: '19 € TTC', duration: '1 h 30', level: 'Tous niveaux',
     summary: 'Données personnelles, secret professionnel, erreurs de l’IA : les bons réflexes avant de s’y mettre.',
     public: 'Salariés et agents dont l’employeur autorise ou envisage l’usage de l’IA, managers qui en fixent les règles.',
     prerequis: 'Aucun.',
@@ -210,7 +216,7 @@ export const formations: Formation[] = [
     pourquoi: 'Les métiers RH relèvent de la famille « gestion et finance » de l’étude d’Anthropic (28 % d’usage observé). Ils sont aussi en première ligne pour accompagner les autres métiers.',
   },
   {
-    slug: 'ia-managers', title: 'Manager une équipe qui travaille avec l’IA', famille: 'metiers', status: 'bientot', vague: 2,
+    slug: 'ia-managers', title: 'Manager une équipe qui travaille avec l’IA', famille: 'decideurs', status: 'bientot', vague: 2,
     price: '79 € TTC', duration: '3 h', level: 'Intermédiaire',
     summary: 'Repérer les usages, fixer les règles, réorganiser le travail et faire monter l’équipe en compétences.',
     public: 'Managers de proximité, chefs de service, dirigeants de TPE et PME.',
@@ -293,7 +299,7 @@ export const formations: Formation[] = [
   // ─────────────────────────────── Automatiser
   {
     slug: 'automatiser-ses-taches-administratives', title: 'Automatiser ses tâches administratives', famille: 'automatiser', status: 'bientot', vague: 1,
-    price: '99 € TTC', duration: '4 h', level: 'Intermédiaire',
+    price: '19 € TTC', duration: '4 h', level: 'Intermédiaire',
     summary: 'Courriers, comptes rendus, relances, classement : des automatisations simples, sans développeur.',
     seoTitle: 'Formation automatisation administrative',
     seoDescription: 'Formation en ligne de 4 h pour automatiser courriers, relances et classement, sans développeur. Consultez le programme et soyez prévenu de l’ouverture.',
@@ -312,7 +318,7 @@ export const formations: Formation[] = [
   },
   {
     slug: 'devenir-un-professionnel-augmente', title: 'Devenir un professionnel augmenté par l’IA', famille: 'automatiser', status: 'bientot', vague: 2,
-    price: '99 € TTC', duration: '5 h', level: 'Intermédiaire',
+    price: '49 € TTC', duration: '5 h', level: 'Intermédiaire',
     summary: 'Passer de l’essai à la méthode : une organisation de travail où l’IA prend sa place, tâche par tâche.',
     public: 'Professionnels qui utilisent déjà l’IA par moments et veulent en faire une méthode de travail.',
     prerequis: 'Avoir suivi « Maîtriser les outils IA au quotidien » ou un niveau équivalent.',
@@ -329,7 +335,7 @@ export const formations: Formation[] = [
   // ─────────────────────────────── Carrière
   {
     slug: 'preparer-une-reconversion', title: 'Préparer une évolution ou une reconversion', famille: 'carriere', status: 'bientot', vague: 2,
-    price: '99 € TTC', duration: '4 h', level: 'Tous niveaux',
+    price: '49 € TTC', duration: '4 h', level: 'Tous niveaux',
     summary: 'Faire le point, explorer les métiers moins exposés, construire son plan et son financement.',
     public: 'Salariés dont le métier change, demandeurs d’emploi, personnes en réflexion sur leur avenir professionnel.',
     prerequis: 'Aucun. Le diagnostic métier gratuit est conseillé avant de commencer.',
@@ -358,7 +364,115 @@ export const formations: Formation[] = [
     ],
     pourquoi: 'L’étude d’Anthropic relève une baisse d’environ 14 % du taux d’accès à l’emploi des 22-25 ans dans les métiers exposés depuis 2022, un signal encore fragile mais à suivre.',
   },
+  // ─────────────────────────────── Formations ajoutées avec le catalogue modulaire (décembre 2026)
+  {
+    slug: 'comptes-rendus-de-reunion', title: 'Comptes rendus de réunion avec l’IA', famille: 'taches', status: 'bientot', vague: 1,
+    price: '19 € TTC', duration: '', level: 'Tous niveaux',
+    summary: 'Préparer, transcrire et rédiger des comptes rendus fidèles le jour même, en respectant les règles.',
+    public: 'Toute personne qui anime ou suit des réunions et doit en rendre compte.',
+    prerequis: 'Avoir accès à un assistant IA autorisé par son employeur.',
+    objectifs: ['Préparer un ordre du jour minuté', 'Obtenir un compte rendu structuré à partir de notes', 'Savoir quand enregistrer, et quand prendre des notes', 'Vérifier un compte rendu avant envoi'],
+    programme: [],
+  },
+  {
+    slug: 'ecrire-plus-vite-et-mieux', title: 'Écrire plus vite et mieux avec l’IA', famille: 'taches', status: 'bientot', vague: 1,
+    price: '19 € TTC', duration: '', level: 'Tous niveaux',
+    summary: 'Courriels, courriers et textes en langue étrangère : des demandes précises, une relecture adaptée, des modèles réutilisables.',
+    public: 'Toute personne qui écrit beaucoup dans son travail : assistants, gestionnaires, agents, cadres.',
+    prerequis: 'Aucun.',
+    objectifs: ['Formuler une demande d’écriture précise', 'Rédiger et reformuler courriels et courriers', 'Traduire avec les bonnes précautions', 'Constituer sa bibliothèque de demandes'],
+    programme: [],
+  },
+  {
+    slug: 'analyser-documents-et-chiffres', title: 'Analyser documents et chiffres avec l’IA', famille: 'taches', status: 'bientot', vague: 1,
+    price: '19 € TTC', duration: '', level: 'Tous niveaux',
+    summary: 'Résumer un document long, analyser un tableau de données et vérifier chaque résultat avant de s’en servir.',
+    public: 'Gestionnaires, chargés de mission, cadres et agents qui lisent des dossiers et manipulent des chiffres.',
+    prerequis: 'Utiliser un tableur à un niveau simple.',
+    objectifs: ['Obtenir un résumé fidèle d’un document long', 'Faire analyser un tableau et contrôler les calculs', 'Repérer une erreur dans une réponse'],
+    programme: [],
+  },
+  {
+    slug: 'rechercher-et-verifier-l-information', title: 'Rechercher et vérifier l’information avec l’IA', famille: 'taches', status: 'bientot', vague: 1,
+    price: '19 € TTC', duration: '', level: 'Tous niveaux',
+    summary: 'Faire une recherche ou une veille avec un assistant IA, remonter aux sources et repérer les inventions.',
+    public: 'Toute personne qui s’informe pour son travail : chargés d’études, communicants, juristes, agents, dirigeants.',
+    prerequis: 'Aucun.',
+    objectifs: ['Mener une recherche avec sources citées', 'Remonter à la source primaire', 'Repérer une source inventée', 'Mettre en place une veille simple'],
+    programme: [],
+  },
+  {
+    slug: 'creer-son-assistant-ia', title: 'Créer son assistant IA', famille: 'automatiser', status: 'bientot', vague: 2,
+    price: '19 € TTC', duration: '', level: 'Intermédiaire',
+    summary: 'Configurer un assistant personnalisé pour une tâche qui revient souvent, avec des instructions et des documents de référence.',
+    public: 'Utilisateurs réguliers d’un assistant IA qui veulent gagner du temps sur des tâches récurrentes.',
+    prerequis: 'Utiliser déjà un assistant IA de temps en temps.',
+    objectifs: ['Écrire des instructions claires et testables', 'Choisir les documents à confier', 'Tester et améliorer son assistant', 'Réutiliser ses meilleures demandes'],
+    programme: [],
+  },
+  {
+    slug: 'ia-agents-service-public', title: 'L’IA pour les agents du service public', famille: 'metiers', status: 'bientot', vague: 1,
+    price: '79 € TTC', duration: '', level: 'Débutant',
+    summary: 'Courriers, notes, comptes rendus, accueil des usagers : utiliser l’IA dans une collectivité ou une administration, avec les garde-fous du service public.',
+    public: 'Agents des collectivités, intercommunalités et administrations, de tous services.',
+    prerequis: 'Aucun.',
+    objectifs: ['Gagner du temps sur l’écrit administratif', 'Répondre aux usagers en langage clair', 'Protéger les données des usagers', 'Connaître les règles propres au service public'],
+    programme: [],
+  },
+  {
+    slug: 'piloter-l-ia-dans-sa-pme', title: 'Piloter l’IA dans sa PME', famille: 'decideurs', status: 'bientot', vague: 1,
+    price: '99 € TTC', duration: '', level: 'Tous niveaux',
+    summary: 'Où l’IA crée de la valeur, par quoi commencer, quelles obligations respecter, comment acheter et embarquer ses équipes.',
+    public: 'Dirigeants de TPE et de PME, créateurs d’entreprise, responsables d’activité.',
+    prerequis: 'Aucun.',
+    objectifs: ['Repérer les usages qui créent de la valeur', 'Prioriser et lancer un premier cas d’usage', 'Connaître ses obligations (AI Act, RGPD)', 'Acheter un outil et embarquer ses équipes'],
+    programme: [],
+  },
+  {
+    slug: 'elus-decideurs-ia-emploi-territoire', title: 'Élus et décideurs publics : l’IA, l’emploi et le territoire', famille: 'decideurs', status: 'bientot', vague: 1,
+    price: 'Sur devis', duration: '', level: 'Tous niveaux',
+    summary: 'Comprendre l’IA, lire ses effets sur l’emploi local, connaître les obligations et acheter avec discernement.',
+    public: 'Élus, directeurs généraux des services, cadres des Régions, Départements, intercommunalités et communes.',
+    prerequis: 'Aucun.',
+    objectifs: ['Expliquer simplement l’IA générative', 'Lire les données d’emploi d’un territoire', 'Connaître les obligations du service public et de l’AI Act', 'Acheter un outil IA en commande publique'],
+    programme: [],
+  },
+  {
+    slug: 'accompagner-ses-publics-face-a-l-ia', title: 'Accompagner ses publics face à l’IA', famille: 'decideurs', status: 'bientot', vague: 1,
+    price: '79 € TTC', duration: '', level: 'Débutant',
+    summary: 'Pour les conseillers emploi et insertion : utiliser l’IA dans son accompagnement et apprendre à ses publics à s’en servir sans danger.',
+    public: 'Conseillers de France Travail, des missions locales, des PLIE, de Cap emploi et des structures d’insertion.',
+    prerequis: 'Aucun.',
+    objectifs: ['Préparer entretiens et ateliers sans exposer les données', 'Lire un métier en tâches pour orienter', 'Aider à construire des candidatures vraies', 'Animer un atelier sur l’IA et la recherche d’emploi'],
+    programme: [],
+  },
+  {
+    slug: 'chercher-un-emploi-avec-l-ia', title: 'Chercher un emploi avec l’IA', famille: 'carriere', status: 'bientot', vague: 1,
+    price: '49 € TTC', duration: '', level: 'Débutant',
+    summary: 'Décoder les annonces, adapter son CV sans mentir, préparer ses entretiens avec un recruteur simulé.',
+    public: 'Demandeurs d’emploi, jeunes en recherche et personnes en reconversion, accompagnés ou non.',
+    prerequis: 'Aucun.',
+    objectifs: ['Décoder une offre d’emploi', 'Adapter son CV avec des faits vrais', 'S’entraîner à l’entretien', 'Protéger ses données personnelles'],
+    programme: [],
+  },
 ];
+
+/**
+ * Chaque fiche reliée à une formation de lib/courses prend sa durée et son programme réels (la liste des modules).
+ * Une formation hors brouillon devient « disponible » et la carte mène directement au parcours.
+ */
+export const formations: Formation[] = fiches.map((f) => {
+  const c = getCourse(f.course ?? f.slug);
+  if (!c) return f;
+  const open = !c.draft;
+  return {
+    ...f,
+    duration: c.duration,
+    programme: c.modules.map((m) => ({ t: m.title, x: m.summary })),
+    status: open ? 'disponible' : f.status,
+    href: open ? `/academie/${c.slug}/` : f.href,
+  };
+});
 
 export const getFormation = (slug: string) => formations.find((f) => f.slug === slug);
 export const getFamille = (slug: Famille) => familles.find((f) => f.slug === slug)!;

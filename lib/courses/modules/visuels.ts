@@ -1,0 +1,86 @@
+import type { Module } from '../types';
+
+/** T7 · Créer des visuels simples. Tâche transverse : demande d’image, droits, étiquetage, quand s’abstenir. */
+export const visuels: Module = {
+  slug: 'creer-des-visuels-simples',
+  code: 'T7',
+  title: 'Créer des visuels simples avec l’IA',
+  minutes: 15,
+  updated: '2026-12-28',
+  summary: 'Décrire une image pour obtenir un visuel utilisable, savoir quand mentionner qu’il est généré, et reconnaître les cas où il ne faut pas générer.',
+  objectives: [
+    'Rédiger une demande d’image précise : usage, sujet, style, format, contraintes',
+    'Connaître les règles d’étiquetage des contenus générés prévues par le règlement européen sur l’IA',
+    'Comprendre les limites de droit d’auteur sur les images générées',
+    'Identifier les situations où il faut renoncer à générer une image',
+  ],
+  blocks: [
+    {
+      t: 'situation',
+      who: 'Julien, chargé de communication interne dans un établissement public',
+      text: 'Julien prépare l’affiche d’une matinée d’information sur la sécurité informatique, une illustration pour l’intranet et un visuel pour annoncer le départ en retraite d’une collègue. Il n’a ni graphiste ni banque d’images payante. Un générateur d’images intégré à son assistant lui semble la solution à tout.',
+    },
+    { t: 'p', text: 'Les assistants courants savent produire des images à partir d’une description : illustrations, pictogrammes, fonds, schémas simples. Le résultat est souvent bluffant, parfois inutilisable : texte illisible dans l’image, mains déformées, style incohérent avec votre charte. Comme pour un texte, la qualité dépend d’abord de la **demande**.' },
+    { t: 'h', text: 'Ce qu’une bonne demande d’image précise' },
+    { t: 'cards', items: [
+      { title: 'L’usage et le format', text: 'Affiche A4 verticale, bandeau d’intranet horizontal, vignette carrée. Le cadrage en dépend.' },
+      { title: 'Le sujet et la scène', text: 'Ce qu’on voit, au premier plan et au fond. Une seule idée par image.' },
+      { title: 'Le style', text: 'Illustration plate, aquarelle, pictogramme, photo réaliste. Les couleurs de votre charte, si vous en avez une.' },
+      { title: 'Les contraintes', text: 'Espace libre pour le texte, pas de texte dans l’image, pas de logo, pas de personne reconnaissable.' },
+    ] },
+    { t: 'h', text: 'Voir faire : avant, après' },
+    { t: 'compare',
+      bad: { label: 'Demande floue', text: 'Une image sur la cybersécurité pour une affiche.' },
+      good: { label: 'Demande précise', text: 'Illustration au style plat et épuré pour une affiche A4 verticale annonçant une matinée sur la sécurité informatique. Au centre, un cadenas stylisé posé sur un écran d’ordinateur portable. Palette bleu marine et blanc, fond clair. Laissez le tiers supérieur vide pour le titre. Aucun texte, aucun logo, aucune personne dans l’image.' },
+    },
+    { t: 'p', text: 'Ajoutez le texte vous-même dans votre logiciel habituel : les générateurs écrivent encore mal, surtout en français, et une faute sur une affiche se voit de loin. Si le résultat ne convient pas, demandez une modification ciblée (« plus de marge en haut », « couleurs moins saturées ») plutôt que de tout recommencer.' },
+    {
+      t: 'rewrite',
+      title: 'Exercice 1 · Réécrivez la demande d’image',
+      instructions: 'Julien veut une illustration pour un article de l’intranet sur le tri des déchets au bureau. Améliorez sa demande.',
+      start: 'Fais une image sur le recyclage au bureau.',
+      criteria: [
+        { label: 'Préciser l’usage et le format', keywords: ['bandeau', 'horizontal', 'format', 'intranet', 'carré', 'vertical', 'article'] },
+        { label: 'Décrire la scène', keywords: ['poubelle', 'bac', 'bureau', 'papier', 'premier plan', 'scène'] },
+        { label: 'Indiquer le style et les couleurs', keywords: ['style', 'illustration', 'plat', 'couleur', 'palette', 'aquarelle'] },
+        { label: 'Fixer des contraintes (texte, logo, personnes)', keywords: ['aucun texte', 'sans texte', 'logo', 'personne', 'visage', 'marque'] },
+      ],
+      model: 'Illustration au style plat, couleurs douces (vert et gris clair), pour un bandeau horizontal d’article sur l’intranet. Sur un bureau, trois bacs de tri colorés pour le papier, les emballages et les déchets courants, avec une plante verte en arrière-plan. Laissez un espace libre à gauche pour un titre. Aucun texte, aucun logo de marque, aucune personne dans l’image.',
+    },
+    { t: 'h', text: 'Mentionner qu’une image est générée' },
+    { t: 'p', text: 'Le règlement européen sur l’IA (règlement (UE) 2024/1689) prévoit à son **article 50** des obligations de transparence, applicables depuis le **2 août 2026** :' },
+    { t: 'list', items: [
+      '**Les fournisseurs** de systèmes qui génèrent des images, du son, de la vidéo ou du texte doivent marquer ces contenus dans un format lisible par machine, pour qu’ils soient détectables comme générés. Pour les systèmes mis sur le marché avant le 2 août 2026, le règlement (UE) 2026/1744 (« omnibus numérique sur l’IA ») a accordé un délai jusqu’au 2 décembre 2026.',
+      '**Ceux qui utilisent ces systèmes** dans un cadre professionnel doivent indiquer qu’une image, un son ou une vidéo constituant un hypertrucage (*deepfake*) a été généré ou manipulé, c’est-à-dire un contenu qui ressemble à des personnes, lieux ou événements réels et pourrait passer pour authentique. Pour une œuvre manifestement artistique, satirique ou fictive, la mention peut être discrète.',
+      'Un texte généré, publié pour informer le public sur des sujets d’intérêt général, doit aussi être signalé, sauf s’il a fait l’objet d’une relecture humaine sous la responsabilité éditoriale d’une personne ou d’un organisme.',
+    ] },
+    { t: 'p', text: 'La Commission européenne a publié le 10 juin 2026 un code de bonnes pratiques, d’application volontaire, sur le marquage et l’étiquetage des contenus générés. Une illustration de cadenas n’est pas un hypertrucage ; une mention courte (« Illustration générée par IA ») reste une bonne pratique, simple et honnête, que beaucoup d’organisations adoptent pour tous leurs visuels générés.' },
+    { t: 'callout', tone: 'warn', title: 'Droit d’auteur : deux précautions', text: 'En France, le rapport remis au Conseil supérieur de la propriété littéraire et artistique (CSPLA) en juillet 2026 considère qu’une production générée **sans intervention humaine significative** n’est pas protégée par le droit d’auteur : vous ne pourrez pas l’opposer à qui la réutilise. Inversement, une image générée peut reproduire un personnage, une œuvre ou une marque protégés : n’en demandez pas « à la manière de » un artiste ou un studio identifié, et vérifiez les conditions d’utilisation de votre outil.' },
+    {
+      t: 'sort',
+      title: 'Exercice 2 · Générer ou non ?',
+      instructions: 'Pour chacun des besoins de Julien et de ses collègues, choisissez la bonne approche.',
+      columns: ['Générer est adapté', 'Ne pas générer'],
+      items: [
+        { text: 'Un pictogramme de cadenas pour l’affiche de la matinée sécurité', col: 0, why: 'Visuel illustratif, sans personne réelle ni enjeu de preuve.' },
+        { text: 'Une « photo » de la matinée d’information pour le compte rendu, l’événement n’ayant pas été photographié', col: 1, why: 'Une image réaliste d’un événement réel qui n’en est pas la photo trompe le lecteur : c’est précisément le cas d’un hypertrucage. Mieux vaut pas d’image, ou une illustration clairement graphique.' },
+        { text: 'Un portrait de la collègue qui part en retraite, à partir de sa photo', col: 1, why: 'Image d’une personne réelle : il faut son accord, et le risque de rendu dégradant ou trompeur est réel. Utilisez une vraie photo, avec son autorisation.' },
+        { text: 'Un fond abstrait aux couleurs de la charte pour un bandeau', col: 0, why: 'Aucun risque de confusion ni de droit : usage typique.' },
+        { text: 'Le logo d’un nouveau service, destiné à être déposé', col: 1, why: 'Une production sans apport créatif humain n’est pas protégée, et peut ressembler à un logo existant. Un logo se conçoit avec un graphiste.' },
+        { text: 'Une illustration de bacs de tri pour un article de l’intranet', col: 0, why: 'Illustration générique ; une mention « Illustration générée par IA » reste une bonne pratique.' },
+      ],
+    },
+    { t: 'keypoints', items: [
+      'Une bonne demande d’image précise l’usage, le format, la scène, le style et les contraintes ; le texte s’ajoute ensuite à la main.',
+      'Depuis le 2 août 2026, un hypertrucage (image réaliste de personnes, lieux ou événements réels) doit être signalé comme généré.',
+      'Une image générée sans apport humain significatif n’est pas protégée par le droit d’auteur, et peut reproduire une œuvre protégée.',
+      'Ne générez pas de fausse photo d’un événement réel, d’image d’une personne réelle sans son accord, ni de logo destiné à être déposé.',
+    ] },
+  ],
+  quiz: [
+    { q: 'Votre image doit comporter le titre de l’affiche. Quelle est la meilleure méthode ?', options: ['Demander au générateur d’écrire le titre dans l’image', 'Générer l’image avec un espace libre, puis ajouter le titre dans votre logiciel', 'Renoncer au titre'], answer: 1, explain: 'Les générateurs écrivent encore mal, surtout en français. Le texte ajouté à la main est exact et modifiable.' },
+    { q: 'Depuis quand les obligations de transparence de l’article 50 du règlement européen sur l’IA s’appliquent-elles ?', options: ['Depuis le 2 février 2025', 'Depuis le 1er août 2024', 'Depuis le 2 août 2026'], answer: 2, explain: 'L’article 50 s’applique depuis le 2 août 2026 ; seuls les fournisseurs de systèmes déjà sur le marché ont eu jusqu’au 2 décembre 2026 pour le marquage lisible par machine.' },
+    { q: 'Qu’est-ce qu’un hypertrucage (deepfake) au sens du règlement ?', options: ['Un contenu généré qui ressemble à des personnes, lieux ou événements réels et pourrait passer pour authentique', 'Toute image produite par une IA', 'Une image retouchée pour corriger la luminosité'], answer: 0, explain: 'C’est la ressemblance trompeuse avec le réel qui compte. Un pictogramme généré n’en est pas un ; une fausse photo d’événement, si.' },
+    { q: 'Un collègue veut générer « à la manière » d’un illustrateur célèbre pour une campagne. Que lui conseillez-vous ?', options: ['C’est sans risque, l’image est nouvelle', 'D’éviter : le résultat peut reprendre des éléments d’œuvres protégées ; mieux vaut décrire le style recherché', 'De citer le nom de l’illustrateur sous l’image'], answer: 1, explain: 'Un style en lui-même n’est pas protégé, mais une demande qui vise un auteur identifié augmente le risque de reproduire ses œuvres. Décrivez le style (couleurs, trait, ambiance) et vérifiez les conditions d’utilisation de l’outil.' },
+  ],
+};

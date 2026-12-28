@@ -1,0 +1,97 @@
+import type { Module } from '../types';
+
+/** C5 · Construire un projet de reconversion. Relié au parcours de la page Reconversion. Règles vérifiées le 28 décembre 2026. */
+export const projetReconversion: Module = {
+  slug: 'projet-de-reconversion',
+  code: 'C5',
+  title: 'Construire un projet de reconversion',
+  minutes: 20,
+  updated: '2026-12-28',
+  summary: 'Passer de l’inquiétude à un plan : faire le point, choisir une piste réaliste, la financer avec les dispositifs existants et fixer un calendrier.',
+  objectives: [
+    'Distinguer s’adapter dans son métier et changer de voie',
+    'Explorer des pistes qui réutilisent son expérience',
+    'Identifier le dispositif de financement adapté à sa situation',
+    'Rédiger un plan d’action daté, à faire valider par un conseiller',
+  ],
+  blocks: [
+    {
+      t: 'situation',
+      who: 'Sophie, 44 ans, conseillère clientèle dans une banque depuis quinze ans',
+      text: 'Son agence a déployé un assistant qui prépare les réponses aux courriels et les synthèses de dossiers. Sophie se demande si elle doit changer de métier. Elle pense à la formation pour adultes, sans savoir par où commencer, ni si elle peut se le permettre financièrement.',
+    },
+    { t: 'p', text: 'Une reconversion réussie se prépare rarement sur un coup de tête. Elle suit en général **quatre étapes** : faire le point, explorer les pistes, construire le plan, passer à l’action. Chacune a ses outils, souvent gratuits.' },
+    { t: 'h', text: 'Étape 1 · Faire le point' },
+    { t: 'p', text: 'Avant de changer, savoir **ce qui change vraiment** dans votre métier actuel. Beaucoup de métiers exposés à l’IA se transforment sans disparaître : la bonne réponse est parfois de se former sur place plutôt que de partir. Le diagnostic du site (institut1801.fr/carriere/diagnostic/), gratuit et sans inscription, examine votre semaine tâche par tâche.' },
+    { t: 'cards', items: [
+      { title: 'S’adapter', text: 'Les tâches qui comptent dans votre métier restent nombreuses et vous plaisent. Vous renforcez les compétences qui prennent de la valeur, dans votre poste ou dans votre entreprise.' },
+      { title: 'Évoluer', text: 'Vous gardez votre secteur mais changez de poste : par exemple, de conseillère clientèle à chargée de conformité ou formatrice interne.' },
+      { title: 'Changer de voie', text: 'Votre métier ne vous convient plus, ou ses perspectives vous inquiètent durablement. Vous visez un autre métier, souvent avec une formation certifiante.' },
+    ] },
+    { t: 'h', text: 'Étape 2 · Explorer des pistes réalistes' },
+    { t: 'p', text: 'Partez de ce que vous savez faire, pas d’une page blanche. Une passerelle réaliste réutilise une grande partie de votre expérience : relation client, rigueur, connaissance d’un secteur. Les fiches métier de la même page indiquent les compétences qui gardent leur valeur et les métiers proches ; l’Observatoire de l’Institut (institut1801.fr/observatoire/) publie des synthèses sur l’évolution des métiers.' },
+    { t: 'list', items: [
+      '**Rencontrer** deux ou trois personnes qui exercent le métier visé : leur quotidien réel vaut plus qu’une fiche.',
+      '**Regarder les offres** du métier visé dans votre région : volume, salaires, diplômes demandés.',
+      '**Tester** si possible : immersion, bénévolat, mission courte.',
+    ] },
+    { t: 'chat', messages: [
+      { role: 'user', text: 'Je suis conseillère clientèle en banque depuis 15 ans. Je pense devenir formatrice pour adultes. Liste ce que je peux réutiliser de mon expérience, ce qui me manque probablement, et cinq questions à poser à des formateurs en poste. Ne fais pas de suppositions sur mon salaire ni sur les formations disponibles près de chez moi.' },
+      { role: 'ai', text: 'Ce que vous réutilisez : l’explication de produits complexes à des publics variés, l’écoute, la gestion de situations tendues, la connaissance du secteur bancaire (utile pour former en entreprise). Ce qui vous manque probablement : la conception de séquences pédagogiques et l’animation de groupe, souvent attestées par un titre professionnel. Questions à poser : 1. Comment avez-vous trouvé vos premières missions ? 2. Salarié ou indépendant, quels avantages ? 3. Quelle part de préparation pour une heure de formation ? 4. Quelle certification vos clients demandent-ils ? 5. Que regretteriez-vous de ne pas avoir su avant ?' },
+    ] },
+    { t: 'callout', tone: 'tip', title: 'Le bon usage', text: 'L’assistant aide à structurer la réflexion et à préparer les rencontres. Les informations sur les formations, les salaires et les financements se vérifient auprès des sources officielles et d’un conseiller.' },
+    { t: 'h', text: 'Étape 3 · Financer le projet' },
+    { t: 'cards', items: [
+      { title: 'Compte personnel de formation (CPF)', text: 'Un salarié du privé acquiert **500 € par an**, dans la limite de **5 000 €** (800 € par an et 8 000 € pour un salarié sans qualification de niveau CAP). Depuis le 2 avril 2026, une **participation forfaitaire de 150 €** est demandée par dossier, sauf pour les demandeurs d’emploi ou si l’employeur abonde (service-public.fr, 2026). Le budget 2027 prévoit de revoir ce montant et ses exceptions : vérifiez la règle en vigueur sur service-public.fr avant de vous engager.' },
+      { title: 'Bilan de compétences', text: 'Finançable par le CPF pour faire le point avec un professionnel. Depuis le 26 février 2026, le CPF le prend en charge dans la limite de **1 600 €**.' },
+      { title: 'Période de reconversion', text: 'Elle remplace la Pro-A depuis le 1er janvier 2026. Avec l’accord du salarié et de l’employeur, elle permet une formation de **150 à 450 heures** sur **12 mois au plus**. En reconversion interne, la rémunération est maintenue.' },
+      { title: 'Projet de transition professionnelle', text: 'Pour une formation longue en vue de changer de métier, tout en restant salarié. Le dossier est examiné et financé par l’association Transitions Pro de votre région. En CDI, il faut au moins **deux ans d’activité salariée, dont un an dans l’entreprise** ; la rémunération est maintenue, intégralement jusqu’à un plafond (service-public.fr, vérifié en décembre 2026).' },
+      { title: 'Demandeurs d’emploi', text: 'Le projet se construit avec votre conseiller France Travail. Les droits acquis sur votre CPF restent mobilisables, sans participation forfaitaire.' },
+      { title: 'Conseil en évolution professionnelle (CEP)', text: 'Un accompagnement **gratuit et confidentiel**, ouvert à tous les actifs, pour construire et valider le projet. Il ne nécessite pas d’en informer son employeur.' },
+    ] },
+    { t: 'callout', tone: 'warn', title: 'Des règles qui bougent', text: 'Les montants et conditions changent souvent, en particulier à chaque loi de finances. Vérifiez votre situation sur service-public.fr, sur moncompteformation.gouv.fr et auprès de votre conseiller avant de vous engager. La page Reconversion du site (institut1801.fr/carriere/reconversion/) récapitule les dispositifs par situation.' },
+    {
+      t: 'sort',
+      title: 'Exercice 1 · Quel dispositif pour qui ?',
+      instructions: 'Associez chaque situation au dispositif le plus adapté pour commencer.',
+      columns: ['Conseil en évolution professionnelle', 'CPF', 'Période de reconversion'],
+      items: [
+        { text: 'Malik ne sait pas encore vers quel métier aller et ne veut pas en parler à son employeur.', col: 0, why: 'Le CEP est gratuit, confidentiel et sert justement à construire le projet avant de choisir une formation.' },
+        { text: 'Laure, demandeuse d’emploi, a choisi une formation certifiante de comptable assistante.', col: 1, why: 'Ses droits CPF restent acquis, sans participation forfaitaire pour les demandeurs d’emploi. Son conseiller France Travail l’aide à monter le dossier.' },
+        { text: 'Thomas, salarié, et son employeur sont d’accord pour qu’il se forme en 300 heures à un nouveau poste dans l’entreprise.', col: 2, why: 'Formation de 150 à 450 heures, accord des deux parties, rémunération maintenue en interne.' },
+        { text: 'Aïcha veut suivre, le soir, une formation certifiante en gestion de paie, sans que son employeur soit concerné.', col: 1, why: 'Le CPF finance une formation certifiante hors temps de travail, sans accord de l’employeur (participation forfaitaire de 150 € pour un salarié).' },
+        { text: 'Jérôme hésite entre trois pistes et a besoin d’un regard extérieur pour faire le tri.', col: 0, why: 'Le CEP aide à comparer les pistes. Un bilan de compétences, finançable par le CPF, est une autre option.' },
+      ],
+    },
+    { t: 'h', text: 'Étape 4 · Passer à l’action' },
+    { t: 'p', text: 'Un projet devient réel quand il a des **dates**. Faites-le valider par un conseiller, déposez les demandes de financement, suivez la formation, puis préparez la recherche d’emploi. Un assistant IA peut vous aider à mettre votre plan au propre.' },
+    { t: 'prompt', title: 'Mettre son plan au propre', text: 'Voici mon projet de reconversion : métier actuel [ ], métier visé [ ], formation envisagée [ ], financement envisagé [ ], contraintes (horaires, famille, budget) [ ].\nPrésente-le sous forme de plan d’action en étapes datées sur 12 mois, avec pour chaque étape la personne ou l’organisme à contacter.\nSignale les points que je dois vérifier auprès d’un conseiller, et n’invente aucune règle de financement.' },
+    {
+      t: 'checklist',
+      title: 'Exercice 2 · Votre plan en une page',
+      instructions: 'Rédigez votre propre plan, sur papier ou avec un assistant. Cochez chaque élément quand il y figure.',
+      items: [
+        'J’ai fait le point sur mon métier actuel (diagnostic ou lecture tâche par tâche).',
+        'J’ai choisi entre m’adapter, évoluer ou changer de voie, et je sais dire pourquoi.',
+        'J’ai identifié au moins deux métiers cibles qui réutilisent mon expérience.',
+        'J’ai prévu de rencontrer au moins deux personnes qui exercent ces métiers.',
+        'J’ai repéré une formation précise et sa certification.',
+        'J’ai identifié le financement adapté et vérifié mes droits sur moncompteformation.gouv.fr.',
+        'J’ai daté chaque étape sur les douze prochains mois.',
+        'J’ai prévu de faire relire mon plan par un conseiller en évolution professionnelle.',
+      ],
+    },
+    { t: 'keypoints', items: [
+      'Avant de changer de métier, vérifiez ce qui change vraiment dans le vôtre : s’adapter suffit parfois.',
+      'Une piste réaliste réutilise votre expérience et se confronte au terrain.',
+      'CPF, bilan de compétences, période de reconversion, transition professionnelle : chaque dispositif a ses conditions.',
+      'Le conseil en évolution professionnelle est gratuit et confidentiel : servez-vous-en pour valider le plan.',
+    ] },
+  ],
+  quiz: [
+    { q: 'Quelle est la première étape d’un projet de reconversion ?', options: ['Choisir une formation', 'Faire le point sur ce qui change vraiment dans son métier actuel', 'Démissionner pour avoir du temps'], answer: 1, explain: 'Sans ce point de départ, on risque de quitter un métier qui se transformait, ou de choisir une piste qui ne réutilise pas son expérience.' },
+    { q: 'Un demandeur d’emploi utilise son CPF pour une formation certifiante. Doit-il payer la participation forfaitaire ?', options: ['Oui, 150 €', 'Non, les demandeurs d’emploi en sont exonérés', 'Oui, 10 % du prix de la formation'], answer: 1, explain: 'Selon la règle en vigueur depuis le 2 avril 2026, la participation forfaitaire ne s’applique pas aux demandeurs d’emploi, ni lorsque l’employeur abonde. Le budget 2027 peut la modifier : vérifiez sur service-public.fr.' },
+    { q: 'Qu’est-ce qui caractérise la période de reconversion, entrée en vigueur en 2026 ?', options: ['Elle ne nécessite pas l’accord de l’employeur', 'Elle finance des études de trois ans à l’université', 'Une formation de 150 à 450 heures, avec l’accord du salarié et de l’employeur'], answer: 2, explain: 'Elle remplace la Pro-A, dure 12 mois au plus, et maintient la rémunération en cas de reconversion interne.' },
+    { q: 'Vous voulez être accompagné sans en parler à votre employeur. Vers quoi vous tourner ?', options: ['Le conseil en évolution professionnelle', 'La période de reconversion', 'Aucune solution n’existe'], answer: 0, explain: 'Le CEP est gratuit, confidentiel et ouvert à tous les actifs.' },
+  ],
+};
