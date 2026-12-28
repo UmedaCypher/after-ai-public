@@ -1,0 +1,161 @@
+import type { Module } from '../types';
+
+/** M6 · Commercial : préparer, prospecter, proposer, suivre. Cas complet. */
+export const metierCommercial: Module = {
+  slug: 'metier-commercial',
+  code: 'M6',
+  title: 'Commercial : mieux préparer, mieux suivre, sans rien inventer',
+  minutes: 20,
+  updated: '2026-12-28',
+  summary: 'Le cycle de vente d’une commerciale B2B suivi étape par étape : ce que l’IA accélère, ce qu’elle transforme, ce qui reste humain, et les règles de prospection à respecter.',
+  objectives: [
+    'Utiliser l’IA pour préparer un rendez-vous, rédiger une proposition et tenir son CRM à jour',
+    'Respecter les règles de prospection électronique de la CNIL, en B2B comme en B2C',
+    'Ne jamais laisser l’IA inventer une référence client, un chiffre ou un engagement',
+    'Construire un plan personnel d’usage sur quatre semaines',
+  ],
+  blocks: [
+    {
+      t: 'situation',
+      who: 'Élodie, chargée d’affaires chez un distributeur de matériel de laboratoire',
+      text: 'Élodie gère un portefeuille de 120 clients (laboratoires privés, universités, industriels) et doit ouvrir de nouveaux comptes. Elle passe près de la moitié de son temps loin de ses clients : préparation, comptes rendus, saisie dans le CRM, relances, propositions commerciales. Son entreprise a autorisé un assistant IA professionnel, relié à aucune base client.',
+    },
+    { t: 'h', text: 'Ce que disent les études' },
+    { t: 'p', text: 'Selon l’**Organisation internationale du travail** (document de travail n° 140, mai 2025), environ **un travailleur sur quatre** dans le monde occupe un emploi exposé à l’IA générative ; l’effet le plus probable est une **transformation** des tâches plutôt qu’une disparition des emplois. L’étude d’Anthropic « Labor market impacts of AI » (mars 2026), fondée sur des données américaines, ne constate pas de hausse systématique du chômage dans les métiers les plus exposés depuis fin 2022. Aucune de ces deux études ne publie de chiffre propre aux commerciaux en France : retenez la tendance, pas un pourcentage.' },
+    { t: 'cards', items: [
+      { title: 'Ce que l’IA accélère', text: 'Préparation de rendez-vous à partir d’informations publiques, premiers jets de courriels, structure des propositions, comptes rendus, mise à jour du CRM à partir de notes.' },
+      { title: 'Ce qu’elle transforme', text: 'Le temps libéré se reporte sur l’écoute et le conseil. La personnalisation devient la norme : un message générique se repère encore plus vite qu’avant.' },
+      { title: 'Ce qui reste humain', text: 'La relation de confiance, la négociation, la lecture d’un interlocuteur, l’engagement sur un prix ou un délai, la loyauté envers le client.' },
+    ] },
+    { t: 'h', text: 'Lundi : préparer un rendez-vous' },
+    { t: 'p', text: 'Élodie rencontre jeudi la directrice technique d’un laboratoire d’analyses qu’elle ne connaît pas. Elle colle dans l’assistant le site du laboratoire, son dernier communiqué et l’annonce d’emploi qu’il vient de publier. Elle obtient une fiche de préparation et une liste de questions ouvertes.' },
+    { t: 'chat', messages: [
+      { role: 'user', text: 'À partir de ces trois documents publics, prépare une fiche d’une page pour mon rendez-vous : activité du laboratoire, enjeux probables, cinq questions ouvertes à poser. Sépare clairement ce qui figure dans les documents et ce que tu supposes.' },
+      { role: 'ai', text: '**Faits (documents fournis)** : laboratoire de 45 personnes, accréditation en cours d’extension aux analyses environnementales, recrutement de deux techniciens. **Hypothèses** : besoin probable d’équipements pour la nouvelle activité ; possible tension sur la formation des nouveaux arrivants. **Questions** : 1) Quel calendrier pour l’extension d’accréditation ? 2) Quels équipements comptez-vous mutualiser ? 3) Qui intervient dans le choix d’un fournisseur ? 4) Qu’attendez-vous d’un fournisseur en matière de formation ? 5) Qu’est-ce qui vous a déçu chez vos fournisseurs actuels ?' },
+    ] },
+    { t: 'p', text: 'La séparation entre **faits** et **hypothèses** est essentielle : une hypothèse présentée comme un fait en rendez-vous ruine la crédibilité en une phrase.' },
+    { t: 'prompt', title: 'Modèle · Préparer un rendez-vous', text: 'Voici des informations publiques sur [entreprise] : [coller]. Je rencontre [fonction] pour [objet]. Prépare une fiche d’une page : activité, enjeux probables, cinq questions ouvertes, deux objections possibles et comment y répondre. Distingue ce qui vient des documents et ce que tu supposes. N’invente aucun chiffre.' },
+    { t: 'h', text: 'Mardi : la prospection' },
+    { t: 'p', text: 'Élodie prépare une campagne de courriels vers des responsables qualité de laboratoires. L’IA rédige vite des messages personnalisés ; la question n’est pas l’écriture, mais le **droit d’écrire** à ces personnes.' },
+    { t: 'cards', items: [
+      { title: 'En B2B', text: 'Selon la CNIL, la prospection par courriel d’un professionnel peut se faire sans consentement préalable, à condition que l’objet du message soit **en rapport avec sa profession**, que la personne ait été informée et qu’elle puisse s’opposer simplement. Un logiciel de gestion de laboratoire proposé à un responsable qualité : oui. Une offre de vacances : non.' },
+      { title: 'En B2C', text: 'Vers un particulier, le **consentement préalable** est la règle (Code des postes et des communications électroniques, art. L. 34-5). Exception : un client déjà existant, pour des produits ou services analogues fournis par la même entreprise. La CNIL précise que la simple création d’un compte ne suffit pas.' },
+      { title: 'Dans tous les cas', text: 'Chaque message indique l’identité de l’expéditeur et offre un moyen simple et gratuit de ne plus recevoir de sollicitations.' },
+    ] },
+    { t: 'callout', tone: 'warn', title: 'Données des clients et des prospects', text: 'Ne collez pas un export de votre CRM, des conditions tarifaires négociées ou un contrat client dans un assistant grand public : ce sont des données personnelles et des informations confidentielles. Utilisez l’outil autorisé par votre entreprise, ou anonymisez (« laboratoire de 45 personnes, secteur environnement »).' },
+    { t: 'compare', bad: { label: 'Prospection générique', text: 'Bonjour, je me permets de vous contacter car notre société est leader sur son marché et accompagne plus de 500 laboratoires en France…' }, good: { label: 'Prospection pertinente', text: 'Bonjour Madame Martin, votre laboratoire annonce l’extension de son accréditation aux analyses environnementales. Nous équipons des laboratoires dans cette phase de transition ; un échange de vingt minutes vous serait-il utile ? Vous pouvez à tout moment refuser nos messages en répondant « STOP ».' } },
+    { t: 'p', text: 'Dans la première version, « leader » et « plus de 500 laboratoires » ont été produits par l’IA. S’ils ne sont pas exacts et prouvables, ils n’ont rien à faire dans le message.' },
+    { t: 'h', text: 'Mercredi : la proposition commerciale' },
+    { t: 'p', text: 'Élodie demande à l’IA la structure d’une proposition : contexte du client, besoins exprimés, solution, planning, prix, conditions. Elle remplit les prix et délais elle-même, à partir de la grille tarifaire, et fait valider les remises par sa direction.' },
+    { t: 'callout', tone: 'warn', title: 'Ne jamais inventer une référence client', text: 'Les assistants complètent volontiers une proposition avec des « références similaires » : un laboratoire, un nom, un résultat chiffré. Si cette référence n’existe pas ou n’a pas accepté d’être citée, c’est une tromperie. Face à un consommateur, la DGCCRF rappelle que présenter de faux avis ou de faux témoignages fait partie des **pratiques commerciales trompeuses**, punies de **deux ans d’emprisonnement et 300 000 € d’amende**, montant qui peut atteindre **10 % du chiffre d’affaires** annuel moyen. En B2B, la sanction est d’abord commerciale : un client qui découvre une fausse référence ne revient pas.' },
+    { t: 'prompt', title: 'Modèle · Structurer une proposition', text: 'Voici mes notes de rendez-vous (anonymisées) : [coller]. Propose la structure d’une proposition commerciale de 4 pages : contexte, besoins exprimés par le client avec ses mots, solution proposée, planning, conditions. Laisse entre crochets les prix, délais et références clients : je les compléterai. N’invente aucune référence, aucun chiffre, aucun engagement.' },
+    { t: 'h', text: 'Jeudi et vendredi : compte rendu et CRM' },
+    { t: 'p', text: 'Après chaque rendez-vous, Élodie dicte ses notes en cinq minutes. L’IA les transforme en compte rendu envoyé au client et en fiche CRM : besoins, décideurs, prochaine étape, date de relance. Elle relit avant d’envoyer : un compte rendu qui prête au client des propos qu’il n’a pas tenus abîme la relation.' },
+    { t: 'callout', tone: 'tip', title: 'Les commentaires dans le CRM', text: 'Un CRM contient des données personnelles : la personne concernée peut demander à y accéder (RGPD, art. 15). N’y écrivez que des informations utiles à la relation commerciale, exactes et formulées de façon objective. Une IA qui reformule vos notes peut ajouter des jugements : relisez.' },
+    { t: 'prompt', title: 'Modèle · Compte rendu et fiche CRM', text: 'Voici mes notes brutes de rendez-vous : [coller]. Produis 1) un compte rendu de 10 lignes à envoyer au client, factuel et courtois, avec les prochaines étapes et leurs responsables ; 2) une fiche CRM : besoins, décideurs (fonctions), budget évoqué, prochaine action et date. N’ajoute rien qui ne figure pas dans mes notes ; écris « non abordé » si une information manque.' },
+    {
+      t: 'sort',
+      title: 'Exercice 1 · Les tâches d’Élodie',
+      instructions: 'Pour chaque tâche, quel est l’effet principal de l’IA ?',
+      columns: ['Accélérée', 'Transformée', 'Reste humaine'],
+      items: [
+        { text: 'Rédiger le compte rendu d’un rendez-vous à partir de notes', col: 0, why: 'Mise en forme de notes : gain net, relecture avant envoi.' },
+        { text: 'Préparer une fiche sur un prospect à partir de sources publiques', col: 0, why: 'Synthèse rapide, à condition de séparer faits et hypothèses.' },
+        { text: 'Personnaliser une campagne de prospection', col: 1, why: 'L’écriture est rapide ; votre rôle devient le ciblage pertinent et le respect des règles de la CNIL.' },
+        { text: 'Rédiger une proposition commerciale', col: 1, why: 'L’IA structure ; vous apportez les prix, les délais, les références réelles et la validation.' },
+        { text: 'Négocier une remise avec un acheteur', col: 2, why: 'Lecture de l’interlocuteur, engagement de l’entreprise : entièrement humain.' },
+        { text: 'Annoncer un retard de livraison à un client important', col: 2, why: 'La relation et la responsabilité ne se délèguent pas, même si l’IA aide à préparer l’appel.' },
+        { text: 'Mettre à jour le CRM après une tournée', col: 0, why: 'Transformation de notes en champs structurés, avec relecture.' },
+      ],
+    },
+    {
+      t: 'scenario',
+      title: 'Exercice 2 · La proposition de vendredi soir',
+      start: 'debut',
+      steps: {
+        debut: {
+          text: 'Vendredi, 18 h. Votre proposition pour l’université doit partir ce soir. L’IA a ajouté une section « Ils nous font confiance » avec trois laboratoires et des résultats chiffrés. Vous n’en reconnaissez qu’un. Que faites-vous ?',
+          choices: [
+            { label: 'J’envoie : ces références sont plausibles et personne ne vérifiera.', next: 'fin-pauvre', feedback: 'Une référence inventée se découvre souvent au premier appel de l’acheteur. Vous perdez le contrat et la confiance.' },
+            { label: 'Je supprime les deux références inconnues et je vérifie la troisième.', next: 'verif', feedback: 'Bon réflexe : une référence se cite seulement si elle existe et a accepté d’être citée.', good: true },
+          ],
+        },
+        verif: {
+          text: 'Le laboratoire que vous connaissez est bien client, mais vous ne savez pas s’il a accepté d’être cité, et le chiffre « 30 % de temps gagné » ne vient pas de lui. Que faites-vous ?',
+          choices: [
+            { label: 'Je garde le nom et le chiffre : il est vraiment client.', next: 'fin-pauvre', feedback: 'Être client ne vaut pas accord pour être cité, et le chiffre reste inventé.' },
+            { label: 'Je retire le chiffre et je demande à mon responsable si ce client a accepté d’être cité ; sinon, j’écris « références disponibles sur demande ».', next: 'fin-ok', feedback: 'Vous protégez votre client, votre entreprise et votre crédibilité.', good: true },
+          ],
+        },
+        'fin-ok': { text: 'La proposition part avec un contenu vrai. Lundi, vous ajoutez à votre modèle de demande : « Laisse les références clients entre crochets, n’en propose aucune. »' },
+        'fin-pauvre': { text: 'Le risque est réel : perte du contrat, atteinte à la réputation, voire tromperie. Recommencez.' },
+      },
+    },
+    {
+      t: 'checklist',
+      title: 'Exercice 3 · Votre plan sur quatre semaines',
+      instructions: 'À faire dans l’outil autorisé par votre entreprise.',
+      items: [
+        'Vérifier quel outil est autorisé et quelles données client peuvent y entrer.',
+        'Créer trois modèles de demande : préparation de rendez-vous, compte rendu, structure de proposition.',
+        'Ajouter à chaque modèle : « N’invente aucun chiffre, aucune référence, aucun engagement. »',
+        'Relire votre fichier de prospection : base légale B2B ou consentement B2C, lien d’opposition dans chaque message.',
+        'Mesurer pendant deux semaines le temps gagné sur l’administratif et ce que vous en faites (rendez-vous en plus, suivi client).',
+        'Partager vos modèles avec un collègue et comparer vos résultats.',
+      ],
+    },
+    { t: 'keypoints', items: [
+      'L’IA réduit le temps administratif ; la valeur se reporte sur l’écoute, le conseil et la négociation.',
+      'Préparer un rendez-vous : séparer les faits des hypothèses.',
+      'Prospection : en B2B, un message en rapport avec la profession et un droit d’opposition ; en B2C, le consentement préalable, sauf clients existants pour des produits analogues.',
+      'Aucune référence client, aucun chiffre, aucun engagement inventé par l’IA.',
+      'Pas de données client dans un outil non autorisé ; un CRM factuel et objectif.',
+    ] },
+  ],
+  quiz: [
+    {
+      q: 'Vous souhaitez envoyer un courriel de prospection à des particuliers qui ne sont pas clients. Que faut-il ?',
+      options: [
+        'Rien, si le message est personnalisé',
+        'Leur consentement préalable',
+        'Un lien d’opposition suffit',
+        'L’accord de la CNIL',
+      ],
+      answer: 1,
+      explain: 'Vers des particuliers, le consentement préalable est la règle (CPCE, art. L. 34-5), sauf pour des clients existants et des produits ou services analogues.',
+    },
+    {
+      q: 'Vous écrivez à un directeur informatique pour lui proposer un logiciel de gestion de parc. Selon la CNIL, à quelles conditions ?',
+      options: [
+        'Il doit avoir donné son consentement écrit',
+        'C’est interdit sans contrat préalable',
+        'Le message est en rapport avec sa profession, il a été informé et il peut s’opposer simplement',
+        'Aucune condition en B2B',
+      ],
+      answer: 2,
+      explain: 'En B2B, la prospection peut reposer sur l’intérêt légitime si l’objet est lié à la profession, avec information et droit d’opposition.',
+    },
+    {
+      q: 'L’IA ajoute à votre proposition une référence client chiffrée que vous ne connaissez pas. Que faites-vous ?',
+      options: [
+        'Je la supprime ; je ne cite que des clients réels qui ont accepté d’être cités',
+        'Je la garde mais j’arrondis le chiffre',
+        'Je la garde si le client existe',
+        'Je la déplace en annexe',
+      ],
+      answer: 0,
+      explain: 'Une référence inventée trompe le client. Même un client réel doit avoir accepté d’être cité, avec des résultats exacts.',
+    },
+    {
+      q: 'Pourquoi séparer « faits » et « hypothèses » dans une fiche de préparation produite par l’IA ?',
+      options: [
+        'Pour rendre la fiche plus longue',
+        'Parce que la CNIL l’exige',
+        'Pour pouvoir la transmettre au client',
+        'Pour ne pas présenter en rendez-vous une supposition de l’IA comme une certitude',
+      ],
+      answer: 3,
+      explain: 'Une hypothèse affirmée comme un fait devant le client ruine votre crédibilité. Transformez les hypothèses en questions.',
+    },
+  ],
+};

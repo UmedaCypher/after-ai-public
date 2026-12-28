@@ -1,0 +1,97 @@
+import type { Module } from '../types';
+
+/** T4 · Tableurs et chiffres. Tâche transverse : analyser un fichier sans reprendre les erreurs de calcul d’une IA. */
+export const tableurs: Module = {
+  slug: 'tableurs-et-chiffres',
+  code: 'T4',
+  title: 'Tableurs et chiffres : analyser un fichier avec l’IA',
+  minutes: 20,
+  updated: '2026-12-28',
+  summary: 'Faire écrire des formules, construire un tableau croisé et lire une analyse chiffrée d’IA sans reprendre ses erreurs de calcul.',
+  objectives: [
+    'Distinguer ce que le tableur doit calculer et ce que l’assistant peut proposer',
+    'Obtenir une formule ou un tableau croisé dynamique adapté à ses données',
+    'Repérer les erreurs de calcul typiques d’une analyse produite par une IA',
+    'Vérifier un total, une variation et une part en quelques minutes',
+  ],
+  blocks: [
+    {
+      t: 'situation',
+      who: 'Sophie, gestionnaire administrative et financière dans une association de 25 salariés',
+      text: 'Le bureau de l’association veut comprendre l’évolution des frais de fonctionnement entre le premier et le deuxième trimestre. Sophie exporte un petit tableau de son logiciel comptable et demande à un assistant IA une analyse en quelques lignes. La réponse est claire et assurée. Avant de la transmettre, elle décide de refaire trois calculs.',
+    },
+    { t: 'p', text: 'Un assistant IA est très utile autour d’un tableau : il explique une formule, propose une structure, suggère des angles d’analyse, rédige le commentaire. Mais quand il **calcule de tête**, c’est-à-dire en produisant du texte plutôt qu’en exécutant un calcul, il peut se tromper sur une addition ou sur une base de pourcentage, avec la même assurance que pour le reste.' },
+    { t: 'h', text: 'Qui fait quoi ?' },
+    { t: 'cards', items: [
+      { title: 'Le tableur calcule', text: 'Totaux, moyennes, variations, parts : une formule donne le même résultat à chaque fois, et chacun peut la relire. C’est elle qui fait foi.' },
+      { title: 'L’assistant propose', text: 'Il écrit la formule dont vous avez besoin, explique un message d’erreur, suggère un tableau croisé ou un graphique, et rédige le commentaire des chiffres.' },
+      { title: 'Vous vérifiez', text: 'Vous contrôlez que la formule porte sur les bonnes cellules, que les totaux tombent juste et que la conclusion découle bien des chiffres.' },
+    ] },
+    { t: 'callout', tone: 'info', title: 'Les outils évoluent, la méthode reste', text: 'Les tableurs intègrent désormais leur propre assistant (Copilot dans Excel, Gemini dans Google Sheets), et les assistants généralistes savent analyser un fichier joint. Les noms et les menus changent souvent ; la règle ne change pas : **faites écrire la formule, puis laissez le tableur calculer**.' },
+    { t: 'h', text: 'Le fichier de Sophie' },
+    { t: 'prompt', title: 'Frais de fonctionnement 2026, en euros', text: 'Poste          | T1       | T2\nDéplacements   | 1 240,50 | 1 587,30\nFournitures    |   412,80 |   389,90\nRepas          |   678,40 |   902,15\nFormation      | 1 950,00 |     0,00\nLogiciels      |   534,00 |   534,00' },
+    { t: 'p', text: 'Trois calculs suffisent à comprendre ce tableau, et chacun tient en une formule (ici dans un tableur en français, postes en lignes 2 à 6, T1 en colonne B, T2 en colonne C) :' },
+    { t: 'list', items: [
+      '**Le total** d’un trimestre : « =SOMME(B2:B6) ». Résultat : 4 815,70 € au T1 et 3 413,35 € au T2.',
+      '**La variation** d’un poste : « =(C2-B2)/B2 », au format pourcentage. On divise toujours par la valeur **de départ** (le T1).',
+      '**La part** d’un poste dans le total : « =C2/C$7 » si le total du T2 est en C7. Le symbole $ fige la ligne quand on recopie la formule vers le bas.',
+    ] },
+    { t: 'h', text: 'Voir faire : demander la formule, pas le résultat' },
+    { t: 'chat', messages: [
+      { role: 'user', text: 'Dans mon tableau, les postes sont en A2:A6, le T1 en B2:B6 et le T2 en C2:C6. Donne-moi la formule pour calculer en colonne D la variation en pourcentage de chaque poste entre T1 et T2. Excel en français. Explique ce qui se passe si le T1 vaut zéro.' },
+      { role: 'ai', text: 'En D2 : =SI(B2=0;"n.s.";(C2-B2)/B2), puis recopiez vers le bas et appliquez le format Pourcentage. Si le T1 vaut zéro, la division est impossible (erreur #DIV/0!) : la formule affiche alors « n.s. » (non significatif).' },
+      { role: 'user', text: 'Et pour voir le total par poste sur plusieurs mois, si j’ajoute des lignes chaque mois ?' },
+      { role: 'ai', text: 'Mettez vos données en liste (une ligne par dépense : date, poste, montant), puis insérez un tableau croisé dynamique avec les postes en lignes, les mois en colonnes et la somme des montants en valeurs. Il se met à jour quand vous l’actualisez.' },
+    ] },
+    { t: 'p', text: 'Vous gardez la main : la formule est visible, vous pouvez la relire, et le calcul sera juste demain avec de nouvelles données. Une seule précaution : vérifiez la plage. Une formule correcte appliquée aux mauvaises cellules donne un résultat faux en toute discrétion.' },
+    { t: 'callout', tone: 'warn', title: 'Avant de joindre un fichier', text: 'Un tableau peut contenir des données personnelles (noms, salaires, coordonnées) ou confidentielles. Ne le joignez qu’à un outil autorisé par votre organisation, ou remplacez les noms par des codes. Souvent, décrire les colonnes suffit pour obtenir la bonne formule.' },
+    {
+      t: 'spot',
+      title: 'Exercice 1 · Trouvez les trois erreurs de calcul',
+      instructions: 'Voici l’analyse qu’a reçue Sophie pour le tableau ci-dessus. Refaites les calculs (une calculatrice suffit) et touchez les phrases fausses.',
+      segments: [
+        { text: 'Le total du premier trimestre s’élève à 4 815,70 €.' },
+        { text: 'Celui du deuxième trimestre est de 3 513,35 €.', wrong: 'Faux : 1 587,30 + 389,90 + 902,15 + 0 + 534,00 = 3 413,35 €. Une erreur de 100 € dans une addition est typique d’un calcul « de tête » produit sous forme de texte.' },
+        { text: 'Les dépenses baissent donc d’environ 29 % d’un trimestre à l’autre.' },
+        { text: 'Les déplacements augmentent de 346,80 €, soit environ 28 %.' },
+        { text: 'Les repas progressent de 223,75 €, soit +24,8 %.', wrong: 'Mauvaise base : 223,75 / 902,15 donne bien 24,8 %, mais il faut diviser par la valeur de départ. 223,75 / 678,40 = +33,0 %.' },
+        { text: 'Les déplacements représentent désormais plus de la moitié des dépenses du trimestre.', wrong: 'Faux : 1 587,30 / 3 413,35 = 46,5 %. C’est le premier poste, mais pas la majorité. Une conclusion qualitative peut être fausse même quand les chiffres voisins sont justes.' },
+        { text: 'Hors formation, les dépenses augmentent de 547,65 €.' },
+        { text: 'Les logiciels restent stables.' },
+      ],
+      lesson: 'Trois formules (un total, une variation, une part) suffisaient à tout contrôler. Pour le bureau, Sophie garde le commentaire de l’IA, corrige les trois phrases et joint le tableau avec ses formules : la baisse globale vient de l’absence de formation au T2, alors que les autres postes augmentent de 19 %.',
+    },
+    { t: 'h', text: 'Trois contrôles rapides' },
+    { t: 'list', ordered: true, items: [
+      '**Le total de contrôle** : la somme des lignes doit retomber sur le total annoncé. Refaites-la avec la fonction SOMME, pas à la main.',
+      '**La base des pourcentages** : une variation se calcule par rapport à la valeur de départ ; une part, par rapport au total de la même période.',
+      '**L’ordre de grandeur** : une hausse de 300 € sur un poste de 1 200 € fait environ 25 %, pas 2,5 % ni 250 %. Une estimation mentale suffit à repérer les écarts grossiers.',
+    ] },
+    {
+      t: 'sort',
+      title: 'Exercice 2 · Formule ou assistant ?',
+      instructions: 'Pour chaque besoin, indiquez qui doit faire le travail.',
+      columns: ['Le tableur, avec une formule', 'L’assistant, puis vous relisez'],
+      items: [
+        { text: 'Calculer le total annuel des dépenses par poste', col: 0, why: 'Un calcul qui doit être exact et refait chaque mois : c’est le rôle d’une formule ou d’un tableau croisé.' },
+        { text: 'Trouver pourquoi une formule renvoie #N/A', col: 1, why: 'L’assistant explique bien les messages d’erreur ; vous vérifiez ensuite que la correction fonctionne.' },
+        { text: 'Rédiger trois phrases de commentaire pour le bureau', col: 1, why: 'Bonne tâche pour l’IA, à condition de vérifier chaque chiffre repris dans le texte.' },
+        { text: 'Calculer la part de chaque poste dans le total', col: 0, why: 'Une division simple, mais la base doit être la bonne : la formule la rend visible et contrôlable.' },
+        { text: 'Proposer une structure de tableau pour suivre les frais', col: 1, why: 'Une proposition à adapter à vos besoins, sans enjeu de calcul.' },
+        { text: 'Repérer les montants supérieurs à 500 €', col: 0, why: 'Un filtre ou une mise en forme conditionnelle est exhaustif ; une lecture par l’IA peut en oublier.' },
+      ],
+    },
+    { t: 'keypoints', items: [
+      'Faites écrire la formule par l’assistant, puis laissez le tableur calculer : c’est la formule qui fait foi.',
+      'Une analyse d’IA peut mêler chiffres justes et faux avec le même ton : refaites au moins le total, une variation et une part.',
+      'Une variation se divise par la valeur de départ ; une part, par le total de la même période.',
+      'Avant de joindre un fichier, retirez les données personnelles ou utilisez un outil autorisé.',
+    ] },
+  ],
+  quiz: [
+    { q: 'Vous avez besoin du total exact des dépenses de l’année. Quelle est la meilleure approche ?', options: ['Demander le total à l’assistant et le recopier', 'Faire écrire la formule par l’assistant, puis la placer dans le tableur', 'Additionner à la main pour être sûr'], answer: 1, explain: 'La formule est exacte, reproductible et relisible. L’assistant aide à l’écrire ; il ne remplace pas le calcul.' },
+    { q: 'Un poste passe de 400 € à 500 €. Quelle est sa variation ?', options: ['+20 %', '+100 %', '+25 %'], answer: 2, explain: '(500 − 400) / 400 = 25 %. Diviser par 500 donnerait 20 % : c’est l’erreur de base la plus fréquente.' },
+    { q: 'Une analyse d’IA affirme qu’un poste représente « plus de la moitié » des dépenses. Que faites-vous ?', options: ['Je divise le montant du poste par le total de la même période', 'Je fais confiance, le reste de l’analyse est juste', 'Je demande à l’IA de confirmer'], answer: 0, explain: 'Une conclusion se vérifie par un calcul simple. Les erreurs se cachent souvent au milieu de chiffres justes, et l’IA peut confirmer à tort.' },
+    { q: 'Votre tableau contient les noms et salaires des salariés. Vous voulez une formule de calcul des primes.', options: ['Je joins le fichier à n’importe quel assistant, c’est plus rapide', 'Je décris les colonnes sans joindre les données, ou j’utilise un outil autorisé', 'Je renonce à utiliser l’IA'], answer: 1, explain: 'Décrire la structure (colonnes, règle de calcul) suffit pour obtenir la formule. Les données personnelles ne vont que dans un outil autorisé.' },
+  ],
+};
