@@ -28,7 +28,7 @@ export default function APropos() {
           <div>
             <p className="label-mono">Nos principes</p>
             <h2 className="mt-4 text-3xl">Nos engagements</h2>
-            <p className="mt-4 text-ink-2">L’Institut 1801 est un projet en phase de lancement. Ces engagements guident déjà nos choix, quelle que soit l&apos;offre.</p>
+            <p className="mt-4 text-ink-2">Ces engagements guident tous nos choix, quelle que soit l&apos;offre.</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             {engagements.map((e) => (

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { breadcrumb, ldJson, pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
-import { outils, outilsAVenir } from '@/lib/outils';
+import { outils } from '@/lib/outils';
 import { CtaBand, PageHero } from '@/components/ui';
 import { PillarGlyph } from '@/components/PillarMark';
 import { DemoCalculateur, DemoDiagnostic, DemoFinancements } from '@/components/outils/Demos';
@@ -66,21 +66,6 @@ export default function Outils() {
             );
           })}
         </ol>
-
-        <div className="mt-28 grid gap-8 border-t border-line pt-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <p className="label-mono">En préparation</p>
-            <p className="mt-4 max-w-md text-ink-2">D’autres outils suivront, au rythme des études de l’Observatoire.</p>
-          </div>
-          <ul className="divide-y divide-line border-y border-line">
-            {outilsAVenir.map((o) => (
-              <li key={o.titre} className="flex items-baseline justify-between gap-4 py-4">
-                <span className="font-medium">{o.titre}</span>
-                <span className="text-[14px] text-muted">{o.pourQui}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       <CtaBand title={<>Un outil donne un ordre de grandeur. <span className="text-steel-500">Un diagnostic donne vos chiffres.</span></>}

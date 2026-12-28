@@ -100,8 +100,8 @@
 .ac-spectre #priorites figure {border-radius:22px;background:#f5f8fe;padding:clamp(16px,2vw,32px);align-self:center}
 .ac-spectre #priorites [role=img]>.bg-blue {background:var(--ac-spectrum)}
 .ac-spectre #priorites [role=img]>.bg-steel-200 {background:#d7e1f5}
-.ac-spectre #lancement {background:linear-gradient(108deg,#f6fcff,#e9eefe 70%,#f0ebff)}
-.ac-spectre #lancement h2 {font-size:clamp(30px,2.6vw,44px)}
+.ac-spectre #nouvelles {background:linear-gradient(108deg,#f6fcff,#e9eefe 70%,#f0ebff)}
+.ac-spectre #nouvelles h2 {font-size:clamp(30px,2.6vw,44px)}
 .ac-spectre .section-blue {background:radial-gradient(ellipse at 98% 105%,#523ace,transparent 65%),linear-gradient(110deg,#081634,#153f94)}
 .ac-spectre .section-blue :is(h2,p) {color:white}
 @media(max-width:1023px){

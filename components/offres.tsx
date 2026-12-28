@@ -1,20 +1,18 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { PillarGlyph } from '@/components/PillarMark';
-import { lignes, statusLabel, type Ligne } from '@/lib/offres';
+import { lignes, type Ligne } from '@/lib/offres';
 
-/** Les produits d'une ligne, avec prix (si affichés) et état. */
+/** Les produits d'une ligne, avec prix (si affichés). Les offres pas encore ouvertes (`bientot`) ne sont pas affichées. */
 export function ProduitList({ ligne, dark = false }: { ligne: Ligne; dark?: boolean }) {
   return (
     <ul className={`border-t ${dark ? 'border-white/15' : 'border-line'}`}>
-      {ligne.produits.map((p) => (
+      {ligne.produits.filter((p) => p.status !== 'bientot').map((p) => (
         <li key={p.t} className={`grid gap-2 border-b py-5 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8 ${dark ? 'border-white/15' : 'border-line'}`}>
           <span>
             <span className="flex flex-wrap items-center gap-3">
               <span className="text-lg font-semibold tracking-tight">{p.t}</span>
-              {p.status && (
-                <span className={`rounded-full px-2.5 py-0.5 font-mono text-[11.5px] ${p.status === 'disponible' ? 'bg-blue text-white' : dark ? 'bg-white/10 text-steel-300' : 'bg-steel-100 text-ink-2'}`}>{statusLabel[p.status]}</span>
-              )}
+              {p.status === 'disponible' && <span className="rounded-full bg-blue px-2.5 py-0.5 font-mono text-[11.5px] text-white">Disponible</span>}
             </span>
             {p.x && <span className={`mt-1 block text-[15px] ${dark ? 'text-steel-300' : 'text-ink-2'}`}>{p.x}</span>}
           </span>

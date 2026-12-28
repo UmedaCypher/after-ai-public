@@ -42,7 +42,7 @@ export default async function RubriquePage({ params }: Props) {
               </div>
             )}
           </>
-        ) : <p className="text-ink-2">Les premiers articles de cette rubrique arrivent bientôt.</p>}
+        ) : <p className="text-ink-2">Aucun article dans cette rubrique pour le moment.</p>}
       </section>
       <CtaBand title="Recevez l’actualité chaque vendredi." text="Une lettre courte et utile sur l'IA et le travail. Gratuite, désinscription en un clic."
         href="#lettre" label="S'inscrire à la lettre" />

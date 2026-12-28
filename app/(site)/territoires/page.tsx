@@ -75,17 +75,6 @@ export default function Territoires() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-ground-alt">
-        <div className="wrap grid gap-10 py-16 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <p className="label-mono">Territoire pilote</p>
-            <h2 className="mt-4 text-3xl">Nous cherchons une première collectivité partenaire.</h2>
-            <p className="mt-3 max-w-2xl text-ink-2">Aucun programme territorial n’est encore engagé. Le premier sera construit avec vous, et ses résultats partagés avec votre accord.</p>
-          </div>
-          <Link href="/contact/?sujet=territoire" className="btn-primary">Proposer votre territoire</Link>
-        </div>
-      </section>
-
       <CtaBand title={<>Votre territoire se pose ces questions&nbsp;? <span className="text-steel-500">Parlons-en.</span></>}
         text="Un rendez-vous exploratoire pour comprendre vos enjeux et imaginer ensemble le bon format."
         href={l.cta.href} label="Prendre rendez-vous" secondaryHref="/observatoire/" secondaryLabel="Découvrir l’Observatoire" />

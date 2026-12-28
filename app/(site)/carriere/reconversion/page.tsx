@@ -140,20 +140,6 @@ export default function Reconversion() {
         </div>
       </section>
 
-      <section className="wrap pb-24 lg:pb-32">
-        <div className="card grid gap-8 !p-8 sm:!p-10 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <span className="chip">1801+</span>
-            <h2 className="mt-4 text-3xl">Votre plan de reconversion, personnalisé</h2>
-            <p className="mt-3 max-w-2xl text-ink-2">Pour votre métier : les passerelles détaillées, les formations utiles et les financements auxquels vous avez droit, réunis dans un plan à suivre.</p>
-          </div>
-          <div className="lg:text-right">
-            <p className="text-sm text-ink-2">Bientôt dans l&apos;Académie</p>
-            <Link href="/academie/#lancement" className="btn-primary mt-4">Être prévenu du lancement</Link>
-          </div>
-        </div>
-      </section>
-
       <CtaBand title="Pas encore sûr de vouloir changer ?" text="Commencez par comprendre ce que l'IA change vraiment dans votre métier actuel. Deux minutes, sans inscription."
         href="/carriere/diagnostic/#diagnostic" label="Faire le diagnostic" />
     </>

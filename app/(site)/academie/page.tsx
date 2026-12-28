@@ -60,7 +60,7 @@ export default function Academie() {
 
       <section id="formations" className="wrap scroll-mt-24">
         <SectionHead label={`Catalogue · ${formations.length} formations`} title={<>Comprendre, maîtriser, <span className="text-steel-500">préparer la suite.</span></>}
-          aside={<p className="max-w-xs text-sm text-ink-2">Une formation est ouverte aujourd’hui. Les autres ouvrent progressivement, en commençant par les métiers où l’IA est déjà la plus utilisée.</p>} />
+          aside={<p className="max-w-xs text-sm text-ink-2">Le parcours d’initiation est gratuit et en accès libre. Pour les autres formations, laissez votre e-mail sur la fiche : nous vous écrivons à l’ouverture des inscriptions.</p>} />
         <nav aria-label="Familles de formations" className="mt-10 flex flex-wrap gap-2">
           {familles.map((f) => (
             <a key={f.slug} href={`#${f.slug}`} className="chip transition-colors hover:border-ink hover:text-ink">{f.label} · {formations.filter((x) => x.famille === f.slug).length}</a>
@@ -82,9 +82,9 @@ export default function Academie() {
       <section id="priorites" className="wrap section-y scroll-mt-24">
         <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <p className="label-mono">Ordre d’ouverture</p>
+            <p className="label-mono">Nos priorités</p>
             <h2 className="t-h2 mt-5">Les métiers où l’IA est déjà là, <span className="text-steel-500">en premier.</span></h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">L’ouverture des formations suit l’usage réel de l’IA au travail, pas seulement ce qu’elle pourrait faire en théorie. Les métiers administratifs et la relation client ouvrent en premier.</p>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">Le catalogue suit l’usage réel de l’IA au travail, pas seulement ce qu’elle pourrait faire en théorie. Les métiers administratifs et la relation client passent en premier.</p>
             <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">Source : {sourceEtude.org}, « {sourceEtude.title} », {sourceEtude.date}. Données des États-Unis. Valeurs approchées, lues sur le graphique de l’étude. L’étude ne constate pas, à ce stade, de hausse générale du chômage dans les métiers exposés. <a href={sourceEtude.url} className="link" rel="noopener" target="_blank">Lire l’étude</a></p>
           </div>
           <figure>
@@ -112,24 +112,24 @@ export default function Academie() {
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="label-mono">Formules</p>
-            <h2 className="t-h2 mt-5">Une formation, un parcours, <span className="text-steel-500">ou tout en abonnement.</span></h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">Les formations payantes ouvrent progressivement. Entreprises et collectivités peuvent offrir l’accès à leurs salariés ou à leurs habitants.</p>
+            <h2 className="t-h2 mt-5">Commencer gratuitement, <span className="text-steel-500">puis approfondir.</span></h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">Pour une équipe ou les habitants d’un territoire, le format et le contenu se définissent avec vous.</p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
-              <Link href="/business/" className="link">Licences pour les entreprises</Link>
-              <Link href="/territoires/" className="link">Accès pour les territoires</Link>
+              <Link href="/business/" className="link">Former une équipe</Link>
+              <Link href="/territoires/" className="link">Former les habitants d’un territoire</Link>
             </div>
           </div>
           <ProduitList ligne={l} />
         </div>
       </section>
 
-      <section id="lancement" className="scroll-mt-24 border-y border-line bg-ground-alt">
+      <section id="nouvelles" className="scroll-mt-24 border-y border-line bg-ground-alt">
         <div className="wrap grid gap-10 py-16 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="text-3xl">Être prévenu de l&apos;ouverture des formations</h2>
-            <p className="mt-3 max-w-lg text-ink-2">Un e-mail quand une nouvelle formation ouvre. Les formations de l’Académie ne sont pas, à ce jour, certifiantes ni éligibles au CPF.</p>
+            <h2 className="text-3xl">Recevoir les nouvelles de l&apos;Académie</h2>
+            <p className="mt-3 max-w-lg text-ink-2">Un e-mail quand les inscriptions à une formation ouvrent. Les formations de l’Académie ne sont pas, à ce jour, certifiantes ni éligibles au CPF.</p>
           </div>
-          <NewsletterForm source="academie" topic="les annonces d’ouverture des formations" />
+          <NewsletterForm source="academie" topic="les nouvelles de l’Académie" />
         </div>
       </section>
 

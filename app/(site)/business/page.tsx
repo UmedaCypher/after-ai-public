@@ -114,25 +114,19 @@ export default function Business() {
           </div>
           <div>
             <ProduitList ligne={l} />
-            <p className="mt-6 text-sm text-ink-2">Prestations proposées d’abord en pilote : le périmètre est défini avec chaque entreprise lors du premier appel.</p>
+            <p className="mt-6 text-sm text-ink-2">Le périmètre est défini avec chaque entreprise lors du premier appel.</p>
           </div>
         </div>
       </section>
 
       <section className="wrap section-y">
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div className="card flex flex-col">
+        <div className="card grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
             <span className="label-mono">Pour vos équipes</span>
             <h2 className="mt-6 text-2xl font-semibold tracking-tight">Les salariés concernés ne sont pas laissés seuls.</h2>
-            <p className="mt-3 text-base leading-relaxed text-ink-2">Chaque salarié peut tester son métier gratuitement, suivre les formations de l’Académie et, si besoin, explorer une reconversion.</p>
-            <div className="mt-auto pt-8"><Link href="/academie/" className="btn-secondary">Voir l’Académie</Link></div>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-2">Chaque salarié peut tester son métier gratuitement, suivre les formations de l’Académie et, si besoin, explorer une reconversion.</p>
           </div>
-          <div className="card flex flex-col border-blue">
-            <span className="label-mono text-blue">Premières entreprises</span>
-            <h2 className="mt-6 text-2xl font-semibold tracking-tight">Devenez entreprise pilote.</h2>
-            <p className="mt-3 text-base leading-relaxed text-ink-2">Les premiers diagnostics sont menés en pilote, en échange d’un retour d’expérience que nous pourrons publier avec votre accord.</p>
-            <div className="mt-auto pt-8"><Link href="/contact/?sujet=pilote" className="btn-primary">Proposer mon entreprise</Link></div>
-          </div>
+          <Link href="/academie/" className="btn-secondary">Voir l’Académie</Link>
         </div>
       </section>
 

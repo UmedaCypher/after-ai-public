@@ -13,7 +13,6 @@ export const orgTypes = [
 ] as const;
 
 export const subjects = [
-  ['pilote', 'Projet pilote'],
   ['diagnostic', 'Diagnostic professionnel'],
   ['etude', 'Étude ou analyse sectorielle'],
   ['formation', 'Formation et sensibilisation'],

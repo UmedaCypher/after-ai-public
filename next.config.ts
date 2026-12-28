@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   async redirects() {
     return [
+      // Ancienne page d'annonce, retirée le 28 décembre 2026.
+      { source: '/lancement', destination: '/', permanent: false },
       { source: '/mon-metier', destination: '/carriere/diagnostic/', permanent: true },
       { source: '/mon-metier/:slug', destination: '/carriere/metiers/:slug/', permanent: true },
       { source: '/carriere/metiers', destination: '/carriere/diagnostic/#fiches', permanent: false },

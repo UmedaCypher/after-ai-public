@@ -54,7 +54,7 @@ export default async function FormationPage({ params }: Props) {
           <h1 className="t-h1 mt-6 max-w-4xl">{f.title}</h1>
           <p className="t-lead measure mt-7 text-ink-2">{f.summary}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href="#ouverture" className="btn-primary">Être prévenu de l’ouverture</a>
+            <a href="#inscription" className="btn-primary">Être informé des inscriptions</a>
             <Link href={f.guide?.href ?? '/academie/l-ia-par-ou-commencer/'} className="btn-secondary">{f.guide?.label ?? 'Commencer par le parcours gratuit'}</Link>
           </div>
           </div>
@@ -91,7 +91,7 @@ export default async function FormationPage({ params }: Props) {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-sm text-muted">Programme indicatif, susceptible d’évoluer avant l’ouverture. Une attestation de réussite, vérifiable en ligne, est délivrée à la fin. Cette formation n’est pas certifiante ni éligible au CPF à ce jour.</p>
+            <p className="mt-6 text-sm text-muted">Programme indicatif, susceptible d’évoluer. Une attestation de réussite, vérifiable en ligne, est délivrée à la fin. Cette formation n’est pas certifiante ni éligible au CPF à ce jour.</p>
 
             {f.pourquoi && (
               <div className="mt-20 rounded-3xl border border-line bg-ground-alt p-8">
@@ -111,7 +111,7 @@ export default async function FormationPage({ params }: Props) {
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div id="ouverture" className="scroll-mt-28 rounded-3xl border border-line bg-white p-6">
+            <div id="inscription" className="scroll-mt-28 rounded-3xl border border-line bg-white p-6">
               <dl className="divide-y divide-line">
                 {facts.map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 py-3 first:pt-0">
@@ -120,10 +120,10 @@ export default async function FormationPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              <p className="mt-6 text-[15px] font-semibold">Pas encore ouverte</p>
-              <p className="mt-1 text-sm text-ink-2">Un e-mail à l’ouverture des inscriptions, rien d’autre.</p>
-              <div className="mt-4"><NewsletterForm source={`academie-${f.slug}`} topic="l’annonce de l’ouverture de cette formation" /></div>
-              <p className="mt-6 border-t border-line pt-4 text-sm text-ink-2">Pour une équipe : <Link href="/business/" className="link">licences entreprises</Link></p>
+              <p className="mt-6 text-[15px] font-semibold">Inscriptions</p>
+              <p className="mt-1 text-sm text-ink-2">Laissez votre e-mail : nous vous écrivons à l’ouverture des inscriptions, rien d’autre.</p>
+              <div className="mt-4"><NewsletterForm source={`academie-${f.slug}`} topic="les informations d’inscription à cette formation" /></div>
+              <p className="mt-6 border-t border-line pt-4 text-sm text-ink-2">Pour une équipe : <Link href="/business/" className="link">formation collective</Link></p>
             </div>
           </aside>
         </div>

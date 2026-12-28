@@ -51,10 +51,3 @@ export const outils: Outil[] = [
     pole: 'academie',
   },
 ];
-
-/** Outils annoncés, pas encore en ligne (affichés sobrement, sans lien). */
-export const outilsAVenir = [
-  { titre: 'Maturité IA de l’entreprise', pourQui: 'PME, DRH' },
-  { titre: 'Exposition d’un territoire à l’IA', pourQui: 'Collectivités' },
-  { titre: 'Test de compétences IA', pourQui: 'Salariés' },
-];
