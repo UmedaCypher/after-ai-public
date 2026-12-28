@@ -1,3 +1,4 @@
+import { inscrit, mode, tarif } from '@/lib/paiement/acces';
 import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
@@ -23,9 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return c.draft ? { ...meta, robots: { index: false, follow: false } } : meta;
 }
 
-export default async function CoursePage({ params }: Props) {
+export default async function CoursePage({ params, searchParams }: Props & { searchParams: Promise<{ paiement?: string }> }) {
   const c = getCourse((await params).course);
   if (!c) notFound();
+  const access = c.free || await inscrit(c.slug);
+  const amount = c.free ? null : await tarif(c);
+  const retour = c.free ? undefined : (await searchParams).paiement;
   const mins = totalMinutes(c);
   const upcoming = c.upcoming ?? [];
   const exercises = c.modules.reduce((s, m) => s + m.blocks.filter((b) => ['sort', 'spot', 'rewrite', 'scenario', 'checklist'].includes(b.t)).length, 0);
@@ -37,7 +41,7 @@ export default async function CoursePage({ params }: Props) {
       provider: { '@type': 'Organization', '@id': orgId, name: site.name, sameAs: `${site.url}/` },
       educationalLevel: c.level, teaches: c.outcomes, timeRequired: `PT${mins}M`, audience: { '@type': 'Audience', audienceType: c.audience },
       hasPart: c.modules.map((m) => ({ '@type': 'LearningResource', name: m.title, description: m.summary, url: `${site.url}/academie/${c.slug}/${m.slug}/`, timeRequired: `PT${m.minutes}M` })),
-      offers: { '@type': 'Offer', category: c.free ? 'Free' : 'Paid', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+      offers: !c.free && !amount ? undefined : { '@type': 'Offer', category: c.free ? 'Free' : 'Paid', price: (amount ?? 0) / 100, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
       hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: `PT${mins}M`, inLanguage: 'fr-FR' },
     },
     breadcrumb([['Académie', '/academie/'], [c.title, `/academie/${c.slug}/`]]),
@@ -46,7 +50,7 @@ export default async function CoursePage({ params }: Props) {
   return (
     <>
       {!c.draft && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
-      {c.draft && (
+      {c.draft && amount && (
         <p className="border-b border-line bg-blue-soft py-3 text-center text-[14px] text-blue-deep">
           Formation accessible par lien direct, hors catalogue.
         </p>
@@ -63,9 +67,27 @@ export default async function CoursePage({ params }: Props) {
           </div>
           <h1 className="t-h1 mt-6 max-w-4xl">{c.title}</h1>
           <p className="t-lead measure mt-7 text-ink-2">{c.summary}</p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <StartButton course={c.slug} modules={c.modules.map((m) => m.slug)} />
-            <span className="label">Sans inscription · progression enregistrée sur cet appareil</span>
+          <div id="inscription" className="scroll-mt-24 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            {access ? <>
+              <StartButton course={c.slug} modules={c.modules.map((m) => m.slug)} />
+              {c.free && <span className="label">Sans inscription · progression enregistrée sur cet appareil</span>}
+            </> : retour === 'retour' ? (
+              <div role="status">
+                <p>Vérification du paiement en cours. Aucun autre paiement n’est nécessaire.</p>
+                <a className="btn-secondary mt-4" href="?paiement=retour">Vérifier mon accès</a>
+              </div>
+            ) : amount ? (
+              <form action="/api/stripe/checkout/" method="post">
+                <input type="hidden" name="cours" value={c.slug} />
+                <input type="hidden" name="tarif" value={amount} />
+                {retour === 'erreur' && <p role="alert" className="mb-3">Paiement indisponible. Vérifiez le tarif et réessayez.</p>}
+                {retour === 'annule' && <p className="mb-3">Paiement annulé.</p>}
+                <button className="btn-primary" type="submit">
+                  {mode() === 'test' ? 'Tester le paiement' : 'Acheter la formation'} · {(amount / 100).toLocaleString('fr-FR')} € TTC
+                </button>
+                <p className="mt-3 text-sm">{mode() === 'test' ? 'Mode test Stripe · Aucun débit réel' : 'Paiement unique par carte via Stripe · Compte requis'}</p>
+              </form>
+            ) : <p>Cette formation n’est pas encore ouverte à la vente.</p>}
           </div>
           </div>
           <Planche sujet="livre" />
@@ -98,7 +120,7 @@ export default async function CoursePage({ params }: Props) {
             <ol className="mt-8 border-t border-line">
               {c.modules.map((m, i) => (
                 <li key={m.slug} className="border-b border-line">
-                  <Link href={`/academie/${c.slug}/${m.slug}/`} className="group grid gap-2 py-7 sm:grid-cols-[56px_1fr_auto] sm:items-baseline">
+                  <Link href={access ? `/academie/${c.slug}/${m.slug}/` : '#inscription'} className="group grid gap-2 py-7 sm:grid-cols-[56px_1fr_auto] sm:items-baseline">
                     <span className="font-mono text-[13px] text-blue">{String(i + 1).padStart(2, '0')}</span>
                     <span>
                       <span className="block text-xl font-semibold tracking-tight transition-colors group-hover:text-blue-deep">{m.title}</span>
@@ -123,7 +145,7 @@ export default async function CoursePage({ params }: Props) {
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-3xl border border-line bg-white p-6">
-              <ModuleNav course={c.slug} modules={navItems} upcoming={upcoming} />
+              {access ? <ModuleNav course={c.slug} modules={navItems} upcoming={upcoming} /> : <p>Les modules et l’attestation sont réservés aux personnes inscrites.</p>}
             </div>
           </aside>
         </div>

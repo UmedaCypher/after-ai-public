@@ -1,7 +1,8 @@
+import { inscrit } from '@/lib/paiement/acces';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { courses, getCourse } from '@/lib/courses';
 import { Blocks } from '@/components/course/Blocks';
 import { ModuleNav } from '@/components/course/ModuleNav';
@@ -30,6 +31,7 @@ export default async function ModulePage({ params }: Props) {
   const c = getCourse(p.course);
   const idx = c?.modules.findIndex((x) => x.slug === p.module) ?? -1;
   if (!c || idx < 0) notFound();
+  if (!c.free && !(await inscrit(c.slug))) redirect('/academie/' + c.slug + '/');
   const m = c.modules[idx];
   const prev = c.modules[idx - 1];
   const next = c.modules[idx + 1];

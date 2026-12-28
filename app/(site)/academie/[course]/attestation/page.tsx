@@ -1,7 +1,8 @@
+import { inscrit } from '@/lib/paiement/acces';
 import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { courses, getCourse } from '@/lib/courses';
 import { Certificate } from '@/components/course/Certificate';
 
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AttestationPage({ params }: Props) {
   const c = getCourse((await params).course);
   if (!c) notFound();
+  if (!c.free && !(await inscrit(c.slug))) redirect('/academie/' + c.slug + '/');
   return (
     <div className="wrap max-w-5xl pb-24 pt-14">
       <div className="print:hidden pl-split"><div>

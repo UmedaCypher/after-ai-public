@@ -1,3 +1,4 @@
+import { inscrit } from '@/lib/paiement/acces';
 import { getCourse } from '@/lib/courses';
 import { createAdminClient, currentUser } from '@/lib/supabase/server';
 import { clean, json, randomCode, readJson } from '@/lib/supabase/http';
@@ -18,6 +19,7 @@ export async function POST(request: Request) {
   if (!supabase || !admin) return json({ ok: false, error: 'Service indisponible.' }, 503);
   if (!user) return json({ ok: false, connected: false, error: 'Connectez-vous pour obtenir une attestation vérifiable.' }, 401);
 
+  if (!course.free && !(await inscrit(course.slug))) return json({ ok:false, error:'Inscription requise.' },403);
   if (course.upcoming?.length) return json({ ok: false, error: 'Cette formation n’est pas encore complète.' }, 409);
   // Un module validé dans une autre formation compte aussi (modules partagés).
   const { data: done } = await supabase.from('course_progress').select('module_slug').eq('user_id', user.id).in('module_slug', course.modules.map((m) => m.slug));
