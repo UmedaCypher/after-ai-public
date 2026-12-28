@@ -25,7 +25,7 @@ export default function Contact() {
             </div>
             <div className="card">
               <h2 className="font-sans text-base font-semibold">Collectivités et institutions</h2>
-              <p className="mt-2 text-ink-2">Un rendez-vous exploratoire pour imaginer un programme ou un pilote adapté à votre territoire.</p>
+              <p className="mt-2 text-ink-2">Un rendez-vous exploratoire pour imaginer un programme adapté à votre territoire.</p>
             </div>
             {site.email && (
               <div className="card">

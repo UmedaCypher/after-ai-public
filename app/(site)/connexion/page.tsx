@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'Connexion', robots: { index: false }
 
 const erreurs: Record<string, string> = {
   lien: 'Ce lien de connexion n’est plus valide (déjà utilisé, expiré ou ouvert dans un autre navigateur). Demandez-en un nouveau.',
-  indisponible: 'Les comptes ne sont pas encore ouverts.',
+  indisponible: 'La connexion est indisponible pour le moment.',
 };
 
 export default async function Connexion({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -28,7 +28,7 @@ export default async function Connexion({ searchParams }: { searchParams: Promis
       <section className="wrap section-y">
         <div className="mx-auto max-w-md space-y-4">
           {erreur && erreurs[erreur] && <p role="alert" className="card text-sm text-red-700">{erreurs[erreur]}</p>}
-          {supabase ? <LoginForm suite={next} /> : <p className="card text-ink-2">{erreurs.indisponible} Revenez bientôt.</p>}
+          {supabase ? <LoginForm suite={next} /> : <p className="card text-ink-2">{erreurs.indisponible}</p>}
         </div>
       </section>
     </>

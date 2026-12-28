@@ -28,7 +28,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="wrap flex flex-col gap-2 py-6 text-[13px] text-steel-300 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.name} · Projet en phase de lancement</p>
+          <p>© {new Date().getFullYear()} {site.name}</p>
           <p>Connaissance · Préparation · Action · <Link href="/a-propos/#pourquoi-1801" className="transition-colors hover:text-white">Pourquoi 1801 ?</Link></p>
         </div>
       </div>

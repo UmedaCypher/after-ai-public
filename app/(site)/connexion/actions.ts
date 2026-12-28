@@ -15,7 +15,7 @@ export async function sendLoginLink(_prev: LoginState, form: FormData): Promise<
   if (!EMAIL.test(email) || email.length > 254) return { status: 'error', error: 'Cette adresse e-mail ne semble pas valide.', email };
 
   const supabase = await createClient();
-  if (!supabase) return { status: 'error', error: 'Les comptes ne sont pas encore ouverts.', email };
+  if (!supabase) return { status: 'error', error: 'La connexion est indisponible pour le moment.', email };
 
   const h = await headers();
   const origin = `${h.get('x-forwarded-proto') ?? 'https'}://${h.get('x-forwarded-host') ?? h.get('host')}`;

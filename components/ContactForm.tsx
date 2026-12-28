@@ -17,7 +17,7 @@ export function ContactForm() {
   const [state, setState] = useState<State>({ status: 'idle' });
   const doneRef = useRef<HTMLDivElement>(null);
 
-  // Sujet prérempli par le lien d'origine (ex. /contact/?sujet=pilote), lu côté client pour garder la page statique.
+  // Sujet prérempli par le lien d'origine (ex. /contact/?sujet=diagnostic), lu côté client pour garder la page statique.
   useEffect(() => {
     const s = new URLSearchParams(window.location.search).get('sujet');
     if (s && subjects.some(([v]) => v === s)) setSubject(s);

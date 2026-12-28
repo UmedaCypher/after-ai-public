@@ -119,13 +119,13 @@ export default function Observatoire() {
       <section id="etudes" className="relative scroll-mt-24">
         <GridBg fade="corner" anchor="right" cells={[[1, 0], [0, 2]]} />
         <div className="wrap section-y relative">
-        <SectionHead label="Les études" title={<>Cinq sujets en préparation. <span className="text-steel-500">D’autres selon vos besoins.</span></>} />
+        <SectionHead label="Les études" title={<>Cinq sujets d’étude. <span className="text-steel-500">D’autres selon vos besoins.</span></>} />
         <ol className="mt-14 border-t border-line">
           {l.examples.map((e, i) => (
             <li key={e} className="group flex items-baseline gap-6 border-b border-line py-6">
               <span className="font-mono text-[13px] text-blue">0{i + 1}</span>
               <span className="flex-1 text-[clamp(1.25rem,1rem+1vw,1.75rem)] font-semibold tracking-tight">{e}</span>
-              <span className="hidden font-mono text-[12.5px] text-muted sm:inline">en préparation</span>
+              <span className="hidden font-mono text-[12.5px] text-muted sm:inline">sur devis</span>
             </li>
           ))}
         </ol>

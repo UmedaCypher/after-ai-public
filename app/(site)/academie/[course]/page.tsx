@@ -48,7 +48,7 @@ export default async function CoursePage({ params }: Props) {
       {!c.draft && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
       {c.draft && (
         <p className="border-b border-line bg-blue-soft py-3 text-center text-[14px] text-blue-deep">
-          {upcoming.length ? `Formation en préparation : ${c.modules.length} modules publiés sur ${c.modules.length + upcoming.length}.` : 'Formation complète, accessible par lien direct avant son ouverture au catalogue.'} Page non référencée.
+          Formation accessible par lien direct, hors catalogue.
         </p>
       )}
       <section className="relative overflow-hidden border-b border-line">

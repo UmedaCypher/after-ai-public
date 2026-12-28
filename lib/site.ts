@@ -70,7 +70,7 @@ export const nav: NavItem[] = [
     match: ['/outils/calculateur-rentabilite-ia/'],
     links: [
       { href: '/business/#offres', label: 'Diagnostic des transformations', text: 'Vos tâches automatisables et un plan chiffré' },
-      { href: '/business/#offres', label: 'Former vos équipes', text: 'Formation collective et licence Académie' },
+      { href: '/business/#offres', label: 'Former vos équipes', text: 'Une formation collective sur vos vraies tâches' },
       { href: '/business/#offres', label: 'Plan de transformation', text: 'Accompagnement stratégique et suivi annuel' },
     ],
     feature: { href: '/contact/?sujet=diagnostic', label: 'Gratuit', title: 'Un appel de 20 minutes', text: 'Pour voir si un diagnostic vaut le coup.' },
@@ -84,7 +84,7 @@ export const nav: NavItem[] = [
       { href: '/territoires/#offres', label: 'Diagnostic territorial', text: 'Les métiers exposés sur votre bassin d’emploi' },
       { href: '/territoires/#offres', label: 'Conférences et ateliers', text: 'Pour les élus, les agents et les habitants' },
     ],
-    feature: { href: '/contact/?sujet=territoire', label: 'Pilote', title: 'Premier territoire pilote', text: 'Nous cherchons une collectivité partenaire.' },
+    feature: { href: '/contact/?sujet=territoire', label: 'Rendez-vous', title: 'Parler de votre territoire', text: 'Un premier échange pour cadrer vos besoins.' },
   },
   { href: '/actualites/', label: 'Actualités' },
 ];
