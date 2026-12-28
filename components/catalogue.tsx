@@ -19,7 +19,7 @@ export function FormationCard({ f }: { f: Formation }) {
       <p className="mt-5 font-mono text-[12.5px] text-muted">{f.duration} · {f.level}</p>
       <div className="mt-3 flex items-baseline justify-between border-t border-line pt-4">
         <span className="text-[15px] font-semibold">{f.price}</span>
-        <span className="text-sm font-semibold text-ink-2 transition-colors group-hover:text-ink">{open ? 'Commencer' : 'Voir le programme'} <span aria-hidden="true">→</span></span>
+        <span className="text-sm font-semibold text-ink-2 transition-colors group-hover:text-ink">{f.href ? 'Commencer' : open ? 'Voir la formation' : 'Voir le programme'} <span aria-hidden="true">→</span></span>
       </div>
     </Link>
   );
