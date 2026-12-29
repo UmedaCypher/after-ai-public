@@ -8,6 +8,8 @@ import { courses, getCourse, totalMinutes } from '@/lib/courses';
 import { Glow } from '@/components/Glow';
 import { ModuleNav } from '@/components/course/ModuleNav';
 import { StartButton } from '@/components/course/StartButton';
+import { AccessNotice, AccessRequest } from '@/components/academie/AccessRequest';
+import { formations } from '@/lib/catalogue';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -28,6 +30,7 @@ export default async function CoursePage({ params }: Props) {
   if (!c) notFound();
   const mins = totalMinutes(c);
   const upcoming = c.upcoming ?? [];
+  const price = formations.find((f) => (f.course ?? f.slug) === c.slug)?.price ?? '';
   const exercises = c.modules.reduce((s, m) => s + m.blocks.filter((b) => ['sort', 'spot', 'rewrite', 'scenario', 'checklist'].includes(b.t)).length, 0);
   const navItems = c.modules.map(({ slug, title, minutes }) => ({ slug, title, minutes }));
   const ld = ldJson({ '@graph': [
@@ -46,6 +49,7 @@ export default async function CoursePage({ params }: Props) {
   return (
     <>
       {!c.draft && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
+      {!c.free && <AccessNotice />}
       {c.draft && (
         <p className="border-b border-line bg-blue-soft py-3 text-center text-[14px] text-blue-deep">
           Formation accessible par lien direct, hors catalogue.
@@ -65,7 +69,7 @@ export default async function CoursePage({ params }: Props) {
           <p className="t-lead measure mt-7 text-ink-2">{c.summary}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <StartButton course={c.slug} modules={c.modules.map((m) => m.slug)} />
-            <span className="label">Sans inscription · progression enregistrée sur cet appareil</span>
+            <span className="label">{c.free ? 'Sans inscription · progression enregistrée sur cet appareil' : `${price} · premier module en accès libre`}</span>
           </div>
           </div>
           <Planche sujet="livre" />
@@ -104,7 +108,7 @@ export default async function CoursePage({ params }: Props) {
                       <span className="block text-xl font-semibold tracking-tight transition-colors group-hover:text-blue-deep">{m.title}</span>
                       <span className="mt-2 block text-base text-ink-2">{m.summary}</span>
                     </span>
-                    <span className="label">{m.code ? `${m.code} · ` : ''}{m.minutes} min</span>
+                    <span className="label">{!c.free && i === 0 ? 'Accès libre · ' : ''}{m.code ? `${m.code} · ` : ''}{m.minutes} min</span>
                   </Link>
                 </li>
               ))}
@@ -122,6 +126,11 @@ export default async function CoursePage({ params }: Props) {
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
+            {!c.free && (
+              <div id="acces" className="mb-6 scroll-mt-28 rounded-3xl border border-line bg-white p-6">
+                <AccessRequest course={c.slug} title={c.title} price={price} firstModule={c.modules[0].slug} />
+              </div>
+            )}
             <div className="rounded-3xl border border-line bg-white p-6">
               <ModuleNav course={c.slug} modules={navItems} upcoming={upcoming} />
             </div>

@@ -36,8 +36,11 @@ seul le serveur, avec la clé secrète, peut le faire. Une personne connectée n
    - Site URL : `https://institut1801.fr`
    - Redirect URLs : `https://institut1801.fr/auth/callback/**`, `https://after-ai.reliques-contact.workers.dev/auth/callback/**` et `http://localhost:3000/auth/callback/**`
 4. **Authentication > Emails > SMTP** : le serveur d'envoi par défaut de Supabase n'écrit qu'aux membres
-   de l'équipe du projet, avec un plafond très bas. Avant d'ouvrir les comptes au public, brancher un
-   SMTP (Brevo, Resend…) avec une adresse de l'Institut 1801.
+   de l'équipe du projet, avec un plafond très bas. Brancher Brevo (Authentication > Emails > SMTP Settings,
+   *Enable custom SMTP*) : hôte `smtp-relay.brevo.com`, port `587`, identifiant = « Login » affiché dans Brevo >
+   SMTP & API, mot de passe = une clé SMTP créée au même endroit (saisie seulement dans Supabase), expéditeur
+   `contact@institut1801.fr`, nom « Institut 1801 ». Le domaine doit d'abord être authentifié dans Brevo.
+   Modèle du mail de connexion : `templates/connexion.html` (Emails > Templates > Magic Link).
 5. **Clés** (Settings > API Keys) :
    - URL du projet et clé *publishable* : dans `wrangler.jsonc > vars` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`), déjà renseignées.
    - Clé *secret* : uniquement en secret Cloudflare, tableau de bord > Workers > after-ai > Settings >
@@ -69,4 +72,11 @@ Depuis le Table Editor de Supabase :
   `engagement_id` relie la mission une fois signée). Elles apparaissent aussi dans le tableau de prospection.
 - **Sources** : compléter `publisher`, `published_on`, `kind` et `reliability` (1 = donnée publique ou méthode publiée,
   3 = à recouper) ; `internal_notes` n'est jamais visible du public.
+- **Accès aux formations** (virement, en attendant Stripe) : table `access_requests`. À réception du virement
+  portant la référence (`I1801-XXXXXX`), passer `status` à `paye`. Cela crée le droit dans `course_grants` pour
+  l'e-mail, et l'inscription dans `enrollments` dès que la personne a (ou crée) un compte avec cette adresse.
+  En attendant l'ouverture des comptes, envoyer la valeur de la colonne `lien` (ouvre la formation sur
+  `max_devices` appareils ; augmenter ce nombre si besoin). Pour une organisation, ajouter une ligne dans
+  `course_grants` par apprenant (e-mail en minuscules, `course_slug`). Le contrôle est fait côté serveur
+  (middleware) : seul le premier module d'une formation payante est libre.
 - **Chiffres** : `select * from diagnostic_stats();` et `select * from engagement_report('<id de la mission>');`

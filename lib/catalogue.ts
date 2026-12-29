@@ -459,7 +459,7 @@ const fiches: Formation[] = [
 
 /**
  * Chaque fiche reliée à une formation de lib/courses prend sa durée et son programme réels (la liste des modules).
- * Une formation hors brouillon devient « disponible » et la carte mène directement au parcours.
+ * Une formation hors brouillon devient « disponible ».
  */
 export const formations: Formation[] = fiches.map((f) => {
   const c = getCourse(f.course ?? f.slug);
@@ -470,7 +470,8 @@ export const formations: Formation[] = fiches.map((f) => {
     duration: c.duration,
     programme: c.modules.map((m) => ({ t: m.title, x: m.summary })),
     status: open ? 'disponible' : f.status,
-    href: open ? `/academie/${c.slug}/` : f.href,
+    // Formation gratuite : la carte mène au parcours. Payante : à la fiche, qui présente l'offre et la demande d'accès.
+    href: open && c.free ? `/academie/${c.slug}/` : f.href,
   };
 });
 

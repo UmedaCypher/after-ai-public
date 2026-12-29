@@ -14,7 +14,7 @@ export const site = {
   /** Codes de validation des outils pour webmasters (Search Console validée par DNS : rien à mettre ici). */
   verification: { other: {} as Record<string, string> } as { google?: string; other?: Record<string, string> },
   /** Lien « Connexion » dans l'en-tête : à passer à true une fois Supabase branché (clés dans wrangler.jsonc). */
-  comptes: false,
+  comptes: true,
 };
 
 /** Mention affichée avec le diagnostic individuel. */

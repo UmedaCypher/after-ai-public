@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { safeNext } from '@/lib/supabase/redirect';
+import { ACCESS_COOKIE, readAccess, setAccessCookies } from '@/lib/academie/acces-cookie';
 
 /**
  * Retour du lien de connexion envoyé par e-mail.
@@ -26,5 +27,16 @@ export async function GET(request: NextRequest) {
       : { error: new Error('lien incomplet') };
 
   if (error) return fail('lien');
-  return NextResponse.redirect(new URL(next, request.url));
+  const res = NextResponse.redirect(new URL(next, request.url));
+
+  // Les formations du compte s'ouvrent aussi sur cet appareil (contrôle par le middleware, cookie signé).
+  const { data: user } = await supabase.auth.getUser();
+  if (user.user) {
+    const { data: rows } = await supabase.from('enrollments').select('course_slug').eq('user_id', user.user.id);
+    if (rows?.length) {
+      const current = await readAccess(request.cookies.get(ACCESS_COOKIE)?.value);
+      await setAccessCookies(res, [...current, ...rows.map((r) => r.course_slug)], request.nextUrl.protocol === 'https:');
+    }
+  }
+  return res;
 }

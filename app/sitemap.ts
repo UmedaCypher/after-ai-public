@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getMetiers().map((m) => ({ url: u(`/carriere/metiers/${m.slug}/`), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...courses.flatMap((c) => [
       { url: u(`/academie/${c.slug}/`), changeFrequency: 'monthly' as const, priority: 0.8 },
-      ...c.modules.map((m) => ({ url: u(`/academie/${c.slug}/${m.slug}/`), changeFrequency: 'monthly' as const, priority: 0.5 })),
+      ...(c.free ? c.modules : c.modules.slice(0, 1)).map((m) => ({ url: u(`/academie/${c.slug}/${m.slug}/`), changeFrequency: 'monthly' as const, priority: 0.5 })),
     ]),
     ...formations.filter((f) => !f.href).map((f) => ({ url: u(`/academie/formations/${f.slug}/`), changeFrequency: 'monthly' as const, priority: 0.6 })),
   ];

@@ -5,6 +5,8 @@ import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formations, getFamille, getFormation, sourceEtude } from '@/lib/catalogue';
+import { getCourse } from '@/lib/courses';
+import { AccessRequest } from '@/components/academie/AccessRequest';
 import { Glow } from '@/components/Glow';
 import { FormationCard, FormationStatus } from '@/components/catalogue';
 import { NewsletterForm } from '@/components/NewsletterForm';
@@ -25,6 +27,7 @@ export default async function FormationPage({ params }: Props) {
   const f = getFormation((await params).slug);
   if (!f || f.href) notFound();
   const famille = getFamille(f.famille);
+  const course = f.status === 'disponible' ? getCourse(f.course ?? f.slug) : undefined;
   const voisines = formations.filter((x) => x.famille === f.famille && x.slug !== f.slug).slice(0, 3);
   const facts: [string, string][] = [['Durée', f.duration], ['Niveau', f.level], ['Format', 'En ligne, à votre rythme'], ['Prix', f.price]];
   const url = `${site.url}/academie/formations/${f.slug}/`;
@@ -54,8 +57,17 @@ export default async function FormationPage({ params }: Props) {
           <h1 className="t-h1 mt-6 max-w-4xl">{f.title}</h1>
           <p className="t-lead measure mt-7 text-ink-2">{f.summary}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href="#inscription" className="btn-primary">Être informé des inscriptions</a>
-            <Link href={f.guide?.href ?? '/academie/l-ia-par-ou-commencer/'} className="btn-secondary">{f.guide?.label ?? 'Commencer par le parcours gratuit'}</Link>
+            {course ? (
+              <>
+                <a href="#inscription" className="btn-primary">Demander l’accès</a>
+                <Link href={`/academie/${course.slug}/${course.modules[0].slug}/`} className="btn-secondary">Essayer le premier module</Link>
+              </>
+            ) : (
+              <>
+                <a href="#inscription" className="btn-primary">Être informé des inscriptions</a>
+                <Link href={f.guide?.href ?? '/academie/l-ia-par-ou-commencer/'} className="btn-secondary">{f.guide?.label ?? 'Commencer par le parcours gratuit'}</Link>
+              </>
+            )}
           </div>
           </div>
           <Planche sujet="livre" />
@@ -91,7 +103,7 @@ export default async function FormationPage({ params }: Props) {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-sm text-muted">Programme indicatif, susceptible d’évoluer. Une attestation de réussite, vérifiable en ligne, est délivrée à la fin. Cette formation n’est pas certifiante ni éligible au CPF à ce jour.</p>
+            <p className="mt-6 text-sm text-muted">{course ? 'Formation en ligne, à votre rythme.' : 'Programme indicatif, susceptible d’évoluer.'} Une attestation de réussite, vérifiable en ligne, est délivrée à la fin. Cette formation n’est pas certifiante ni éligible au CPF à ce jour.</p>
 
             {f.pourquoi && (
               <div className="mt-20 rounded-3xl border border-line bg-ground-alt p-8">
@@ -120,9 +132,15 @@ export default async function FormationPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              <p className="mt-6 text-[15px] font-semibold">Inscriptions</p>
-              <p className="mt-1 text-sm text-ink-2">Laissez votre e-mail : nous vous écrivons à l’ouverture des inscriptions, rien d’autre.</p>
-              <div className="mt-4"><NewsletterForm source={`academie-${f.slug}`} topic="les informations d’inscription à cette formation" /></div>
+              {course ? (
+                <div className="mt-6 border-t border-line pt-6"><AccessRequest course={course.slug} title={course.title} price={f.price} firstModule={course.modules[0].slug} /></div>
+              ) : (
+                <>
+                  <p className="mt-6 text-[15px] font-semibold">Inscriptions</p>
+                  <p className="mt-1 text-sm text-ink-2">Laissez votre e-mail : nous vous écrivons à l’ouverture des inscriptions, rien d’autre.</p>
+                  <div className="mt-4"><NewsletterForm source={`academie-${f.slug}`} topic="les informations d’inscription à cette formation" /></div>
+                </>
+              )}
               <p className="mt-6 border-t border-line pt-4 text-sm text-ink-2">Pour une équipe : <Link href="/business/" className="link">formation collective</Link></p>
             </div>
           </aside>

@@ -8,9 +8,11 @@ import { ModuleNav } from '@/components/course/ModuleNav';
 import { Quiz } from '@/components/course/Quiz';
 import { Listen } from '@/components/course/Listen';
 import { plainText } from '@/components/course/plain';
+import { assertAccessMap } from '@/lib/academie/acces-rules';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
+  assertAccessMap();
   return courses.flatMap((c) => c.modules.map((m) => ({ course: c.slug, module: m.slug })));
 }
 

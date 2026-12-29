@@ -51,6 +51,35 @@ export type CourseRow = {
   updated_at: string;
 };
 
+export type AccessRequest = {
+  id: string;
+  reference: string;
+  course_slug: string;
+  course_title: string;
+  price_label: string;
+  name: string;
+  email: string;
+  buyer: 'particulier' | 'organisation';
+  organisation: string | null;
+  places: number;
+  message: string | null;
+  status: 'demande' | 'paye' | 'annule';
+  token: string;
+  max_devices: number;
+  uses: number;
+  lien: string;
+  consent_at: string;
+  paid_at: string | null;
+  created_at: string;
+};
+
+export type CourseGrant = {
+  email: string;
+  course_slug: string;
+  request_id: string | null;
+  created_at: string;
+};
+
 export type Order = {
   id: string;
   user_id: string | null;
@@ -347,6 +376,8 @@ export type Database = {
       course_progress: Table<CourseProgress, 'user_id' | 'course_slug' | 'module_slug'>;
       diagnostic_results: Table<DiagnosticResult, 'user_id' | 'answers' | 'result'>;
       waitlist: Table<WaitlistRow, 'email' | 'consent_at'>;
+      access_requests: Table<AccessRequest, 'reference' | 'course_slug' | 'course_title' | 'price_label' | 'name' | 'email' | 'buyer' | 'token' | 'consent_at'>;
+      course_grants: Table<CourseGrant, 'email' | 'course_slug'>;
       contact_requests: Table<ContactRequest, 'name' | 'email' | 'org_type' | 'subject' | 'message' | 'consent_at'>;
       organization_invitations: Table<Invitation, 'organization_id' | 'email' | 'token_hash'>;
       certificates: Table<Certificate, 'code' | 'user_id' | 'course_slug' | 'full_name'>;
