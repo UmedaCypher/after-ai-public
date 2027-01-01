@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { AccountHeader } from '@/components/compte/AccountHeader';
 import { ProfileForm } from '@/components/compte/ProfileForm';
 import { CodeForm } from '@/components/compte/CodeForm';
+import { Segments } from '@/components/compte/Segments';
 import { createAdminClient, currentUser } from '@/lib/supabase/server';
 import { formations, getFormation } from '@/lib/catalogue';
 import { getCourse } from '@/lib/courses';
@@ -24,18 +25,12 @@ function suggestions() {
     .slice(0, 3)
     .map((f) => {
       const c = getCourse(f.course ?? f.slug)!;
-      return { title: f.title, meta: [f.duration, f.price === 'Gratuit' ? 'Gratuit' : '1er module offert'].filter(Boolean).join(' · '), href: `/academie/${c.slug}/${c.modules[0].slug}/` };
+      const free = f.price === 'Gratuit';
+      return { title: f.title, summary: f.summary, duration: f.duration, modules: c.modules.length, free, offer: free ? 'Gratuit' : '1er module offert', href: `/academie/${c.slug}/${c.modules[0].slug}/` };
     });
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
-  return (
-    <div className="card !p-5">
-      <p className="text-[28px] font-semibold leading-none tracking-tight tabular-nums">{value}</p>
-      <p className="mt-2 text-[13px] text-ink-2">{label}</p>
-    </div>
-  );
-}
+const Label = ({ children }: { children: React.ReactNode }) => <p className="label-mono">{children}</p>;
 
 export default async function Compte({ searchParams }: { searchParams: Promise<{ 'mot-de-passe'?: string }> }) {
   const { supabase, user } = await currentUser();
@@ -59,7 +54,7 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
     const parcours = getCourse(e.course_slug);
     const done = new Set((progress.data ?? []).filter((p) => p.course_slug === e.course_slug).map((p) => p.module_slug));
     const total = parcours?.modules.length ?? 0;
-    const count = parcours ? parcours.modules.filter((m) => done.has(m.slug)).length : done.size;
+    const count = e.completed_at && total ? total : parcours ? parcours.modules.filter((m) => done.has(m.slug)).length : done.size;
     const next = parcours?.modules.find((m) => !done.has(m.slug));
     const finished = Boolean(e.completed_at) || (total > 0 && count === total);
     const href = parcours ? (next ? `/academie/${parcours.slug}/${next.slug}/` : `/academie/${parcours.slug}/attestation/`) : f?.href;
@@ -67,6 +62,7 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
     return { ...e, title: f?.title ?? parcours?.title ?? e.course_slug, total, count, next, finished, href, cert };
   });
   const current = courses.find((c) => !c.finished && c.next);
+  const [first, ...others] = courses.length ? [] : suggestions();
   const pending = requests.data ?? [];
   const firstName = profile.data?.full_name?.trim().split(/\s+/)[0];
   const hasOrg = Boolean(orgs.data?.length);
@@ -74,76 +70,85 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
   return (
     <>
       <AccountHeader title={firstName ? `Bonjour ${firstName}` : 'Tableau de bord'} email={user.email} active="/compte/" />
-      <section className="wrap py-8 sm:py-10">
+      <section className="wrap py-10 sm:py-12">
         {notice && <p role="status" className="mb-6 rounded-md border border-line bg-[#f4f8ff] px-4 py-3 text-[14px]">Votre mot de passe est enregistré.</p>}
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat value={courses.filter((c) => !c.finished).length} label="Formations en cours" />
-          <Stat value={progress.data?.length ?? 0} label="Modules validés" />
-          <Stat value={certificates.data?.length ?? 0} label="Attestations" />
-          <Stat value={pending.length} label="Demandes d’accès en attente" />
-        </div>
-
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
-          <div className="space-y-8">
-            {current && (
-              <div className="card flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <p className="label-mono">Reprendre</p>
-                  <p className="mt-2 font-medium">{current.title}</p>
-                  <p className="text-[14px] text-ink-2">Prochain module : {current.next!.title}</p>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-14">
+          <div className="min-w-0 space-y-12">
+            {/* Une seule action principale : reprendre, ou commencer. */}
+            {current ? (
+              <div className="card !p-6 sm:!p-8">
+                <Label>Reprendre</Label>
+                <h2 className="mt-3 font-sans text-xl font-semibold tracking-tight sm:text-2xl">{current.title}</h2>
+                <div className="mt-6"><Segments total={current.total} done={current.count} label={`Progression : ${current.title}`} /></div>
+                <div className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[14px] text-ink-2">
+                  <span>Prochain module : <span className="text-ink">{current.next!.title}</span></span>
+                  <span className="font-mono text-[13px] tabular-nums text-muted">{current.count}/{current.total} modules</span>
                 </div>
-                <Link href={current.href!} className="btn-primary shrink-0">Continuer</Link>
+                <Link href={current.href!} className="btn-primary mt-6">Continuer</Link>
               </div>
-            )}
+            ) : !courses.length && first ? (
+              <div className="card !p-6 sm:!p-8">
+                <Label>Pour commencer</Label>
+                <h2 className="mt-3 font-sans text-xl font-semibold tracking-tight sm:text-2xl">{first.title}</h2>
+                <p className="measure mt-2 text-[15px] leading-relaxed text-ink-2">{first.summary}</p>
+                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[12px] uppercase tracking-[0.08em] text-muted">
+                  <div><dt className="sr-only">Durée</dt><dd>{first.duration}</dd></div>
+                  <div><dt className="sr-only">Modules</dt><dd>{first.modules} modules</dd></div>
+                  <div><dt className="sr-only">Prix</dt><dd>{first.offer}</dd></div>
+                </dl>
+                <div className="mt-4"><Segments total={first.modules} done={0} label={`Progression : ${first.title}`} /></div>
+                <Link href={first.href} className="btn-primary mt-6">Commencer</Link>
+              </div>
+            ) : null}
 
-            <div>
-              <h2 className="font-sans text-lg font-semibold">Mes formations</h2>
+            <section aria-labelledby="formations">
+              <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+                <h2 id="formations" className="font-sans text-base font-semibold">{courses.length ? 'Mes formations' : 'À essayer ensuite'}</h2>
+                <Link href="/academie/" className="text-[14px] text-ink-2 underline underline-offset-2 hover:text-ink">Catalogue</Link>
+              </div>
               {courses.length ? (
-                <ul className="mt-3 divide-y divide-line border-y border-line">
+                <ul className="divide-y divide-line">
                   {courses.map((c) => (
-                    <li key={c.course_slug} className="py-4">
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="min-w-0">
-                          <p className="font-medium">{c.title}</p>
-                          <p className="text-[13px] text-muted">
-                            {c.finished ? (c.completed_at ? `Terminée le ${date(c.completed_at)}` : 'Terminée') : `Commencée le ${date(c.created_at)}`}
-                            {c.total > 0 && ` · ${c.count}/${c.total} modules`}
-                            {c.cert && <> · Attestation <Link className="underline underline-offset-2" href={`/attestation/${c.cert}/`}>{c.cert}</Link></>}
-                          </p>
-                        </div>
-                        {c.href && <Link href={c.href} className="btn-secondary shrink-0">{c.finished ? 'Attestation' : 'Reprendre'}</Link>}
+                    <li key={c.course_slug} className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8">
+                      <div className="min-w-0">
+                        <p className="font-medium">{c.title}</p>
+                        <p className="mt-0.5 text-[13px] text-muted">
+                          {c.finished ? (c.completed_at ? `Terminée le ${date(c.completed_at)}` : 'Terminée') : `Commencée le ${date(c.created_at)}`}
+                          {c.cert && <> · Attestation <Link className="underline underline-offset-2" href={`/attestation/${c.cert}/`}>{c.cert}</Link></>}
+                        </p>
+                        {c.total > 0 && (
+                          <div className="mt-3 flex items-center gap-3">
+                            <div className="min-w-0 flex-1"><Segments total={c.total} done={c.count} label={`Progression : ${c.title}`} /></div>
+                            <span className="shrink-0 font-mono text-[12px] tabular-nums text-muted">{c.count}/{c.total}</span>
+                          </div>
+                        )}
                       </div>
-                      {c.total > 0 && (
-                        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-steel-100" role="progressbar" aria-label="Progression" aria-valuemin={0} aria-valuemax={c.total} aria-valuenow={c.count}>
-                          <div className="h-full rounded-full bg-spectre" style={{ width: `${Math.round((c.count / c.total) * 100)}%` }} />
-                        </div>
-                      )}
+                      {c.href && <Link href={c.href} className="btn-secondary justify-self-start">{c.finished ? 'Attestation' : 'Reprendre'}</Link>}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <div className="mt-3">
-                  <p className="text-[15px] text-ink-2">Aucune formation pour l’instant. Pour commencer, le premier module de chaque formation est libre :</p>
-                  <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-                    {suggestions().map((s) => (
-                      <li key={s.href}>
-                        <Link href={s.href} className="card block h-full !p-5 transition-colors hover:border-blue">
-                          <p className="font-medium leading-snug">{s.title}</p>
-                          <p className="mt-2 text-[13px] text-muted">{s.meta}</p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-4 text-[14px]"><Link href="/academie/" className="underline underline-offset-2">Tout le catalogue de l’Académie</Link></p>
-                </div>
+                <ul className="divide-y divide-line">
+                  {others.map((s) => (
+                    <li key={s.href}>
+                      <Link href={s.href} className="group flex items-center justify-between gap-6 py-4">
+                        <span className="min-w-0">
+                          <span className="block font-medium group-hover:text-blue">{s.title}</span>
+                          <span className="mt-0.5 block text-[13px] text-muted">{[s.duration, `${s.modules} modules`, s.offer].filter(Boolean).join(' · ')}</span>
+                        </span>
+                        <span aria-hidden="true" className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-blue">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </div>
+            </section>
 
-            <div>
-              <h2 className="font-sans text-lg font-semibold">Mes diagnostics</h2>
+            <section aria-labelledby="diagnostics">
+              <h2 id="diagnostics" className="border-b border-line pb-3 font-sans text-base font-semibold">Mes diagnostics</h2>
               {diagnostics.data?.length ? (
-                <ul className="mt-3 divide-y divide-line border-y border-line">
+                <ul className="divide-y divide-line">
                   {diagnostics.data.map((d) => (
                     <li key={d.id} className="flex items-center justify-between gap-4 py-3">
                       <p className="text-[15px]">Diagnostic du {date(d.created_at)}</p>
@@ -155,46 +160,64 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 text-[15px] text-ink-2">Aucun diagnostic enregistré. <Link href="/carriere/diagnostic/" className="underline underline-offset-2">Évaluer mon métier</Link></p>
+                <p className="pt-4 text-[15px] text-ink-2">Aucun diagnostic enregistré. <Link href="/carriere/diagnostic/" className="underline underline-offset-2">Évaluer mon métier</Link> en 5 minutes.</p>
               )}
-            </div>
+            </section>
 
-            <details className="card group" open={!profile.data?.full_name}>
-              <summary className="flex cursor-pointer list-none items-center justify-between font-sans text-lg font-semibold">
+            <details className="group border-t border-line pt-4" open={!profile.data?.full_name}>
+              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 font-sans text-base font-semibold">
                 Mes informations
-                <span className="text-[13px] font-normal text-ink-2 underline underline-offset-2 group-open:hidden">Modifier</span>
+                <span className="text-[14px] font-normal text-ink-2 underline underline-offset-2 group-open:hidden">Modifier</span>
               </summary>
-              <div className="mt-5">
+              <div className="mt-5 max-w-xl">
                 {profile.data ? <ProfileForm profile={profile.data} /> : <p className="text-ink-2">Profil introuvable. Déconnectez-vous puis reconnectez-vous.</p>}
               </div>
             </details>
           </div>
 
-          <aside className="space-y-4 text-sm">
+          <aside className="space-y-10 text-[14px]">
+            <section aria-labelledby="chiffres">
+              <h2 id="chiffres" className="label-mono">Vue d’ensemble</h2>
+              <dl className="mt-3 divide-y divide-line border-y border-line">
+                {[
+                  ['Formations en cours', courses.filter((c) => !c.finished).length],
+                  ['Modules validés', progress.data?.length ?? 0],
+                  ['Attestations', certificates.data?.length ?? 0],
+                ].map(([k, n]) => (
+                  <div key={k} className="flex items-baseline justify-between py-2.5">
+                    <dt className="text-ink-2">{k}</dt>
+                    <dd className="font-mono text-[15px] tabular-nums text-ink">{n}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
             {pending.length > 0 && (
-              <div className="card">
-                <h2 className="font-sans text-base font-semibold">Demandes d’accès</h2>
+              <section aria-labelledby="demandes">
+                <h2 id="demandes" className="label-mono">Demandes d’accès</h2>
                 <ul className="mt-3 space-y-3">
                   {pending.map((r) => (
                     <li key={r.reference}>
                       <p className="font-medium">{r.course_title}</p>
-                      <p className="text-[13px] text-muted">Réf. {r.reference} · {date(r.created_at)}</p>
+                      <p className="font-mono text-[12px] text-muted">{r.reference} · {date(r.created_at)}</p>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-[13px] text-ink-2">Dès réception du virement, la formation s’ouvre sur ce compte et vous recevez votre lien par e-mail.</p>
-              </div>
+                <p className="mt-3 text-[13px] text-ink-2">En attente du virement. La formation s’ouvre ensuite sur ce compte et vous recevez votre lien par e-mail.</p>
+              </section>
             )}
-            <div className="card">
-              <h2 className="font-sans text-base font-semibold">Mon organisation</h2>
-              <p className="mt-2 text-ink-2">{hasOrg ? 'Équipe, formations attribuées et missions en cours.' : 'Entreprise ou collectivité : créez votre espace pour former vos équipes.'}</p>
-              <Link href="/compte/organisation/" className="btn-secondary mt-4 w-full">{hasOrg ? 'Ouvrir' : 'Créer l’espace'}</Link>
-            </div>
-            <div className="card">
-              <h2 className="font-sans text-base font-semibold">Un code d’accès ?</h2>
-              <p className="mt-2 mb-4 text-ink-2">Fourni par votre employeur ou votre collectivité.</p>
+
+            <section aria-labelledby="orga">
+              <h2 id="orga" className="label-mono">Organisation</h2>
+              <p className="mt-3 text-ink-2">{hasOrg ? 'Équipe, formations attribuées et missions en cours.' : 'Entreprise ou collectivité : un espace pour former vos équipes et suivre leur progression.'}</p>
+              <Link href="/compte/organisation/" className="mt-3 inline-block font-medium underline underline-offset-2 hover:text-blue">{hasOrg ? 'Ouvrir l’espace' : 'Créer l’espace'}</Link>
+            </section>
+
+            <section aria-labelledby="code">
+              <h2 id="code" className="label-mono">Code d’accès</h2>
+              <p className="mt-3 mb-3 text-ink-2">Fourni par votre employeur ou votre collectivité.</p>
               <CodeForm />
-            </div>
+            </section>
           </aside>
         </div>
       </section>
