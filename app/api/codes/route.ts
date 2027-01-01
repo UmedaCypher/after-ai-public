@@ -1,5 +1,17 @@
+import { NextResponse } from 'next/server';
 import { createAdminClient, currentUser } from '@/lib/supabase/server';
 import { clean, json, readJson } from '@/lib/supabase/http';
+import { ACCESS_COOKIE, readAccess, setAccessCookies } from '@/lib/academie/acces-cookie';
+import { paidCourses } from '@/lib/academie/acces-map';
+
+/** Code administrateur (secret ADMIN_ACCESS_CODE du Worker, 16 caractères au moins) : comparaison à temps constant. */
+function isAdminCode(code: string) {
+  const expected = (process.env.ADMIN_ACCESS_CODE ?? '').toUpperCase().replace(/\s+/g, '');
+  if (expected.length < 16 || expected.length !== code.length) return false;
+  let diff = 0;
+  for (let i = 0; i < code.length; i++) diff |= code.charCodeAt(i) ^ expected.charCodeAt(i);
+  return diff === 0;
+}
 
 /**
  * Utilisation d'un code d'accès (licence d'une entreprise ou d'un territoire).
@@ -11,6 +23,14 @@ export async function POST(request: Request) {
   if (!/^[A-Z0-9-]{6,32}$/.test(code)) return json({ ok: false, error: 'Ce code n’est pas valide.' }, 422);
 
   const { user } = await currentUser();
+  if (isAdminCode(code)) {
+    // Ouvre toutes les formations payantes sur cet appareil, pour les relire. Rien n'est écrit en base.
+    if (!user) return json({ ok: false, error: 'Connectez-vous pour utiliser un code.' }, 401);
+    const res = NextResponse.json({ ok: true, admin: true });
+    const current = await readAccess(request.headers.get('cookie')?.match(new RegExp(`(?:^|; )${ACCESS_COOKIE}=([^;]*)`))?.[1]);
+    const ok = await setAccessCookies(res, [...current, ...Object.keys(paidCourses)], new URL(request.url).protocol === 'https:');
+    return ok ? res : json({ ok: false, error: 'Service indisponible.' }, 503);
+  }
   const admin = createAdminClient();
   if (!admin) return json({ ok: false, error: 'Service indisponible.' }, 503);
   if (!user) return json({ ok: false, error: 'Connectez-vous pour utiliser un code.' }, 401);

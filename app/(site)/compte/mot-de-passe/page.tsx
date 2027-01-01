@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { Glow } from '@/components/Glow';
+import { AccountHeader } from '@/components/compte/AccountHeader';
 import { PasswordForm } from '@/components/compte/LoginForm';
 import { currentUser } from '@/lib/supabase/server';
 
@@ -12,16 +12,14 @@ export default async function MotDePasse() {
   const { user } = await currentUser();
   if (!user) redirect('/connexion/?suite=/compte/mot-de-passe/');
   return (
-    <section className="relative overflow-hidden border-b border-line">
-      <Glow />
-      <div className="wrap relative py-12 sm:py-16">
-        <div className="enter max-w-md">
-          <p className="label-mono">Mon compte</p>
-          <h1 className="t-h2 mt-4">Choisir un mot de passe</h1>
-          <p className="mt-3 text-[15px] text-ink-2">Pour le compte {user.email}.</p>
-          <div className="mt-8"><PasswordForm /></div>
+    <>
+      <AccountHeader title="Mot de passe" email={user.email} active="/compte/mot-de-passe/" />
+      <section className="wrap py-8 sm:py-10">
+        <div className="max-w-md">
+          <p className="text-[15px] text-ink-2">Choisissez un nouveau mot de passe pour ce compte.</p>
+          <div className="mt-5"><PasswordForm /></div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
