@@ -13,8 +13,7 @@ export function AccountHeader({ title, email, active }: { title: string; email?:
     <div className="border-b border-line bg-white">
       <div className="wrap flex items-end justify-between gap-6 pt-8 sm:pt-10">
         <div className="min-w-0">
-          <p className="label-mono">Mon compte</p>
-          <h1 className="t-h3 mt-3 truncate">{title}</h1>
+          <h1 className="t-h3 truncate">{title}</h1>
           {email && <p className="mt-1 truncate text-[14px] text-muted">{email}</p>}
         </div>
         <form action={signOut} className="shrink-0 pb-1">

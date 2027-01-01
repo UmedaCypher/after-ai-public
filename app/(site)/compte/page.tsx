@@ -30,8 +30,6 @@ function suggestions() {
     });
 }
 
-const Label = ({ children }: { children: React.ReactNode }) => <p className="label-mono">{children}</p>;
-
 export default async function Compte({ searchParams }: { searchParams: Promise<{ 'mot-de-passe'?: string }> }) {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) redirect('/connexion/?suite=/compte/');
@@ -78,21 +76,19 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
             {/* Une seule action principale : reprendre, ou commencer. */}
             {current ? (
               <div className="card !p-6 sm:!p-8">
-                <Label>Reprendre</Label>
-                <h2 className="mt-3 font-sans text-xl font-semibold tracking-tight sm:text-2xl">{current.title}</h2>
+                <h2 className="font-sans text-xl font-semibold tracking-tight sm:text-2xl">{current.title}</h2>
                 <div className="mt-6"><Segments total={current.total} done={current.count} label={`Progression : ${current.title}`} /></div>
                 <div className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[14px] text-ink-2">
                   <span>Prochain module : <span className="text-ink">{current.next!.title}</span></span>
-                  <span className="font-mono text-[13px] tabular-nums text-muted">{current.count}/{current.total} modules</span>
+                  <span className="tabular-nums text-muted">{current.count}/{current.total} modules</span>
                 </div>
                 <Link href={current.href!} className="btn-primary mt-6">Continuer</Link>
               </div>
             ) : !courses.length && first ? (
               <div className="card !p-6 sm:!p-8">
-                <Label>Pour commencer</Label>
-                <h2 className="mt-3 font-sans text-xl font-semibold tracking-tight sm:text-2xl">{first.title}</h2>
+                <h2 className="font-sans text-xl font-semibold tracking-tight sm:text-2xl">{first.title}</h2>
                 <p className="measure mt-2 text-[15px] leading-relaxed text-ink-2">{first.summary}</p>
-                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[12px] uppercase tracking-[0.08em] text-muted">
+                <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-muted">
                   <div><dt className="sr-only">Durée</dt><dd>{first.duration}</dd></div>
                   <div><dt className="sr-only">Modules</dt><dd>{first.modules} modules</dd></div>
                   <div><dt className="sr-only">Prix</dt><dd>{first.offer}</dd></div>
@@ -110,21 +106,21 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
               {courses.length ? (
                 <ul className="divide-y divide-line">
                   {courses.map((c) => (
-                    <li key={c.course_slug} className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8">
+                    <li key={c.course_slug} className="relative grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8">
                       <div className="min-w-0">
-                        <p className="font-medium">{c.title}</p>
-                        <p className="mt-0.5 text-[13px] text-muted">
-                          {c.finished ? (c.completed_at ? `Terminée le ${date(c.completed_at)}` : 'Terminée') : `Commencée le ${date(c.created_at)}`}
-                          {c.cert && <> · Attestation <Link className="underline underline-offset-2" href={`/attestation/${c.cert}/`}>{c.cert}</Link></>}
+                        <p className="font-medium">{c.href ? <Link href={c.href} className="after:absolute after:inset-0 hover:text-blue">{c.title}</Link> : c.title}</p>
+                        <p className="mt-0.5 flex flex-wrap gap-x-4 text-[13px] text-muted">
+                          <span>{c.finished ? (c.completed_at ? `Terminée le ${date(c.completed_at)}` : 'Terminée') : `Commencée le ${date(c.created_at)}`}</span>
+                          {c.cert && <Link className="relative z-10 underline underline-offset-2 hover:text-ink" href={`/attestation/${c.cert}/`}>Attestation {c.cert}</Link>}
                         </p>
                         {c.total > 0 && (
                           <div className="mt-3 flex items-center gap-3">
                             <div className="min-w-0 flex-1"><Segments total={c.total} done={c.count} label={`Progression : ${c.title}`} /></div>
-                            <span className="shrink-0 font-mono text-[12px] tabular-nums text-muted">{c.count}/{c.total}</span>
+                            <span className="shrink-0 text-[13px] tabular-nums text-muted">{c.count}/{c.total}</span>
                           </div>
                         )}
                       </div>
-                      {c.href && <Link href={c.href} className="btn-secondary justify-self-start">{c.finished ? 'Attestation' : 'Reprendre'}</Link>}
+                      {c.href && <span aria-hidden="true" className="btn-secondary pointer-events-none justify-self-start">{c.finished ? 'Attestation' : 'Reprendre'}</span>}
                     </li>
                   ))}
                 </ul>
@@ -135,9 +131,9 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
                       <Link href={s.href} className="group flex items-center justify-between gap-6 py-4">
                         <span className="min-w-0">
                           <span className="block font-medium group-hover:text-blue">{s.title}</span>
-                          <span className="mt-0.5 block text-[13px] text-muted">{[s.duration, `${s.modules} modules`, s.offer].filter(Boolean).join(' · ')}</span>
+                          <span className="mt-0.5 flex flex-wrap gap-x-4 text-[13px] text-muted">{[s.duration, `${s.modules} modules`, s.offer].filter(Boolean).map((t) => <span key={t}>{t}</span>)}</span>
                         </span>
-                        <span aria-hidden="true" className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-blue">→</span>
+                        <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-muted group-hover:text-blue"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       </Link>
                     </li>
                   ))}
@@ -160,7 +156,7 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
                   ))}
                 </ul>
               ) : (
-                <p className="pt-4 text-[15px] text-ink-2">Aucun diagnostic enregistré. <Link href="/carriere/diagnostic/" className="underline underline-offset-2">Évaluer mon métier</Link> en 5 minutes.</p>
+                <p className="pt-4 text-[15px] text-ink-2">Aucun diagnostic enregistré. <Link href="/carriere/diagnostic/" className="underline underline-offset-2">Évaluer mon métier</Link></p>
               )}
             </section>
 
@@ -176,30 +172,31 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
           </div>
 
           <aside className="space-y-10 text-[14px]">
+            {(progress.data?.length || certificates.data?.length) ? (
             <section aria-labelledby="chiffres">
-              <h2 id="chiffres" className="label-mono">Vue d’ensemble</h2>
+              <h2 id="chiffres" className="font-sans text-base font-semibold">Vue d’ensemble</h2>
               <dl className="mt-3 divide-y divide-line border-y border-line">
                 {[
-                  ['Formations en cours', courses.filter((c) => !c.finished).length],
                   ['Modules validés', progress.data?.length ?? 0],
                   ['Attestations', certificates.data?.length ?? 0],
                 ].map(([k, n]) => (
                   <div key={k} className="flex items-baseline justify-between py-2.5">
                     <dt className="text-ink-2">{k}</dt>
-                    <dd className="font-mono text-[15px] tabular-nums text-ink">{n}</dd>
+                    <dd className="text-[15px] font-medium tabular-nums text-ink">{n}</dd>
                   </div>
                 ))}
               </dl>
             </section>
+            ) : null}
 
             {pending.length > 0 && (
               <section aria-labelledby="demandes">
-                <h2 id="demandes" className="label-mono">Demandes d’accès</h2>
+                <h2 id="demandes" className="font-sans text-base font-semibold">Demandes d’accès</h2>
                 <ul className="mt-3 space-y-3">
                   {pending.map((r) => (
                     <li key={r.reference}>
                       <p className="font-medium">{r.course_title}</p>
-                      <p className="font-mono text-[12px] text-muted">{r.reference} · {date(r.created_at)}</p>
+                      <p className="flex flex-wrap gap-x-4 text-[13px] text-muted"><span className="font-mono">{r.reference}</span><span>{date(r.created_at)}</span></p>
                     </li>
                   ))}
                 </ul>
@@ -208,13 +205,13 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
             )}
 
             <section aria-labelledby="orga">
-              <h2 id="orga" className="label-mono">Organisation</h2>
-              <p className="mt-3 text-ink-2">{hasOrg ? 'Équipe, formations attribuées et missions en cours.' : 'Entreprise ou collectivité : un espace pour former vos équipes et suivre leur progression.'}</p>
+              <h2 id="orga" className="font-sans text-base font-semibold">Organisation</h2>
+              <p className="mt-3 text-ink-2">{hasOrg ? 'Équipe, formations attribuées et missions en cours.' : 'Un espace pour former les équipes d’une entreprise ou d’une collectivité et suivre leur progression.'}</p>
               <Link href="/compte/organisation/" className="mt-3 inline-block font-medium underline underline-offset-2 hover:text-blue">{hasOrg ? 'Ouvrir l’espace' : 'Créer l’espace'}</Link>
             </section>
 
             <section aria-labelledby="code">
-              <h2 id="code" className="label-mono">Code d’accès</h2>
+              <h2 id="code" className="font-sans text-base font-semibold">Code d’accès</h2>
               <p className="mt-3 mb-3 text-ink-2">Fourni par votre employeur ou votre collectivité.</p>
               <CodeForm />
             </section>
