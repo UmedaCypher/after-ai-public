@@ -4,8 +4,10 @@ export const site = {
   tagline: 'Comprendre, se préparer, agir face à l’IA.',
   description:
     "L’Institut 1801 aide salariés, entreprises et territoires à se préparer à l’IA : études sur les métiers, formations en ligne, diagnostics et accompagnement.",
-  /** Adresse publique : vide tant qu'aucune boîte n'est opérationnelle. */
-  email: '' as string,
+  /** Adresse publique (contact, mentions légales, données structurées). */
+  email: 'contact@institut1801.fr' as string,
+  /** Téléphone, affiché seulement dans les mentions légales. */
+  telephone: '07 61 69 62 49',
   url: 'https://institut1801.fr',
   /** true : le site est ouvert aux moteurs (robots.txt, balise robots, sitemap). Ouvert le 17/12/2026. */
   indexable: true,
