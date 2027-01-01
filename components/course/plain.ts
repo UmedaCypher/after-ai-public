@@ -11,9 +11,13 @@ export function plainText(m: Module): string {
       case 'situation': out.push(`${b.who}. ${b.text}`); break;
       case 'list': case 'keypoints': out.push(...b.items); break;
       case 'callout': out.push(`${b.title}. ${b.text}`); break;
+      case 'flow': out.push(b.title, ...b.steps.map((x) => x.text), b.caption ?? ''); break;
+      case 'predict': case 'build': out.push(b.title, b.caption); break;
+      case 'views': out.push(b.title, ...b.notes, b.caption); break;
+      case 'anatomy': out.push(b.title, ...b.segments.filter((x) => x.note).map((x) => `${x.label}. ${x.note}`), b.caption); break;
       case 'cards': out.push(...b.items.map((c) => `${c.title}. ${c.text}`)); break;
       case 'table': out.push(`${b.title}.`, ...b.rows.map((r) => r.map((c, i) => (i ? `${b.head[i]} : ${c}` : c)).join(', '))); break;
     }
   }
-  return out.map((s) => strip(s).trim()).map((s) => (/[.!?:]$/.test(s) ? s : s + '.')).join(' ');
+  return out.map((s) => strip(s).trim()).filter(Boolean).map((s) => (/[.!?:]$/.test(s) ? s : s + '.')).join(' ');
 }

@@ -7,6 +7,14 @@ import { Spot } from './exercises/Spot';
 import { Rewrite } from './exercises/Rewrite';
 import { Scenario } from './exercises/Scenario';
 import { Checklist } from './exercises/Checklist';
+import { Flow } from './visuels/Flow';
+import { Predict } from './visuels/Predict';
+import { Build } from './visuels/Build';
+import { Views } from './visuels/Views';
+import { Anatomy } from './visuels/Anatomy';
+import { Chat } from './visuels/Chat';
+import { Vignette } from './visuels/Vignette';
+import { Scene } from './visuels/Scene';
 
 const tones = {
   info: { box: 'border-line bg-steel-50', dot: 'bg-ink' },
@@ -91,7 +99,8 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             return (
               <div key={i} className="my-8 grid gap-3 sm:grid-cols-2">
                 {b.items.map((c, j) => (
-                  <div key={j} className="rounded-2xl border border-line bg-white p-5">
+                  <div key={j} className="overflow-hidden rounded-2xl border border-line bg-white p-5">
+                    {c.illus && <Vignette name={c.illus} />}
                     <p className="text-base font-semibold tracking-tight text-ink">{c.title}</p>
                     <p className="mt-2 text-[15px] leading-relaxed"><Inline text={c.text} /></p>
                   </div>
@@ -99,22 +108,21 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
               </div>
             );
           case 'chat':
-            return (
-              <div key={i} className="my-8 space-y-3 rounded-2xl border border-line bg-steel-50 p-5 sm:p-6">
-                <p className="label-mono">Exemple de conversation</p>
-                {b.messages.map((m, j) => (
-                  <div key={j} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <p className={`max-w-[85%] rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${m.role === 'user' ? 'rounded-br-md bg-ink text-white' : 'rounded-bl-md border border-line bg-white text-ink'}`}>
-                      {m.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            );
+            return <Chat key={i} messages={b.messages} />;
+          case 'flow':
+            return <Flow key={i} {...b} />;
+          case 'predict':
+            return <Predict key={i} {...b} />;
+          case 'build':
+            return <Build key={i} {...b} />;
+          case 'views':
+            return <Views key={i} {...b} />;
+          case 'anatomy':
+            return <Anatomy key={i} {...b} />;
           case 'situation':
             return (
               <aside key={i} className="relative my-10 overflow-hidden rounded-2xl border border-line bg-white p-6 sm:p-8">
-                <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-blue" />
+                {b.scene ? <Scene name={b.scene} /> : <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-blue" />}
                 <p className="label-mono">Situation</p>
                 <p className="mt-3 text-[15px] font-semibold text-ink">{b.who}</p>
                 <p className="mt-2 text-[1.0625rem] leading-relaxed text-ink">{b.text}</p>
