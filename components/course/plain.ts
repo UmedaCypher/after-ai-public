@@ -12,6 +12,7 @@ export function plainText(m: Module): string {
       case 'list': case 'keypoints': out.push(...b.items); break;
       case 'callout': out.push(`${b.title}. ${b.text}`); break;
       case 'cards': out.push(...b.items.map((c) => `${c.title}. ${c.text}`)); break;
+      case 'table': out.push(`${b.title}.`, ...b.rows.map((r) => r.map((c, i) => (i ? `${b.head[i]} : ${c}` : c)).join(', '))); break;
     }
   }
   return out.map((s) => strip(s).trim()).map((s) => (/[.!?:]$/.test(s) ? s : s + '.')).join(' ');

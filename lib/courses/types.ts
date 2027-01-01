@@ -18,6 +18,10 @@ export type ReadBlock =
   | { t: 'cards'; items: { title: string; text: string }[] }
   | { t: 'chat'; messages: { role: 'user' | 'ai'; text: string }[] }
   | { t: 'keypoints'; items: string[] }
+  /** Tableau de travail (grille, matrice, relevé). La première colonne sert d'en-tête de ligne. */
+  | { t: 'table'; title: string; head: string[]; rows: string[][]; note?: string }
+  /** Code ou données à copier : les retours à la ligne et l'indentation sont conservés. */
+  | { t: 'code'; title: string; text: string }
   /** Situation réelle qui ouvre un module : qui, quoi, l'enjeu. */
   | { t: 'situation'; who: string; text: string };
 

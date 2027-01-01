@@ -49,6 +49,31 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           }
           case 'prompt':
             return <CopyPrompt key={i} title={b.title} text={b.text} />;
+          case 'code':
+            return <CopyPrompt key={i} title={b.title} text={b.text} code />;
+          case 'table':
+            return (
+              <figure key={i} className="my-8 overflow-hidden rounded-2xl border border-line bg-white">
+                <figcaption className="border-b border-line px-5 py-4 text-[15px] font-semibold text-ink">{b.title}</figcaption>
+                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={b.title}>
+                  <table className="w-full min-w-[34rem] border-collapse text-left text-[14.5px] leading-snug">
+                    <thead>
+                      <tr className="bg-steel-50 text-ink">{b.head.map((h, j) => <th key={j} scope="col" className="px-5 py-3 align-bottom font-semibold">{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {b.rows.map((r, j) => (
+                        <tr key={j} className="border-t border-line align-top">
+                          {r.map((c, k) => (k === 0
+                            ? <th key={k} scope="row" className="px-5 py-3 font-medium text-ink"><Inline text={c} /></th>
+                            : <td key={k} className="px-5 py-3"><Inline text={c} /></td>))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {b.note && <p className="border-t border-line px-5 py-3 text-[14px] text-muted"><Inline text={b.note} /></p>}
+              </figure>
+            );
           case 'compare':
             return (
               <div key={i} className="my-8 grid gap-4 md:grid-cols-2">
