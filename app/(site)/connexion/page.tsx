@@ -17,7 +17,7 @@ const erreurs: Record<string, string> = {
 };
 
 export default async function Connexion({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  const { suite, erreur } = await searchParams;
+  const { suite, erreur, mode } = await searchParams;
   const next = safeNext(suite);
   const { supabase, user } = await currentUser();
   if (user) redirect(next);
@@ -30,10 +30,10 @@ export default async function Connexion({ searchParams }: { searchParams: Promis
         <div className="enter">
           <p className="label-mono">Mon compte</p>
           <h1 className="t-h2 mt-4">Connexion</h1>
-          <p className="mt-3 text-[15px] text-ink-2">Retrouvez vos formations, votre progression et vos attestations. Pas de mot de passe : un lien vous est envoyé par e-mail.</p>
+          <p className="mt-3 text-[15px] text-ink-2">Retrouvez vos formations, votre progression et vos attestations. Connectez-vous, ou créez votre compte en une minute.</p>
           <div className="mt-8 space-y-4">
             {erreur && erreurs[erreur] && <p role="alert" className="card text-sm text-red-700">{erreurs[erreur]}</p>}
-            {supabase ? <LoginForm suite={next} /> : <p className="card text-ink-2">{erreurs.indisponible}</p>}
+            {supabase ? <LoginForm suite={next} initial={mode === 'inscription' ? 'inscription' : 'connexion'} /> : <p className="card text-ink-2">{erreurs.indisponible}</p>}
           </div>
         </div>
         <div className="enter relative hidden w-full max-w-2xl justify-self-end [animation-delay:200ms] lg:block [&_svg]:h-auto [&_svg]:w-full"><Planche sujet="prive" /></div>

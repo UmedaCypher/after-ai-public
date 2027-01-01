@@ -40,7 +40,8 @@ seul le serveur, avec la clé secrète, peut le faire. Une personne connectée n
    *Enable custom SMTP*) : hôte `smtp-relay.brevo.com`, port `587`, identifiant = « Login » affiché dans Brevo >
    SMTP & API, mot de passe = une clé SMTP créée au même endroit (saisie seulement dans Supabase), expéditeur
    `contact@institut1801.fr`, nom « Institut 1801 ». Le domaine doit d'abord être authentifié dans Brevo.
-   Modèle du mail de connexion : `templates/connexion.html` (Emails > Templates > Magic Link).
+   Modèles de mails (Authentication > Emails > Templates) : `templates/connexion.html` (Magic Link), `templates/confirmation.html` (Confirm signup), `templates/mot-de-passe.html` (Reset Password).
+   Comptes avec mot de passe : Authentication > Sign In / Providers > Email, garder « Confirm email » activé ; longueur minimale du mot de passe : 10.
 5. **Clés** (Settings > API Keys) :
    - URL du projet et clé *publishable* : dans `wrangler.jsonc > vars` (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`), déjà renseignées.
    - Clé *secret* : uniquement en secret Cloudflare, tableau de bord > Workers > after-ai > Settings >

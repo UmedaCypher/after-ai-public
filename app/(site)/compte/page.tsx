@@ -120,6 +120,7 @@ export default async function Compte() {
               <h2 className="font-sans text-base font-semibold">Session</h2>
               <p className="mt-2 text-ink-2">Sur un ordinateur partagé, pensez à vous déconnecter.</p>
               <button type="submit" className="btn-secondary mt-4 w-full">Se déconnecter</button>
+              <Link href="/compte/mot-de-passe/" className="mt-3 block text-center text-sm text-ink-2 underline underline-offset-2 hover:text-ink">Changer de mot de passe</Link>
             </form>
           </aside>
         </div>
