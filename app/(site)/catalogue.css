@@ -1,0 +1,33 @@
+/* Catalogue de l'Académie en lignes (components/catalogue.tsx) : ni carte ni cadre, un filet entre deux formations. */
+.fo-list > li + li {border-top:1px solid var(--color-line)}
+.fo-row {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;padding-block:24px}
+.fo-row::before {content:"";position:absolute;inset:0 -16px;z-index:-1;border-radius:16px;background:#eef3ff;opacity:0;transition:opacity .15s}
+.fo-main,.fo-duree {grid-column:1 / -1}
+.fo-title {font-family:var(--font-sans);font-size:21px;font-weight:560;line-height:1.2;letter-spacing:-.03em;text-wrap:balance;transition:color .15s}
+.fo-title a::after {content:"";position:absolute;inset:0;z-index:1}
+.fo-text {margin-top:8px;max-width:58ch;font-size:15px;line-height:1.55;color:var(--color-ink-2)}
+.fo-duree p {display:flex;gap:12px;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
+.fo-bande {display:flex;gap:2px;height:6px;margin-top:10px}
+.fo-bande i {flex-basis:0;min-width:2px;border-radius:1px;background:#2843de}
+.fo-niveau {font-size:14px;color:var(--color-ink-2)}
+.fo-prix {font-size:15px;font-weight:600;text-align:right;white-space:nowrap}
+.fo-chevron {display:none;width:16px;height:16px;color:var(--color-muted)}
+.fo-row:has(a:focus-visible) {outline:2px solid #2154d5;outline-offset:4px;border-radius:12px}
+.fo-title a:focus-visible {outline:none}
+@media(hover:hover){
+  .fo-row:hover::before {opacity:1}
+  .fo-row:hover .fo-title,.fo-row:hover .fo-chevron {color:#2154d5}
+}
+@media(min-width:768px){
+  .fo-row {grid-template-columns:minmax(0,1fr) 144px 88px 72px 16px;gap:0 24px;align-items:start}
+  .fo-main,.fo-duree {grid-column:auto}
+  .fo-duree,.fo-niveau,.fo-prix,.fo-chevron {margin-top:3px}
+  .fo-chevron {display:block;margin-top:6px}
+}
+.fo-vedette {display:grid;gap:40px;padding:28px 24px;border-radius:24px;background:radial-gradient(ellipse 60% 90% at 100% 100%,#d9d2ff,transparent),linear-gradient(110deg,#e3f4ff,#e2e9ff)}
+.fo-vedette ol {align-self:center}
+.fo-vedette li {display:flex;gap:16px;padding-block:13px;font-size:16px;line-height:1.4}
+.fo-vedette li + li {border-top:1px solid #0917341c}
+.fo-vedette li span {flex:none;width:14px;color:#2154d5;font-weight:600;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.fo-vedette {grid-template-columns:1fr 1fr;gap:72px;padding:52px 56px}}
+@media(prefers-reduced-motion:reduce){.fo-row::before,.fo-title {transition:none}}
