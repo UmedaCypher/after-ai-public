@@ -17,7 +17,7 @@ export default function Confidentialite() {
       <h1 className="mt-6 text-4xl sm:text-5xl">Politique de confidentialité</h1>
       <div className="prose-aa mt-10">
         <h2>Responsable du traitement</h2>
-        <p>Le responsable du traitement est Quentin Mahé, éditeur du site {site.name}. Pour toute question sur vos données, utilisez le <Link href="/contact/">formulaire de contact</Link>.</p>
+        <p>Le responsable du traitement est Quentin Mahé, éditeur du site {site.name}. Pour toute question sur vos données, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
         <h2>Données collectées et finalités</h2>
         <h3>Formulaire de contact et demandes d&apos;étude</h3>
@@ -28,7 +28,7 @@ export default function Confidentialite() {
         <h3>Diagnostic individuel</h3>
         <p>Les réponses au diagnostic (heures par semaine, répartition des tâches, réponses aux questions, métier choisi) et le résultat calculé sont enregistrés. Sans compte, ils sont anonymes : aucune adresse, aucun nom, aucun identifiant ne leur est associé. Ils servent à produire des statistiques par métier pour l&apos;Observatoire, publiées uniquement à partir de dix réponses par métier. Avec un compte, le diagnostic est aussi rattaché à votre compte pour que vous le retrouviez ; vous pouvez le supprimer.</p>
         <h3>Compte personnel</h3>
-        <p>Adresse e-mail, et si vous les indiquez : nom, organisation, fonction. Le compte sert à vous connecter (lien envoyé par e-mail, sans mot de passe), à retrouver vos formations, votre progression, vos attestations et vos diagnostics. Base légale : l&apos;exécution du service que vous demandez.</p>
+        <p>Adresse e-mail, et si vous les indiquez : nom, organisation, fonction. Le compte sert à vous connecter (mot de passe ou lien envoyé par e-mail), à retrouver vos formations, votre progression, vos attestations et vos diagnostics. Base légale : l&apos;exécution du service que vous demandez.</p>
         <h3>Parcours de l&apos;Académie</h3>
         <p>Sans compte, votre progression et le nom saisi sur l&apos;attestation restent dans votre navigateur (stockage local). Avec un compte, la progression, les scores aux quiz et les attestations sont enregistrés dans votre compte. Une attestation rendue « vérifiable » peut être consultée par toute personne qui en connaît le code : elle affiche votre nom, le parcours et la date.</p>
         <h3>Espace organisation</h3>
@@ -45,7 +45,7 @@ export default function Confidentialite() {
         <p>Demandes de contact : le temps nécessaire au traitement et au suivi de votre demande. Inscriptions aux publications : jusqu&apos;à votre désinscription. Compte : jusqu&apos;à sa suppression.</p>
 
         <h2>Vos droits</h2>
-        <p>Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, de limitation et d&apos;opposition, ainsi que du droit de retirer votre consentement à tout moment. Pour les exercer : utilisez le <Link href="/contact/">formulaire de contact</Link>.</p>
+        <p>Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, de limitation et d&apos;opposition, ainsi que du droit de retirer votre consentement à tout moment. Pour les exercer, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a> ou utilisez le <Link href="/contact/">formulaire de contact</Link>.</p>
         <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr).</p>
       </div>
     </div><Planche sujet="prive" />

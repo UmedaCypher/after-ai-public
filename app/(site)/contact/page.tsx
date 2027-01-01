@@ -30,7 +30,7 @@ export default function Contact() {
             {site.email && (
               <div className="card">
                 <h2 className="font-sans text-base font-semibold">Par e-mail</h2>
-                <p className="mt-2 text-ink-2">{site.email}</p>
+                <p className="mt-2 text-ink-2"><a href={`mailto:${site.email}`} className="link">{site.email}</a></p>
               </div>
             )}
           </aside>
