@@ -17,6 +17,7 @@ export const formerIa: Module = {
   blocks: [
     {
       t: 'situation',
+      scene: 'erreur-multipliee',
       who: 'Thomas, gérant d’une agence immobilière de six personnes',
       text: 'Thomas a branché son assistant IA sur son outil d’annonces : chaque nouveau bien génère automatiquement une description. Au bout d’un mois, un client lui fait remarquer que toutes les annonces se ressemblent, qu’un appartement au 4e sans ascenseur est présenté comme « facile d’accès », et qu’une surface a été arrondie à la hausse. Quarante annonces sont en ligne. Thomas n’avait jamais vérifié si l’IA savait bien faire la tâche avant de la laisser la répéter.',
     },
@@ -24,14 +25,31 @@ export const formerIa: Module = {
     { t: 'callout', tone: 'warn', title: 'Le « workslop », ou le médiocre à grande échelle', text: 'Des chercheurs de Stanford et de BetterUp ont nommé **workslop** les contenus produits par IA qui ont l’air soignés mais manquent de fond. Dans leur enquête auprès de 1 150 salariés américains (septembre 2025), **40 %** disaient en avoir reçu au cours du dernier mois, et chaque cas leur coûtait en moyenne **près de deux heures** pour le comprendre ou le refaire. Une automatisation mal réglée fabrique exactement cela, en série.' },
     { t: 'h', text: '« Former » l’IA, concrètement' },
     { t: 'p', text: 'Vous ne modifiez pas le modèle lui-même. Former l’IA à une tâche, c’est **écrire et affiner la méthode** qu’elle suit : les consignes, les exemples, les documents de référence, les limites. Cette méthode, une fois au point, se réutilise à l’identique. C’est elle que vous automatiserez.' },
-    { t: 'h', text: 'La boucle en cinq temps' },
-    { t: 'cards', items: [
-      { title: '1. Faire une fois, ensemble', text: 'Faites la tâche avec l’IA sur un cas réel, en conversation. Observez où elle se trompe, ce qu’elle oublie, ce qu’elle invente.' },
-      { title: '2. Découper', text: 'Si la tâche est longue, séparez-la en étapes (extraire les informations, rédiger, contrôler). Une étape courte se corrige plus facilement qu’un bloc.' },
-      { title: '3. Corriger la méthode, pas la réponse', text: 'Quand le résultat est faux, ne retouchez pas seulement le texte : ajoutez la consigne, l’exemple ou la limite qui évitera l’erreur la prochaine fois.' },
-      { title: '4. Tester sur plusieurs cas', text: 'Essayez la méthode sur 5 à 10 cas différents, dont des cas difficiles. Une méthode qui marche sur un seul exemple n’est pas prouvée.' },
-      { title: '5. Fixer, puis seulement automatiser', text: 'Quand les résultats sont bons de façon régulière, enregistrez la méthode (assistant personnalisé ou skill). Ensuite, et seulement ensuite, branchez-la sur une automatisation.' },
-    ] },
+    { t: 'h', text: 'De l’essai à l’automatisation' },
+    {
+      t: 'flow',
+      title: 'Former d’abord, automatiser ensuite',
+      nodes: [
+        { label: 'Essai', icon: 'message' },
+        { label: 'Découpage', icon: 'plan' },
+        { label: 'Correction', icon: 'humain', kind: 'humain' },
+        { label: 'Tests', icon: 'tableur' },
+        { label: 'Skill', icon: 'skill' },
+        { label: 'Automate', icon: 'boucle' },
+      ],
+      steps: [
+        { at: 0, text: '**Faire une fois, ensemble.** Faites la tâche avec l’IA sur un cas réel, en conversation. Observez où elle se trompe, ce qu’elle oublie, ce qu’elle invente.', sample: 'Première annonce : « facile d’accès », pour un 4e sans ascenseur' },
+        { at: 1, text: '**Découper.** Si la tâche est longue, séparez-la en étapes. Une étape courte se corrige plus facilement qu’un bloc.', sample: 'Extraire les informations, rédiger, contrôler' },
+        { at: 2, text: '**Corriger la méthode, pas la réponse.** Ajoutez la consigne, l’exemple ou la limite qui évitera l’erreur la prochaine fois.', sample: 'Consigne ajoutée : décrire l’accès à partir de l’étage et de l’ascenseur' },
+        { at: 3, text: '**Tester sur plusieurs cas.** Essayez la méthode sur 5 à 10 cas différents, dont des cas difficiles. Une méthode qui marche sur un seul exemple n’est pas prouvée.', sample: '6 cas réussis sur 8' },
+        { at: 2, text: 'Deux cas échouent : on revient à la méthode. C’est cette boucle, répétée, qui forme l’IA.', sample: 'Consigne ajoutée : écrire [À COMPLÉTER] quand une information manque' },
+        { at: 3, text: 'Nouveau test, mêmes cas. La décision d’aller plus loin vous appartient.', sample: '8 cas réussis sur 8, deux fois de suite', gate: 'C’est régulier, je fixe la méthode' },
+        { at: 4, text: '**Fixer.** Enregistrez la méthode dans un assistant personnalisé ou un skill. Elle se réutilise à l’identique.' },
+        { at: 5, text: '**Automatiser, seulement maintenant.** Branchez le skill sur une automatisation, et gardez un contrôle régulier sur ce qui sort.' },
+      ],
+      loop: { from: 3, to: 2, label: 'Corriger' },
+      caption: 'Le temps passé dans la boucle est ce que l’automatisation multipliera ensuite.',
+    },
     {
       t: 'compare',
       bad: { label: 'Corriger la réponse', text: '« Non, l’appartement n’est pas facile d’accès, il est au 4e sans ascenseur. Corrige. » La réponse est juste cette fois. La prochaine annonce refera la même erreur.' },

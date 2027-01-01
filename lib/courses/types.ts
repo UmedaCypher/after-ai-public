@@ -27,7 +27,7 @@ export type VignetteName =
   | 'date' | 'jugement'
   | 'rediger' | 'resumer' | 'reformuler' | 'traduire' | 'idees' | 'expliquer'; // usages
 
-export type SceneName = 'formulaires' | 'agent-paiement' | 'source-introuvable';
+export type SceneName = 'formulaires' | 'agent-paiement' | 'source-introuvable' | 'erreur-multipliee';
 
 export type FlowIcon =
   | 'formulaire' | 'tableur' | 'ia' | 'humain' | 'envoi' | 'objectif' | 'plan' | 'action' | 'oeil' | 'document'

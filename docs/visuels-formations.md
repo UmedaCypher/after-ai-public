@@ -16,7 +16,7 @@ Options de blocs existants :
 
 - `cards` : `illus` sur chaque carte (13 vignettes, `VignetteName`). Toutes les cartes d'un groupe ou aucune.
 - `chat` : `mark`, les passages que la relance a changés.
-- `situation` : `scene` (3 scènes, `SceneName`). Une nouvelle scène se dessine dans `Scene.tsx`, cadre 480 × 200, textes de 14 px au moins.
+- `situation` : `scene` (4 scènes, `SceneName`). Une nouvelle scène se dessine dans `Scene.tsx`, cadre 480 × 200, textes de 14 px au moins.
 
 ## Écrire un `flow`
 

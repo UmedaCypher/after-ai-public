@@ -45,6 +45,18 @@ const art: Record<SceneName, ReactNode> = {
     <g className="v-in" style={d(1.1)}><rect x="278" y="34" width="162" height="114" rx="12" fill="#fff" fillOpacity=".6" stroke={V} strokeWidth="1.8" strokeDasharray="5 6" />
       <circle cx="353" cy="76" r="16" stroke={V} strokeWidth="2.500" /><path d="M365 88l13 13" stroke={V} strokeWidth="3.500" /><text x="359" y="130" textAnchor="middle" fill={V} className="v-strong">Étude introuvable</text></g>
   </>,
+  // Une erreur dans le modèle d'annonce de Thomas, quarante annonces fausses
+  'erreur-multipliee': <>
+    <rect x="30" y="26" width="120" height="134" rx="10" fill="#fff" stroke={B} strokeWidth="1.8" /><rect x="42" y="38" width="96" height="48" rx="6" fill={F} stroke={L} />
+    <path d="M70 80V62l20-13 20 13v18z" fill="#fff" stroke={B} strokeWidth="1.8" />
+    <rect x="42" y="98" width="88" height="6" rx="3" fill={L} /><rect x="42" y="113" width="70" height="8" rx="4" fill={V} /><rect x="42" y="130" width="92" height="6" rx="3" fill={L} /><rect x="42" y="143" width="56" height="6" rx="3" fill={L} />
+    <text x="90" y="188" textAnchor="middle" fill={V}>1 erreur</text>
+    <path className="v-draw" style={d(0.2)} pathLength={1} d="M164 93H196M188 85l8 8-8 8" stroke={B} strokeWidth="2.2" />
+    {Array.from({ length: 40 }, (_, i) => <g key={i} className="v-in" style={d(0.6 + i * 0.045)}><g transform={`translate(${212 + (i % 10) * 24.500} ${26 + Math.floor(i / 10) * 34.500})`}>
+      <rect width="20" height="30" rx="3.500" fill="#fff" stroke={B} /><rect x="3.500" y="4" width="13" height="8" rx="1.500" fill={L} /><path d="M4 17H15M4 26H14" stroke={L} strokeWidth="2" /><path d="M4 21.500H13" stroke={V} strokeWidth="2.600" />
+    </g></g>)}
+    <text x="333" y="188" textAnchor="middle" fill={V}>40 annonces à reprendre</text>
+  </>,
 };
 
 export function Scene({ name }: { name: SceneName }) {
