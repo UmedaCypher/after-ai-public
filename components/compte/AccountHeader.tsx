@@ -11,13 +11,13 @@ const tabs = [
 export function AccountHeader({ title, email, active }: { title: string; email?: string | null; active: (typeof tabs)[number]['href'] }) {
   return (
     <div className="border-b border-line bg-white">
-      <div className="wrap flex flex-col gap-5 pt-8 sm:pt-10 lg:flex-row lg:items-end lg:justify-between">
+      <div className="wrap flex items-end justify-between gap-6 pt-8 sm:pt-10">
         <div className="min-w-0">
           <p className="label-mono">Mon compte</p>
           <h1 className="t-h3 mt-3 truncate">{title}</h1>
           {email && <p className="mt-1 truncate text-[14px] text-muted">{email}</p>}
         </div>
-        <form action={signOut} className="hidden lg:block lg:pb-5">
+        <form action={signOut} className="shrink-0 pb-1">
           <button type="submit" className="text-[14px] text-ink-2 underline underline-offset-2 hover:text-ink">Se déconnecter</button>
         </form>
       </div>
@@ -28,9 +28,6 @@ export function AccountHeader({ title, email, active }: { title: string; email?:
             {t.label}
           </Link>
         ))}
-        <form action={signOut} className="ml-auto shrink-0 lg:hidden">
-          <button type="submit" className="pb-3 text-ink-2 hover:text-ink">Se déconnecter</button>
-        </form>
       </nav>
     </div>
   );
