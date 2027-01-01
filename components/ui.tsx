@@ -1,3 +1,4 @@
+import { Cover } from './Cover';
 import Link from 'next/link';
 import { getRubrique } from '@/lib/rubriques';
 import type { ReactNode } from 'react';
@@ -70,14 +71,16 @@ export function CtaBand(props: { homeStyle?: boolean; title: ReactNode; text: st
   );
 }
 
-export function ArticleCard({ article }: { article: Article }) {
+/** `cover` : affiche la même couverture que dans le magazine (photo, ou visuel généré à défaut). */
+export function ArticleCard({ article, cover = false }: { article: Article; cover?: boolean }) {
   return (
-    <Link href={`/actualites/${article.slug}/`} className="card-link group flex h-full flex-col">
+    <Link href={`/actualites/${article.slug}/`} className={`card-link group flex h-full flex-col ${cover ? 'story has-cover' : ''}`}>
+      {cover && <Cover slug={article.slug} rubrique={article.rubrique} className="mb-6 aspect-[16/10] rounded-2xl" />}
       <div className="flex items-center justify-between">
         <span className="chip">{getRubrique(article.rubrique)?.short}</span>
         <span className="label-mono">{article.readingTime} min</span>
       </div>
-      <h3 className="t-h3 mt-8 font-semibold leading-snug">{article.title}</h3>
+      <h3 className={`t-h3 font-semibold leading-snug ${cover ? 'mt-5' : 'mt-8'}`}>{article.title}</h3>
       <p className="mt-3 flex-1 text-base leading-relaxed text-ink-2">{article.description}</p>
       <div className="mt-8 flex items-center justify-between border-t border-line pt-5">
         <time dateTime={article.date} className="label">{formatDate(article.date)}</time>
