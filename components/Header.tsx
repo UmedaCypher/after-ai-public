@@ -155,7 +155,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
-          {site.comptes && <Link href="/compte/" className="text-[14px] text-ink-2 hover:text-ink">Mon compte</Link>}
+          {site.comptes && <Link href="/compte/" className="whitespace-nowrap text-[14px] text-ink-2 hover:text-ink">Mon compte</Link>}
           <Link href={primaryAction.href} className="btn-primary">{primaryAction.label}</Link>
         </div>
 
