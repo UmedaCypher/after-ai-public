@@ -1,0 +1,55 @@
+# Visuels des formations
+
+Chaque visuel montre un mécanisme et se manipule. S'il ne fait que décorer, on s'en passe. Un à deux par module, à la place d'un texte ou de cartes, pas en plus.
+
+Tout se déclare dans le contenu (`lib/courses/…`), sans écrire de composant. Types : `VisualBlock` dans `lib/courses/types.ts`.
+
+| Bloc | Pour montrer | Exemple en place |
+| --- | --- | --- |
+| `flow` | un enchaînement, une synergie entre outils, une boucle d'amélioration, un point de contrôle humain | `automatiser.ts`, `agents-ia.ts` |
+| `build` | une demande qui s'enrichit et le résultat qui change en face | `premiers-pas.ts`, module 4 |
+| `views` | un même document vu de deux façons (avant / après, personne / agent) | `agents-ia.ts`, `premiers-pas.ts`, module 5 |
+| `anatomy` | un texte annoté passage par passage | `verifier.ts` |
+| `predict` | une phrase construite mot après mot | `premiers-pas.ts`, module 1 |
+
+Options de blocs existants :
+
+- `cards` : `illus` sur chaque carte (13 vignettes, `VignetteName`). Toutes les cartes d'un groupe ou aucune.
+- `chat` : `mark`, les passages que la relance a changés.
+- `situation` : `scene` (3 scènes, `SceneName`). Une nouvelle scène se dessine dans `Scene.tsx`, cadre 480 × 200, textes de 14 px au moins.
+
+## Écrire un `flow`
+
+- 3 à 6 nœuds, libellés de deux mots au plus, `kind: 'humain'` quand une personne intervient.
+- `steps` est le parcours réel : on peut repasser par un nœud (`at` plus petit que le précédent) et ajouter `loop` pour dessiner le retour.
+- `sample` montre ce qui circule : une donnée, une phrase, un nom de fichier. C'est ce qui rend l'étape concrète.
+- `gate` arrête le circuit jusqu'au clic du lecteur. À réserver à la validation humaine.
+
+```ts
+{
+  t: 'flow',
+  title: 'Former l’IA avant d’automatiser',
+  nodes: [
+    { label: 'Essai', icon: 'ia' },
+    { label: 'Correction', icon: 'humain', kind: 'humain' },
+    { label: 'Skill', icon: 'skill' },
+    { label: 'Automatisation', icon: 'boucle' },
+  ],
+  steps: [
+    { at: 0, text: 'Premier essai, guidé étape par étape.', sample: 'Compte rendu trop long, ton trop formel.' },
+    { at: 1, text: 'Vous dites ce qui ne va pas, et pourquoi.' },
+    { at: 0, text: 'Nouvel essai, avec vos corrections.' },
+    { at: 1, text: 'Le résultat est bon, plusieurs fois de suite.', gate: 'Oui, je le signerais' },
+    { at: 2, text: 'Vous enregistrez la méthode.' },
+    { at: 3, text: 'Elle peut maintenant tourner seule, avec un contrôle régulier.' },
+  ],
+  loop: { from: 1, to: 0, label: 'Corriger' },
+}
+```
+
+## Règles
+
+- Données, personnes et entreprises fictives signalées dans `caption`. Aucun chiffre présenté comme une mesure s'il est illustratif.
+- Les textes des visuels sont lus par « Écouter ce module » (`components/course/plain.ts`).
+- Les figures démarrent à l'écran, s'arrêtent à la fin, ont pause et pas à pas. En mouvement réduit, rien ne démarre seul et les dessins affichent leur état final.
+- Couleurs et styles : `app/(site)/visuels.css`.

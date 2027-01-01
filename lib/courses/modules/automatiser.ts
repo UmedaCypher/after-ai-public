@@ -17,6 +17,7 @@ export const automatiser: Module = {
   blocks: [
     {
       t: 'situation',
+      scene: 'formulaires',
       who: 'Karim, secrétaire général d’une association sportive',
       text: 'À chaque rentrée, Karim reçoit plus de 300 inscriptions par formulaire en ligne. Pour chacune, il recopie les informations dans un tableur, vérifie le certificat médical, puis envoie un courriel de confirmation. Il a entendu parler d’outils qui « font ça tout seuls », avec de l’IA en prime. Il voudrait gagner ses soirées, sans envoyer de confirmation erronée à une famille.',
     },
@@ -35,6 +36,25 @@ export const automatiser: Module = {
       t: 'compare',
       bad: { label: 'Scénario sans garde-fou', text: 'Formulaire reçu → l’IA lit le dossier et décide si l’inscription est complète → courriel de confirmation ou de refus envoyé automatiquement à la famille.' },
       good: { label: 'Scénario avec point de contrôle', text: 'Formulaire reçu → ligne ajoutée au tableur (sans les champs inutiles) → l’IA prépare un brouillon de courriel et signale les pièces manquantes → Karim valide ou corrige → envoi.' },
+    },
+    {
+      t: 'flow',
+      title: 'Le scénario de Karim, étape par étape',
+      nodes: [
+        { label: 'Formulaire', icon: 'formulaire' },
+        { label: 'Tableur', icon: 'tableur' },
+        { label: 'Brouillon IA', icon: 'ia' },
+        { label: 'Karim relit', icon: 'humain', kind: 'humain' },
+        { label: 'Envoi', icon: 'envoi' },
+      ],
+      steps: [
+        { at: 0, text: '**Déclencheur.** Une famille envoie le formulaire d’inscription. Tout part de là.', sample: 'Inscription de Léa, judo, mercredi 14 h' },
+        { at: 1, text: '**Action.** Une ligne s’ajoute au tableur, avec les seuls champs utiles. Le certificat médical reste en dehors.', sample: 'Léa, judo, mercredi 14 h, certificat fourni : non' },
+        { at: 2, text: '**Action.** L’IA prépare un brouillon et signale la pièce manquante. Rien n’est encore envoyé.', sample: '« Bonjour, l’inscription de Léa est presque complète. Il nous manque son certificat médical. »' },
+        { at: 3, text: '**Contrôle.** Le scénario est à l’arrêt. Il ne repartira que si une personne valide : ici, c’est vous.', gate: 'J’ai relu, envoyer' },
+        { at: 4, text: '**Action.** Le message part à la famille, relu. Karim y a passé dix secondes au lieu de tout recopier.' },
+      ],
+      caption: 'La machine fait les copies et le brouillon. La personne garde le moment qui engage.',
     },
     { t: 'h', text: 'Les données personnelles voyagent avec le scénario' },
     { t: 'list', items: [
