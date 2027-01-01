@@ -5,6 +5,7 @@ import { AccountHeader } from '@/components/compte/AccountHeader';
 import { ProfileForm } from '@/components/compte/ProfileForm';
 import { CodeForm } from '@/components/compte/CodeForm';
 import { Segments } from '@/components/compte/Segments';
+import { Vedette } from '@/components/compte/Vedette';
 import { createAdminClient, currentUser } from '@/lib/supabase/server';
 import { formations, getFormation } from '@/lib/catalogue';
 import { getCourse } from '@/lib/courses';
@@ -75,27 +76,17 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
           <div className="min-w-0 space-y-12">
             {/* Une seule action principale : reprendre, ou commencer. */}
             {current ? (
-              <div className="card !p-6 sm:!p-8">
-                <h2 className="font-sans text-xl font-semibold tracking-tight sm:text-2xl">{current.title}</h2>
-                <div className="mt-6"><Segments total={current.total} done={current.count} label={`Progression : ${current.title}`} /></div>
-                <div className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[14px] text-ink-2">
-                  <span>Prochain module : <span className="text-ink">{current.next!.title}</span></span>
-                  <span className="tabular-nums text-muted">{current.count}/{current.total} modules</span>
-                </div>
-                <Link href={current.href!} className="btn-primary mt-6">Continuer</Link>
-              </div>
+              <Vedette title={current.title} total={current.total} done={current.count} href={current.href!} action="Continuer">
+                <p className="mt-3 text-[15px] leading-relaxed text-[#c2d7ff] sm:text-base">Prochain module : <span className="text-white">{current.next!.title}</span></p>
+              </Vedette>
             ) : !courses.length && first ? (
-              <div className="card !p-6 sm:!p-8">
-                <h2 className="font-sans text-xl font-semibold tracking-tight sm:text-2xl">{first.title}</h2>
-                <p className="measure mt-2 text-[15px] leading-relaxed text-ink-2">{first.summary}</p>
-                <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-muted">
+              <Vedette title={first.title} total={first.modules} done={0} href={first.href} action="Commencer">
+                <p className="measure mt-3 text-[15px] leading-relaxed text-[#c2d7ff] sm:text-base">{first.summary}</p>
+                <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-white">
                   <div><dt className="sr-only">Durée</dt><dd>{first.duration}</dd></div>
-                  <div><dt className="sr-only">Modules</dt><dd>{first.modules} modules</dd></div>
                   <div><dt className="sr-only">Prix</dt><dd>{first.offer}</dd></div>
                 </dl>
-                <div className="mt-4"><Segments total={first.modules} done={0} label={`Progression : ${first.title}`} /></div>
-                <Link href={first.href} className="btn-primary mt-6">Commencer</Link>
-              </div>
+              </Vedette>
             ) : null}
 
             <section aria-labelledby="formations">

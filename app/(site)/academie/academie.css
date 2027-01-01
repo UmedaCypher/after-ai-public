@@ -78,24 +78,17 @@
 .ac-feedback:not(:empty) {padding:12px 15px;background:#0d2046;color:#eef6ff;font-size:14px;line-height:1.45;margin-top:12px;border-radius:12px}
 .ac-spectre h2 {font-size:clamp(32px,3.55vw,56px);line-height:1.1}
 .ac-spectre .ac-perks {padding-block:clamp(52px,6vw,104px)}
-.ac-perk {--tint:#e1f3ff;--tone:#1264c9;padding:clamp(20px,2.2vw,34px);border:1px solid #dfe7f3;border-radius:22px;background:linear-gradient(125deg,#ffffff98,transparent),linear-gradient(var(--tint),#fafcff)}
-.ac-perk:nth-child(2){--tint:#e5eaff;--tone:#2e49d9}
-.ac-perk:nth-child(3){--tint:#eee6ff;--tone:#683cd2}
+.ac-perk {--tone:#1264c9}
+.ac-perk:nth-child(2){--tone:#2e49d9}
+.ac-perk:nth-child(3){--tone:#683cd2}
 .ac-perk svg {color:var(--tone);margin:0 0 22px -8px}
 .ac-perk h2 {font-size:clamp(21px,1.65vw,27px);letter-spacing:-.04em;text-wrap:initial}
 .ac-perk p {font-size:16px;line-height:1.58}
-.ac-spectre>section .label-mono:before,.ac-spectre #formations h3:before {content:"";display:inline-block;width:7px;height:7px;background:var(--ac-spectrum);margin-right:12px;vertical-align:middle}
-.ac-spectre #formations h3 {font-size:clamp(23px,2.2vw,34px);letter-spacing:-.045em;line-height:1.14}
-.ac-spectre #formations .chip {padding:10px 18px;font-size:14px;color:#213b72;background:#f6f9ff}
-.ac-spectre #formations .chip:hover {background:#0d2046;color:white}
-.ac-spectre #formations .card {border-radius:20px;background:linear-gradient(135deg,#fff,#f8faff);border-color:#dbe4f3;transition:transform .25s,border-color .25s}
-.ac-spectre #formations .card:hover {transform:translateY(-3px);border-color:#6984da}
-.ac-spectre #formations .card h4 {font-size:clamp(21px,1.6vw,25px);line-height:1.18;letter-spacing:-.038em}
-.ac-spectre #formations .card[href="/academie/l-ia-par-ou-commencer/"] {background:linear-gradient(120deg,#effbff,#e6ebff);border-color:#90b6ff}
-.ac-spectre #formations .card[href="/academie/l-ia-par-ou-commencer/"] h4 {color:#143cb5}
-@media(min-width:1024px){
- .ac-spectre #formations #fondamentaux .grid,.ac-spectre #formations #automatiser .grid,.ac-spectre #formations #carriere .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+.ac-spectre>section .label-mono:before {content:"";display:inline-block;width:7px;height:7px;background:var(--ac-spectrum);margin-right:12px;vertical-align:middle}
+.ac-spectre #formations h3 {font-size:26px;font-weight:560;letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
+.ac-spectre #formations .fo-vedette h3 {font-size:clamp(30px,3vw,44px);letter-spacing:-.05em;line-height:1.06}
+.ac-famille {display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#eef3ff;color:#213b72;font-size:15px;font-weight:500;transition:background-color .15s,color .15s}
+.ac-famille:hover {background:#0d2046;color:white}
 .ac-spectre #priorites {margin-top:76px;padding-block:64px;border-block:1px solid #dce4f1}
 .ac-spectre #priorites figure {border-radius:22px;background:#f5f8fe;padding:clamp(16px,2vw,32px);align-self:center}
 .ac-spectre #priorites [role=img]>.bg-blue {background:var(--ac-spectrum)}
@@ -116,10 +109,8 @@
  .ac-intro h1 {font-size:clamp(33px,9vw,50px)}
  .ac-spectre #priorites li {grid-template-columns:43% 1fr;gap:8px;font-size:12px}
  .ac-spectre #priorites [role=img] {margin-right:18px}
- .ac-spectre #formations .chip {padding:8px 12px;font-size:13px}
  .ac-answers button {padding:10px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
- .ac-lab *,.ac-spectre #formations .card {animation:none!important;transition:none!important}
- .ac-spectre #formations .card:hover {transform:none}
+ .ac-lab *,.ac-famille {animation:none!important;transition:none!important}
 }
