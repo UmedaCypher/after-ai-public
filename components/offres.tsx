@@ -12,7 +12,6 @@ export function ProduitList({ ligne, dark = false }: { ligne: Ligne; dark?: bool
           <span>
             <span className="flex flex-wrap items-center gap-3">
               <span className="text-lg font-semibold tracking-tight">{p.t}</span>
-              {p.status === 'disponible' && <span className="rounded-full bg-blue px-2.5 py-0.5 font-mono text-[11.5px] text-white">Disponible</span>}
             </span>
             {p.x && <span className={`mt-1 block text-[15px] ${dark ? 'text-steel-300' : 'text-ink-2'}`}>{p.x}</span>}
           </span>
