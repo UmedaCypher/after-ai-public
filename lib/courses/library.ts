@@ -33,6 +33,9 @@ import { traduire } from './modules/traduire';
 import { assistantPerso } from './modules/assistant-perso';
 import { automatiser } from './modules/automatiser';
 import { agentsIa } from './modules/agents-ia';
+import { connecteurs } from './modules/connecteurs';
+import { combinerOutils } from './modules/combiner-outils';
+import { formerIa } from './modules/former-ia';
 import { metierAdministratif } from './modules/metier-administratif';
 import { metierRelationClient } from './modules/metier-relation-client';
 import { metierComptabilite } from './modules/metier-comptabilite';
@@ -55,6 +58,7 @@ const all: Module[] = [
   metierEnTaches, chercherEmploi, entretien, // C1, C3, C4
   emploiEtudes, // S8
   tableurs, veilleSources, presentation, visuels, traduire, assistantPerso, automatiser, agentsIa, // T4 à T12
+  connecteurs, combinerOutils, formerIa, // T14 à T16
   competencesValeur, projetReconversion, premierEmploi, // C2, C5, C6
   valeurOrganisation, casUsage, charteIa, aiActRgpd, embarquerEquipes, acheterOutil, territoireDonnees, // P1 à P7
   metierAdministratif, metierRelationClient, metierComptabilite, metierRh, metierCommunication, metierCommercial,
