@@ -1,8 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useState } from 'react';
+import { startTransition, useActionState, useState } from 'react';
 import { requestReset, sendLoginLink, signIn, signUp, updatePassword, type LoginState } from '@/app/(site)/connexion/actions';
+
+/** Envoi sans la remise à zéro automatique des formulaires de React 19 : rien n'est effacé si l'envoi est refusé. */
+function submit(action: (data: FormData) => void) {
+  return (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startTransition(() => action(data));
+  };
+}
 
 type Mode = 'connexion' | 'inscription' | 'oubli' | 'lien';
 
@@ -37,6 +46,9 @@ function Sent({ state }: { state: LoginState }) {
 /** Connexion et création de compte : mot de passe par défaut, lien par e-mail en second choix. */
 export function LoginForm({ suite, initial = 'connexion' }: { suite: string; initial?: Mode }) {
   const [mode, setMode] = useState<Mode>(initial);
+  // Champs contrôlés : React vide les champs non contrôlés après chaque envoi, même refusé.
+  const [v, setV] = useState({ full_name: '', email: '', password: '', account_type: 'particulier', consent: false });
+  const bind = (k: 'full_name' | 'email' | 'password') => ({ value: v[k], onChange: (e: React.ChangeEvent<HTMLInputElement>) => setV((o) => ({ ...o, [k]: e.target.value })) });
   const [inState, inAction, inPending] = useActionState<LoginState, FormData>(signIn, { status: 'idle' });
   const [upState, upAction, upPending] = useActionState<LoginState, FormData>(signUp, { status: 'idle' });
   const [reState, reAction, rePending] = useActionState<LoginState, FormData>(requestReset, { status: 'idle' });
@@ -45,7 +57,6 @@ export function LoginForm({ suite, initial = 'connexion' }: { suite: string; ini
   const current = { connexion: inState, inscription: upState, oubli: reState, lien: liState }[mode];
   if (current.status === 'sent') return <Sent state={current} />;
   const error = current.status === 'error' ? current.error : undefined;
-  const email = current.email;
 
   const tabs = (
     <div className="grid grid-cols-2 gap-1 rounded-full border border-line p-1 text-[14px] font-medium" role="tablist" aria-label="Compte">
@@ -63,20 +74,20 @@ export function LoginForm({ suite, initial = 'connexion' }: { suite: string; ini
 
   if (mode === 'inscription') {
     return (
-      <form action={upAction} className="card space-y-4" noValidate>
+      <form onSubmit={submit(upAction)} className="card space-y-4" noValidate>
         {tabs}{hidden}
-        <Field label="Prénom et nom" name="full_name" required autoComplete="name" />
-        <Field label="Adresse e-mail" name="email" type="email" required autoComplete="email" defaultValue={email} placeholder="vous@exemple.fr" />
-        <Field label="Mot de passe" name="password" type="password" required minLength={10} autoComplete="new-password" hint={<span className="text-[13px] font-normal text-muted">10 caractères minimum</span>} />
+        <Field label="Prénom et nom" name="full_name" required autoComplete="name" {...bind('full_name')} />
+        <Field label="Adresse e-mail" name="email" type="email" required autoComplete="email" placeholder="vous@exemple.fr" {...bind('email')} />
+        <Field label="Mot de passe" name="password" type="password" required minLength={10} autoComplete="new-password" {...bind('password')} hint={<span className="text-[13px] font-normal text-muted">10 caractères minimum</span>} />
         <fieldset>
           <legend className="text-sm font-medium">Vous êtes</legend>
           <div className="mt-2 flex flex-wrap gap-4 text-[15px]">
-            <label className="flex items-center gap-2"><input type="radio" name="account_type" value="particulier" defaultChecked className="accent-[#2154d5]" /> Un particulier</label>
-            <label className="flex items-center gap-2"><input type="radio" name="account_type" value="pro" className="accent-[#2154d5]" /> Une organisation</label>
+            <label className="flex items-center gap-2"><input type="radio" name="account_type" value="particulier" checked={v.account_type === 'particulier'} onChange={() => setV((o) => ({ ...o, account_type: 'particulier' }))} className="accent-[#2154d5]" /> Un particulier</label>
+            <label className="flex items-center gap-2"><input type="radio" name="account_type" value="pro" checked={v.account_type === 'pro'} onChange={() => setV((o) => ({ ...o, account_type: 'pro' }))} className="accent-[#2154d5]" /> Une organisation</label>
           </div>
         </fieldset>
         <label className="flex gap-2.5 text-[13px] leading-snug text-ink-2">
-          <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#2154d5]" />
+          <input type="checkbox" name="consent" required checked={v.consent} onChange={(e) => setV((o) => ({ ...o, consent: e.target.checked }))} className="mt-0.5 h-4 w-4 shrink-0 accent-[#2154d5]" />
           <span>J’ai pris connaissance de l’information sur mes <Link href="/politique-de-confidentialite/" className="underline underline-offset-2">données personnelles</Link>.</span>
         </label>
         {alert}
@@ -88,10 +99,10 @@ export function LoginForm({ suite, initial = 'connexion' }: { suite: string; ini
   if (mode === 'oubli' || mode === 'lien') {
     const reset = mode === 'oubli';
     return (
-      <form action={reset ? reAction : liAction} className="card space-y-4" noValidate>
+      <form onSubmit={submit(reset ? reAction : liAction)} className="card space-y-4" noValidate>
         {tabs}{hidden}
         <p className="text-[15px] text-ink-2">{reset ? 'Indiquez votre adresse : vous recevrez un lien pour choisir un nouveau mot de passe.' : 'Indiquez votre adresse : vous recevrez un lien qui vous connecte sans mot de passe.'}</p>
-        <Field label="Adresse e-mail" name="email" type="email" required autoComplete="email" defaultValue={email ?? inState.email} placeholder="vous@exemple.fr" />
+        <Field label="Adresse e-mail" name="email" type="email" required autoComplete="email" placeholder="vous@exemple.fr" {...bind('email')} />
         {alert}
         <button type="submit" className="btn-primary w-full" disabled={reset ? rePending : liPending}>{(reset ? rePending : liPending) ? 'Envoi…' : reset ? 'Recevoir le lien' : 'Recevoir mon lien de connexion'}</button>
         <button type="button" onClick={() => setMode('connexion')} className={linkBtn}>Revenir à la connexion par mot de passe</button>
@@ -100,10 +111,10 @@ export function LoginForm({ suite, initial = 'connexion' }: { suite: string; ini
   }
 
   return (
-    <form action={inAction} className="card space-y-4" noValidate>
+    <form onSubmit={submit(inAction)} className="card space-y-4" noValidate>
       {tabs}{hidden}
-      <Field label="Adresse e-mail" name="email" type="email" required autoComplete="email" defaultValue={email} placeholder="vous@exemple.fr" />
-      <Field label="Mot de passe" name="password" type="password" required autoComplete="current-password"
+      <Field label="Adresse e-mail" name="email" type="email" required autoComplete="email" placeholder="vous@exemple.fr" {...bind('email')} />
+      <Field label="Mot de passe" name="password" type="password" required autoComplete="current-password" {...bind('password')}
         hint={<button type="button" onClick={() => setMode('oubli')} className={linkBtn}>Mot de passe oublié ?</button>} />
       {alert}
       <button type="submit" className="btn-primary w-full" disabled={inPending}>{inPending ? 'Connexion…' : 'Se connecter'}</button>
@@ -115,10 +126,11 @@ export function LoginForm({ suite, initial = 'connexion' }: { suite: string; ini
 /** Choix d'un nouveau mot de passe (page /compte/mot-de-passe/). */
 export function PasswordForm() {
   const [state, action, pending] = useActionState<LoginState, FormData>(updatePassword, { status: 'idle' });
+  const [pw, setPw] = useState({ password: '', confirm: '' });
   return (
-    <form action={action} className="card space-y-4" noValidate>
-      <Field label="Nouveau mot de passe" name="password" type="password" required minLength={10} autoComplete="new-password" hint={<span className="text-[13px] font-normal text-muted">10 caractères minimum</span>} />
-      <Field label="Confirmer le mot de passe" name="confirm" type="password" required autoComplete="new-password" />
+    <form onSubmit={submit(action)} className="card space-y-4" noValidate>
+      <Field label="Nouveau mot de passe" name="password" type="password" required minLength={10} autoComplete="new-password" value={pw.password} onChange={(e) => setPw((o) => ({ ...o, password: e.target.value }))} hint={<span className="text-[13px] font-normal text-muted">10 caractères minimum</span>} />
+      <Field label="Confirmer le mot de passe" name="confirm" type="password" required autoComplete="new-password" value={pw.confirm} onChange={(e) => setPw((o) => ({ ...o, confirm: e.target.value }))} />
       {state.status === 'error' && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
       <button type="submit" className="btn-primary w-full" disabled={pending}>{pending ? 'Enregistrement…' : 'Enregistrer'}</button>
     </form>
