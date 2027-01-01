@@ -184,7 +184,7 @@ export function HomeSections({ avantMetiers }: { avantMetiers?: ReactNode } = {}
       <section className="revue wrap section-y pt-0 pb-0 sm:pb-0 lg:pt-0">
         <SectionHead label="Comprendre" title="Dernières actualités" aside={<Link href="/actualites/" className="link text-[15px]">Toutes les actualités</Link>} />
         <div className="mt-16 grid gap-5 md:grid-cols-3">
-          {articles.map((a) => <ArticleCard key={a.slug} article={a} />)}
+          {articles.map((a) => <ArticleCard key={a.slug} article={a} cover />)}
         </div>
       </section>
 

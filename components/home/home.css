@@ -395,6 +395,10 @@
   box-shadow: none;
   background: none;
 }
+:where(.continuite) .revue .card-link.has-cover {
+  padding-top: 0;
+  border-top: 0;
+}
 :where(.continuite) .revue .card-link:hover h3 {
   color: var(--azur);
 }
