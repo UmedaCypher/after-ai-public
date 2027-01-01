@@ -1,7 +1,7 @@
 import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { PageHero } from '@/components/ui';
+import { Glow } from '@/components/Glow';
 import { LoginForm } from '@/components/compte/LoginForm';
 import { currentUser } from '@/lib/supabase/server';
 import { safeNext } from '@/lib/supabase/redirect';
@@ -22,15 +22,22 @@ export default async function Connexion({ searchParams }: { searchParams: Promis
   const { supabase, user } = await currentUser();
   if (user) redirect(next);
 
+  // Une seule vue : le formulaire est visible sans défiler, l'illustration l'accompagne à droite sur grand écran.
   return (
-    <>
-      <PageHero aside={<Planche sujet="prive" />} label="Mon compte" title="Connexion." lead="Retrouvez vos formations, votre progression et vos diagnostics." />
-      <section className="wrap section-y">
-        <div className="mx-auto max-w-md space-y-4">
-          {erreur && erreurs[erreur] && <p role="alert" className="card text-sm text-red-700">{erreurs[erreur]}</p>}
-          {supabase ? <LoginForm suite={next} /> : <p className="card text-ink-2">{erreurs.indisponible}</p>}
+    <section className="relative overflow-hidden border-b border-line">
+      <Glow />
+      <div className="wrap relative grid items-center gap-12 py-12 sm:py-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-20 lg:py-12">
+        <div className="enter">
+          <p className="label-mono">Mon compte</p>
+          <h1 className="t-h2 mt-4">Connexion</h1>
+          <p className="mt-3 text-[15px] text-ink-2">Retrouvez vos formations, votre progression et vos attestations. Pas de mot de passe : un lien vous est envoyé par e-mail.</p>
+          <div className="mt-8 space-y-4">
+            {erreur && erreurs[erreur] && <p role="alert" className="card text-sm text-red-700">{erreurs[erreur]}</p>}
+            {supabase ? <LoginForm suite={next} /> : <p className="card text-ink-2">{erreurs.indisponible}</p>}
+          </div>
         </div>
-      </section>
-    </>
+        <div className="enter relative hidden w-full max-w-2xl justify-self-end [animation-delay:200ms] lg:block [&_svg]:h-auto [&_svg]:w-full"><Planche sujet="prive" /></div>
+      </div>
+    </section>
   );
 }
