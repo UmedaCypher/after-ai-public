@@ -17,7 +17,7 @@ export default function Confidentialite() {
       <h1 className="mt-6 text-4xl sm:text-5xl">Politique de confidentialité</h1>
       <div className="prose-aa mt-10">
         <h2>Responsable du traitement</h2>
-        <p>Les données sont traitées par l&apos;éditeur du site, sous le nom {site.name}. Pour toute question sur vos données, utilisez le <Link href="/contact/">formulaire de contact</Link>.</p>
+        <p>Le responsable du traitement est Quentin Mahé, éditeur du site {site.name}. Pour toute question sur vos données, utilisez le <Link href="/contact/">formulaire de contact</Link>.</p>
 
         <h2>Données collectées et finalités</h2>
         <h3>Formulaire de contact et demandes d&apos;étude</h3>

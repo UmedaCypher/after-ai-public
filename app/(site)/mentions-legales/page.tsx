@@ -17,7 +17,9 @@ export default function MentionsLegales() {
       <h1 className="mt-6 text-4xl sm:text-5xl">Mentions légales</h1>
       <div className="prose-aa mt-10">
         <h2>Éditeur du site</h2>
-        <p>Ce site est édité sous le nom {site.name}. Pour joindre l&apos;éditeur, utilisez le <Link href="/contact/">formulaire de contact</Link>.</p>
+        <p>Ce site est édité par Quentin Mahé, sous le nom {site.name}. Pour joindre l&apos;éditeur, utilisez le <Link href="/contact/">formulaire de contact</Link>.</p>
+        <h2>Directeur de la publication</h2>
+        <p>Quentin Mahé.</p>
         <h2>Hébergement</h2>
         <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</p>
         <h2>Propriété intellectuelle</h2>
