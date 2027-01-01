@@ -150,7 +150,7 @@ export const creerAssistant = course({
   summary: 'Configurer un assistant personnalisé pour une tâche qui revient souvent, avec des instructions et des documents de référence.',
   audience: 'Utilisateurs réguliers d’un assistant IA qui veulent gagner du temps sur des tâches récurrentes.',
   outcomes: ['Écrire des instructions claires et testables', 'Choisir les documents à confier, et ceux à garder', 'Tester et améliorer son assistant', 'Réutiliser ses meilleures demandes'],
-  slugs: ['bien-formuler', 'creer-son-assistant', 'bibliotheque-de-demandes'],
+  slugs: ['bien-formuler', 'creer-son-assistant', 'former-l-ia-a-une-tache', 'bibliotheque-de-demandes'],
 });
 
 /** F09 */
@@ -158,8 +158,8 @@ export const automatiserTaches = course({
   slug: 'automatiser-ses-taches-administratives', title: 'Automatiser ses tâches administratives', level: 'Intermédiaire',
   summary: 'Des automatisations simples, sans développeur, avec un point de contrôle humain là où il le faut.',
   audience: 'Indépendants, dirigeants de TPE, assistants et gestionnaires qui répètent les mêmes tâches chaque semaine.',
-  outcomes: ['Repérer une tâche qui mérite d’être automatisée', 'Construire un scénario déclencheur, action, contrôle', 'Comprendre ce qu’un agent IA peut faire, et ses risques', 'Protéger les données traitées'],
-  slugs: ['en-securite', 'automatiser-sans-code', 'comprendre-les-agents-ia'],
+  outcomes: ['Repérer une tâche qui mérite d’être automatisée', 'Brancher l’IA sur ses outils et la former avant d’automatiser', 'Construire un scénario déclencheur, action, contrôle', 'Comprendre ce qu’un agent IA peut faire, et ses risques', 'Protéger les données traitées'],
+  slugs: ['en-securite', 'connecteurs-brancher-l-ia-sur-ses-outils', 'former-l-ia-a-une-tache', 'automatiser-sans-code', 'comprendre-les-agents-ia'],
 });
 
 /** F10 */
@@ -204,7 +204,7 @@ export const iaCommunication = course({
   summary: 'Contenus, visuels, présentations et veille : produire plus, sans perdre la voix ni la qualité, et dans les règles.',
   audience: 'Chargés de communication et de marketing, rédacteurs, community managers, responsables de petites structures.',
   outcomes: ['Décliner des contenus dans sa ligne éditoriale', 'Créer des visuels simples en respectant les droits', 'Faire une veille sourcée', 'Connaître les règles de transparence des contenus générés'],
-  slugs: ['bien-formuler', 'en-securite', 'verifier-une-reponse', 'ecrire-courriels-courriers', 'recherche-et-veille', 'preparer-une-presentation', 'creer-des-visuels-simples', 'metier-communication-marketing'],
+  slugs: ['bien-formuler', 'en-securite', 'verifier-une-reponse', 'ecrire-courriels-courriers', 'recherche-et-veille', 'preparer-une-presentation', 'creer-des-visuels-simples', 'connecteurs-brancher-l-ia-sur-ses-outils', 'combiner-plusieurs-outils', 'metier-communication-marketing'],
 });
 
 /** F15 */
@@ -293,8 +293,8 @@ export const professionnelAugmente = course({
   slug: 'devenir-un-professionnel-augmente', title: 'Devenir un professionnel augmenté par l’IA', level: 'Intermédiaire',
   summary: 'Passer de l’essai à la méthode : lire son poste en tâches, outiller chacune, automatiser ce qui se répète.',
   audience: 'Professionnels qui utilisent déjà l’IA par moments et veulent en faire une méthode de travail.',
-  outcomes: ['Repérer les tâches où l’IA vous fait gagner le plus', 'Constituer sa bibliothèque de demandes', 'Créer un assistant et une automatisation', 'Comprendre ce que peuvent faire les agents'],
-  slugs: ['lire-son-metier-en-taches', 'bien-formuler', 'bibliotheque-de-demandes', 'creer-son-assistant', 'automatiser-sans-code', 'comprendre-les-agents-ia'],
+  outcomes: ['Repérer les tâches où l’IA vous fait gagner le plus', 'Constituer sa bibliothèque de demandes', 'Créer un assistant, le former et l’automatiser', 'Faire travailler plusieurs outils ensemble', 'Comprendre ce que peuvent faire les agents'],
+  slugs: ['lire-son-metier-en-taches', 'bien-formuler', 'bibliotheque-de-demandes', 'creer-son-assistant', 'former-l-ia-a-une-tache', 'connecteurs-brancher-l-ia-sur-ses-outils', 'combiner-plusieurs-outils', 'automatiser-sans-code', 'comprendre-les-agents-ia'],
 });
 
 export const catalogueComplet: Course[] = [
