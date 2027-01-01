@@ -1,6 +1,5 @@
-import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
-import { PageHero } from '@/components/ui';
+import { AccountHeader } from '@/components/compte/AccountHeader';
 import { acceptInvitation } from '../../organisation/actions';
 
 export const dynamic = 'force-dynamic';
@@ -11,9 +10,9 @@ export default async function Invitation({ params, searchParams }: { params: Pro
   const { erreur } = await searchParams;
   return (
     <>
-      <PageHero aside={<Planche sujet="reseau" />} label="Mon compte" title="Rejoindre une organisation." lead="Acceptez l’invitation pour accéder aux formations que votre organisation vous attribue." />
-      <section className="wrap section-y">
-        <form action={acceptInvitation} className="card mx-auto max-w-md space-y-4">
+      <AccountHeader title="Rejoindre une organisation" active="/compte/organisation/" />
+      <section className="wrap py-8 sm:py-10">
+        <form action={acceptInvitation} className="card max-w-md space-y-4">
           <input type="hidden" name="token" value={token} />
           {erreur && <p role="alert" className="text-sm text-red-700">Invitation invalide ou expirée, ou adressée à une autre adresse e-mail que celle de votre compte.</p>}
           <p className="text-ink-2">Votre responsable verra votre progression dans les formations attribuées par l’organisation. Vos diagnostics restent privés.</p>

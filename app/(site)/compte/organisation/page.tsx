@@ -1,8 +1,6 @@
-import { Planche } from '@/app/(site)/Planche';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { PageHero } from '@/components/ui';
+import { AccountHeader } from '@/components/compte/AccountHeader';
 import { ActionForm } from '@/components/compte/ActionForm';
 import { currentUser } from '@/lib/supabase/server';
 import { formations } from '@/lib/catalogue';
@@ -48,9 +46,9 @@ export default async function Organisation() {
 
   return (
     <>
-      <PageHero aside={<Planche sujet="reseau" />} label="Mon compte" title="Mon organisation." lead="Invitez vos équipes, attribuez les formations et suivez leur progression." />
-      <section className="wrap section-y space-y-16">
-        <p><Link href="/compte/" className="text-[15px] text-muted hover:text-ink">← Mon compte</Link></p>
+      <AccountHeader title="Mon organisation" email={user.email} active="/compte/organisation/" />
+      <section className="wrap space-y-16 py-8 sm:py-10">
+        <p className="text-[15px] text-ink-2">Invitez vos équipes, attribuez les formations et suivez leur progression.</p>
 
         {(orgs.data ?? []).map((org) => {
           const role = memberships?.find((m) => m.organization_id === org.id)?.role;

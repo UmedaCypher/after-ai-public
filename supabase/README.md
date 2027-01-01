@@ -81,3 +81,7 @@ Depuis le Table Editor de Supabase :
   `course_grants` par apprenant (e-mail en minuscules, `course_slug`). Le contrôle est fait côté serveur
   (middleware) : seul le premier module d'une formation payante est libre.
 - **Chiffres** : `select * from diagnostic_stats();` et `select * from engagement_report('<id de la mission>');`
+
+## Code administrateur (relecture des formations)
+
+Secret `ADMIN_ACCESS_CODE` du Worker (Cloudflare > Workers > after-ai > Settings > Variables and secrets, type Secret) : 16 à 32 caractères, lettres, chiffres et tirets. Saisi dans « Un code d'accès ? » sur /compte/ (connecté), il ouvre toutes les formations payantes sur l'appareil, sans rien écrire en base. Changer le secret suffit à le révoquer pour les prochaines saisies ; un appareil déjà ouvert le reste jusqu'à effacement de ses cookies.

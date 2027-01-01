@@ -11,9 +11,9 @@ export function CodeForm() {
     e.preventDefault();
     setState({ status: 'sending' });
     const res = await fetch('/api/codes/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: new FormData(e.currentTarget).get('code') }) }).catch(() => null);
-    const body = (await res?.json().catch(() => ({}))) as { ok?: boolean; error?: string } | undefined;
+    const body = (await res?.json().catch(() => ({}))) as { ok?: boolean; admin?: boolean; error?: string } | undefined;
     if (res?.ok && body?.ok) {
-      setState({ status: 'ok', msg: 'Code activé. Vos formations sont disponibles.' });
+      setState({ status: 'ok', msg: body.admin ? 'Accès administrateur : toutes les formations sont ouvertes sur cet appareil.' : 'Code activé. Vos formations sont disponibles.' });
       router.refresh();
     } else setState({ status: 'error', msg: body?.error ?? 'Connexion impossible. Réessayez.' });
   }
