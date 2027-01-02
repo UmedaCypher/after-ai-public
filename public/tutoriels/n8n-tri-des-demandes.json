@@ -1,0 +1,256 @@
+{
+  "name": "Tri des demandes",
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "Demande",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "demande-1801",
+      "parameters": {
+        "formTitle": "Votre demande",
+        "formDescription": "Décrivez votre demande en quelques phrases.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Votre message",
+              "fieldType": "textarea",
+              "fieldName": "message",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Votre e-mail",
+              "fieldType": "email",
+              "fieldName": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a2",
+      "name": "Lecture par l’IA",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "text": "={{ $json.message }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "categorie",
+              "type": "string",
+              "description": "Un seul de ces mots : Devis, Réclamation, Rendez-vous, Autre",
+              "required": true
+            },
+            {
+              "name": "resume",
+              "type": "string",
+              "description": "La demande en une phrase de 15 mots au plus, en français, sans rien ajouter",
+              "required": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a3",
+      "name": "Modèle Mistral",
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        280,
+        220
+      ],
+      "parameters": {
+        "model": "mistral-small-latest",
+        "options": {
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "name": "Vérification",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        620,
+        0
+      ],
+      "webhookId": "verif-1801",
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Catégorie",
+              "fieldType": "dropdown",
+              "fieldName": "categorie",
+              "defaultValue": "={{ $json.output.categorie }}",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Devis"
+                  },
+                  {
+                    "option": "Réclamation"
+                  },
+                  {
+                    "option": "Rendez-vous"
+                  },
+                  {
+                    "option": "Autre"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Résumé",
+              "fieldType": "textarea",
+              "fieldName": "resume",
+              "defaultValue": "={{ $json.output.resume }}",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "formTitle": "Vérifiez la proposition de l’IA",
+          "buttonLabel": "Enregistrer"
+        }
+      }
+    },
+    {
+      "id": "a5",
+      "name": "Enregistrement",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Demandes"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message": "={{ $('Demande').item.json.message }}",
+            "email": "={{ $('Demande').item.json.email }}",
+            "categorie": "={{ $json.categorie }}",
+            "resume": "={{ $json.resume }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "categorie",
+              "displayName": "categorie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "resume",
+              "displayName": "resume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Demande": {
+      "main": [
+        [
+          {
+            "node": "Lecture par l’IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lecture par l’IA": {
+      "main": [
+        [
+          {
+            "node": "Vérification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modèle Mistral": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Lecture par l’IA",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vérification": {
+      "main": [
+        [
+          {
+            "node": "Enregistrement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
