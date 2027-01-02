@@ -167,6 +167,9 @@
 .prose-aa a { @apply font-medium text-ink underline decoration-steel-300 underline-offset-4 hover:decoration-blue; }
 .prose-aa blockquote { @apply my-10 border-l-2 border-blue pl-6 text-2xl font-medium leading-snug tracking-tight text-ink; }
 .prose-aa strong { @apply font-semibold text-ink; }
+.prose-aa table { @apply my-8 text-[0.95rem] leading-snug; border-collapse: collapse; }
+.prose-aa th { @apply border-b border-line-strong text-left align-bottom font-semibold text-ink; padding: 0.7rem 1.5rem 0.7rem 0; }
+.prose-aa td { @apply border-b border-line align-top; min-width: 6rem; padding: 0.8rem 1.5rem 0.8rem 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
