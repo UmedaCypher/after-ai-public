@@ -1,6 +1,7 @@
 import { getArticles, getMetiers } from '@/lib/content';
 import { publishedCourses as courses } from '@/lib/courses';
 import { coursePath } from '@/lib/academie/canonique';
+import { tutoPath, tutoriels } from '@/lib/tutoriels';
 import { site } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -43,6 +44,10 @@ export function GET() {
     '## Formations',
     '',
     ...courses.map((c) => `- [${c.title}](${u(coursePath(c))}) ${c.free ? "(gratuit) " : ""}: ${c.summary}`),
+    '',
+    '## Tutoriels gratuits',
+    '',
+    ...tutoriels.map((t) => `- [${t.titre}](${u(tutoPath(t.slug))}) (${t.outil}) : ${t.resume}`),
     '',
     '## Optional',
     '',

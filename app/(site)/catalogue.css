@@ -31,3 +31,21 @@
 .fo-vedette li span {flex:none;width:14px;color:#2154d5;font-weight:600;font-variant-numeric:tabular-nums}
 @media(min-width:900px){.fo-vedette {grid-template-columns:1fr 1fr;gap:72px;padding:52px 56px}}
 @media(prefers-reduced-motion:reduce){.fo-row::before,.fo-title {transition:none}}
+
+/* Tutoriels gratuits (components/tutoriels) : mêmes lignes, avec le nom de l'outil en tête. */
+.tu-outil {grid-column:1 / -1;font-size:15px;font-weight:600;color:#2154d5}
+.tu-infos {grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--color-ink-2);font-variant-numeric:tabular-nums}
+@media(min-width:768px){
+  .tu-list .fo-row {grid-template-columns:132px minmax(0,1fr) 148px 16px}
+  .tu-outil,.tu-infos {grid-column:auto;margin-top:3px}
+  .tu-infos {flex-direction:column}
+}
+.tu-vedette {display:grid;gap:36px;overflow:hidden;padding:32px 24px 0;border-radius:24px;color:#fff}
+.tu-vedette img {display:block;width:100%;height:auto;border-radius:12px 12px 0 0}
+@media(min-width:960px){
+  .tu-vedette {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;padding:56px 0 0 56px}
+  .tu-vedette > div {padding-bottom:56px}
+  .tu-vedette img {width:auto;max-width:none;height:100%;min-height:400px;object-fit:cover;object-position:left top;border-radius:12px 0 0 0}
+  .tu-vedette figure {position:relative;min-height:400px}
+  .tu-vedette figure img {position:absolute;inset:0;width:100%}
+}

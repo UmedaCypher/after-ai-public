@@ -8,6 +8,7 @@ import { NewsletterForm } from '@/components/NewsletterForm';
 import { Atelier } from './Atelier';
 import './academie.css';
 import { FormationList, FormationVedette } from '@/components/catalogue';
+import { tutoPath, tutoriels } from '@/lib/tutoriels';
 import { exposition, familles, formations, sourceEtude } from '@/lib/catalogue';
 
 function Pictogram({index}:{index:number}) {
@@ -77,6 +78,21 @@ export default function Academie() {
             <FormationList items={formations.filter((x) => x.famille === f.slug && x !== gratuite)} />
           </div>
         ))}
+      </section>
+
+      <section id="tutoriels" className="wrap scroll-mt-24 pt-20 sm:pt-28">
+        <SectionHead title={<>Prendre un outil en main, <span className="text-steel-500">gratuitement.</span></>}
+          aside={<p className="max-w-xs text-[15px] text-ink-2">Des tutoriels pas à pas, sans inscription, avec des fichiers d’entraînement. <Link href="/academie/tutoriels/" className="link">Voir les tutoriels</Link></p>} />
+        <ul className="mt-10 grid gap-x-16 md:grid-cols-2">
+          {tutoriels.map((t) => (
+            <li key={t.slug} className="border-t border-line">
+              <Link href={tutoPath(t.slug)} className="group block py-5">
+                <span className="block text-lg font-semibold tracking-tight transition-colors group-hover:text-blue-deep">{t.outil}</span>
+                <span className="mt-1 block text-[15px] leading-relaxed text-ink-2">{t.titre}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="priorites" className="wrap section-y scroll-mt-24">
