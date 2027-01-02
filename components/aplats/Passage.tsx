@@ -29,7 +29,8 @@ export function Passage({ de, vers, type }: { de: Couleur; vers: Couleur; type: 
       }
 
       if (type === 'tuiles') {
-        const n = W < 700 ? 5 : 11, s = Math.ceil(W / n), l = Math.ceil(H / s), genres: Genre[] = ['quart', 'feuille', 'anneau', 'quart', 'demi', 'arche'];
+        // pièces carrées, en nombre entier de rangées : la première n'est jamais coupée par le haut
+        const l = Math.max(2, Math.round(H / (W / (W < 700 ? 5 : 11)))), s = H / l, n = Math.ceil(W / s), genres: Genre[] = ['quart', 'feuille', 'anneau', 'quart', 'demi', 'arche'];
         for (let j = 0; j < l; j++) for (let i = 0; i < n; i++) {
           const a = alea(i * 7 + j * 31), y = H - (j + 0.5) * s, x = (i + 0.5) * s;
           // la dernière rangée reste en pièces : le bord garde son dessin une fois le passage terminé
@@ -52,7 +53,7 @@ export function Passage({ de, vers, type }: { de: Couleur; vers: Couleur; type: 
       const n = W < 700 ? 7 : 15; let x = 0; const poids = Array.from({ length: n }, (_, i) => 0.35 + alea(i + 3) * 1.3), tot = poids.reduce((a, v) => a + v, 0);
       for (let i = 0; i < n; i++) {
         const w = poids[i] / tot * W, a = alea(i * 3 + 11), k = doux(p * 1.55 - a * 0.5);
-        const tete = Math.min(w, H * 0.4), h = mix(H * 0.04, H * (0.42 + 0.58 * alea(i * 5 + 2)), k), y = H - h;
+        const tete = Math.min(w, H * 0.4), h = mix(H * 0.04, H * (0.4 + 0.32 * alea(i * 5 + 2)), k), y = H - h;
         // une lame tramée part devant, la lame pleine la rattrape
         const trace = (y0: number) => {
           g.beginPath(); g.moveTo(x, H + 1);
@@ -64,7 +65,7 @@ export function Passage({ de, vers, type }: { de: Couleur; vers: Couleur; type: 
           g.lineTo(x + w, H + 1); g.closePath();
         };
         const av = doux(p * 1.9 - a * 0.5);
-        { trace(H - mix(H * 0.1, h + H * 0.1 + H * 0.28 * a, av)); g.fillStyle = trame(g, a > 0.5 ? 'lignes' : 'points', B, 6); g.fill(); }
+        { trace(H - mix(H * 0.1, h + H * 0.06 + H * 0.2 * a, av)); g.fillStyle = trame(g, a > 0.5 ? 'lignes' : 'points', B, 6); g.fill(); }
         trace(y); g.fillStyle = B; g.fill(); g.fillRect(x - 0.5, y + tete, w + 1, H);
         x += w;
       }
