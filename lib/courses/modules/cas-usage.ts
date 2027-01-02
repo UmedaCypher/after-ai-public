@@ -35,12 +35,17 @@ export const casUsage: Module = {
       { title: 'Risque', text: 'Que se passe-t-il si l’IA se trompe ? Une erreur facile à repérer dans un brouillon n’a rien à voir avec une erreur dans un montant facturé ou une décision concernant une personne.' },
     ] },
     { t: 'h', text: 'Les quatre cases de la matrice' },
-    { t: 'list', items: [
-      '**Prioritaire** (valeur forte, effort faible) : à lancer tout de suite, sur un périmètre limité, avec une mesure avant/après.',
-      '**À tester** (valeur forte, effort important) : intéressant, mais à préparer. Un test encadré permet de vérifier que le gain justifie l’effort.',
-      '**Plus tard** (valeur faible) : rien ne presse. On y reviendra quand l’équipe sera à l’aise avec les premiers usages.',
-      '**À écarter** : tout usage dont le risque n’est pas maîtrisable aujourd’hui, quelle que soit sa valeur apparente (données sensibles sans cadre, décision automatique sur une personne, erreur grave impossible à vérifier).',
-    ] },
+    {
+      t: 'matrix', title: 'La matrice d’une agence de voyages', x: 'Effort', y: 'Valeur', filter: 'Écartés par le filtre de risque',
+      zones: ['Prioritaire', 'À tester', 'Plus tard', 'Plus tard'],
+      points: [
+        { label: 'Répondre aux questions fréquentes des clients', x: 20, y: 74, text: '**Prioritaire.** Valeur forte, effort faible. À lancer tout de suite, sur un périmètre limité, avec une mesure avant et après.' },
+        { label: 'Construire des itinéraires à partir de dix ans de dossiers', x: 76, y: 68, text: '**À tester.** Valeur forte, effort important : il faut d’abord rassembler et trier les dossiers. Un test encadré vérifie que le gain justifie l’effort.' },
+        { label: 'Rédiger le discours annuel du directeur', x: 26, y: 20, text: '**Plus tard.** Facile, mais une fois par an. On y reviendra quand l’équipe sera à l’aise avec les premiers usages.' },
+        { label: 'Laisser l’IA rembourser seule les clients', text: '**À écarter.** Le risque n’est pas maîtrisable aujourd’hui, quelle que soit la valeur apparente. Même sort pour les données sensibles sans cadre et les décisions automatiques sur une personne.' },
+      ],
+      caption: 'Exemple fictif. Plus un point est haut, plus il rapporte ; plus il est à droite, plus il coûte à mettre en place.',
+    },
     { t: 'callout', tone: 'warn', title: 'Le filtre de risque passe avant la matrice', text: 'Un cas très rentable mais où une erreur coûterait cher (un prix envoyé sans relecture, un tri de candidatures sans regard humain) ne devient pas « prioritaire » parce qu’il fait gagner du temps. Commencez par écarter ce qui ne passe pas le filtre de risque, puis classez le reste.' },
     { t: 'h', text: 'Voir faire : Karine trie sa liste' },
     { t: 'p', text: 'Karine peut se faire aider par un assistant IA pour structurer sa réflexion. L’outil ne connaît pas son entreprise : il propose une grille, c’est elle qui apporte les chiffres et qui tranche.' },

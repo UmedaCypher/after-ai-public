@@ -21,7 +21,15 @@ export const veilleSources: Module = {
       text: 'Sa direction lui demande ce que le règlement européen sur l’intelligence artificielle change pour l’entreprise, et à quelle date. Mathieu interroge un assistant avec recherche web. La réponse arrive en vingt secondes, avec des numéros de sources entre crochets. Il hésite : peut-il la transmettre telle quelle ?',
     },
     { t: 'p', text: 'Un assistant avec recherche web lance des requêtes, lit quelques pages et rédige une synthèse en citant ce qu’il a lu. C’est un vrai progrès par rapport à un assistant qui répond de mémoire. Mais la citation ne garantit pas la fidélité : la source peut être secondaire, datée, mal comprise ou attribuée à la mauvaise phrase.' },
-    { t: 'callout', tone: 'info', title: 'Ce que montre une étude de 2025', text: 'L’Union européenne de radio-télévision (UER/EBU) et la BBC ont fait évaluer plus de 3 000 réponses de ChatGPT, Copilot, Gemini et Perplexity par 22 médias publics de 18 pays (octobre 2025). **45 %** des réponses comportaient au moins un problème important, et **31 %** des problèmes sérieux de sources : citations absentes, trompeuses ou erronées.' },
+    {
+      t: 'share', title: 'Cent réponses d’assistants sur l’actualité',
+      groups: [
+        { value: 45, label: 'comportent au moins un problème important', text: '**45 %** des réponses comportaient au moins un problème important.' },
+        { value: 31, label: 'ont un problème sérieux de sources', text: '**31 %** avaient un problème sérieux de sources : citations absentes, trompeuses ou erronées. Un numéro entre crochets ne prouve donc rien tant que vous n’avez pas ouvert le lien.' },
+      ],
+      rest: 'Les autres points : aucun problème important relevé.',
+      caption: 'Étude de l’Union européenne de radio-télévision (UER/EBU) et de la BBC, octobre 2025 : plus de 3 000 réponses de ChatGPT, Copilot, Gemini et Perplexity évaluées par 22 médias publics de 18 pays.',
+    },
     { t: 'h', text: 'Remonter à la source primaire' },
     { t: 'p', text: 'La source primaire est le document d’origine : le texte publié au Journal officiel, la décision, la statistique de l’organisme qui la produit, le rapport lui-même. Pour le droit français, Légifrance ; pour le droit européen, EUR-Lex ; pour les chiffres, l’Insee, les services statistiques des ministères ou data.gouv.fr ; pour une entreprise, son propre site ou ses comptes publiés.' },
     {

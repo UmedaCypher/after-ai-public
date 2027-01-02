@@ -21,11 +21,18 @@ export const bibliotheque: Module = {
     },
     { t: 'p', text: 'La plupart du temps gagné avec l’IA vient de **quelques tâches qui reviennent**. Une bonne demande sur une tâche récurrente vaut d’être écrite une fois pour toutes, avec des trous à remplir.' },
     { t: 'h', text: 'Transformer une demande en modèle' },
-    { t: 'compare',
-      bad: { label: 'Demande utilisée une fois', text: 'Prépare-moi l’entretien de demain avec Kevin, 19 ans, qui veut travailler dans la logistique mais n’a pas le permis.' },
-      good: { label: 'Modèle réutilisable', text: 'Prépare un entretien d’accompagnement. Profil : [âge], [projet], [freins]. Propose 6 questions ouvertes, 3 points de vigilance et 3 pistes concrètes à explorer. Ton bienveillant, langage simple.' },
+    {
+      t: 'views', title: 'De la demande d’un jour au modèle de toujours',
+      labels: ['Demande de Léa', 'Modèle à trous'],
+      lines: [
+        ['Prépare un entretien d’accompagnement.'],
+        ['Profil : ', { a: 'Kevin, 19 ans', b: '[âge]' }, ', ', { a: 'veut travailler dans la logistique', b: '[projet]' }, ', ', { a: 'n’a pas le permis', b: '[freins]' }, '.'],
+        ['Propose 6 questions ouvertes, 3 points de vigilance et 3 pistes concrètes à explorer. Ton bienveillant, langage simple.'],
+      ],
+      notes: ['Cette demande marche très bien, une fois, pour une seule personne.', 'Trois trous à remplir, et la demande sert à tous les entretiens. Le savoir-faire (structure, ton, format) n’a pas bougé.'],
+      caption: 'Exemple fictif.',
     },
-    { t: 'p', text: 'Les crochets marquent ce qui change à chaque fois. Tout le reste (structure, ton, format) est le savoir-faire que vous ne voulez plus réécrire. Remarquez aussi que le modèle ne contient **aucun prénom** : on ne garde pas de données personnelles dans une bibliothèque.' },
+    { t: 'p', text: 'Remarquez que le modèle ne contient **aucun prénom** : on ne garde pas de données personnelles dans une bibliothèque.' },
     { t: 'h', text: 'Où ranger ses modèles' },
     { t: 'list', items: [
       '**Un document partagé** de l’équipe, classé par tâche : le plus simple, et tout le monde en profite.',

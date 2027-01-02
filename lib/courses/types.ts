@@ -71,6 +71,8 @@ export type VisualBlock =
       base: string;
       parts: { label: string; text: string }[];
       resultLabel: string;
+      /** Dessin qui se compose à la place du texte (il suit les parties dans l'ordre). */
+      art?: 'affiche';
       /** `part` : indice de la partie qui transforme la ligne. */
       result: { part: number; before: string; after: string }[];
     }
@@ -90,6 +92,61 @@ export type VisualBlock =
       title: string;
       caption: string;
       segments: { text: string; label?: string; note?: string }[];
+    }
+  | {
+      /** Des échéances datées. La position d'aujourd'hui est calculée dans le navigateur : rien à mettre à jour. */
+      t: 'timeline';
+      title: string;
+      caption: string;
+      /** `date` au format AAAA-MM-JJ, `when` tel qu'on l'affiche (« 2 août 2026 »). */
+      events: { date: string; when: string; label: string; text: string }[];
+    }
+  | {
+      /** Deux axes, quatre cases, des exemples à toucher. */
+      t: 'matrix';
+      title: string;
+      caption: string;
+      x: string;
+      y: string;
+      /** Cases : haut gauche, haut droite, bas gauche, bas droite. */
+      zones: [string, string, string, string];
+      /** x et y de 0 à 100. Sans coordonnées, le point est écarté avant même d'être placé. */
+      points: { label: string; x?: number; y?: number; text: string }[];
+      /** Libellé du filtre qui écarte les points sans coordonnées. */
+      filter?: string;
+    }
+  | {
+      /** Paliers empilés, du plus étroit au plus large (pyramide) ou couches d'égale largeur. */
+      t: 'levels';
+      title: string;
+      caption: string;
+      shape: 'pyramide' | 'couches';
+      items: { label: string; text: string; sample?: string }[];
+    }
+  | {
+      /** Un pourcentage publié, montré en points sur cent. Groupes emboîtés, du plus large au plus étroit. */
+      t: 'share';
+      title: string;
+      caption: string;
+      groups: { value: number; label: string; text: string }[];
+      rest: string;
+    }
+  | {
+      /** Quelques valeurs comparées, avec un seuil éventuel. */
+      t: 'bars';
+      title: string;
+      caption: string;
+      max: number;
+      line?: { value: number; label: string };
+      items: { label: string; value: number; display: string; text: string }[];
+    }
+  | {
+      /** Un petit tableau : chaque formule allume les cellules qu'elle utilise et affiche son résultat. */
+      t: 'sheet';
+      title: string;
+      caption: string;
+      rows: string[][];
+      formulas: { label: string; formula: string; cells: string[]; at: string; result: string; text: string }[];
     };
 
 /** Médias. Fichiers dans public/academie/ ou sur R2 ; vidéos longues sur Cloudflare Stream (embed). */

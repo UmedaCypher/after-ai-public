@@ -28,12 +28,21 @@ export const servicesPublics: Module = {
       { title: 'Accueil et orientation', text: 'Aider l’agent à trouver la bonne démarche ; l’usager garde un interlocuteur humain.' },
     ] },
     { t: 'h', text: 'Les règles propres au public' },
-    { t: 'list', items: [
-      '**Transparence des décisions algorithmiques** : une décision individuelle prise sur le fondement d’un traitement algorithmique doit le mentionner explicitement, et les règles du traitement doivent être communiquées à la personne qui le demande (code des relations entre le public et l’administration, article L311-3-1).',
-      '**Décision humaine** : le droit européen des données personnelles encadre strictement les décisions entièrement automatisées qui affectent une personne. Un agent doit pouvoir examiner et s’écarter de la suggestion.',
-      '**Systèmes à haut risque** : le règlement européen sur l’IA classe à haut risque les systèmes qui évaluent l’accès à des prestations et services publics essentiels. Ils sont soumis à des obligations renforcées.',
-      '**Données** : celles des usagers ne vont que dans des outils autorisés, hébergés et contractualisés conformément aux règles de la collectivité.',
-    ] },
+    {
+      t: 'flow', title: 'Une demande d’aide, quand un outil intervient',
+      nodes: [
+        { label: 'Demande', icon: 'formulaire' }, { label: 'Outil', icon: 'ia' }, { label: 'Agent', icon: 'humain', kind: 'humain' },
+        { label: 'Décision', icon: 'document' }, { label: 'Explication', icon: 'message' },
+      ],
+      steps: [
+        { at: 0, text: 'Une association dépose son dossier. Ses données ne vont que dans un outil autorisé, hébergé et contractualisé conformément aux règles de la collectivité.' },
+        { at: 1, text: 'L’outil prépare une synthèse et une suggestion. S’il évalue l’accès à une prestation ou à un service public essentiel, le règlement européen sur l’IA le classe à **haut risque** : obligations renforcées.' },
+        { at: 2, text: 'Un agent lit le dossier. Il doit pouvoir **s’écarter de la suggestion** : le droit européen des données personnelles encadre strictement les décisions entièrement automatisées.', gate: 'J’ai examiné le dossier' },
+        { at: 3, text: 'La décision mentionne explicitement qu’un traitement algorithmique a servi à la prendre.' },
+        { at: 4, text: 'Si la personne le demande, on lui communique les règles du traitement (code des relations entre le public et l’administration, article L311-3-1).' },
+      ],
+      caption: 'Si l’agent ne peut pas expliquer la suggestion de l’outil, il ne peut pas signer la décision.',
+    },
     { t: 'callout', tone: 'info', title: 'L’État s’équipe aussi', text: 'L’État déploie ses propres outils d’IA pour les agents et a présenté en juin 2026 un plan dédié, « Notre IA ». Avant d’acheter, renseignez-vous sur ce qui existe déjà et sur les achats groupés possibles.' },
     {
       t: 'scenario',

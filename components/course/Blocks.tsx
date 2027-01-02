@@ -12,6 +12,12 @@ import { Predict } from './visuels/Predict';
 import { Build } from './visuels/Build';
 import { Views } from './visuels/Views';
 import { Anatomy } from './visuels/Anatomy';
+import { Timeline } from './visuels/Timeline';
+import { Matrix } from './visuels/Matrix';
+import { Levels } from './visuels/Levels';
+import { Share } from './visuels/Share';
+import { Bars } from './visuels/Bars';
+import { Sheet } from './visuels/Sheet';
 import { Chat } from './visuels/Chat';
 import { Vignette } from './visuels/Vignette';
 import { Scene } from './visuels/Scene';
@@ -94,6 +100,18 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             return <Views key={i} {...b} />;
           case 'anatomy':
             return <Anatomy key={i} {...b} />;
+          case 'timeline':
+            return <Timeline key={i} {...b} />;
+          case 'matrix':
+            return <Matrix key={i} {...b} />;
+          case 'levels':
+            return <Levels key={i} {...b} />;
+          case 'share':
+            return <Share key={i} {...b} />;
+          case 'bars':
+            return <Bars key={i} {...b} />;
+          case 'sheet':
+            return <Sheet key={i} {...b} />;
           case 'situation':
             return (
               <aside key={i} className="relative my-10 overflow-hidden rounded-2xl border border-line bg-white p-6 sm:p-8">

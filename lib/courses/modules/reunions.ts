@@ -27,7 +27,17 @@ export const reunions: Module = {
     { t: 'p', text: 'Des notes en style télégraphique suffisent très bien : « point budget : +12 k demandé par Sylvie, refus, revoir en mars ». L’IA s’occupe de la mise en forme.' },
     { t: 'h', text: 'Après : le compte rendu' },
     { t: 'prompt', title: 'Compte rendu', text: 'Voici mes notes de réunion : [coller].\nRédige un compte rendu en quatre parties : participants, décisions prises, actions (qui, quoi, pour quand) dans un tableau, points en suspens.\nN’ajoute aucune information absente des notes. Si une action n’a pas de responsable ou d’échéance, écris « à préciser ».' },
-    { t: 'p', text: 'La dernière consigne est essentielle : sans elle, l’IA comble les trous avec des responsables ou des dates plausibles. « À préciser » vaut mieux qu’une échéance inventée qui part dans la boîte de tout le monde.' },
+    {
+      t: 'views', title: 'Des notes de Marc au compte rendu',
+      labels: ['Ses notes', 'Le compte rendu'],
+      lines: [
+        [{ a: 'budget : +12 k demandé par Sylvie, refus, revoir en mars', b: 'Décision : la demande de 12 000 € supplémentaires est refusée. Le point sera réexaminé en mars.' }],
+        [{ a: 'véhicule en panne, Paul voit garage vendredi', b: 'Action : faire réparer le véhicule. Responsable : Paul. Échéance : vendredi.' }],
+        [{ a: 'affiche accueil à refaire !!', b: 'Action : refaire l’affiche d’accueil. Responsable : à préciser. Échéance : à préciser.' }],
+      ],
+      notes: ['Trois lignes griffonnées pendant la réunion. Cela suffit.', 'Personne n’a dit qui refait l’affiche, et le compte rendu le montre. Sans la dernière consigne, l’IA aurait comblé le trou avec un nom et une date plausibles, partis dans la boîte de tout le monde.'],
+      caption: 'Exemple fictif. L’IA a mis en forme, elle n’a rien ajouté.',
+    },
     {
       t: 'sort',
       title: 'Exercice · Enregistrer ou pas ?',

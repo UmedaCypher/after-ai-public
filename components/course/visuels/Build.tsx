@@ -3,11 +3,12 @@ import { nb } from '../typo';
 import { useState } from 'react';
 import type { VisualBlock } from '@/lib/courses';
 import { Figure, Controls } from './Figure';
+import { Affiche } from './Affiche';
 import { useSteps } from './useSteps';
 
 type Props = Extract<VisualBlock, { t: 'build' }>;
 
-export function Build({ title, caption, base, parts, resultLabel, result }: Props) {
+export function Build({ title, caption, base, parts, resultLabel, result, art }: Props) {
   const s = useSteps(parts.length + 1, (i) => (i === 0 ? 2600 : 3800));
   // Le lecteur peut activer les parties dans l'ordre qu'il veut ; sinon elles suivent la lecture.
   const [own, setOwn] = useState<boolean[] | null>(null);
@@ -34,7 +35,8 @@ export function Build({ title, caption, base, parts, resultLabel, result }: Prop
         </div>
         <div>
           <p className="vz-side">{resultLabel}</p>
-          <div className="vz-sheet">
+          {art && <Affiche on={on} />}
+          <div className="vz-sheet" data-art={art}>
             {result.map((r, k) => (
               <p key={k} data-c={r.part} data-on={on[r.part]}>
                 <span key={String(on[r.part])} className="swap-in">{on[r.part] ? nb(r.after) : nb(r.before)}</span>

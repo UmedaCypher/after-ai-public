@@ -23,12 +23,22 @@ export const valeurOrganisation: Module = {
     { t: 'p', text: 'L’IA générative ne remplace pas un service ni un métier : elle intervient sur des **tâches**. Rédiger un premier jet, retrouver une information dans un corpus, résumer, classer, reformuler. Une organisation crée de la valeur avec l’IA quand elle repère les tâches où ces capacités font gagner du temps ou de la qualité, et qu’elle organise la vérification humaine qui va avec.' },
     { t: 'callout', tone: 'info', title: 'Où en sont les entreprises françaises', text: 'Selon l’INSEE (enquête sur les technologies de l’information dans les entreprises, 2025), **18 %** des sociétés de 10 personnes ou plus utilisaient au moins une technologie d’IA en 2025, soit huit points de plus qu’en 2024, et 58 % des sociétés de 250 personnes ou plus. Parmi celles qui ne l’utilisent pas, **71 %** déclarent ne pas en voir l’utilité. Le premier frein n’est donc pas la technologie : c’est l’identification des usages.' },
     { t: 'h', text: 'Quatre critères pour juger une tâche' },
-    { t: 'cards', items: [
-      { title: '1. Volume et répétition', text: 'La tâche revient souvent et prend du temps : courriers types, comptes rendus, réponses à des questions fréquentes. Un gain de quelques minutes répété cent fois par mois compte davantage qu’un gain spectaculaire mais rare.' },
-      { title: '2. Matière textuelle', text: 'La tâche consiste à lire, écrire, résumer ou reformuler du langage. C’est le terrain où les assistants actuels sont les plus solides. Le calcul exact et la donnée chiffrée le sont beaucoup moins.' },
-      { title: '3. Vérification possible', text: 'Une personne compétente peut contrôler le résultat rapidement. Si vérifier prend autant de temps que faire, le gain disparaît. Si personne ne peut vérifier, le risque apparaît.' },
-      { title: '4. Données autorisées', text: 'Les informations nécessaires peuvent être confiées à l’outil choisi : pas de données personnelles sensibles ni de secrets d’affaires dans un outil non contractualisé.' },
-    ] },
+    {
+      t: 'flow', title: 'Une tâche passe les quatre filtres',
+      nodes: [
+        { label: 'Tâche', icon: 'document' }, { label: 'Volume', icon: 'boucle' }, { label: 'Texte', icon: 'message' },
+        { label: 'Vérification', icon: 'humain', kind: 'humain' }, { label: 'Données', icon: 'dossier' }, { label: 'Essai', icon: 'valide' },
+      ],
+      steps: [
+        { at: 0, text: 'Prenons une tâche courante et posons quatre questions.', sample: 'Rédiger les comptes rendus de réunion' },
+        { at: 1, text: '**Volume et répétition** : revient-elle souvent ? Un gain de quelques minutes répété cent fois par mois compte davantage qu’un gain spectaculaire mais rare.', sample: 'Oui : plusieurs par semaine' },
+        { at: 2, text: '**Matière textuelle** : s’agit-il de lire, écrire, résumer, reformuler ? C’est là que les assistants sont les plus solides. Le calcul exact et la donnée chiffrée le sont beaucoup moins.', sample: 'Oui : des notes à mettre en forme' },
+        { at: 3, text: '**Vérification possible** : une personne compétente peut-elle contrôler vite ? Si vérifier prend autant de temps que faire, le gain disparaît. Si personne ne peut vérifier, le risque apparaît.', sample: 'Oui : un participant relit en cinq minutes' },
+        { at: 4, text: '**Données autorisées** : les informations peuvent-elles être confiées à l’outil choisi ? Pas de données personnelles sensibles ni de secrets d’affaires dans un outil non contractualisé.', sample: 'Oui, sauf les réunions sur des situations individuelles' },
+        { at: 5, text: 'Quatre oui : la tâche mérite un essai. Un seul non suffit à l’arrêter, ou à revoir son périmètre.' },
+      ],
+      caption: 'Exemple fictif. Refaites le trajet avec une tâche de votre service.',
+    },
     { t: 'h', text: 'Là où la valeur est réelle' },
     { t: 'list', items: [
       '**Premiers jets d’écrits courants** : courriers, notes, fiches, offres d’emploi, réponses à des réclamations. Côté public comme côté entreprise, c’est le gisement le plus large et le plus sûr, à condition de relire.',

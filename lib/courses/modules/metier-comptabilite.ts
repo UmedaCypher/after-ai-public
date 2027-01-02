@@ -31,11 +31,14 @@ export const metierComptabilite: Module = {
       { title: 'Reste humain : la validation', text: 'Choix d’imputation discutable, traitement fiscal, signature, responsabilité : ce qui engage le cabinet et le client ne se délègue pas.' },
     ] },
     { t: 'h', text: 'Facturation électronique : le calendrier' },
-    { t: 'p', text: 'Selon impots.gouv.fr, la réforme se déploie en deux temps :' },
-    { t: 'list', items: [
-      '**1er septembre 2026** : toutes les entreprises, quelle que soit leur taille, doivent être en mesure de **recevoir** des factures électroniques. Les grandes entreprises et les entreprises de taille intermédiaire doivent **émettre** leurs factures électroniquement et transmettre leurs données de transaction et de paiement (e-reporting).',
-      '**1er septembre 2027** : l’émission et l’e-reporting deviennent obligatoires pour les **PME et les micro-entreprises**.',
-    ] },
+    {
+      t: 'timeline', title: 'La réforme se déploie en deux temps',
+      events: [
+        { date: '2026-09-01', when: '1er septembre 2026', label: 'Recevoir, pour tous', text: 'Toutes les entreprises, quelle que soit leur taille, doivent être en mesure de **recevoir** des factures électroniques. Les grandes entreprises et les entreprises de taille intermédiaire doivent **émettre** leurs factures électroniquement et transmettre leurs données de transaction et de paiement (e-reporting).' },
+        { date: '2027-09-01', when: '1er septembre 2027', label: 'Émettre, pour les PME', text: 'L’émission et l’e-reporting deviennent obligatoires pour les **PME et les micro-entreprises**.' },
+      ],
+      caption: 'Source : impots.gouv.fr.',
+    },
     { t: 'callout', tone: 'tip', title: 'Pour le portefeuille de Karim', text: 'Ses 45 clients sont des PME ou des micro-entreprises : ils reçoivent déjà des factures électroniques et devront les émettre au 1er septembre 2027. L’année 2027 est celle de la préparation : choix d’une plateforme agréée, mise à jour du logiciel de facturation, vérification des données clients.' },
     { t: 'callout', tone: 'warn', title: 'Vérifiez toujours le calendrier à la source', text: 'Les assistants IA confondent souvent les anciennes dates de la réforme (plusieurs fois reportée) avec le calendrier en vigueur. Toute date communiquée à un client se vérifie sur impots.gouv.fr ou economie.gouv.fr.' },
     { t: 'h', text: 'Secret professionnel et contrôle' },

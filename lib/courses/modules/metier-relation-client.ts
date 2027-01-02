@@ -38,7 +38,22 @@ export const metierRelationClient: Module = {
       '**Ne pas trancher le droit à la légère** : une affirmation sur les droits du client (garantie, rétractation) se vérifie dans la documentation interne ou auprès du service juridique.',
       '**Indiquer la médiation** : tout professionnel doit permettre au consommateur de recourir gratuitement à un médiateur de la consommation en cas de litige non résolu (economie.gouv.fr). Une réponse finale de refus doit le rappeler.',
     ] },
-    { t: 'callout', tone: 'warn', title: 'Toujours une porte vers un humain', text: 'Un client qui demande à parler à quelqu’un, qui exprime de la détresse ou qui revient pour la troisième fois doit être transféré à un conseiller. Un agent conversationnel qui tourne en boucle détruit la confiance plus vite qu’il ne fait gagner du temps.' },
+    {
+      t: 'flow', title: 'Toujours une porte vers un humain',
+      nodes: [
+        { label: 'Client', icon: 'message' }, { label: 'Agent IA', icon: 'ia' }, { label: 'Signal', icon: 'oeil' },
+        { label: 'Conseiller', icon: 'humain', kind: 'humain' }, { label: 'Base', icon: 'dossier' },
+      ],
+      steps: [
+        { at: 0, text: 'Une question arrive sur le site.', sample: '« Où en est ma commande ? »' },
+        { at: 1, text: 'L’agent conversationnel dit qu’il est une IA et répond aux demandes simples à partir de la base de l’entreprise.' },
+        { at: 0, text: 'Le client réécrit. Le ton a changé.', sample: '« C’est la troisième fois que je vous écris. »' },
+        { at: 2, text: 'Trois signaux imposent le transfert : la personne demande quelqu’un, exprime de la détresse, ou revient pour la troisième fois.', gate: 'Passer la main' },
+        { at: 3, text: 'Le conseiller reprend avec l’historique sous les yeux. Le client n’a rien à répéter.' },
+        { at: 4, text: 'Ce qui manquait à l’agent est ajouté à la base de connaissances : la prochaine personne ne butera pas au même endroit.' },
+      ],
+      caption: 'Exemple fictif. Un agent qui tourne en boucle détruit la confiance plus vite qu’il ne fait gagner du temps.',
+    },
     { t: 'h', text: 'Voir faire : une réclamation' },
     { t: 'chat', messages: [
       { role: 'user', text: 'Client : tondeuse reçue avec une roue cassée, il est très mécontent, deuxième contact. Notre politique : remplacement de la pièce sous 5 jours ouvrés ou reprise du produit, au choix du client. Pas de geste commercial sans accord du responsable. Rédige une réponse courtoise, qui reconnaît le problème, propose les deux options et n’ajoute aucune promesse.' },

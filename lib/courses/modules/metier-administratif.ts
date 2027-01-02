@@ -29,11 +29,21 @@ export const metierAdministratif: Module = {
     ] },
     { t: 'callout', tone: 'info', title: 'Lire ces chiffres avec prudence', text: 'Ces études mesurent un potentiel, sur des nomenclatures différentes et dans des pays différents. Elles indiquent où le travail va changer ; elles ne disent pas combien d’emplois disparaîtront. La meilleure protection reste de maîtriser les nouveaux outils et de renforcer ce qui reste humain.' },
     { t: 'h', text: 'La semaine de Claire' },
-    { t: 'p', text: '**Lundi, le courrier.** Quinze courriels en attente. Claire demande à l’IA de les trier par urgence et de proposer des réponses courtes pour les demandes simples. Elle relit chacune et en réécrit deux : l’IA avait promis un délai que l’entreprise ne peut pas tenir. **Ce qui est accéléré : le premier jet.**' },
-    { t: 'p', text: '**Mardi, la réunion de direction.** À partir de ses notes, Claire obtient un compte rendu structuré et un tableau des actions. Les décisions sans responsable apparaissent « à préciser ». Elle fait valider le compte rendu par la directrice avant diffusion. **Ce qui est transformé : Claire passe moins de temps à rédiger et davantage à faire suivre les actions.**' },
-    { t: 'p', text: '**Mercredi, les fournisseurs.** Trois devis de fournitures à comparer. L’IA produit un tableau comparatif à partir des documents fournis ; Claire vérifie les montants ligne à ligne et appelle un fournisseur pour une option ambiguë. **Ce qui reste humain : la négociation et la relation.**' },
-    { t: 'p', text: '**Jeudi, la procédure.** Les nouveaux arrivants posent toujours les mêmes questions. Claire transforme ses notes éparses en une fiche « Bienvenue » claire, puis la fait relire par la responsable RH. **Gain : une demi-journée, et des questions en moins pendant des mois.**' },
-    { t: 'p', text: '**Vendredi, l’accueil.** Un client mécontent appelle. Aucun outil n’intervient pendant l’appel : Claire écoute, rassure, prend des notes. Ensuite seulement, elle s’aide de l’IA pour rédiger le courriel de suivi. **Ce qui reste humain : l’écoute et le jugement.**' },
+    {
+      t: 'flow', title: 'Cinq jours, cinq façons de travailler avec l’IA',
+      nodes: [
+        { label: 'Lundi', icon: 'message' }, { label: 'Mardi', icon: 'document' }, { label: 'Mercredi', icon: 'tableur' },
+        { label: 'Jeudi', icon: 'plan' }, { label: 'Vendredi', icon: 'humain', kind: 'humain' },
+      ],
+      steps: [
+        { at: 0, text: '**Le courrier.** Quinze courriels en attente. L’IA les trie par urgence et propose des réponses courtes aux demandes simples. Claire relit chacune et en réécrit deux : l’IA avait promis un délai que l’entreprise ne peut pas tenir.', sample: 'Accéléré : le premier jet' },
+        { at: 1, text: '**La réunion de direction.** À partir de ses notes, Claire obtient un compte rendu structuré et un tableau des actions. Les décisions sans responsable apparaissent « à préciser ». La directrice valide avant diffusion.', sample: 'Transformé : moins de rédaction, plus de suivi des actions' },
+        { at: 2, text: '**Les fournisseurs.** Trois devis à comparer. L’IA produit un tableau à partir des documents fournis ; Claire vérifie les montants ligne à ligne et appelle un fournisseur pour une option ambiguë.', sample: 'Reste humain : la négociation et la relation' },
+        { at: 3, text: '**La procédure.** Les nouveaux arrivants posent toujours les mêmes questions. Claire transforme ses notes éparses en une fiche « Bienvenue », puis la fait relire par la responsable RH.', sample: 'Gain : une demi-journée, et des questions en moins pendant des mois' },
+        { at: 4, text: '**L’accueil.** Un client mécontent appelle. Aucun outil n’intervient pendant l’appel : Claire écoute, rassure, prend des notes. Ensuite seulement, elle s’aide de l’IA pour rédiger le courriel de suivi.', sample: 'Reste humain : l’écoute et le jugement' },
+      ],
+      caption: 'Selon le jour, la tâche est accélérée, transformée ou inchangée. Le poste, lui, reste entier.',
+    },
     { t: 'h', text: 'Les règles du poste' },
     { t: 'list', items: [
       '**Données personnelles** : pas de dossier de salarié, de coordonnées clients ou de pièce d’identité dans un outil non autorisé par l’entreprise.',

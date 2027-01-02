@@ -29,6 +29,22 @@ export const metierCommunication: Module = {
       { title: 'Ce qu’elle transforme', text: 'Le métier glisse de la production vers la direction éditoriale : briefer, choisir, corriger, garantir la cohérence de la marque et la vérité des allégations.' },
       { title: 'Ce qui reste humain', text: 'La stratégie, la relation avec la presse et les partenaires, l’arbitrage en situation de crise, la décision de publier et la responsabilité de ce qui est publié.' },
     ] },
+    {
+      t: 'flow', title: 'Trois semaines, et deux feux verts humains',
+      nodes: [
+        { label: 'Faits validés', icon: 'document' }, { label: 'Premier jet', icon: 'ia' }, { label: 'Relecture', icon: 'humain', kind: 'humain' },
+        { label: 'Déclinaisons', icon: 'skill' }, { label: 'Accord', icon: 'humain', kind: 'humain' }, { label: 'Publication', icon: 'envoi' },
+      ],
+      steps: [
+        { at: 0, text: 'Claire réunit la ligne éditoriale et les faits confirmés par le service qualité.', sample: 'Farine locale, sortie en magasin, points de vente' },
+        { at: 1, text: 'L’IA rédige un communiqué à partir de ces seuls éléments.', sample: '« Trois ans de recherche, une farine locale… »' },
+        { at: 2, text: '« Trois ans de recherche » n’est dans aucun document. Si l’ajout passe ici, il sera recopié partout ensuite.', gate: 'Retirer l’ajout' },
+        { at: 3, text: 'Le communiqué validé devient une publication professionnelle, trois variantes courtes et une lettre d’information.' },
+        { at: 4, text: 'Dernière lecture, format par format : rien n’a été ajouté en cours de route, les mentions obligatoires y sont.', gate: 'Bon à publier' },
+        { at: 5, text: 'La campagne part. Quelqu’un en répond.' },
+      ],
+      caption: 'Exemple fictif. Une erreur corrigée à la première relecture coûte une minute ; après les déclinaisons, elle est dans cinq formats.',
+    },
     { t: 'h', text: 'Semaine 1 : la ligne éditoriale et le communiqué' },
     { t: 'p', text: 'Claire commence par une **fiche de ligne éditoriale** de quinze lignes : ton, mots à employer et à éviter, allégations autorisées par le service qualité, mentions obligatoires. Elle la colle en tête de chaque demande. Sans ce cadre, l’IA écrit une communication générique qui ressemble à celle de tout le monde.' },
     { t: 'prompt', title: 'Modèle · Premier jet d’un communiqué', text: 'Tu es rédacteur pour une PME agroalimentaire. Voici notre ligne éditoriale : [coller la fiche]. Voici les faits validés : [produit, date de sortie, points de vente, allégations validées par le service qualité]. Rédige un communiqué de presse de 2 500 signes maximum. N’ajoute aucun chiffre, aucune allégation santé ou environnementale, aucune citation qui ne figure pas dans les faits fournis. Signale entre crochets les informations qui te manquent.' },

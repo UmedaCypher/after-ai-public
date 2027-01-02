@@ -21,11 +21,15 @@ export const territoireDonnees: Module = {
       text: 'Un article titre : « 40 % des emplois de la région menacés par l’IA ». Florence doit présenter la semaine suivante la stratégie emploi-formation en assemblée. Elle demande à ses services ce que vaut ce chiffre, et ce que l’on sait vraiment de l’effet de l’IA sur les emplois de son territoire.',
     },
     { t: 'p', text: 'Pour parler sérieusement de l’IA et de l’emploi sur un territoire, il faut croiser trois couches d’information, qui viennent de sources différentes et ne répondent pas à la même question.' },
-    { t: 'cards', items: [
-      { title: '1. L’exposition des métiers', text: 'Quelle part des tâches d’un métier un système d’IA pourrait réaliser ou assister ? Ces indicateurs sont construits à l’échelle nationale ou internationale, à partir de descriptions de tâches.' },
-      { title: '2. La structure de l’emploi local', text: 'Combien de personnes exercent chaque métier sur le territoire ? C’est ce qui permet de passer d’une exposition par métier à une exposition du territoire.' },
-      { title: '3. La dynamique du marché du travail', text: 'Où les employeurs recrutent-ils, sur quels métiers les difficultés sont-elles fortes ? Ce sont les besoins d’aujourd’hui, que l’IA ne fait pas disparaître.' },
-    ] },
+    {
+      t: 'levels', shape: 'couches', title: 'Trois couches à superposer',
+      items: [
+        { label: 'L’exposition des métiers', text: 'Quelle part des tâches d’un métier un système d’IA pourrait réaliser ou assister ? Ces indicateurs sont construits à l’échelle nationale ou internationale, à partir de descriptions de tâches.', sample: 'Répond à : quels métiers vont changer ?' },
+        { label: 'La structure de l’emploi local', text: 'Combien de personnes exercent chaque métier sur le territoire ? C’est ce qui permet de passer d’une exposition par métier à une exposition du territoire.', sample: 'Répond à : combien de personnes, ici ?' },
+        { label: 'La dynamique du marché du travail', text: 'Où les employeurs recrutent-ils, sur quels métiers les difficultés sont-elles fortes ? Ce sont les besoins d’aujourd’hui, que l’IA ne fait pas disparaître.', sample: 'Répond à : où manque-t-on déjà de monde ?' },
+      ],
+      caption: 'Le « 40 % » de l’article ne montre, au mieux, que la première couche.',
+    },
     { t: 'h', text: 'Exposé ne veut pas dire supprimé' },
     { t: 'p', text: 'L’Organisation internationale du travail estime qu’**un travailleur sur quatre** dans le monde occupe un métier présentant un certain degré d’exposition à l’IA générative, et que la plupart des emplois seront **transformés plutôt que rendus superflus**, parce que l’intervention humaine reste nécessaire (OIT, « Generative AI and Jobs: 2025 Update », mai 2025). Une exposition mesure un potentiel technique sur des tâches. Elle ne dit ni si les employeurs adopteront l’IA, ni à quel rythme, ni si l’emploi baissera, se transformera ou augmentera.' },
     { t: 'callout', tone: 'warn', title: 'Le glissement à éviter', text: '« 40 % des emplois sont exposés » devient vite « 40 % des emplois vont disparaître ». Ce sont deux affirmations différentes. La première décrit des tâches ; la seconde est une prévision que presque aucune étude sérieuse ne fait.' },

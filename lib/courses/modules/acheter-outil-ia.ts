@@ -31,10 +31,21 @@ export const acheterOutil: Module = {
     { t: 'h', text: 'Étape 2 : choisir la voie d’achat (acheteurs publics)' },
     { t: 'list', items: [
       '**Dispense de procédure** : depuis le 1er avril 2026, un marché de fournitures ou de services dont la valeur estimée est inférieure à **60 000 € HT** peut être passé sans publicité ni mise en concurrence préalables (décret n° 2025-1386 du 29 décembre 2025 ; le seuil était de 40 000 € HT). L’acheteur doit tout de même choisir une offre pertinente, faire bon usage des deniers publics et ne pas contracter systématiquement avec le même opérateur (article R2122-8 du code de la commande publique).',
-      '**Valeur estimée sur toute la durée** : on additionne licences, abonnements, formation et options sur toute la durée du contrat, reconductions comprises. Un abonnement de 2 000 € par mois sur trois ans dépasse le seuil. Découper artificiellement un besoin pour rester sous le seuil est interdit.',
+      '**Valeur estimée sur toute la durée** : on additionne licences, abonnements, formation et options sur toute la durée du contrat, reconductions comprises. Découper artificiellement un besoin pour rester sous le seuil est interdit.',
       '**Centrale d’achat** : un acheteur qui passe par une centrale d’achat comme l’**UGAP** est considéré comme ayant respecté ses obligations de publicité et de mise en concurrence pour les achats concernés (article L2113-4 du code de la commande publique). Vérifiez ce que contient réellement l’offre référencée et à quelles conditions.',
       '**Outils de l’État** : pour les administrations de l’État, la direction interministérielle du numérique (**DINUM**) met à disposition des agents des outils, dont l’assistant **Albert**. Les collectivités ont intérêt à se renseigner sur ce qui est mutualisé ou ouvert avant de lancer un achat.',
     ] },
+    {
+      t: 'bars', title: 'Un abonnement à 2 000 € par mois, sur la durée', max: 80000,
+      line: { value: 60000, label: 'Seuil : 60 000 € HT' },
+      items: [
+        { label: 'Un an', value: 24000, display: '24 000 €', text: 'Sur un an, l’achat paraît modeste et la dispense de procédure semble acquise.' },
+        { label: 'Deux ans', value: 48000, display: '48 000 €', text: 'Avec une reconduction, on reste sous le seuil. Mais ce calcul oublie encore la formation et les options.' },
+        { label: 'Deux ans et demi', value: 60000, display: '60 000 €', text: 'Le seuil est atteint : il faut être **inférieur** à 60 000 € HT pour se passer de publicité et de mise en concurrence.' },
+        { label: 'Trois ans', value: 72000, display: '72 000 €', text: 'Le contrat prévu pour trois ans dépasse le seuil dès sa signature. C’est cette valeur totale qui compte, reconductions comprises.' },
+      ],
+      caption: 'Exemple de calcul, montants hors taxes. On estime la valeur sur toute la durée du contrat, jamais sur la première année.',
+    },
     { t: 'callout', tone: 'info', title: 'Hébergement et données sensibles', text: 'La qualification **SecNumCloud**, délivrée par l’ANSSI, atteste qu’une offre d’hébergement respecte des exigences de sécurité élevées, dont une protection contre l’application de lois extra-européennes. La loi du 21 mai 2024 visant à sécuriser et réguler l’espace numérique (article 31) impose ce niveau de protection pour les données sensibles des administrations de l’État et de certains organismes publics ; la direction des affaires juridiques du ministère de l’Économie a publié une fiche technique sur sa mise en œuvre en mai 2026. Pour une collectivité ou une entreprise, ce n’est pas toujours obligatoire, mais c’est un critère pertinent dès que les données sont sensibles.' },
     { t: 'h', text: 'Étape 3 : les questions à poser à l’éditeur' },
     { t: 'cards', items: [

@@ -28,8 +28,16 @@ export const emploiEtudes: Module = {
       { title: 'Supprimé', text: 'Un poste qui disparaît réellement. Cela s’observe après coup, dans les données d’emploi, et non dans une projection.' },
     ] },
     { t: 'h', text: 'Ce que disent les grandes études' },
+    {
+      t: 'share', title: 'Cent emplois dans le monde, selon l’OIT (2025)',
+      groups: [
+        { value: 25, label: 'ont un certain degré d’exposition', text: '**Un travailleur sur quatre** occupe un métier présentant un certain degré d’exposition à l’IA générative. Exposé : une partie des tâches pourrait être faite ou aidée par l’IA.' },
+        { value: 3.3, label: 'sont dans la catégorie la plus exposée', text: 'La catégorie la plus exposée tient en trois points et un tiers : 4,7 % des emplois occupés par des femmes, contre 2,4 % pour les hommes. Et même ici, exposé ne veut pas dire supprimé.' },
+      ],
+      rest: 'Les autres points : des emplois non exposés.',
+      caption: 'Conclusion de l’OIT : la plupart des emplois seront transformés plutôt que rendus superflus. Un titre de presse peut retenir 25 ou 3,3 en citant la même étude.',
+    },
     { t: 'cards', items: [
-      { title: 'OIT (2025)', text: 'Selon l’Organisation internationale du travail, **un travailleur sur quatre** dans le monde occupe un métier présentant un certain degré d’exposition à l’IA générative. Seuls **3,3 %** des emplois relèvent de la catégorie la plus exposée (4,7 % des emplois occupés par des femmes, contre 2,4 % pour les hommes). Conclusion de l’OIT : la plupart des emplois seront **transformés plutôt que rendus superflus**.' },
       { title: 'FMI (2024)', text: 'Le Fonds monétaire international estime qu’environ **40 %** des emplois dans le monde et **60 %** dans les économies avancées sont exposés à l’IA. Il ajoute qu’environ **la moitié** des emplois exposés pourraient en bénéficier par des gains de productivité.' },
       { title: 'Forum économique mondial (2025)', text: 'Les employeurs interrogés pour le « Future of Jobs Report 2025 » anticipent d’ici 2030 la création de **170 millions** d’emplois et la disparition de **92 millions**, soit un solde de 78 millions, toutes causes confondues (technologie, démographie, transition écologique). Ils estiment que **39 %** des compétences actuelles seront transformées ou dépassées.' },
       { title: 'Insee (2026)', text: 'En France, **18 %** des entreprises de 10 salariés ou plus utilisaient au moins une technologie d’IA en 2025, contre 10 % en 2024, pour une moyenne européenne de 20 % (Insee Première n° 2120, juillet 2026). L’adoption progresse vite, mais reste minoritaire.' },

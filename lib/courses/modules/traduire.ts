@@ -26,7 +26,24 @@ export const traduire: Module = {
       bad: { label: 'Demande sans contexte', text: 'Traduis en allemand : nous ne pouvons pas accorder de remise mais nous offrons les frais de port.' },
       good: { label: 'Demande avec contexte', text: 'Traduis ce courriel en allemand pour un client professionnel, acheteur dans une entreprise. Registre : vouvoiement (Sie), ton courtois et ferme. Garde exactement la date et les montants. « Frais de port » doit être rendu par « Versandkosten ». Ensuite, retraduis ta version en français, mot à mot, pour que je vérifie le sens.' },
     },
-    { t: 'p', text: 'La **retraduction** est le contrôle à la portée de tous : si la version revenue en français dit « nous pourrions envisager une remise », la traduction a changé votre position. Vérifiez en priorité les chiffres, les dates, les négations et les verbes d’engagement (« nous garantissons », « nous pourrions »).' },
+    {
+      t: 'flow', title: 'La retraduction : faire revenir le texte en français',
+      nodes: [
+        { label: 'Français', icon: 'document' }, { label: 'Allemand', icon: 'ia' }, { label: 'Retour', icon: 'boucle' },
+        { label: 'Comparaison', icon: 'humain', kind: 'humain' }, { label: 'Envoi', icon: 'envoi' },
+      ],
+      loop: { from: 3, to: 1, label: 'Corriger' },
+      steps: [
+        { at: 0, text: 'La position validée par la responsable d’Inès.', sample: '« Nous ne pouvons pas accorder de remise. »' },
+        { at: 1, text: 'La traduction est fluide. Inès ne lit pas l’allemand : elle ne peut pas savoir si elle est juste.', sample: '« Wir könnten einen Rabatt in Erwägung ziehen. »' },
+        { at: 2, text: 'Elle demande à l’outil de retraduire sa version en français, mot à mot.', sample: '« Nous pourrions envisager une remise. »' },
+        { at: 3, text: 'La traduction a **changé sa position**. À comparer en priorité : les chiffres, les dates, les négations et les verbes d’engagement (« nous garantissons », « nous pourrions »).' },
+        { at: 1, text: 'Elle signale l’écart et demande une correction.', sample: '« Wir können keinen Rabatt gewähren. »' },
+        { at: 3, text: 'Nouveau retour en français : « Nous ne pouvons pas accorder de remise. »', gate: 'Le sens est le même' },
+        { at: 4, text: 'Le courriel part, avec la bonne date et la bonne position.' },
+      ],
+      caption: 'Exemple fictif. Un contrôle à la portée de tous, même sans connaître la langue. Pour un document engageant, il ne remplace pas un traducteur.',
+    },
     { t: 'h', text: 'Trois limites à connaître' },
     { t: 'cards', items: [
       { title: 'Les documents engageants', text: 'Contrat, conditions générales, offre chiffrée, communication publique : faites relire par une personne de langue maternelle ou un traducteur professionnel. Une nuance mal rendue peut engager votre organisation.' },

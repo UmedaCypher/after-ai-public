@@ -38,11 +38,18 @@ export const metierRh: Module = {
     { t: 'callout', tone: 'info', title: 'Le calendrier du « haut risque » après l’Omnibus numérique', text: 'Les obligations applicables aux systèmes à haut risque de l’annexe III, dont le recrutement, devaient s’appliquer le 2 août 2026. Le règlement « Omnibus numérique sur l’IA » (règlement (UE) 2026/1744, publié au Journal officiel de l’Union le 24 juillet 2026) les a reportées au **2 décembre 2027**. Ce report ne suspend ni le Code du travail, ni le RGPD, ni l’interdiction de la reconnaissance des émotions au travail : un outil de tri doit déjà être pertinent, transparent et non discriminant.' },
     { t: 'callout', tone: 'warn', title: 'Le risque propre à l’IA', text: 'Un outil qui apprend à partir des recrutements passés peut reproduire leurs déséquilibres, sans qu’aucun critère interdit n’apparaisse explicitement : un code postal, une interruption de carrière ou un prénom peuvent suffire à écarter des profils. L’employeur reste responsable des effets de l’outil qu’il utilise.' },
     { t: 'h', text: 'Voir faire : une offre d’emploi' },
-    { t: 'compare',
-      bad: { label: 'Offre générée sans consignes', text: 'Jeune et dynamique, vous rejoindrez une équipe de 25-35 ans. Disponibilité totale, sans contraintes familiales. Français langue maternelle exigé. Habiter à moins de 10 km.' },
-      good: { label: 'Offre relue et cadrée', text: 'Vous rejoindrez une équipe de maintenance de huit personnes. Missions : diagnostic et réparation des lignes de production. Profil : expérience de deux ans en maintenance industrielle, habilitation électrique. Horaires en 2 × 8, astreintes un week-end sur quatre. Poste ouvert à toutes et à tous.' },
+    {
+      t: 'views', title: 'La même offre, avant et après relecture',
+      labels: ['Générée sans consigne', 'Relue et cadrée'],
+      lines: [
+        ['Vous rejoindrez une équipe ', { a: 'jeune et dynamique de 25-35 ans', b: 'de maintenance de huit personnes' }, '.'],
+        [{ a: '', b: 'Missions : diagnostic et réparation des lignes de production. Profil : expérience de deux ans en maintenance industrielle, habilitation électrique.' }],
+        [{ a: 'Disponibilité totale, sans contraintes familiales.', b: 'Horaires en 2 × 8, astreintes un week-end sur quatre.' }],
+        [{ a: 'Français langue maternelle exigé. Habiter à moins de 10 km.', b: 'Poste ouvert à toutes et à tous.' }],
+      ],
+      notes: ['L’âge, la situation de famille, la langue maternelle et le lieu de résidence : quatre critères qui exposent à une discrimination. Et rien sur le travail lui-même.', 'L’offre décrit le poste, les compétences et les contraintes réelles. Chacun peut juger s’il peut les tenir.'],
+      caption: 'Exemple fictif. Passez d’une version à l’autre : les critères personnels ont laissé place aux contraintes du poste.',
     },
-    { t: 'p', text: 'Dans la première version, l’âge, la situation de famille, la langue maternelle et le lieu de résidence sont autant de critères qui exposent à une discrimination. La seconde décrit le poste et les compétences, et énonce les contraintes réelles (horaires, astreintes) au lieu de critères personnels.' },
     { t: 'chat', messages: [
       { role: 'user', text: 'Relis cette offre d’emploi et signale toute formulation qui pourrait renvoyer à un critère de discrimination de l’article L1132-1 du Code du travail (âge, sexe, situation de famille, origine, lieu de résidence, apparence, santé…). Pour chaque formulation, propose une alternative centrée sur les compétences ou les contraintes réelles du poste.' },
       { role: 'ai', text: '« Jeune et dynamique » et « 25-35 ans » renvoient à l’âge : préférez « vous aimez le travail en équipe et les environnements rythmés ». « Sans contraintes familiales » renvoie à la situation de famille : décrivez plutôt les horaires et astreintes. « Français langue maternelle » peut renvoyer à l’origine : indiquez le niveau de français nécessaire au poste. « À moins de 10 km » renvoie au lieu de résidence : précisez plutôt les contraintes d’astreinte, si elles le justifient.' },

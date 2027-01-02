@@ -26,7 +26,19 @@ export const conseillerEmploi: Module = {
       { title: 'Rédiger', text: 'Synthèses d’entretien, courriers aux partenaires, bilans : à partir de vos notes, sans données identifiantes dans un outil non autorisé.' },
       { title: 'Animer un atelier', text: 'Déroulé, exercices, supports adaptés au niveau du groupe.' },
     ] },
-    { t: 'callout', tone: 'warn', title: 'Les données des personnes accompagnées', text: 'Situation familiale, santé, justice, ressources : ce sont des données sensibles. Elles ne vont jamais dans un outil grand public. Utilisez l’outil autorisé par votre structure, ou des profils anonymisés (« jeune de 19 ans, sans permis, projet logistique »).' },
+    { t: 'callout', tone: 'warn', title: 'Les données des personnes accompagnées', text: 'Situation familiale, santé, justice, ressources : ce sont des données sensibles. Elles ne vont jamais dans un outil grand public. Utilisez l’outil autorisé par votre structure, ou des profils anonymisés.' },
+    {
+      t: 'views', title: 'Ce que Samir sait, ce que l’outil reçoit',
+      labels: ['Notes de Samir', 'Profil transmis'],
+      lines: [
+        [{ a: 'Kévin Morel, né le 12 mars 2007', b: 'Jeune de 19 ans' }, ', ', { a: 'hébergé chez sa tante à Roubaix', b: 'zone urbaine' }, '.'],
+        ['Projet : logistique. Pas de permis.'],
+        [{ a: 'Suivi pour une dépression, audience au tribunal le mois prochain.', b: '' }],
+        ['Demande : cinq questions ouvertes pour préparer notre prochain entretien.'],
+      ],
+      notes: ['Tout est utile à Samir pour accompagner. Presque rien n’est nécessaire pour préparer des questions.', 'L’outil a ce qu’il faut pour aider : l’âge, le projet, le frein principal. La santé et la justice n’ont pas quitté le bureau.'],
+      caption: 'Personne fictive.',
+    },
     { t: 'h', text: 'Pour vos publics : les bons réflexes' },
     { t: 'p', text: 'Vos publics utilisent déjà l’IA, ou vont le faire. Votre rôle n’est pas de l’interdire, mais d’apprendre trois réflexes, à transmettre en atelier :' },
     { t: 'list', ordered: true, items: [

@@ -29,11 +29,15 @@ export const choisirSonOutil: Module = {
     ] },
     { t: 'callout', tone: 'info', title: 'Les offres changent vite', text: 'Noms, prix et fonctions évoluent tous les quelques mois. Retenez la logique de choix ci-dessous plutôt qu’un classement : il serait périmé avant la fin de l’année.' },
     { t: 'h', text: 'Trois niveaux de confidentialité' },
-    { t: 'list', ordered: true, items: [
-      '**Version grand public (gratuite ou individuelle)** : selon les réglages, vos conversations peuvent être conservées et servir à améliorer les modèles. Réservée aux contenus sans donnée personnelle ni information confidentielle.',
-      '**Version professionnelle souscrite par votre employeur** : contrat, engagement de non-réutilisation des données pour l’entraînement, administration centralisée. Le bon niveau pour la plupart des documents de travail, dans le respect de la charte interne.',
-      '**Outil interne ou hébergé par l’organisation** : pour les données les plus sensibles. Côté public, l’État déploie ses propres outils pour les agents (plan « Notre IA », juin 2026) : demandez à votre service numérique lesquels sont autorisés.',
-    ] },
+    {
+      t: 'levels', shape: 'pyramide', title: 'Plus le document est sensible, plus on monte',
+      items: [
+        { label: 'Outil interne', text: 'Hébergé ou choisi par l’organisation pour les données les plus sensibles. Côté public, l’État déploie ses propres outils pour les agents (plan « Notre IA », juin 2026) : demandez à votre service numérique lesquels sont autorisés.', sample: 'Exemple : un dossier social, une pièce médicale' },
+        { label: 'Version professionnelle', text: 'Souscrite par votre employeur : contrat, engagement de non-réutilisation des données pour l’entraînement, administration centralisée. Le bon niveau pour la plupart des documents de travail, dans le respect de la charte interne.', sample: 'Exemple : une note interne, un projet de devis' },
+        { label: 'Version grand public', text: 'Gratuite ou individuelle. Selon les réglages, vos conversations peuvent être conservées et servir à améliorer les modèles. Réservée aux contenus sans donnée personnelle ni information confidentielle.', sample: 'Exemple : reformuler un texte déjà publié' },
+      ],
+      caption: 'Le tableau d’absences de Julien, avec les noms des agents, n’avait rien à faire tout en bas.',
+    },
     { t: 'h', text: 'Trois questions avant de coller un texte' },
     { t: 'list', items: [
       '**Contient-il des données personnelles** (noms, coordonnées, santé, situation sociale) ? Si oui, anonymisez ou passez à un outil autorisé.',
