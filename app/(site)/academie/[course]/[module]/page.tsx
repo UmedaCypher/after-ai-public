@@ -9,6 +9,7 @@ import { Quiz } from '@/components/course/Quiz';
 import { Listen } from '@/components/course/Listen';
 import { plainText } from '@/components/course/plain';
 import { assertAccessMap } from '@/lib/academie/acces-rules';
+import { modulePath } from '@/lib/academie/canonique';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCourse(p.course);
   const m = c?.modules.find((x) => x.slug === p.module);
   if (!c || !m) return {};
-  const meta = pageMeta({ title: m.title, description: m.summary, path: `/academie/${c.slug}/${m.slug}/` });
+  const meta = pageMeta({ title: m.title, description: m.summary, path: modulePath(m.slug) });
   return c.draft ? { ...meta, robots: { index: false, follow: false } } : meta;
 }
 

@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getArticles, getMetiers } from '@/lib/content';
 import { rubriques } from '@/lib/rubriques';
 import { publishedCourses as courses } from '@/lib/courses';
-import { formations } from '@/lib/catalogue';
+import { coursePath, openModulePaths } from '@/lib/academie/canonique';
 import { site } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -30,10 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     ...articles.map((a) => ({ url: u(`/actualites/${a.slug}/`), lastModified: a.updated ?? a.date, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...getMetiers().map((m) => ({ url: u(`/carriere/metiers/${m.slug}/`), changeFrequency: 'monthly' as const, priority: 0.7 })),
-    ...courses.flatMap((c) => [
-      { url: u(`/academie/${c.slug}/`), changeFrequency: 'monthly' as const, priority: 0.8 },
-      ...(c.free ? c.modules : c.modules.slice(0, 1)).map((m) => ({ url: u(`/academie/${c.slug}/${m.slug}/`), changeFrequency: 'monthly' as const, priority: 0.5 })),
-    ]),
-    ...formations.filter((f) => !f.href).map((f) => ({ url: u(`/academie/formations/${f.slug}/`), changeFrequency: 'monthly' as const, priority: 0.6 })),
+    // Une adresse par formation et par module : les autres pages y renvoient (lib/academie/canonique.ts).
+    ...[...new Set(courses.map(coursePath))].map((p) => ({ url: u(p), changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...openModulePaths().map((p) => ({ url: u(p), changeFrequency: 'monthly' as const, priority: 0.5 })),
   ];
 }
