@@ -12,7 +12,7 @@ export type ReadBlock =
   | { t: 'p'; text: string }
   | { t: 'h'; text: string }
   | { t: 'list'; items: string[]; ordered?: boolean }
-  | { t: 'callout'; tone: 'info' | 'tip' | 'warn'; title: string; text: string }
+  | { t: 'callout'; tone: 'info' | 'tip' | 'warn'; title: string; text: string; /** Liens sous le texte, vers d'autres pages du site. */ liens?: { label: string; href: string }[] }
   | { t: 'prompt'; title: string; text: string }
   | { t: 'compare'; bad: { label: string; text: string }; good: { label: string; text: string } }
   | { t: 'cards'; items: { title: string; text: string; /** Vignette animée au-dessus du titre (components/course/visuels/Vignette.tsx). */ illus?: VignetteName }[] }
@@ -23,6 +23,8 @@ export type ReadBlock =
   | { t: 'table'; title: string; head: string[]; rows: string[][]; note?: string }
   /** Code ou données à copier : les retours à la ligne et l'indentation sont conservés. */
   | { t: 'code'; title: string; text: string }
+  /** Capture ou document produit par le montage du module. Fichier dans public/academie/. `alt` décrit ce qu'il montre ; `minWidth` : largeur sous laquelle l'image défile au lieu de rapetisser. */
+  | { t: 'image'; src: string; alt: string; caption: string; width: number; height: number; minWidth?: number }
   /** Situation réelle qui ouvre un module : qui, quoi, l'enjeu. */
   | { t: 'situation'; who: string; text: string; /** Scène animée au-dessus du texte (components/course/visuels/Scene.tsx). */ scene?: SceneName };
 
@@ -197,6 +199,8 @@ export type ExerciseBlock =
       /** Repérer les passages faux d'un texte (une réponse d'IA, par exemple). */
       t: 'spot';
       title: string;
+      /** Étiquette au-dessus du texte. Par défaut : « Réponse de l'assistant ». */
+      label?: string;
       instructions: string;
       /** Le texte, découpé en segments ; les segments faux portent l'explication. */
       segments: { text: string; wrong?: string }[];

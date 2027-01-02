@@ -61,3 +61,8 @@ Options de blocs existants :
 - Les textes des visuels sont lus par « Écouter ce module » (`components/course/plain.ts`).
 - Les figures démarrent à l'écran, s'arrêtent à la fin, ont pause et pas à pas. En mouvement réduit, rien ne démarre seul et les dessins affichent leur état final.
 - Couleurs et styles : `app/(site)/visuels.css`. Fond des encarts : dégradé bleu vers blanc et petits points, accents bleu, marine et bleu gris. Pas de violet.
+
+## Image et code long
+
+- `image` : une capture ou un document réellement produit pendant le montage (fichier dans `public/academie/`). `minWidth` la fait défiler sur téléphone au lieu de la réduire. Ces fichiers sont publics : rien de confidentiel.
+- `code` : au-delà d'une trentaine de lignes, le bloc défile sur place. Les scripts et workflows des formations expertes sont dans `lib/courses/modules/expert-code/` ; ils reprennent les fichiers exécutés pendant les essais.

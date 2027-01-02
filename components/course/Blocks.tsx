@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Block } from '@/lib/courses';
 import { Inline } from './Inline';
 import { CopyPrompt } from './CopyPrompt';
@@ -58,6 +59,11 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
               <aside key={i} className={`my-8 rounded-2xl border p-6 ${t.box}`}>
                 <p className="flex items-center gap-2.5 text-[15px] font-semibold text-ink"><span className={`h-2 w-2 rounded-full ${t.dot}`} />{b.title}</p>
                 <p className="mt-2 text-base"><Inline text={b.text} /></p>
+                {b.liens && (
+                  <ul className="mt-3 space-y-1.5 text-base">
+                    {b.liens.map((l) => <li key={l.href}><Link href={l.href} className="font-medium text-ink underline underline-offset-4">{l.label}</Link></li>)}
+                  </ul>
+                )}
               </aside>
             );
           }
@@ -65,6 +71,16 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             return <CopyPrompt key={i} title={b.title} text={b.text} />;
           case 'code':
             return <CopyPrompt key={i} title={b.title} text={b.text} code />;
+          case 'image':
+            return (
+              <figure key={i} className="my-8 overflow-hidden rounded-2xl border border-line bg-white">
+                <div className="overflow-x-auto" tabIndex={b.minWidth ? 0 : undefined} role={b.minWidth ? 'region' : undefined} aria-label={b.minWidth ? b.alt : undefined}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" className="block h-auto w-full max-w-none" style={{ minWidth: b.minWidth }} />
+                </div>
+                <figcaption className="border-t border-line px-5 py-4 text-[15px] text-ink-2"><Inline text={b.caption} /></figcaption>
+              </figure>
+            );
           case 'table':
             return (
               <figure key={i} className="my-8 overflow-hidden rounded-2xl border border-line bg-white">

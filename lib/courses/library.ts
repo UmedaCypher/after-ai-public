@@ -46,10 +46,11 @@ import { metierDroit } from './modules/metier-droit';
 import { managerIa } from './modules/manager-ia';
 import { developperIa } from './modules/developper-ia';
 import { modulesMetiersAvances } from './modules/metiers-avances';
+import { modulesExperts } from './modules/experts';
 
 /**
  * Bibliothèque de modules : chaque module est écrit une fois et peut servir dans plusieurs formations.
- * Codes de la feuille de route : S socle, T tâches, M métiers, C carrière, P piloter, A cas avancés par métier.
+ * Codes de la feuille de route : S socle, T tâches, M métiers, C carrière, P piloter, A cas avancés par métier, E automatisations expertes.
  */
 const all: Module[] = [
   ...premiersPas.modules, // S1 à S5
@@ -65,6 +66,7 @@ const all: Module[] = [
   metierAdministratif, metierRelationClient, metierComptabilite, metierRh, metierCommunication, metierCommercial,
   metierDroit, managerIa, developperIa, // M1 à M9
   ...modulesMetiersAvances, // A1 et suivants
+  ...modulesExperts, // E1 à E10
 ];
 
 export const library = new Map(all.map((m) => [m.slug, m]));

@@ -37,5 +37,8 @@ insert into public.courses (slug, title, status, price_cents) values
   ('ia-architecture-travaux', 'L’IA pour l’architecture et les travaux : cas avancés', 'disponible', 7900),
   ('ia-journalistes', 'L’IA pour les journalistes : cas avancés', 'disponible', 7900),
   ('ia-traducteurs', 'L’IA pour les traducteurs : cas avancés', 'disponible', 7900),
-  ('ia-formateurs', 'L’IA pour les formateurs : cas avancés', 'disponible', 7900)
+  ('ia-formateurs', 'L’IA pour les formateurs : cas avancés', 'disponible', 7900),
+  ('automatiser-demandes-gmail-jira-n8n', 'Automatiser les demandes clients avec Gmail, n8n et Jira', 'disponible', 14900),
+  ('automatiser-rapport-excel-powerpoint', 'Automatiser un rapport mensuel, d’Excel à PowerPoint avec Claude Code', 'disponible', 14900),
+  ('automatiser-production-visuels-adobe', 'Automatiser la production de visuels avec Jira, InDesign et Claude', 'disponible', 14900)
 on conflict (slug) do update set title = excluded.title, status = excluded.status, price_cents = excluded.price_cents;
