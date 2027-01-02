@@ -15,7 +15,7 @@ export const ingenieurEssais: Module = {
     'Documenter un résultat pour qu’un collègue le refasse dans un an',
   ],
   blocks: [
-    { t: 'situation', who: 'Bastien, ingénieur d’essais dans un bureau d’études en mécanique', text: 'Dix points de mesure, une éprouvette d’acier de 10 mm de diamètre. Bastien charge le fichier dans un assistant et demande le module d’Young. Réponse : « **51,4 GPa**, avec un R² de 0,99996, ce qui traduit une excellente qualité de mesure. » Une belle courbe l’accompagne. Le rapport est presque prêt. L’acier est à environ 210.' },
+    { t: 'situation', who: 'Bastien, ingénieur d’essais dans un bureau d’études en mécanique', text: 'Dix points de mesure, une éprouvette d’acier de 10 mm de diamètre. Bastien charge le fichier dans un assistant et demande le module d’Young. Réponse : « 51,4 GPa, avec un R² de 0,99996, ce qui traduit une excellente qualité de mesure. » Une belle courbe l’accompagne. Le rapport est presque prêt. L’acier est à environ 210.' },
     { t: 'p', text: 'Le R² est vrai. Il dit que les points sont alignés, pas que la pente est juste. L’erreur est ailleurs : le script a pris le diamètre pour un rayon, la section est quatre fois trop grande, la contrainte et le module quatre fois trop petits. Rien n’a planté, et rien n’a prévenu.' },
     { t: 'h', text: 'Les données' },
     { t: 'code', title: 'traction.csv', text: `force_kN,allongement_mm

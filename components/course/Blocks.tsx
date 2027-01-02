@@ -62,7 +62,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           case 'table':
             return (
               <figure key={i} className="my-8 overflow-hidden rounded-2xl border border-line bg-white">
-                <figcaption className="border-b border-line px-5 py-4 text-[15px] font-semibold text-ink">{b.title}</figcaption>
+                <figcaption className="border-b border-line px-5 py-4 text-[15px] font-semibold text-ink">{b.title}<span className="mt-1 block text-[13px] font-normal text-muted sm:hidden">Faites glisser pour voir toutes les colonnes</span></figcaption>
                 <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={b.title}>
                   <table className="w-full min-w-[34rem] border-collapse text-left text-[14.5px] leading-snug">
                     <thead>

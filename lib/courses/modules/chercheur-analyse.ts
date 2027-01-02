@@ -15,7 +15,7 @@ export const chercheurAnalyse: Module = {
     'Livrer une analyse qu’un autre peut relancer et contester',
   ],
   blocks: [
-    { t: 'situation', who: 'Rémi, postdoctorant en biologie cellulaire', text: 'Trois souris témoins, trois souris traitées, cinq cellules mesurées par souris. Rémi dépose le tableau de 30 lignes dans un assistant : « Y a-t-il un effet du traitement ? » L’assistant lance un test de Student et répond : « Différence très significative, **p = 0,0001**. » La figure est prête, avec ses étoiles. En réunion, une collègue demande : « Ton n, c’est 15 ou c’est 3 ? »' },
+    { t: 'situation', who: 'Rémi, postdoctorant en biologie cellulaire', text: 'Trois souris témoins, trois souris traitées, cinq cellules mesurées par souris. Rémi dépose le tableau de 30 lignes dans un assistant : « Y a-t-il un effet du traitement ? » L’assistant lance un test de Student et répond : « Différence très significative, p = 0,0001. » La figure est prête, avec ses étoiles. En réunion, une collègue demande : « Ton n, c’est 15 ou c’est 3 ? »' },
     { t: 'p', text: 'C’est toute la question. Le traitement a été donné à des **souris**, pas à des cellules. Cinq cellules d’une même souris se ressemblent : elles répètent la mesure, pas l’expérience. Compter quinze observations indépendantes, c’est prétendre en savoir cinq fois plus que l’on n’en sait. On parle de **pseudo-réplication**.' },
     { t: 'h', text: 'Les deux analyses, sur les mêmes données' },
     { t: 'code', title: 'analyse.py', text: `from statistics import mean

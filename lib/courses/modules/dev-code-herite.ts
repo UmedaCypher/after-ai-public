@@ -15,7 +15,7 @@ export const devCodeHerite: Module = {
     'Présenter au métier les comportements surprenants, sous forme de décisions à prendre',
   ],
   blocks: [
-    { t: 'situation', who: 'Amel, développeuse dans une entreprise de vente en ligne de pièces détachées', text: 'La fonction prix_ttc a neuf ans, pas de test, et trois personnes l’ont quittée avant Amel. Il faut y ajouter un tarif. Elle ouvre son agent de code : « Nettoie cette fonction et ajoute des tests. » Deux minutes plus tard, tout est vert. Trois semaines après, la comptabilité signale des factures qui diffèrent d’un centime. Les tests étaient verts parce que l’agent les avait écrits **après** sa refonte, d’après son propre code.' },
+    { t: 'situation', who: 'Amel, développeuse dans une entreprise de vente en ligne de pièces détachées', text: 'La fonction prix_ttc a neuf ans, pas de test, et trois personnes l’ont quittée avant Amel. Il faut y ajouter un tarif. Elle ouvre son agent de code : « Nettoie cette fonction et ajoute des tests. » Deux minutes plus tard, tout est vert. Trois semaines après, la comptabilité signale des factures qui diffèrent d’un centime. Les tests étaient verts parce que l’agent les avait écrits après sa refonte, d’après son propre code.' },
     { t: 'code', title: 'remise.py · l’original', text: `def prix_ttc(lignes, client):
     t = 0
     for l in lignes:
