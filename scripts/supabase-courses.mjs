@@ -14,7 +14,8 @@ const cents = (price) => {
   return Math.round(parseFloat(m[1].replace(',', '.')) * 100);
 };
 
-const rows = formations.map((f) => `  (${q(f.slug)}, ${q(f.title)}, ${q(f.status)}, ${cents(f.price)})`);
+// Une fiche « Sur devis » n'a pas de prix : elle garde la ligne créée par les migrations.
+const rows = formations.filter((f) => !/devis/i.test(f.price)).map((f) => `  (${q(f.slug)}, ${q(f.title)}, ${q(f.status)}, ${cents(f.price)})`);
 const sql = `-- Généré par scripts/supabase-courses.mjs depuis lib/catalogue.ts. Ne pas modifier à la main.
 insert into public.courses (slug, title, status, price_cents) values
 ${rows.join(',\n')}

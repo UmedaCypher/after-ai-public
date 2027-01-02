@@ -16,6 +16,7 @@ export function plainText(m: Module): string {
       case 'views': out.push(b.title, ...b.notes, b.caption); break;
       case 'anatomy': out.push(b.title, ...b.segments.filter((x) => x.note).map((x) => `${x.label}. ${x.note}`), b.caption); break;
       case 'cards': out.push(...b.items.map((c) => `${c.title}. ${c.text}`)); break;
+      case 'table': out.push(`${b.title}.`, ...b.rows.map((r) => r.map((c, i) => (i ? `${b.head[i]} : ${c}` : c)).join(', '))); break;
     }
   }
   return out.map((s) => strip(s).trim()).filter(Boolean).map((s) => (/[.!?:]$/.test(s) ? s : s + '.')).join(' ');

@@ -1,0 +1,85 @@
+import type { Module } from '../types';
+
+/** A5 · Designer UX : analyser des entretiens utilisateurs avec une trace jusqu'au verbatim. */
+export const uxEntretiens: Module = {
+  slug: 'ux-analyser-des-entretiens',
+  code: 'A5',
+  title: 'Designer UX : de huit entretiens à des constats que l’on peut vérifier',
+  minutes: 30,
+  updated: '2027-01-02',
+  summary: 'Coder huit transcriptions avec un assistant, relier chaque constat à des verbatims réels, chercher les contre-exemples et savoir ce qu’un utilisateur simulé ne dira jamais.',
+  objectives: [
+    'Préparer des transcriptions pseudonymisées et numérotées, exploitables par un assistant',
+    'Faire coder les entretiens avec une grille fermée, puis contrôler le codage',
+    'Écrire un constat relié à ses verbatims et à ses contre-exemples',
+    'Décider quand des répondants simulés sont utiles, et quand ils trompent',
+  ],
+  blocks: [
+    { t: 'situation', who: 'Sofia, designer UX dans une mutuelle', text: 'Huit entretiens de 45 minutes sur la demande de remboursement en ligne, et un atelier vendredi. Sofia colle les huit transcriptions dans un assistant et demande « les principaux irritants ». Elle obtient six thèmes impeccables, avec citations. Le chef de produit en relève une : « Je me sens abandonné par l’application. » Qui l’a dit ? Sofia cherche. Personne.' },
+    { t: 'p', text: 'La synthèse était convaincante parce qu’elle ressemblait à toutes les synthèses. L’assistant a lissé les paroles, fondu deux personnes en une, et reformulé une idée en citation. Pour que l’analyse tienne devant une équipe, il faut pouvoir descendre de chaque constat **jusqu’à la phrase prononcée**, en moins d’une minute.' },
+    { t: 'h', text: 'Préparer la matière' },
+    { t: 'list', items: [
+      '**Un identifiant par personne** (P1 à P8) et un numéro par prise de parole : P3-041. C’est cette référence, et non la citation, que l’assistant devra fournir.',
+      '**Pseudonymiser avant l’envoi** : noms, numéros d’adhérent, communes, pathologies. Un entretien pour une mutuelle contient vite des données de santé, que le RGPD protège particulièrement.',
+      '**Annoncer l’usage** : le participant doit savoir que l’entretien est enregistré, transcrit, analysé avec un outil d’IA, et combien de temps vous le gardez.',
+      '**Garder l’hésitation** : « oui, enfin… si on veut » n’est pas un oui. Refusez les transcriptions « nettoyées ».',
+    ] },
+    { t: 'code', title: 'Extrait de transcription préparée', text: 'P3-040 | SM : Vous avez su que la demande était partie ?\nP3-041 | P3 : Ben… j’ai eu un écran vert. Après, est-ce que c’est parti, je sais pas.\nP3-042 | SM : Qu’est-ce que vous avez fait ?\nP3-043 | P3 : J’ai fait une capture. Au cas où.\nP6-018 | P6 : Moi je renvoie toujours par courrier aussi. Les deux.\nP7-029 | P7 : C’est clair, j’ai reçu le mail dans la minute, nickel.' },
+    { t: 'views', title: 'Ce qu’une transcription « nettoyée » fait disparaître', labels: ['Parole d’origine', 'Version nettoyée'], notes: [
+      'On entend le doute, la capture d’écran « au cas où » et le double envoi. Trois pistes de conception.',
+      'Tout est clair, poli, et faux : la personne semble rassurée. L’irritant a disparu avant l’analyse.',
+    ], lines: [
+      ['P3 : ', { a: 'Ben… j’ai eu un écran vert. Après, est-ce que c’est parti, je sais pas.', b: 'J’ai vu un écran de confirmation.' }],
+      ['P3 : ', { a: 'J’ai fait une capture. Au cas où.', b: 'J’ai conservé la confirmation.' }],
+      ['P6 : ', { a: 'Moi je renvoie toujours par courrier aussi. Les deux.', b: 'J’utilise l’application et le courrier.' }],
+    ], caption: 'Demandez une transcription littérale, hésitations comprises. Entretiens fictifs.' },
+    { t: 'h', text: 'Coder avec une grille fermée' },
+    { t: 'p', text: 'Ne demandez pas des thèmes : demandez un **codage**. Lisez vous-même deux entretiens, écrivez une grille de huit à douze codes avec leur définition, puis faites-la appliquer aux huit. L’assistant devient un codeur rapide que vous pouvez contredire, ligne par ligne.' },
+    { t: 'table', title: 'Trois codes de la grille de Sofia', head: ['Code', 'Définition', 'Compte', 'Ne compte pas'], rows: [
+      ['PREUVE', 'Cherche ou fabrique une preuve de l’envoi', 'Capture d’écran, double envoi, appel', 'Lire le courriel de confirmation'],
+      ['STATUT', 'Ne sait pas où en est la demande', '« Je sais pas si c’est parti »', 'Trouver le délai trop long'],
+      ['PIÈCE', 'Hésite sur le document à joindre', 'Joint deux documents « pour être sûr »', 'Document illisible à l’envoi'],
+    ], note: 'La colonne « Ne compte pas » fait l’essentiel du travail : c’est elle qui évite les codes fourre-tout.' },
+    { t: 'prompt', title: 'Demande · Coder un entretien', text: 'Tu codes UN entretien utilisateur (P3) avec la grille fournie. N’invente aucun code.\nPour chaque prise de parole du participant qui correspond à un code, rends une ligne : référence, code, extrait copié mot à mot (12 mots maximum), certitude (sûre ou à discuter).\nUne prise de parole peut recevoir deux codes, ou aucun.\nIgnore les paroles de l’intervieweuse.\nTermine par les passages qui te semblent importants et qui n’entrent dans aucun code : je déciderai s’il faut en créer un.\nN’écris ni synthèse, ni recommandation.' },
+    { t: 'p', text: 'Un entretien par conversation, pour éviter que P5 déteigne sur P6. Ensuite, contrôlez. Recodez vous-même un entretien **sans regarder** le codage de l’assistant, puis comparez. Chaque désaccord vient soit d’une erreur de l’outil, soit d’une définition floue : corrigez la grille et relancez.' },
+    { t: 'callout', tone: 'tip', title: 'Le test des guillemets', text: 'Avant tout atelier, cherchez chaque citation dans la transcription avec Ctrl+F (ou Cmd+F). Si la chaîne exacte n’existe pas, la citation disparaît de la présentation. Ce test prend cinq minutes et aurait suffi à Sofia.' },
+    { t: 'h', text: 'Du codage au constat' },
+    { t: 'p', text: 'Un constat utile dit ce qui se passe, chez qui, dans quelles conditions, et ce qui le contredit. Huit entretiens ne donnent pas un pourcentage : écrivez « cinq personnes sur huit », jamais « 62 % des adhérents ».' },
+    { t: 'compare', bad: { label: 'Constat lisse', text: 'Les utilisateurs manquent de confiance et souhaitent être rassurés tout au long de leur parcours.' }, good: { label: 'Constat vérifiable', text: 'Après l’envoi, 5 personnes sur 8 fabriquent leur propre preuve (capture, double envoi par courrier, appel) : P1, P3, P4, P6, P8. L’écran vert ne dit ni ce qui a été reçu, ni quand. Contre-exemple : P7, rassuré par un courriel arrivé aussitôt ; P2 et P5 n’en parlent pas.' } },
+    { t: 'prompt', title: 'Demande · Chercher ce qui contredit', text: 'Voici un constat et le tableau complet des extraits codés : [constat] [tableau].\n1. Liste les références qui contredisent ou nuancent le constat.\n2. Liste les participants dont on ne sait rien sur ce point.\n3. Propose deux autres explications compatibles avec les mêmes extraits.\n4. Dis quelle question il faudrait poser pour trancher.\nNe reformule pas le constat pour le sauver.' },
+    { t: 'h', text: 'Et les utilisateurs simulés ?' },
+    { t: 'p', text: 'Des plateformes proposent d’interroger des « utilisateurs synthétiques ». Le **Nielsen Norman Group** a comparé en 2026 les réponses de 604 professionnels réels et de 120 répondants générés à une même question ouverte. La conclusion principale était identique. Mais les humains employaient plus de 50 formulations différentes, et les répondants simulés une douzaine seulement. Le détail rare, celui qui change une conception, avait disparu.' },
+    { t: 'table', title: 'Quand s’en servir', head: ['Besoin', 'Répondants simulés', 'Vraies personnes'], rows: [
+      ['Tester la clarté d’un guide d’entretien', 'Oui, avant le premier rendez-vous', 'Puis un entretien d’essai'],
+      ['Lister des hypothèses à vérifier', 'Oui, notées comme hypothèses', 'Pour les vérifier'],
+      ['Découvrir un contournement comme la capture d’écran', 'Non', 'Oui'],
+      ['Décider de supprimer une étape du parcours', 'Non', 'Oui, avec les données d’usage'],
+    ] },
+    { t: 'sort', title: 'Exercice 1 · Contrôlez le codage', instructions: 'L’assistant a codé ces extraits PREUVE. Appliquez la définition du tableau.', columns: ['Codage correct', 'Codage à corriger'], items: [
+      { text: 'P6 : « Moi je renvoie toujours par courrier aussi. Les deux. »', col: 0, why: 'Double envoi : la personne fabrique une preuve.' },
+      { text: 'P7 : « J’ai reçu le mail dans la minute, nickel. »', col: 1, why: 'La grille l’exclut : lire la confirmation n’est pas fabriquer une preuve. C’est même un contre-exemple à garder.' },
+      { text: 'P3 : « J’ai fait une capture. Au cas où. »', col: 0, why: 'Capture d’écran, cas cité dans la définition.' },
+      { text: 'P1 : « Trois semaines, c’est long quand même. »', col: 1, why: 'Plainte sur le délai : ni PREUVE, ni STATUT. Peut-être un code manquant.' },
+      { text: 'P8 : « J’ai appelé, juste pour qu’on me dise oui c’est bon. »', col: 0, why: 'L’appel sert de preuve.' },
+    ] },
+    { t: 'rewrite', title: 'Exercice 2 · Redressez ce constat', instructions: 'Données : P2, P4 et P5 ont joint deux documents « pour être sûrs ». P1 et P7 ont trouvé la bonne pièce du premier coup grâce à l’exemple en image. Les autres n’en parlent pas.', start: '38 % des adhérents sont perdus face aux pièces justificatives et réclament un parcours plus simple.', criteria: [
+      { label: 'Compte des personnes, sans pourcentage', keywords: ['3 personnes', 'trois personnes', 'sur 8', 'sur huit'] },
+      { label: 'Cite les participants', keywords: ['P2', 'P4', 'P5'] },
+      { label: 'Décrit un comportement observé', keywords: ['joint', 'joignent', 'deux documents', 'envoient'] },
+      { label: 'Donne le contre-exemple', keywords: ['P1', 'P7', 'exemple en image', 'image'] },
+    ], model: 'Au moment de joindre la pièce, 3 personnes sur 8 (P2, P4, P5) envoient deux documents « pour être sûres ». P1 et P7 trouvent la bonne pièce du premier coup et citent l’exemple en image. Les trois autres n’abordent pas le sujet. À vérifier : P2, P4 et P5 avaient-ils vu l’exemple ?' },
+    { t: 'keypoints', items: [
+      'Demandez un codage sur une grille fermée, puis construisez vous-même la synthèse.',
+      'Chaque citation se retrouve mot à mot dans la transcription, sinon elle sort.',
+      'Recodez un entretien à l’aveugle pour tester la grille autant que l’outil.',
+      'Cinq personnes sur huit ne font pas un pourcentage.',
+      'Les répondants simulés préparent le terrain et effacent l’inattendu.',
+    ] },
+  ],
+  quiz: [
+    { q: 'L’assistant et vous codez différemment un même passage. Que faites-vous d’abord ?', options: ['Vous gardez la version de l’assistant, plus constante', 'Vous relisez la définition du code', 'Vous supprimez le passage'], answer: 1, explain: 'Le désaccord révèle souvent une définition ambiguë. La préciser améliore le codage de tous les entretiens.' },
+    { q: 'Pourquoi coder un entretien par conversation ?', options: ['Pour éviter que les propos d’un participant soient attribués à un autre', 'Pour obtenir une synthèse plus longue', 'Parce que les assistants refusent les longs textes'], answer: 0, explain: 'Mélanger les entretiens favorise les fusions de personnes, l’erreur la plus difficile à repérer ensuite.' },
+    { q: 'Qu’a montré la comparaison du Nielsen Norman Group en 2026 ?', options: ['Les répondants simulés se trompent sur tout', 'Ils remplacent les humains dans tous les cas', 'Même conclusion principale, mais une diversité de réponses très réduite'], answer: 2, explain: 'Une douzaine de formulations contre plus de 50 chez les humains : utile pour une tendance, trompeur pour découvrir.' },
+    { q: 'Une citation parfaite pour votre atelier est introuvable dans la transcription. Que faire ?', options: ['La présenter comme une paraphrase, sans guillemets', 'La retirer et chercher un verbatim réel', 'La garder : elle résume bien l’esprit'], answer: 1, explain: 'Sans source, même la paraphrase n’a pas d’appui. Repartez des références codées.' },
+  ],
+};

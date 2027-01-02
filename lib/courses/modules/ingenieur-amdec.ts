@@ -1,0 +1,96 @@
+import type { Module } from '../types';
+
+/** A13 · Ingénieur : préparer et challenger une AMDEC. */
+export const ingenieurAmdec: Module = {
+  slug: 'ingenieur-preparer-une-amdec',
+  code: 'A13',
+  title: 'Ingénieur : préparer une AMDEC avec l’IA sans remplir un tableau pour rien',
+  minutes: 30,
+  updated: '2027-01-02',
+  summary: 'Partir des fonctions d’une doseuse, obtenir des modes de défaillance utiles plutôt qu’une liste interminable, et garder la cotation entre les mains du groupe.',
+  objectives: [
+    'Construire la base fonctionnelle qui évite une AMDEC générique',
+    'Utiliser un assistant comme contradicteur : défaillances oubliées, causes communes, effets en aval',
+    'Expliquer pourquoi deux défaillances de même criticité ne se traitent pas de la même façon',
+    'Animer une séance où l’IA prépare et où le groupe cote et décide',
+  ],
+  blocks: [
+    { t: 'situation', who: 'Nour, ingénieure méthodes dans une usine de compléments alimentaires', text: 'Nouvelle doseuse de poudre, AMDEC à présenter dans dix jours. Nour demande à un assistant « une AMDEC complète d’une doseuse ». Elle reçoit 140 lignes cotées, de « panne moteur » à « erreur humaine ». Le groupe de travail passe deux heures à lire. Personne ne parle de la poudre qui colle par temps humide, que tous les conducteurs de ligne connaissent.' },
+    { t: 'p', text: 'Cent quarante lignes plausibles fatiguent le groupe et donnent l’impression que tout est couvert. L’assistant connaît les doseuses en général. Il ignore la vôtre : sa poudre, son climat, ses nettoyages, son historique. La préparation consiste à lui donner ce contexte, puis à l’utiliser pour **trouver ce qui manque**, et non pour remplir.' },
+    { t: 'h', text: 'Commencer par les fonctions' },
+    { t: 'p', text: 'Un mode de défaillance est la façon dont une fonction n’est pas remplie. Sans fonction précise, on obtient des pannes de composants. Avec elle, on obtient des effets sur le produit. Écrivez les fonctions vous-même, avec leur niveau attendu.' },
+    { t: 'table', title: 'La fonction « doser », déclinée', head: ['Question', 'Mode de défaillance', 'Effet pour le consommateur'], rows: [
+      ['Pas du tout ?', 'Aucune poudre déposée', 'Flacon vide, réclamation'],
+      ['Trop ou pas assez ?', 'Dose hors de 500 mg ± 5 %', 'Surdosage ou produit inefficace'],
+      ['Par moments ?', 'Une dose sur trente incomplète', 'Défaut invisible au contrôle par prélèvement'],
+      ['Au mauvais moment ?', 'Dépôt avant la mise en place du flacon', 'Poudre sur la ligne, contamination'],
+      ['Autre chose ?', 'Poudre du lot précédent', 'Allergène non déclaré'],
+    ], note: 'Cinq questions par fonction suffisent. La dernière est la plus souvent oubliée, et la plus grave ici.' },
+    { t: 'prompt', title: 'Demande · Modes de défaillance par fonction', text: 'Contexte : doseuse volumétrique à vis, poudre hygroscopique, atelier entre 40 et 75 % d’humidité relative, nettoyage à sec entre les lots, 60 flacons par minute, contrôle du poids sur 5 flacons toutes les 30 minutes.\nFonction étudiée : « déposer 500 mg ± 5 % de la poudre du lot en cours dans chaque flacon présent ».\nPour cette seule fonction, applique les cinq questions : absence, écart de quantité, intermittence, mauvais moment, mauvaise matière.\nPour chaque mode : effet pour le consommateur, causes liées au contexte ci-dessus, raison pour laquelle le contrôle actuel le verrait ou non.\nAucune cause générique (« usure », « erreur humaine ») sans mécanisme précis.\nAucune cotation. 15 lignes maximum.' },
+    { t: 'h', text: 'Le contradicteur' },
+    { t: 'p', text: 'Une fois le premier tableau établi avec le groupe, l’assistant devient vraiment intéressant. Il n’a ni hiérarchie, ni habitude de la ligne, ni envie de finir la réunion. Posez-lui les questions que l’on n’ose plus poser.' },
+    { t: 'prompt', title: 'Demande · Ce que nous n’avons pas vu', text: 'Voici notre AMDEC (28 lignes) et notre historique de 14 incidents sur la doseuse précédente.\n1. Quels incidents de l’historique ne correspondent à aucune ligne ?\n2. Quelles causes uniques pourraient provoquer plusieurs lignes à la fois (humidité, perte d’air comprimé, redémarrage après arrêt) ?\n3. Quelles actions prévues créent un nouveau risque ?\n4. Dans quels modes de marche (démarrage, nettoyage, fin de lot, marche dégradée) le tableau est-il muet ?\nRéponds par des questions au groupe, avec le numéro de ligne concerné. N’ajoute aucune ligne toi-même.' },
+    { t: 'p', text: 'Chez Nour, la deuxième question change l’analyse. L’humidité apparaissait comme cause de trois lignes cotées modérément. Le même après-midi orageux peut donc fausser la dose, colmater la vis **et** tromper la balance de contrôle. Trois lignes séparées masquaient une seule mauvaise journée.' },
+    { t: 'h', text: 'La cotation reste au groupe' },
+    { t: 'p', text: 'Un assistant donnera volontiers 7, 4 et 5 à n’importe quelle ligne. Ces nombres ressemblent à une analyse et ne reposent sur rien : la fréquence vient de votre historique, la détection de vos contrôles réels. La criticité traditionnelle, produit de la gravité, de l’occurrence et de la détection, a d’ailleurs une faiblesse connue.' },
+    { t: 'table', title: 'Même criticité, deux situations', head: ['Défaillance', 'Gravité', 'Occurrence', 'Détection', 'Produit'], rows: [
+      ['Poudre du lot précédent (allergène)', '10', '2', '6', '120'],
+      ['Étiquette légèrement de travers', '4', '6', '5', '120'],
+    ], note: 'Cotations d’exemple, de 1 à 10. En détection, une note élevée signifie « difficile à détecter ».' },
+    { t: 'p', text: 'Personne ne mettrait ces deux lignes au même rang. C’est pourquoi le manuel **AIAG & VDA**, utilisé dans l’automobile, a remplacé en 2019 ce produit par une **priorité d’action** (haute, moyenne, basse), lue dans une table qui considère d’abord la gravité, puis l’occurrence, puis la détection. Si votre secteur garde la criticité classique, fixez au moins une règle : toute gravité de 9 ou 10 est discutée, quel que soit le produit.' },
+    { t: 'callout', tone: 'warn', title: 'N’utilisez pas l’assistant comme table de référence', text: 'Les grilles de cotation et la table des priorités d’action appartiennent à des manuels publiés, parfois adaptés par votre client. Un modèle peut les restituer de travers avec assurance. Prenez-les dans le document en vigueur.' },
+    { t: 'flow', title: 'Qui fait quoi dans une AMDEC préparée avec l’IA', nodes: [
+      { label: 'Fonctions', icon: 'humain', kind: 'humain' },
+      { label: 'Modes', icon: 'ia' },
+      { label: 'Cotation', icon: 'humain', kind: 'humain' },
+      { label: 'Angles morts', icon: 'ia' },
+      { label: 'Actions', icon: 'valide' },
+    ], steps: [
+      { at: 0, text: 'Vous écrivez les fonctions et le contexte réel.', sample: '500 mg ± 5 %, poudre hygroscopique' },
+      { at: 1, text: 'L’assistant propose des modes par fonction, sans note.', sample: 'vis partiellement colmatée au-delà de 65 % d’humidité' },
+      { at: 2, text: 'Le groupe trie, complète avec le terrain, et cote.', sample: '« Ça colle surtout le lundi matin »' },
+      { at: 3, text: 'L’assistant questionne le tableau du groupe.', sample: 'Et au redémarrage après nettoyage ?' },
+      { at: 2, text: 'Le groupe répond, ajoute deux lignes et en retire une.', gate: 'Le groupe est d’accord sur les cotations' },
+      { at: 4, text: 'Chaque action a un responsable, une date et un effet attendu sur la note.' },
+    ], loop: { from: 3, to: 2, label: 'Questionner' }, caption: 'L’assistant ouvre des pistes, les personnes qui connaissent la ligne jugent.' },
+    { t: 'h', text: 'Des actions qui changent une note' },
+    { t: 'p', text: 'Une action utile réduit l’occurrence, améliore la détection ou supprime l’effet. « Sensibiliser les opérateurs » ne fait de manière fiable aucune des trois. Passez chaque action au filtre : quelle note bouge, de combien, et comment le prouvera-t-on ?' },
+    { t: 'sort', title: 'Exercice 1 · Quel effet a cette action ?', instructions: 'Pour la défaillance « dose incomplète, une sur trente ».', columns: ['Réduit l’occurrence', 'Améliore la détection', 'Ne change aucune note'], items: [
+      { text: 'Pesée de chaque flacon en ligne, éjection automatique', col: 1, why: 'Le contrôle passe de 5 flacons toutes les 30 minutes à tous les flacons.' },
+      { text: 'Trémie asséchée à l’air sec', col: 0, why: 'Agit sur la cause : la poudre ne colle plus.' },
+      { text: 'Affiche « Attention à l’humidité »', col: 2, why: 'Aucun mécanisme ne relie l’affiche à la dose.' },
+      { text: 'Arrêt automatique au-delà de 65 % d’humidité', col: 0, why: 'La condition qui provoque le défaut n’est plus rencontrée en production.' },
+      { text: 'Prélèvement porté de 5 à 10 flacons', col: 1, why: 'Effet réel mais faible pour un défaut d’une dose sur trente : calculez-le avant de le retenir.' },
+    ] },
+    { t: 'p', text: 'Ce calcul tient en une ligne. Si une dose sur trente est incomplète, la probabilité de n’en voir aucune est de (29/30)⁵ = **84 %** sur 5 flacons, et de (29/30)¹⁰ = **71 %** sur 10. Doubler le prélèvement laisse donc passer le défaut sept fois sur dix.' },
+    { t: 'scenario', title: 'Exercice 2 · En séance', start: 'a', steps: {
+      a: { text: 'Le groupe doit coter « poudre du lot précédent ». Le chef d’atelier dit : « Gravité 5, ça n’est jamais arrivé. » Que répondez-vous ?', choices: [
+        { label: '« Ça n’est jamais arrivé » concerne l’occurrence. Que se passe-t-il si cela arrive ?', next: 'b', feedback: 'Vous séparez deux questions que tout le monde mélange.', good: true },
+        { label: 'Demander la note à l’assistant pour départager', next: 'z', feedback: 'Vous remplacez un désaccord utile par un chiffre sans source.' },
+      ] },
+      b: { text: 'Silence, puis : « Un allergique fait une réaction. » La gravité passe à 10. Et l’occurrence ?', choices: [
+        { label: '2, puisque ce n’est jamais arrivé', next: 'c', feedback: 'Peut-être. Mais l’aurait-on su ?' },
+        { label: 'Chercher comment on l’aurait su', next: 'c', feedback: 'Un défaut jamais détecté n’est pas un défaut jamais produit.', good: true },
+      ] },
+      c: { text: 'Aucune analyse n’est faite entre deux lots : personne ne peut savoir. Conclusion ?', choices: [
+        { label: 'Noter l’hypothèse et prévoir une recherche d’allergène après nettoyage', next: 'd', feedback: 'L’AMDEC vient de produire une vraie information.', good: true },
+        { label: 'Garder 2 et passer à la suite', next: 'z', feedback: 'Le tableau sera complet, et le risque inconnu.' },
+      ] },
+      d: { text: 'Les prélèvements montrent des traces sur un nettoyage sur huit. La ligne la plus importante du tableau serait restée une note basse.' },
+      z: { text: 'L’AMDEC est approuvée. Le risque principal y figure, mal coté. Reprenez la séance.' },
+    } },
+    { t: 'keypoints', items: [
+      'Des fonctions précises et un contexte réel, sinon le tableau est générique.',
+      'L’assistant est meilleur pour questionner votre tableau que pour le remplir.',
+      'Cherchez la cause unique derrière plusieurs lignes.',
+      'Les notes viennent de l’historique et du groupe, les grilles du manuel en vigueur.',
+      'Une action qui ne change aucune note n’est pas une action.',
+    ] },
+  ],
+  quiz: [
+    { q: 'Pourquoi demander « aucune cotation » à l’assistant ?', options: ['Pour raccourcir la réponse', 'Parce qu’il ne connaît ni votre historique ni vos contrôles', 'Parce que les notes sont confidentielles'], answer: 1, explain: 'Un nombre sans source influence le groupe par son apparence de précision, et la discussion n’a plus lieu.' },
+    { q: 'Deux lignes ont le même produit de 120, l’une avec une gravité de 10. Laquelle traiter d’abord ?', options: ['Les deux au même rang', 'Celle qui est la moins chère à corriger', 'Celle dont la gravité est de 10'], answer: 2, explain: 'Le produit masque la gravité. C’est la raison du passage aux priorités d’action dans le manuel AIAG & VDA.' },
+    { q: 'Quelle question révèle le mieux une cause commune ?', options: ['« Quel événement unique déclencherait plusieurs de ces lignes ? »', '« Quelle ligne a la note la plus haute ? »', '« Combien de lignes avons-nous ? »'], answer: 0, explain: 'L’AMDEC traite les défaillances une par une. Humidité, coupure ou redémarrage les relient.' },
+    { q: 'Un défaut touche un flacon sur trente. On en contrôle cinq. Quelle est la probabilité de ne rien voir ?', options: ['Environ 17 %', 'Environ 50 %', 'Environ 84 %'], answer: 2, explain: '(29/30)⁵ = 0,84. Un contrôle par prélèvement est presque aveugle à un défaut intermittent.' },
+  ],
+};
