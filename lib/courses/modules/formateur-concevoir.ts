@@ -1,0 +1,83 @@
+import type { Module } from '../types';
+
+/** A25 · Formateur : concevoir à partir de l'évaluation. Indicateurs Qualiopi vérifiés en janvier 2027 (référentiel du 1er novembre 2026). */
+export const formateurConcevoir: Module = {
+  slug: 'formateur-concevoir-a-partir-du-geste',
+  code: 'A25',
+  title: 'Formateur : concevoir une journée à partir de ce que les stagiaires sauront faire',
+  minutes: 30,
+  updated: '2027-01-02',
+  summary: 'Un assistant écrit un programme en trente secondes, et il est creux. Partir du geste à observer, bâtir la mise en situation, puis animer un jeu de rôle avec un client simulé.',
+  objectives: [
+    'Transformer une demande vague en gestes observables',
+    'Construire l’évaluation avant le contenu',
+    'Concevoir un client simulé crédible et sûr',
+    'Relier objectifs, activités et preuves pour un contrôle qualité',
+  ],
+  blocks: [
+    { t: 'situation', who: 'Nadia, formatrice indépendante en relation client', text: 'Une mutuelle commande une journée « gérer les clients mécontents » pour douze conseillers. L’assistant de Nadia livre un programme complet : 9 h accueil, 9 h 30 « les clés de l’écoute active », 11 h « comprendre les émotions ». Trente diapositives sont prêtes. Le soir de la formation, la responsable demande : « Et concrètement, lundi, qu’est-ce qu’ils feront de différent ? »' },
+    { t: 'p', text: 'Le programme décrivait des **sujets**. La cliente achetait un **changement**. Un assistant à qui l’on demande un programme produit ce qu’il a le plus souvent lu : un sommaire. Renversez l’ordre : d’abord le geste, ensuite la preuve, enfin seulement le contenu.' },
+    { t: 'h', text: 'Trouver le geste' },
+    { t: 'p', text: 'Nadia demande à écouter quinze appels, avec l’accord de la mutuelle. Elle n’en confie à l’assistant que des résumés anonymes, rédigés par elle. Un motif ressort : les conseillers s’excusent bien, mais raccrochent sans dire **ce qui va se passer ensuite**. Le client rappelle deux jours plus tard, plus en colère. Le besoin n’est pas « l’écoute ». C’est la fin d’appel.' },
+    { t: 'prompt', title: 'Demande · Du sujet au geste', text: 'Commande : « gérer les clients mécontents », conseillers de mutuelle, 7 heures, 12 personnes.\nConstats tirés de 15 appels (résumés anonymes) : [vos constats].\nPropose quatre gestes observables. Pour chacun : ce que le conseiller dit ou fait, dans quelle situation, en combien de temps, et l’erreur fréquente.\nInterdits : « comprendre », « être sensibilisé », « maîtriser », « connaître ».\nPour chaque geste, indique le constat qui le justifie. Sans constat, ne propose pas le geste.' },
+    { t: 'compare', bad: { label: 'Objectif d’origine', text: 'Comprendre les mécanismes de l’insatisfaction et adopter une posture d’écoute active.' }, good: { label: 'Objectif évaluable', text: 'Face à un client dont le remboursement a plus de dix jours de retard, conclure l’appel en annonçant une action, une date et un moyen de suivi, en moins de deux minutes.' } },
+    { t: 'h', text: 'Écrire l’évaluation avant les diapositives' },
+    { t: 'table', title: 'Grille d’observation de la fin d’appel', head: ['Critère', 'Acquis', 'En cours', 'Non observé'], rows: [
+      ['Annonce une action', 'Dit qui fait quoi', '« On va regarder »', 'Rien'],
+      ['Donne une échéance', 'Un jour précis', '« Rapidement »', 'Rien'],
+      ['Laisse un moyen de suivi', 'Numéro de dossier et canal', 'L’un des deux', 'Rien'],
+      ['Ne promet que ce qui dépend de lui', 'Distingue sûr et probable', 'Hésite', 'Garantit un remboursement'],
+    ], note: 'La même grille sert à l’entrée, pendant les exercices et en fin de journée.' },
+    { t: 'p', text: 'Avec cette grille, la journée se dessine presque seule. Une mise en situation dès 9 h 30 mesure le point de départ. Trois séquences travaillent les critères les moins réussis. Une dernière mise en situation, avec un **autre** dossier, mesure l’arrivée. Les « mécanismes de l’insatisfaction » tiennent en douze minutes.' },
+    { t: 'build', title: 'La même demande, précisée', base: 'Prépare une journée de formation sur les clients mécontents', parts: [
+      { label: 'Geste', text: 'à la fin, chacun conclut un appel tendu avec une action, une date et un suivi' },
+      { label: 'Preuve', text: 'évalué par une mise en situation au début et à la fin, avec la grille jointe' },
+      { label: 'Public', text: '12 conseillers, de 6 mois à 15 ans d’expérience, constats tirés de 15 appels' },
+      { label: 'Rythme', text: 'au moins 60 % du temps en pratique, en groupes de trois' },
+    ], resultLabel: 'Le déroulé obtenu', result: [
+      { part: 1, before: '9 h 30 · Tour de table et attentes', after: '9 h 30 · Premier appel simulé, observé avec la grille' },
+      { part: 0, before: '11 h · Les clés de l’écoute active', after: '11 h · Conclure : une action, une date, un suivi' },
+      { part: 2, before: '14 h · Étude de cas générique', after: '14 h · Trois dossiers de remboursement en retard, deux niveaux' },
+      { part: 3, before: '15 h 30 · Présentation et questions', after: '15 h 30 · Groupes de trois : conseiller, client, observateur' },
+    ], caption: 'Activez les précisions une par une. Exemple illustratif.' },
+    { t: 'h', text: 'Un client simulé pour s’entraîner' },
+    { t: 'p', text: 'Un assistant joue un client en colère sans se fatiguer, et sans que le stagiaire se sente jugé devant ses collègues. Encore faut-il écrire le rôle. Sans consigne, il cède à la première excuse, et le stagiaire croit avoir réussi.' },
+    { t: 'prompt', title: 'Demande · Client simulé', text: 'Tu joues Mme Roussel, 61 ans, cliente d’une mutuelle. Remboursement optique de 340 € attendu depuis 17 jours. Troisième appel.\nTu es agacée, jamais insultante. Tu coupes la parole une fois.\nTu ne te calmes que si le conseiller donne une action ET une date. Une excuse seule te rend plus sèche.\nSi l’on te promet le remboursement pour demain, demande : « Vous pouvez me le garantir ? »\nRéponses de deux phrases au plus. Reste dans le rôle jusqu’au mot « PAUSE ».\nAprès « PAUSE », quitte le rôle. Pour chaque critère de la grille jointe, cite la phrase du conseiller qui le montre, ou écris « non observé ». Ne donne pas de note.' },
+    { t: 'callout', tone: 'warn', title: 'Avant de le mettre entre les mains du groupe', text: 'Jouez le rôle vous-même trois fois : une bonne réponse, une excuse vide, une promesse intenable. Vérifiez que le client réagit différemment. Prévenez les stagiaires qu’ils parlent à une machine, qu’aucun vrai dossier ne doit être utilisé, et que leurs échanges ne seront pas transmis à leur employeur.' },
+    { t: 'h', text: 'Ce que regardera l’auditeur' },
+    { t: 'p', text: 'Le référentiel national qualité compte **33 indicateurs** depuis le 1er novembre 2026. Trois concernent directement cette journée : des objectifs opérationnels et évaluables (indicateur 5), des contenus et modalités adaptés aux objectifs et au public (6), l’évaluation de l’atteinte des objectifs (11). Votre chaîne constat, geste, grille, résultats y répond naturellement. Un assistant peut classer vos preuves. Il ne doit jamais en fabriquer.' },
+    { t: 'sort', title: 'Exercice 1 · Évaluable en fin de journée ?', instructions: 'Classez ces objectifs.', columns: ['Évaluable', 'À réécrire'], items: [
+      { text: 'Rédiger une réponse à une réclamation en moins de 15 minutes, avec la grille fournie', col: 0, why: 'Action, condition et durée : on peut observer.' },
+      { text: 'Être à l’aise avec les situations difficiles', col: 1, why: 'Que verrait-on ? Décrivez la situation et le comportement.' },
+      { text: 'Appréhender la réglementation', col: 1, why: 'Par exemple : trouver en trois minutes le délai applicable à un dossier donné.' },
+      { text: 'Reformuler la demande du client avant de proposer une solution', col: 0, why: 'Le geste s’entend dans une mise en situation.' },
+      { text: 'Avoir envie d’utiliser le nouvel outil', col: 1, why: 'Une intention ne s’évalue pas. Un premier usage réussi, oui.' },
+    ] },
+    { t: 'rewrite', title: 'Exercice 2 · Réécrivez la commande', instructions: 'Un client vous demande « une formation Excel pour l’équipe ». Vous savez que l’équipe refait chaque lundi, à la main, un suivi de stock qui prend trois heures.', start: 'Maîtriser les fonctions avancées d’Excel.', criteria: [
+      { label: 'Nomme la situation réelle', keywords: ['stock', 'lundi', 'suivi'] },
+      { label: 'Décrit une action observable', keywords: ['mettre à jour', 'construire', 'actualiser', 'produire', 'importer'] },
+      { label: 'Fixe une condition ou une durée', keywords: ['minutes', 'moins de', 'sans', 'à partir'] },
+      { label: 'Prévoit la preuve', keywords: ['fichier', 'contrôle', 'écart', 'vérifi', 'évalu'] },
+    ], model: 'À partir de l’export du lundi, mettre à jour le suivi de stock en moins de vingt minutes, sans ressaisie, et signaler les références sous le seuil. Évaluation : chaque participant traite un nouvel export pendant la formation, et son résultat est comparé au fichier de contrôle.' },
+    { t: 'checklist', title: 'Exercice 3 · Votre prochaine journée', instructions: 'Reprenez une formation que vous animez déjà.', items: [
+      'Écrire ce que l’on verra de différent le lundi suivant.',
+      'Bâtir la grille d’observation, en quatre critères au plus.',
+      'Placer une mise en situation avant tout apport.',
+      'Écrire un client ou un interlocuteur simulé, et le tester trois fois.',
+      'Supprimer les diapositives qui ne servent aucun critère.',
+    ] },
+    { t: 'keypoints', items: [
+      'Partez du geste, puis de la preuve, puis du contenu.',
+      'Un objectif sans verbe observable ne s’évalue pas.',
+      'La même grille sert à l’entrée et à la sortie.',
+      'Un client simulé doit résister aux mauvaises réponses.',
+      'L’assistant classe vos preuves, il n’en invente pas.',
+    ] },
+  ],
+  quiz: [
+    { q: 'Par quoi commencer la conception ?', options: ['Le plan des diapositives', 'Ce que le stagiaire devra faire, et comment on l’observera', 'La liste des notions'], answer: 1, explain: 'Le contenu se choisit ensuite, en fonction de ce geste.' },
+    { q: 'Votre client simulé se calme dès la première excuse. Quel est le risque ?', options: ['Le stagiaire croit avoir acquis le geste', 'L’exercice dure trop longtemps', 'Le stagiaire se décourage'], answer: 0, explain: 'Un simulateur complaisant valide une mauvaise habitude. Précisez ce qui le calme, et ce qui l’irrite.' },
+    { q: 'Pourquoi utiliser un autre dossier pour la mise en situation finale ?', options: ['Pour varier les plaisirs', 'Pour rendre l’épreuve plus difficile', 'Pour vérifier que le geste se transfère, et non que le dossier est connu'], answer: 2, explain: 'Refaire le même cas mesure surtout la mémoire.' },
+    { q: 'Il vous manque des feuilles d’évaluation pour un audit. Que peut faire l’assistant ?', options: ['Les reconstituer à partir du programme', 'Lister ce qui manque et améliorer le modèle pour la prochaine session', 'Les remplir avec des résultats moyens'], answer: 1, explain: 'Reconstituer une preuve, c’est produire un faux.' },
+  ],
+};

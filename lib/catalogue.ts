@@ -16,7 +16,7 @@
 import { getCourse } from './courses';
 import { fichesMetiers } from './catalogue-metiers';
 
-export type Famille = 'fondamentaux' | 'taches' | 'metiers' | 'creation' | 'ingenierie' | 'automatiser' | 'decideurs' | 'carriere';
+export type Famille = 'fondamentaux' | 'taches' | 'metiers' | 'creation' | 'ingenierie' | 'transmission' | 'automatiser' | 'decideurs' | 'carriere';
 
 export interface Formation {
   slug: string;
@@ -54,7 +54,8 @@ export const familles: { slug: Famille; label: string; title: string; text: stri
   { slug: 'taches', label: 'Par tâche', title: 'Une tâche, une formation courte', text: 'Des formats de moins d’une heure pour progresser sur une tâche précise.' },
   { slug: 'metiers', label: 'Par métier', title: 'L’IA dans votre métier', text: 'Les tâches de votre poste, une par une, avec les bons outils.' },
   { slug: 'creation', label: 'Création', title: 'Métiers de la création', text: 'Graphisme, photo, design, vidéo : des cas de production réels, pour des professionnels en activité.' },
-  { slug: 'ingenierie', label: 'Ingénierie et recherche', title: 'Développement, ingénierie, recherche', text: 'Des cas complets, calculs et code vérifiés, pour des métiers techniques et scientifiques.' },
+  { slug: 'ingenierie', label: 'Ingénierie et sciences', title: 'Ingénierie, données, recherche, bâtiment', text: 'Des cas complets, calculs et code vérifiés, pour des métiers techniques et scientifiques.' },
+  { slug: 'transmission', label: 'Information et langues', title: 'Journalisme, traduction, formation', text: 'Vérifier, traduire, transmettre : des cas où une phrase fausse a des conséquences.' },
   { slug: 'automatiser', label: 'Automatiser', title: 'Gagner du temps sur les tâches répétitives', text: 'Des automatisations simples, sans développeur.' },
   { slug: 'decideurs', label: 'Décideurs', title: 'Piloter, encadrer, accompagner', text: 'Pour les dirigeants, les élus, les managers et les professionnels qui accompagnent les autres.' },
   { slug: 'carriere', label: 'Carrière', title: 'Préparer la suite', text: 'Évoluer dans son poste, en changer, ou y entrer.' },

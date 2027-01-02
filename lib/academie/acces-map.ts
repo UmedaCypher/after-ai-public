@@ -99,5 +99,20 @@ export const paidCourses: Record<string, string[]> = {
   ],
   "ia-chercheurs": [
     "chercheur-revue-de-litterature"
+  ],
+  "ia-analystes-donnees": [
+    "analyste-expliquer-une-variation"
+  ],
+  "ia-architecture-travaux": [
+    "architecte-du-reglement-au-gabarit"
+  ],
+  "ia-journalistes": [
+    "journaliste-enqueter-dans-des-documents"
+  ],
+  "ia-traducteurs": [
+    "traducteur-post-editer-sans-rater-l-erreur"
+  ],
+  "ia-formateurs": [
+    "formateur-concevoir-a-partir-du-geste"
   ]
 };

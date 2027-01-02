@@ -28,10 +28,10 @@ export const iaDesignersUx = course({
 
 export const iaMonteurs = course({
   slug: 'ia-monteurs-video', title: 'L’IA pour les monteurs et vidéastes : cas avancés', level: 'Avancé',
-  summary: 'Dérusher par la transcription sans trahir les propos, choisir ce qui peut être généré, enchaîner ses outils.',
+  summary: 'Dérusher par la transcription sans trahir les propos, sous-titrer pour être lu, enchaîner ses outils.',
   audience: 'Monteurs, vidéastes, journalistes reporters d’images, responsables de contenus vidéo.',
-  outcomes: ['Construire un ours à partir des transcriptions', 'Repérer une coupe qui change le sens', 'Fixer les limites des images et des voix générées', 'Organiser une chaîne d’outils avec des points de contrôle'],
-  slugs: ['monteur-derusher-par-la-transcription', 'combiner-plusieurs-outils', 'former-l-ia-a-une-tache'],
+  outcomes: ['Construire un ours à partir des transcriptions', 'Repérer une coupe qui change le sens', 'Contrôler la vitesse de lecture de tous les sous-titres', 'Fixer les limites des images et des voix générées', 'Organiser une chaîne d’outils avec des points de contrôle'],
+  slugs: ['monteur-derusher-par-la-transcription', 'monteur-sous-titrer-pour-etre-lu', 'combiner-plusieurs-outils', 'former-l-ia-a-une-tache'],
 });
 
 export const iaDeveloppeursAvances = course({
@@ -58,4 +58,45 @@ export const iaChercheurs = course({
   slugs: ['chercheur-revue-de-litterature', 'chercheur-analyser-ses-donnees', 'chercheur-ecrire-et-evaluer'],
 });
 
-export const formationsMetiers: Course[] = [iaGraphistes, iaPhotographes, iaDesignersUx, iaMonteurs, iaDeveloppeursAvances, iaIngenieurs, iaChercheurs];
+export const iaAnalystesDonnees = course({
+  slug: 'ia-analystes-donnees', title: 'L’IA pour les analystes de données : cas avancés', level: 'Avancé',
+  summary: 'Expliquer une variation par le calcul, et démasquer la requête qui s’exécute mais donne un chiffre faux.',
+  audience: 'Analystes de données, contrôleurs de gestion, chargés d’études, responsables de tableaux de bord.',
+  outcomes: ['Séparer effet de structure et effet de taux', 'Détecter une jointure qui multiplie les lignes', 'Ajouter à une requête des contrôles qui peuvent échouer', 'Rédiger une note qui sépare le calculé du probable'],
+  slugs: ['analyste-expliquer-une-variation', 'analyste-verifier-une-requete-generee', 'former-l-ia-a-une-tache'],
+});
+
+export const iaArchitectureTravaux = course({
+  slug: 'ia-architecture-travaux', title: 'L’IA pour l’architecture et les travaux : cas avancés', level: 'Avancé',
+  summary: 'Tester un gabarit contre un règlement d’urbanisme, et comparer des devis qui ne chiffrent pas la même chose.',
+  audience: 'Architectes, maîtres d’œuvre, économistes de la construction, conducteurs de travaux.',
+  outcomes: ['Extraire des règles d’urbanisme avec leur article', 'Confronter un gabarit à toutes les règles à la fois', 'Ramener des offres au même périmètre', 'Rédiger un constat de chantier utilisable'],
+  slugs: ['architecte-du-reglement-au-gabarit', 'conducteur-de-travaux-comparer-des-devis', 'former-l-ia-a-une-tache'],
+});
+
+export const iaJournalistes = course({
+  slug: 'ia-journalistes', title: 'L’IA pour les journalistes : cas avancés', level: 'Avancé',
+  summary: 'Trouver l’information dans 1 400 pages et la prouver, vérifier une image quand elle peut être générée.',
+  audience: 'Journalistes, documentalistes, chargés de veille, équipes de vérification.',
+  outcomes: ['Interroger un lot de documents en exigeant la page', 'Protéger une source avant de choisir un outil', 'Vérifier origine, lieu, date et intégrité d’une image', 'Formuler un résultat incertain'],
+  slugs: ['journaliste-enqueter-dans-des-documents', 'journaliste-verifier-une-image', 'former-l-ia-a-une-tache'],
+});
+
+export const iaTraducteurs = course({
+  slug: 'ia-traducteurs', title: 'L’IA pour les traducteurs : cas avancés', level: 'Avancé',
+  summary: 'Post-éditer un texte fluide sans rater l’erreur grave, et tenir une terminologie sur 80 000 mots.',
+  audience: 'Traducteurs, réviseurs, terminologues, responsables de projets de localisation.',
+  outcomes: ['Trouver les erreurs de sens que la fluidité dissimule', 'Classer les erreurs par type et par gravité', 'Construire un glossaire avec ses exceptions', 'Argumenter un devis de post-édition'],
+  slugs: ['traducteur-post-editer-sans-rater-l-erreur', 'traducteur-tenir-la-terminologie', 'former-l-ia-a-une-tache'],
+});
+
+export const iaFormateurs = course({
+  slug: 'ia-formateurs', title: 'L’IA pour les formateurs : cas avancés', level: 'Avancé',
+  summary: 'Concevoir à partir du geste attendu, entraîner avec un client simulé, mesurer la fiabilité d’une correction par IA.',
+  audience: 'Formateurs, enseignants, responsables pédagogiques, organismes de formation.',
+  outcomes: ['Écrire des objectifs que l’on peut observer', 'Créer un interlocuteur simulé qui résiste', 'Mesurer l’accord entre deux corrections', 'Concevoir des épreuves qui montrent le raisonnement'],
+  slugs: ['formateur-concevoir-a-partir-du-geste', 'formateur-corriger-avec-une-ia', 'former-l-ia-a-une-tache'],
+});
+
+export const formationsMetiers: Course[] = [iaGraphistes, iaPhotographes, iaDesignersUx, iaMonteurs, iaDeveloppeursAvances, iaIngenieurs, iaChercheurs,
+  iaAnalystesDonnees, iaArchitectureTravaux, iaJournalistes, iaTraducteurs, iaFormateurs];
