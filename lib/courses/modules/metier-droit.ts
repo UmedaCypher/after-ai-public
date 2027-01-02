@@ -32,13 +32,21 @@ export const metierDroit: Module = {
     { t: 'callout', tone: 'warn', title: 'Mata v. Avianca, New York, 2023', text: 'Le 22 juin 2023, le juge P. Kevin Castel, du tribunal fédéral du district sud de New York, a condamné deux avocats et leur cabinet à une amende de **5 000 dollars** : leur mémoire citait **six décisions inexistantes** produites par un assistant IA, et ils avaient maintenu leurs citations après que la partie adverse les eut contestées. Le juge leur a aussi imposé d’écrire à chaque magistrat présenté à tort comme l’auteur d’une de ces décisions.' },
     { t: 'p', text: 'En France, des juridictions ont commencé à réagir. Le tribunal administratif d’Orléans, dans un jugement du 29 décembre 2025, a ainsi invité l’avocat d’un requérant à vérifier, avant de les produire, que les références trouvées ne sont pas des « hallucinations ». La règle est la même pour un juriste d’entreprise : une note qui cite une décision inexistante décrédibilise tout le reste.' },
     { t: 'h', text: 'La règle de vérification' },
-    { t: 'list', ordered: true, items: [
-      '**Toute référence est une piste, jamais une preuve** tant que vous ne l’avez pas lue en entier sur une source officielle.',
-      '**Textes** : vérifiez l’article et sa version en vigueur à la date des faits sur **Légifrance**.',
-      '**Décisions de justice** : retrouvez la décision sur **Judilibre** (moteur de recherche de la Cour de cassation) ou sur Légifrance, et lisez-la : la solution, la date et le numéro correspondent-ils ?',
-      '**Portée** : un arrêt réel peut être cité à contresens. Vérifiez que la décision dit bien ce que l’IA lui fait dire, et qu’elle n’a pas été remise en cause depuis.',
-      '**Traçabilité** : conservez dans la note le lien vers la source consultée.',
-    ] },
+    {
+      t: 'flow', title: 'Une référence proposée par l’IA, avant d’entrer dans la note',
+      nodes: [
+        { label: 'Piste', icon: 'ia' }, { label: 'Textes', icon: 'document' }, { label: 'Décision', icon: 'dossier' },
+        { label: 'Lecture', icon: 'humain', kind: 'humain' }, { label: 'Note', icon: 'valide' },
+      ],
+      steps: [
+        { at: 0, text: '**Toute référence est une piste, jamais une preuve** tant que vous ne l’avez pas lue en entier sur une source officielle.' },
+        { at: 1, text: '**Textes** : vérifiez l’article et sa version en vigueur à la date des faits sur **Légifrance**.' },
+        { at: 2, text: '**Décisions de justice** : retrouvez la décision sur **Judilibre** (moteur de recherche de la Cour de cassation) ou sur Légifrance. La solution, la date et le numéro correspondent-ils ?', sample: 'Aucun résultat ? La référence s’arrête ici.' },
+        { at: 3, text: '**Portée** : un arrêt réel peut être cité à contresens. Vérifiez que la décision dit bien ce que l’IA lui fait dire, et qu’elle n’a pas été remise en cause depuis.', gate: 'Je l’ai lue en entier' },
+        { at: 4, text: '**Traçabilité** : la référence entre dans la note, avec le lien vers la source consultée.' },
+      ],
+      caption: 'Mathis est passé directement de la première étape à la dernière.',
+    },
     { t: 'h', text: 'Le secret et la confidentialité' },
     { t: 'p', text: 'Les avocats sont tenus au **secret professionnel**, qui couvre notamment les consultations et les correspondances échangées avec leur client (loi n° 71-1130 du 31 décembre 1971, art. 66-5). Les juristes d’entreprise et les assistants juridiques sont tenus, eux, par des obligations de confidentialité. Dans les deux cas, coller un dossier nominatif dans un assistant grand public revient à le confier à un tiers.' },
     { t: 'callout', tone: 'info', title: 'La position du Conseil national des barreaux', text: 'Le 17 mars 2026, le CNB a adopté un guide sur la déontologie et l’intelligence artificielle. Il rappelle que l’usage de l’IA générative par les avocats doit respecter le secret professionnel, le RGPD, et les principes de compétence, de prudence, d’indépendance et d’information, ainsi qu’une fixation équilibrée des honoraires. Juristes d’entreprise et assistants juridiques peuvent s’en inspirer.' },

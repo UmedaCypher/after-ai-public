@@ -39,11 +39,18 @@ export const embarquerEquipes: Module = {
     { t: 'callout', tone: 'warn', title: 'Le critère qui compte', text: 'Ce n’est pas le mot « IA » qui déclenche la consultation, ce sont les **répercussions prévisibles sur le travail** : tâches modifiées, organisation changée, charge ou contrôle de l’activité. Ces décisions de référé ne fixent pas encore une jurisprudence stable. En cas de doute, informer et consulter tôt coûte moins cher qu’une suspension, et améliore le projet.' },
     { t: 'p', text: 'En dessous de 50 salariés, cette consultation formelle ne s’impose pas, mais les mêmes questions se posent. Associer les salariés, ou leurs représentants s’il y en a, reste la meilleure façon de faire adopter l’outil.' },
     { t: 'h', text: 'Voir faire : deux façons d’annoncer' },
-    { t: 'compare',
-      bad: { label: 'Annonce qui braque', text: '« À partir du 1er mars, nous déployons un assistant IA pour gagner en productivité. Chacun devra l’utiliser. Merci de votre adaptation. »' },
-      good: { label: 'Annonce qui embarque', text: '« Nous envisageons d’utiliser un assistant IA pour préparer les premiers jets de devis. Aucun poste n’est supprimé dans ce projet. Avant toute décision, nous lançons un essai de six semaines avec trois volontaires, et le CSE sera consulté. Les règles d’usage seront écrites avec vous. Réunion d’échange jeudi à 14 h. »' },
+    { t: 'p', text: 'Première façon : « À partir du 1er mars, nous déployons un assistant IA pour gagner en productivité. Chacun devra l’utiliser. Merci de votre adaptation. » Tout est décidé, rien n’est expliqué. Voici la seconde.' },
+    {
+      t: 'anatomy', title: 'Une annonce qui embarque',
+      segments: [
+        { text: '« Nous envisageons d’utiliser un assistant IA pour préparer les premiers jets de devis.', label: 'Quoi', note: 'Une tâche précise, et un verbe honnête : « envisageons ». Rien n’est encore joué.' },
+        { text: 'Aucun poste n’est supprimé dans ce projet.', label: 'Ce qui ne change pas', note: 'La question que tout le monde se pose, traitée dès la deuxième phrase. À n’écrire que si la direction peut le tenir.' },
+        { text: 'Avant toute décision, nous lançons un essai de six semaines avec trois volontaires, et le CSE sera consulté.', label: 'Comment', note: 'Un essai limité, des volontaires, les représentants associés avant la décision.' },
+        { text: 'Les règles d’usage seront écrites avec vous.', label: 'Avec qui', note: 'Les équipes passent de spectatrices à autrices des règles.' },
+        { text: 'Réunion d’échange jeudi à 14 h. »', label: 'Quand en parler', note: 'Une date proche évite que la rumeur occupe le terrain.' },
+      ],
+      caption: 'Exemple fictif. Elle est plus longue que la première, et chaque phrase répond à une inquiétude.',
     },
-    { t: 'p', text: 'La seconde annonce dit **quoi** (une tâche précise), **pourquoi**, **ce qui ne change pas**, **comment** les équipes sont associées et **quand** en parler. Elle ne promet que ce que la direction peut tenir.' },
     {
       t: 'sort',
       title: 'Exercice 1 · Embarquer ou braquer ?',

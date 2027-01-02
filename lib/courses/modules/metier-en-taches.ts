@@ -21,11 +21,15 @@ export const metierEnTaches: Module = {
     },
     { t: 'p', text: 'Les études sérieuses sur l’IA et l’emploi ne raisonnent pas par métier, mais par **tâche**. Un métier est un ensemble de tâches : certaines sont très exposées, d’autres pas du tout. Le même métier peut donc être profondément transformé sans disparaître.' },
     { t: 'h', text: 'Trois catégories' },
-    { t: 'cards', items: [
-      { title: 'Accélérée', text: 'L’IA fait une grande partie du travail, vous vérifiez : rédiger un courrier type, résumer, mettre en forme.' },
-      { title: 'Transformée', text: 'La tâche demeure mais change de nature : vous pilotez l’outil, contrôlez, tranchez. Exemple : préparer un dossier avec une IA, puis le valider.' },
-      { title: 'Inchangée', text: 'Relation, présence physique, jugement en situation, gestes techniques : accueillir un patient inquiet, gérer une urgence.' },
-    ] },
+    {
+      t: 'levels', shape: 'couches', title: 'Un métier, trois sortes de tâches',
+      items: [
+        { label: 'Accélérée', text: 'L’IA fait une grande partie du travail, vous vérifiez.', sample: 'Rédiger un courrier type, résumer, mettre en forme' },
+        { label: 'Transformée', text: 'La tâche demeure mais change de nature : vous pilotez l’outil, contrôlez, tranchez.', sample: 'Préparer un dossier avec une IA, puis le valider' },
+        { label: 'Inchangée', text: 'Relation, présence physique, jugement en situation, gestes techniques.', sample: 'Accompagner une personne inquiète, gérer une urgence' },
+      ],
+      caption: 'Votre métier est fait des trois couches à la fois. C’est leur épaisseur qui change, pas leur nombre.',
+    },
     { t: 'p', text: 'Ce que montrent les données : la part du temps occupée par des tâches accélérées progresse dans les métiers de bureau, et la valeur se déplace vers les tâches transformées et inchangées. Ce sont elles qu’il faut renforcer.' },
     {
       t: 'sort',

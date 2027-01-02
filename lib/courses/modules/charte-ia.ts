@@ -21,6 +21,21 @@ export const charteIa: Module = {
       text: 'Thomas apprend qu’un commercial a collé un contrat client complet, avec les tarifs négociés, dans un assistant IA grand public pour en obtenir un résumé. Personne ne lui avait dit que c’était interdit ; personne ne lui avait dit que c’était permis non plus. Dans le même temps, la comptable n’ose pas utiliser l’outil fourni par l’entreprise, de peur de mal faire. Thomas décide d’écrire des règles.',
     },
     { t: 'p', text: 'Sans règle écrite, chacun fait selon son intuition : certains prennent des risques sans le savoir, d’autres s’interdisent des usages utiles. Une **charte IA** fixe un cadre commun. Elle n’a pas besoin d’être longue : deux pages lisibles valent mieux qu’un document de vingt pages que personne n’ouvre.' },
+    {
+      t: 'flow', title: 'Le même contrat client, avec une charte',
+      nodes: [
+        { label: 'Contrat', icon: 'document' }, { label: 'Données', icon: 'oeil' }, { label: 'Outil', icon: 'ia' },
+        { label: 'Relecture', icon: 'humain', kind: 'humain' }, { label: 'Envoi', icon: 'envoi' },
+      ],
+      steps: [
+        { at: 0, text: 'Le commercial doit résumer un contrat de douze pages avant un rendez-vous.' },
+        { at: 1, text: 'La charte liste ce qui ne se confie pas à n’importe quel outil. Les tarifs négociés en font partie.', sample: 'Rubrique 1 · Données autorisées' },
+        { at: 2, text: 'Il sait donc quel outil ouvrir : celui que l’entreprise a validé, avec son compte professionnel.', sample: 'Rubrique 2 · Outils autorisés' },
+        { at: 3, text: 'Il relit le résumé et vérifie les montants dans le contrat.', sample: 'Rubrique 3 · Vérification', gate: 'Les montants sont justes' },
+        { at: 4, text: 'Il envoie la note à sa responsable en signalant qu’elle a été préparée avec l’IA. Il en reste l’auteur.', sample: 'Rubriques 4 et 5 · Transparence, responsabilité' },
+      ],
+      caption: 'Exemple fictif. À chaque hésitation, une règle écrite répond. Le tout prend deux minutes.',
+    },
     { t: 'h', text: 'Les six rubriques indispensables' },
     { t: 'cards', items: [
       { title: '1. Données autorisées', text: 'Ce qu’on peut confier à un outil d’IA, et ce qu’on ne doit jamais y mettre : données personnelles de clients ou de salariés, informations confidentielles, secrets d’affaires.' },

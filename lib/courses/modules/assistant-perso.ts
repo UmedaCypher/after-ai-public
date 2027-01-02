@@ -63,9 +63,22 @@ export const assistantPerso: Module = {
     },
     { t: 'h', text: 'Voir la différence' },
     {
-      t: 'compare',
-      bad: { label: 'Instruction vague', text: 'Tu es un assistant qui aide à écrire des fiches de formation. Sois professionnel.' },
-      good: { label: 'Instruction utile', text: 'Tu rédiges des fiches de stage pour des artisans, en cinq parties fixes, 250 mots au maximum, en vouvoyant. Si la durée, le lieu ou le tarif manquent, écris [À COMPLÉTER]. Termine par la liste des points à vérifier.' },
+      t: 'build', title: 'La fiche de Sophie prend forme',
+      base: 'Tu es un assistant qui aide à écrire des fiches de formation. Sois professionnel.',
+      parts: [
+        { label: 'Contexte', text: 'Les fiches s’adressent à des artisans, souvent peu disponibles.' },
+        { label: 'Format', text: 'Cinq parties fixes, 250 mots au maximum, vouvoiement.' },
+        { label: 'Limites', text: 'Si la durée, le lieu ou le tarif manquent, écris [À COMPLÉTER]. Ne devine jamais.' },
+        { label: 'Contrôle', text: 'Termine par la liste des points à vérifier avant publication.' },
+      ],
+      resultLabel: 'La fiche obtenue',
+      result: [
+        { part: 1, before: 'Découvrez notre formation exceptionnelle « Devis et facturation », une opportunité unique de développer vos compétences…', after: 'Devis et facturation : les bases pour bien démarrer' },
+        { part: 0, before: 'Public : tous les professionnels désireux de progresser.', after: 'Pour qui : chefs d’entreprise artisanale récemment installés.' },
+        { part: 2, before: 'Lieu : nos locaux de Lyon. Tarif : 490 €.', after: 'Lieu : [À COMPLÉTER]. Tarif : [À COMPLÉTER].' },
+        { part: 3, before: 'Inscrivez-vous vite, les places sont limitées !', after: 'À vérifier : lieu, tarif, nom du logiciel présenté, dates des sessions.' },
+      ],
+      caption: 'Exemple fictif. Coupez « Limites » : le lieu et le tarif inventés reviennent.',
     },
     {
       t: 'chat',

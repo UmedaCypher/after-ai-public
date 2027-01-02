@@ -11,9 +11,16 @@ Tout se déclare dans le contenu (`lib/courses/…`), sans écrire de composant.
 | `views` | un même document vu de deux façons (avant / après, personne / agent) | `agents-ia.ts`, `premiers-pas.ts`, module 5 |
 | `anatomy` | un texte annoté passage par passage | `verifier.ts` |
 | `predict` | une phrase construite mot après mot | `premiers-pas.ts`, module 1 |
+| `timeline` | des échéances datées ; « Aujourd'hui » se place tout seul d'après la date du lecteur | `ai-act-rgpd.ts`, `metier-comptabilite.ts` |
+| `matrix` | un classement sur deux axes, avec un filtre qui écarte avant de classer | `cas-usage.ts` |
+| `levels` | des niveaux (`pyramide`) ou des couches d'égale importance (`couches`) | `choisir-son-outil.ts`, `territoire-donnees.ts` |
+| `share` | un pourcentage publié, en points sur cent ; le second groupe est compris dans le premier | `emploi-etudes.ts`, `veille-sources.ts` |
+| `bars` | quelques valeurs comparées, avec ou sans seuil | `acheter-outil-ia.ts`, `manager-ia.ts` |
+| `sheet` | un tableau, les cellules qu'une formule utilise et son résultat | `tableurs.ts` |
 
 Options de blocs existants :
 
+- `build` : `art: 'affiche'` dessine le résultat au lieu de le décrire seulement (`visuels.ts`).
 - `cards` : `illus` sur chaque carte (13 vignettes, `VignetteName`). Toutes les cartes d'un groupe ou aucune.
 - `chat` : `mark`, les passages que la relance a changés.
 - `situation` : `scene` (4 scènes, `SceneName`). Une nouvelle scène se dessine dans `Scene.tsx`, cadre 480 × 200, textes de 14 px au moins.
@@ -49,7 +56,8 @@ Options de blocs existants :
 
 ## Règles
 
-- Données, personnes et entreprises fictives signalées dans `caption`. Aucun chiffre présenté comme une mesure s'il est illustratif.
+- Un visuel ne donne pas les réponses de l'exercice qui le suit.
+- Données, personnes et entreprises fictives signalées dans `caption`. Aucun chiffre présenté comme une mesure s'il est illustratif. `share` et `bars` portent une source ou la mention « exemple » dans `caption`.
 - Les textes des visuels sont lus par « Écouter ce module » (`components/course/plain.ts`).
 - Les figures démarrent à l'écran, s'arrêtent à la fin, ont pause et pas à pas. En mouvement réduit, rien ne démarre seul et les dessins affichent leur état final.
-- Couleurs et styles : `app/(site)/visuels.css`.
+- Couleurs et styles : `app/(site)/visuels.css`. Fond des encarts : dégradé bleu vers blanc et petits points, accents bleu, marine et bleu gris. Pas de violet.

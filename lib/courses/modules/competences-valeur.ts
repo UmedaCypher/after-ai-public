@@ -49,9 +49,16 @@ export const competencesValeur: Module = {
     { t: 'h', text: 'Nommer ce que vous savez faire' },
     { t: 'p', text: 'Beaucoup de personnes sous-estiment leurs compétences parce qu’elles les exercent « naturellement ». Un assistant IA peut aider à les mettre en mots, à partir d’exemples vrais que vous lui donnez.' },
     { t: 'prompt', title: 'Mettre en mots ses compétences', text: 'Voici trois situations réelles de mon travail : [décrire, sans nom de personne ni d’entreprise].\nPour chacune, indique les compétences que j’ai mobilisées, en utilisant des termes compréhensibles par un recruteur.\nN’ajoute aucune compétence que mes exemples ne montrent pas. Si un exemple est trop vague, pose-moi une question au lieu de deviner.' },
-    { t: 'compare',
-      bad: { label: 'Sur le CV de Céline', text: 'Gestion administrative, accueil téléphonique.' },
-      good: { label: 'Après le travail sur ses exemples', text: 'Traitement des réclamations clients (une vingtaine par semaine), vérification des tableaux de suivi des livraisons, formation de deux collègues au nouvel outil de facturation.' },
+    {
+      t: 'views', title: 'Le même poste, avant et après l’avoir raconté',
+      labels: ['Sur son CV', 'Après ses exemples'],
+      lines: [
+        [{ a: 'Gestion administrative', b: 'Vérification des tableaux de suivi des livraisons' }],
+        [{ a: 'Accueil téléphonique', b: 'Traitement des réclamations clients, une vingtaine par semaine' }],
+        [{ a: '', b: 'Formation de deux collègues au nouvel outil de facturation' }],
+      ],
+      notes: ['Deux lignes que l’on retrouve sur des milliers de CV. Céline ne voit pas ce qu’elle pourrait ajouter.', 'Trois preuves : elle vérifie, elle gère des situations difficiles, elle apprend et transmet. Rien n’a été inventé, tout était dans ses exemples.'],
+      caption: 'Exemple fictif. La troisième ligne n’existait pas : Céline n’avait jamais pensé que cela comptait.',
     },
     {
       t: 'checklist',

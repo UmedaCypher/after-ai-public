@@ -84,14 +84,25 @@ export const developperIa: Module = {
       model: 'Dans notre application Flask existante (fichier rendezvous.py), ajoute l’envoi d’un courriel de confirmation après la création d’un rendez-vous, en utilisant le module smtplib de la bibliothèque standard. N’installe aucune nouvelle dépendance : si l’une te semble nécessaire, propose-la avec son lien sur le dépôt officiel et attends ma validation. Les paramètres SMTP sont lus dans des variables d’environnement, aucun secret dans le code. Travaille sur une branche dédiée, ne modifie que rendezvous.py et son fichier de tests, et ajoute des tests pytest avec un serveur SMTP simulé : envoi réussi, adresse invalide, serveur indisponible.',
     },
     { t: 'h', text: 'La routine de revue avant fusion' },
-    { t: 'list', ordered: true, items: [
-      '**Lire le diff en entier**, comme celui d’un collègue débutant : chaque ligne doit être comprise par la personne qui la fusionne.',
-      '**Vérifier chaque nouvelle dépendance** sur le dépôt officiel (PyPI, npm…) : existence, éditeur, ancienneté, activité.',
-      '**Chercher les entrées non contrôlées** : paramètres, formulaires, fichiers téléversés, en-têtes.',
-      '**Lancer les tests**, et en écrire pour les cas limites que l’assistant n’a pas prévus. Des tests écrits par l’IA se relisent aussi : un test qui ne peut pas échouer ne prouve rien.',
-      '**Passer les outils automatiques** : analyse statique, détection de secrets, audit des dépendances.',
-      '**Faire relire par un pair** le code sensible (authentification, données personnelles, paiement), qu’il vienne d’une IA ou non.',
-    ] },
+    {
+      t: 'flow', title: 'Du code proposé au code fusionné',
+      nodes: [
+        { label: 'Proposition', icon: 'ia' }, { label: 'Diff', icon: 'oeil', kind: 'humain' }, { label: 'Dépendances', icon: 'cube' },
+        { label: 'Tests', icon: 'plan' }, { label: 'Pair', icon: 'humain', kind: 'humain' }, { label: 'Fusion', icon: 'valide' },
+      ],
+      loop: { from: 3, to: 0, label: 'À reprendre' },
+      steps: [
+        { at: 0, text: 'L’assistant propose 180 lignes sur une branche dédiée.' },
+        { at: 1, text: '**Lire le diff en entier**, comme celui d’un collègue débutant. Chaque ligne doit être comprise par la personne qui la fusionne. Cherchez surtout les entrées non contrôlées : paramètres, formulaires, fichiers, en-têtes.' },
+        { at: 2, text: '**Vérifier chaque nouvelle dépendance** sur le dépôt officiel (PyPI, npm…) : existence, éditeur, ancienneté, activité.', sample: 'flask-usager-search : introuvable sur PyPI' },
+        { at: 3, text: '**Lancer les tests** et les outils automatiques (analyse statique, détection de secrets, audit des dépendances). Écrivez les cas limites que l’assistant n’a pas prévus : un test qui ne peut pas échouer ne prouve rien.', sample: 'test_parametre_absent : échec' },
+        { at: 0, text: 'Retour à l’assistant, avec le test qui échoue et la dépendance à retirer.' },
+        { at: 3, text: 'Nouvelle version, tests relancés : tout passe.' },
+        { at: 4, text: '**Faire relire par un pair** le code sensible (authentification, données personnelles, paiement), qu’il vienne d’une IA ou non.', gate: 'Je comprends chaque ligne' },
+        { at: 5, text: 'Le code est fusionné par quelqu’un qui peut l’expliquer.' },
+      ],
+      caption: 'Exemple fictif. Le premier passage échoue presque toujours quelque part : c’est à cela que sert la routine.',
+    },
     {
       t: 'sort',
       title: 'Exercice 3 · Déléguer ou vérifier soi-même ?',

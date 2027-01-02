@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { VignetteName } from '@/lib/courses';
 import { useArm } from './useArm';
 
-const B = '#2154d5', V = '#6528cd', L = '#b9c9ec', F = '#eef4ff';
+const B = '#2154d5', V = '#12388f', L = '#b9c9ec', F = '#eef4ff';
 const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties;
 
 /** Trait de texte qui s'écrit. */

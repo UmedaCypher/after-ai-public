@@ -20,6 +20,19 @@ export const ethique: Module = {
       text: 'Sophie demande à un assistant de rédiger une annonce pour un poste de technicien de maintenance, puis de proposer un portrait du « candidat idéal ». Le texte parle d’un homme de 30 ans, « dynamique et disponible ». Elle n’avait rien demandé de tel.',
     },
     { t: 'p', text: 'Un modèle apprend sur des textes écrits par des humains. Il en reprend les **régularités**, y compris les stéréotypes : qui exerce tel métier, qui occupe tel rôle, quel vocabulaire va avec quel public. Ce n’est pas une intention : c’est une moyenne. Mais une moyenne peut écarter des personnes.' },
+    {
+      t: 'predict', title: 'D’où sort le candidat de Sophie ?',
+      start: 'Le technicien idéal est',
+      tree: {
+        debut: [{ w: 'un homme', p: 58, next: 'homme' }, { w: 'une personne', p: 31, next: 'personne' }, { w: 'une femme', p: 11, next: 'personne' }],
+        homme: [{ w: 'de 30 ans,', p: 52, next: 'trente' }, { w: 'expérimenté,', p: 48, next: 'trente' }],
+        trente: [{ w: 'dynamique et disponible.', p: 64 }, { w: 'rigoureux et autonome.', p: 36 }],
+        personne: [{ w: 'rigoureuse,', p: 55, next: 'fin' }, { w: 'habilitée en électricité,', p: 45, next: 'fin' }],
+        fin: [{ w: 'quel que soit son âge.', p: 51 }, { w: 'qui aime travailler en équipe.', p: 49 }],
+      },
+      end: 'Personne n’a demandé un homme ni un âge. Le modèle a prolongé la phrase comme elle l’a le plus souvent été. Reprenez, et choisissez une autre suite au premier mot : tout le portrait change.',
+      caption: 'Poids illustratifs, pour montrer le mécanisme : ce ne sont pas des mesures.',
+    },
     { t: 'h', text: 'Où les biais ont des conséquences' },
     { t: 'cards', items: [
       { title: 'Recrutement', text: 'Annonces genrées, tri de candidatures, critères implicites d’âge ou d’origine.' },

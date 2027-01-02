@@ -20,7 +20,21 @@ export const projetReconversion: Module = {
       who: 'Sophie, 44 ans, conseillère clientèle dans une banque depuis quinze ans',
       text: 'Son agence a déployé un assistant qui prépare les réponses aux courriels et les synthèses de dossiers. Sophie se demande si elle doit changer de métier. Elle pense à la formation pour adultes, sans savoir par où commencer, ni si elle peut se le permettre financièrement.',
     },
-    { t: 'p', text: 'Une reconversion réussie se prépare rarement sur un coup de tête. Elle suit en général **quatre étapes** : faire le point, explorer les pistes, construire le plan, passer à l’action. Chacune a ses outils, souvent gratuits.' },
+    { t: 'p', text: 'Une reconversion réussie se prépare rarement sur un coup de tête. Elle suit en général quatre étapes, avec des outils souvent gratuits. Et il est normal de revenir en arrière.' },
+    {
+      t: 'flow', title: 'Le chemin de Sophie',
+      nodes: [{ label: 'Faire le point', icon: 'oeil' }, { label: 'Explorer', icon: 'plan' }, { label: 'Financer', icon: 'dossier' }, { label: 'Agir', icon: 'action' }],
+      loop: { from: 1, to: 0, label: 'Réviser son projet' },
+      steps: [
+        { at: 0, text: 'Sophie regarde sa semaine tâche par tâche. Ce qui change, ce qui reste, ce qu’elle aime.', sample: 'Elle aime expliquer. Elle se voit formatrice pour adultes.' },
+        { at: 1, text: 'Elle rencontre deux formatrices et lit les offres de sa région.', sample: 'Beaucoup de missions courtes, peu de postes salariés' },
+        { at: 0, text: 'Un salaire régulier compte pour elle. Elle ajuste son projet avant d’avoir dépensé un euro.', sample: 'Nouvelle piste : formatrice interne, dans la banque' },
+        { at: 1, text: 'La piste tient : elle réutilise quinze ans d’expérience et il existe des postes.' },
+        { at: 2, text: 'Une conseillère en évolution professionnelle l’aide à trouver la formation et le financement adaptés.' },
+        { at: 3, text: 'Un projet devient réel quand il a des dates : dossier déposé, formation commencée, candidatures prêtes.' },
+      ],
+      caption: 'Parcours fictif. Le retour en arrière lui a évité une formation qui ne lui convenait pas.',
+    },
     { t: 'h', text: 'Étape 1 · Faire le point' },
     { t: 'p', text: 'Avant de changer, savoir **ce qui change vraiment** dans votre métier actuel. Beaucoup de métiers exposés à l’IA se transforment sans disparaître : la bonne réponse est parfois de se former sur place plutôt que de partir. Le diagnostic du site (institut1801.fr/carriere/diagnostic/), gratuit et sans inscription, examine votre semaine tâche par tâche.' },
     { t: 'cards', items: [

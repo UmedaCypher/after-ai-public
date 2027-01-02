@@ -22,7 +22,16 @@ export const managerIa: Module = {
     },
     { t: 'p', text: 'L’IA ne change pas seulement les outils : elle change la façon dont le travail se répartit, se contrôle et se reconnaît. Le rôle du manager n’est pas de devenir expert des outils, mais de garder la main sur **qui fait quoi**, **avec quel niveau de qualité**, et **au bénéfice de qui**.' },
     { t: 'h', text: 'Ce que montrent les études' },
-    { t: 'p', text: 'Une étude de chercheurs de Stanford et du MIT (Brynjolfsson, Li et Raymond, NBER, 2023) a suivi **5 179 conseillers** d’un service client équipés d’un assistant d’IA. La productivité, mesurée en demandes résolues par heure, a augmenté de **14 %** en moyenne, et de **34 %** pour les conseillers débutants ou les moins expérimentés. L’effet était minime pour les plus expérimentés.' },
+    { t: 'p', text: 'Une étude de chercheurs de Stanford et du MIT (Brynjolfsson, Li et Raymond, NBER, 2023) a suivi **5 179 conseillers** d’un service client équipés d’un assistant d’IA, et mesuré les demandes résolues par heure.' },
+    {
+      t: 'bars', title: 'Gain de productivité avec l’assistant', max: 40,
+      items: [
+        { label: 'Ensemble des conseillers', value: 14, display: '+14 %', text: 'En moyenne, **14 %** de demandes résolues en plus par heure.' },
+        { label: 'Débutants et moins expérimentés', value: 34, display: '+34 %', text: 'L’effet est bien plus fort pour eux : **34 %**. L’assistant leur souffle les bonnes pratiques des meilleurs.' },
+        { label: 'Plus expérimentés', value: 0, display: 'effet minime', text: 'Presque rien pour les plus expérimentés : l’outil leur propose ce qu’ils savent déjà faire.' },
+      ],
+      caption: 'Source : Brynjolfsson, Li et Raymond, NBER, 2023. Un seul service client, une seule entreprise : une tendance, pas une promesse pour votre équipe.',
+    },
     { t: 'callout', tone: 'info', title: 'Ce que cela implique pour un manager', text: 'L’outil diffuse en partie le savoir-faire des meilleurs vers les débutants. Les experts restent indispensables : ce sont eux qui savent reconnaître une bonne réponse, enrichir les modèles et repérer les erreurs. Les écarter parce qu’ils « gagnent moins » avec l’outil serait un contresens.' },
     { t: 'p', text: 'L’usage, lui, dépasse souvent ce que l’entreprise a prévu. Dans le **Work Trend Index 2024** de Microsoft et LinkedIn (enquête auprès de 31 000 personnes dans 31 pays), 75 % des travailleurs du savoir déclaraient utiliser l’IA au travail, et **78 % de ces utilisateurs** apportaient leurs propres outils. C’est ce qu’on appelle l’**usage caché**, ou « shadow AI ».' },
     { t: 'h', text: 'Cinq chantiers pour le manager' },

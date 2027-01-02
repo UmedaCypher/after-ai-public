@@ -28,11 +28,17 @@ export const premierEmploi: Module = {
       { title: 'Un usage maîtrisé de l’IA', text: 'Montrer que vous savez vous en servir pour gagner du temps, et surtout que vous vérifiez ce qu’elle produit.' },
       { title: 'La relation', text: 'Travailler en équipe, accueillir un public, tenir un engagement. Les employeurs interrogés par le Forum économique mondial (2025) placent l’empathie et l’écoute active parmi les dix compétences clés.' },
     ] },
-    { t: 'compare',
-      bad: { label: 'Lettre générique', text: 'Dynamique et passionnée par la communication, je souhaite mettre mes compétences au service de votre entreprise et relever de nouveaux défis.' },
-      good: { label: 'Lettre qui se démarque', text: 'Pendant mon stage dans une association de quartier, j’ai relancé leur page Instagram : douze publications en deux mois, et le nombre d’inscrits à leur fête annuelle a doublé. J’ai utilisé un assistant IA pour proposer des idées de visuels, mais les textes, je les ai écrits avec les bénévoles.' },
+    { t: 'p', text: '« Dynamique et passionnée par la communication, je souhaite relever de nouveaux défis » : des centaines de lettres commencent ainsi. Celle-ci ne demande pas plus de talent, seulement des faits.' },
+    {
+      t: 'anatomy', title: 'La lettre d’Inès, réécrite',
+      segments: [
+        { text: 'Pendant mon stage dans une association de quartier, j’ai relancé leur page Instagram :', label: 'Un fait vrai', note: 'Un lieu, une mission. Personne d’autre ne peut écrire cette phrase.' },
+        { text: 'douze publications en deux mois, et le nombre d’inscrits à leur fête annuelle a doublé.', label: 'Un résultat', note: 'Mesurable et modeste. Inès peut montrer la page et raconter comment.' },
+        { text: 'J’ai utilisé un assistant IA pour proposer des idées de visuels,', label: 'Un usage assumé de l’IA', note: 'Elle dit à quoi l’outil a servi. C’est un atout, pas un aveu.' },
+        { text: 'mais les textes, je les ai écrits avec les bénévoles.', label: 'Son rôle exact', note: 'Ce qu’elle a fait elle-même, et avec qui. C’est ce que l’IA ne peut pas inventer sans que cela se voie en entretien.' },
+      ],
+      caption: 'Exemple fictif.',
     },
-    { t: 'p', text: 'La seconde version ne demande pas plus de talent. Elle demande **un fait vrai, un résultat et une explication de votre rôle**. C’est ce que l’IA ne peut pas inventer pour vous sans que cela se voie en entretien.' },
     { t: 'prompt', title: 'Préparer un entretien avec un assistant', text: 'Je postule à ce poste : [coller l’annonce, sans le nom de l’entreprise si vous préférez].\nVoici mes expériences : [stage, projets, bénévolat, emplois étudiants].\n1. Pose-moi, une par une, cinq questions qu’un recruteur pourrait me poser pour ce poste.\n2. Après chacune de mes réponses, dis-moi ce qui manque : un exemple concret, un résultat, mon rôle exact.\nNe rédige pas les réponses à ma place.' },
     {
       t: 'scenario',

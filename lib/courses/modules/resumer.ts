@@ -29,7 +29,22 @@ export const resumer: Module = {
     { t: 'prompt', title: 'Demande type', text: 'Voici un document : [joindre le fichier].\nJe suis [votre fonction] et je dois [décider, présenter, répondre…].\n1. Résume-le en 10 lignes pour [lecteur].\n2. Liste les 5 points qui me concernent le plus, avec le numéro de page.\n3. Indique ce que le document ne dit pas et que je devrais vérifier ailleurs.' },
     { t: 'callout', tone: 'tip', title: 'Exiger les pages', text: 'Demander les numéros de page ou les citations exactes rend chaque affirmation vérifiable en dix secondes. C’est le meilleur garde-fou contre un résumé qui invente ou déforme.' },
     { t: 'h', text: 'Contrôler par sondage' },
-    { t: 'p', text: 'Vous ne relirez pas 60 pages, et c’est normal. Mais vérifiez **trois points** du résumé dans le document, en priorité les chiffres et les obligations. Si les trois sont justes, la confiance est raisonnable. Si un seul est faux, reprenez la section concernée.' },
+    {
+      t: 'flow', title: 'Trois points suffisent pour savoir si l’on peut s’y fier',
+      nodes: [
+        { label: 'Rapport', icon: 'document' }, { label: 'Résumé', icon: 'ia' }, { label: 'Sondage', icon: 'humain', kind: 'humain' }, { label: 'Note', icon: 'envoi' },
+      ],
+      loop: { from: 2, to: 1, label: 'Reprendre la section' },
+      steps: [
+        { at: 0, text: 'Soixante pages. Vous ne les relirez pas, et c’est normal.' },
+        { at: 1, text: 'Dix lignes pour les élus, avec un numéro de page derrière chaque affirmation.' },
+        { at: 2, text: 'Vérifiez **trois points** dans le document, en priorité les chiffres et les obligations.', sample: 'p. 12 : juste · p. 31 : juste · p. 44 : « pourra », pas « devra »' },
+        { at: 1, text: 'Un seul est faux : reprenez la section concernée, en citant le passage exact.' },
+        { at: 2, text: 'Nouveau contrôle. Si les trois sont justes, la confiance est raisonnable.', gate: 'Les trois sont justes' },
+        { at: 3, text: 'La note part, avec les pages : n’importe quel élu peut vérifier à son tour.' },
+      ],
+      caption: 'Exemple fictif. Dix secondes par vérification quand les pages sont indiquées.',
+    },
     {
       t: 'spot',
       title: 'Exercice · Contrôlez le résumé',

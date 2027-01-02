@@ -8,7 +8,7 @@ export function Figure({ title, caption, dark, controls, children, innerRef }: {
 }) {
   return (
     <figure ref={innerRef} className="vz" data-dark={dark || undefined}>
-      <p className="vz-title">{title}</p>
+      <p className="vz-title">{nb(title)}</p>
       {children}
       {controls}
       {caption && <figcaption className="vz-caption">{nb(caption)}</figcaption>}

@@ -29,13 +29,25 @@ export const tableurs: Module = {
     ] },
     { t: 'callout', tone: 'info', title: 'Les outils évoluent, la méthode reste', text: 'Les tableurs intègrent désormais leur propre assistant (Copilot dans Excel, Gemini dans Google Sheets), et les assistants généralistes savent analyser un fichier joint. Les noms et les menus changent souvent ; la règle ne change pas : **faites écrire la formule, puis laissez le tableur calculer**.' },
     { t: 'h', text: 'Le fichier de Sophie' },
-    { t: 'prompt', title: 'Frais de fonctionnement 2026, en euros', text: 'Poste          | T1       | T2\nDéplacements   | 1 240,50 | 1 587,30\nFournitures    |   412,80 |   389,90\nRepas          |   678,40 |   902,15\nFormation      | 1 950,00 |     0,00\nLogiciels      |   534,00 |   534,00' },
-    { t: 'p', text: 'Trois calculs suffisent à comprendre ce tableau, et chacun tient en une formule (ici dans un tableur en français, postes en lignes 2 à 6, T1 en colonne B, T2 en colonne C) :' },
-    { t: 'list', items: [
-      '**Le total** d’un trimestre : « =SOMME(B2:B6) ». Résultat : 4 815,70 € au T1 et 3 413,35 € au T2.',
-      '**La variation** d’un poste : « =(C2-B2)/B2 », au format pourcentage. On divise toujours par la valeur **de départ** (le T1).',
-      '**La part** d’un poste dans le total : « =C2/C$7 » si le total du T2 est en C7. Le symbole $ fige la ligne quand on recopie la formule vers le bas.',
-    ] },
+    { t: 'p', text: 'Trois calculs suffisent à comprendre ce tableau, et chacun tient en une formule.' },
+    {
+      t: 'sheet', title: 'Frais de fonctionnement 2026, en euros',
+      rows: [
+        ['Poste', 'T1', 'T2', 'Variation', 'Part'],
+        ['Déplacements', '1 240,50', '1 587,30', '', ''],
+        ['Fournitures', '412,80', '389,90', '', ''],
+        ['Repas', '678,40', '902,15', '', ''],
+        ['Formation', '1 950,00', '0,00', '', ''],
+        ['Logiciels', '534,00', '534,00', '', ''],
+        ['Total', '4 815,70', '', '', ''],
+      ],
+      formulas: [
+        { label: 'Le total', formula: '=SOMME(C2:C6)', cells: ['C2', 'C3', 'C4', 'C5', 'C6'], at: 'C7', result: '3 413,35', text: '**Le total** du T2 additionne les cinq cellules bleues. Le T1 se calcule de la même façon, avec « =SOMME(B2:B6) ».' },
+        { label: 'La variation', formula: '=(C3-B3)/B3', cells: ['B3', 'C3'], at: 'D3', result: '−5,5 %', text: '**La variation** des fournitures, au format pourcentage. On divise toujours par la valeur **de départ** (le T1), jamais par celle d’arrivée.' },
+        { label: 'La part', formula: '=C6/C$7', cells: ['C6', 'C7'], at: 'E6', result: '15,6 %', text: '**La part** des logiciels dans le total du T2. Le symbole $ fige la ligne 7 quand on recopie la formule vers le bas.' },
+      ],
+      caption: 'En bleu, les cellules que la formule utilise ; encadrée, celle où le résultat s’affiche. Une formule juste sur les mauvaises cellules donne un résultat faux en toute discrétion.',
+    },
     { t: 'h', text: 'Voir faire : demander la formule, pas le résultat' },
     { t: 'chat', messages: [
       { role: 'user', text: 'Dans mon tableau, les postes sont en A2:A6, le T1 en B2:B6 et le T2 en C2:C6. Donne-moi la formule pour calculer en colonne D la variation en pourcentage de chaque poste entre T1 et T2. Excel en français. Explique ce qui se passe si le T1 vaut zéro.' },
@@ -43,7 +55,7 @@ export const tableurs: Module = {
       { role: 'user', text: 'Et pour voir le total par poste sur plusieurs mois, si j’ajoute des lignes chaque mois ?' },
       { role: 'ai', text: 'Mettez vos données en liste (une ligne par dépense : date, poste, montant), puis insérez un tableau croisé dynamique avec les postes en lignes, les mois en colonnes et la somme des montants en valeurs. Il se met à jour quand vous l’actualisez.' },
     ] },
-    { t: 'p', text: 'Vous gardez la main : la formule est visible, vous pouvez la relire, et le calcul sera juste demain avec de nouvelles données. Une seule précaution : vérifiez la plage. Une formule correcte appliquée aux mauvaises cellules donne un résultat faux en toute discrétion.' },
+    { t: 'p', text: 'Vous gardez la main : la formule est visible, vous pouvez la relire, et le calcul sera juste demain avec de nouvelles données. Une seule précaution : vérifiez la plage, c’est-à-dire les cellules que la formule utilise.' },
     { t: 'callout', tone: 'warn', title: 'Avant de joindre un fichier', text: 'Un tableau peut contenir des données personnelles (noms, salaires, coordonnées) ou confidentielles. Ne le joignez qu’à un outil autorisé par votre organisation, ou remplacez les noms par des codes. Souvent, décrire les colonnes suffit pour obtenir la bonne formule.' },
     {
       t: 'spot',
