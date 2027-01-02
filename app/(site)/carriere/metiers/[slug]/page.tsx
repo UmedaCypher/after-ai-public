@@ -5,6 +5,8 @@ import { site } from '@/lib/site';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getMetier, getMetiers } from '@/lib/content';
+import { formationsDuMetier } from '@/lib/catalogue';
+import { FormationList } from '@/components/catalogue';
 import { CtaBand, ExposureBadge } from '@/components/ui';
 import { GridBg } from '@/components/GridBg';
 
@@ -23,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function FicheMetier({ params }: Props) {
   const d = getMetier((await params).slug);
   if (!d) notFound();
+  const formations = formationsDuMetier(d.slug);
   const blocks = [
     { title: "Tâches que l'IA transforme", items: d.exposed, dot: 'bg-blue' },
     { title: 'Tâches qui restent humaines', items: d.preserved, dot: 'bg-ink' },
@@ -75,6 +78,13 @@ export default async function FicheMetier({ params }: Props) {
         </div>
         <p className="mt-6 text-xs text-ink-2">Fiche éditoriale indicative, rédigée par l’Institut 1801 à partir de l&apos;état des outils fin 2026. Elle sera mise à jour régulièrement.</p>
       </section>
+
+      {formations.length > 0 && (
+        <section className="wrap pb-24">
+          <h2 className="t-h2">Se former à l’IA dans ce métier</h2>
+          <div className="mt-6"><FormationList items={formations} headingLevel="h3" /></div>
+        </section>
+      )}
 
       <CtaBand
         title="Prêt à prendre l'IA en main ?"

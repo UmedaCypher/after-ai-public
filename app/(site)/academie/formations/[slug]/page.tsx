@@ -5,7 +5,8 @@ import { breadcrumb, ldJson, orgId, pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { formations, getFamille, getFormation, sourceEtude } from '@/lib/catalogue';
-import { getCourse } from '@/lib/courses';
+import { contenus } from '@/lib/catalogue-contenu';
+import { getCourse, totalMinutes } from '@/lib/courses';
 import { AccessRequest } from '@/components/academie/AccessRequest';
 import { Glow } from '@/components/Glow';
 import { FormationList, FormationStatus } from '@/components/catalogue';
@@ -20,7 +21,8 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = getFormation((await params).slug);
-  return f ? pageMeta({ title: f.seoTitle ?? f.title, description: f.seoDescription ?? f.summary, path: `/academie/formations/${f.slug}/` }) : {};
+  const c = f && contenus[f.slug];
+  return f ? pageMeta({ title: c?.seoTitle ?? f.title, description: c?.seoDescription ?? f.summary, path: `/academie/formations/${f.slug}/` }) : {};
 }
 
 export default async function FormationPage({ params }: Props) {
@@ -28,6 +30,13 @@ export default async function FormationPage({ params }: Props) {
   if (!f || f.href) notFound();
   const famille = getFamille(f.famille);
   const course = f.status === 'disponible' ? getCourse(f.course ?? f.slug) : undefined;
+  const [reponse, ...questions] = contenus[f.slug]?.questions ?? [];
+  const cas = (contenus[f.slug]?.cas ?? []).flatMap((slug) => {
+    const m = course?.modules.find((x) => x.slug === slug);
+    const s = m?.blocks.find((b) => b.t === 'situation');
+    return m && s?.t === 'situation' ? [{ slug, module: m.title, who: s.who, text: s.text }] : [];
+  });
+  const prix = Number(f.price.match(/^(\d+) €/)?.[1]);
   const voisines = formations.filter((x) => x.famille === f.famille && x.slug !== f.slug).slice(0, 3);
   const facts: [string, string][] = [['Durée', f.duration], ['Niveau', f.level], ['Format', 'En ligne, à votre rythme'], ['Prix', f.price]];
   const url = `${site.url}/academie/formations/${f.slug}/`;
@@ -36,8 +45,11 @@ export default async function FormationPage({ params }: Props) {
       '@type': 'Course', '@id': `${url}#formation`, url, name: f.title, description: f.summary, inLanguage: 'fr-FR',
       provider: { '@type': 'Organization', '@id': orgId, name: site.name, sameAs: `${site.url}/` },
       educationalLevel: f.level, teaches: f.objectifs, coursePrerequisites: f.prerequis, audience: { '@type': 'Audience', audienceType: f.public },
+      ...(course ? { timeRequired: `PT${totalMinutes(course)}M`, hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: `PT${totalMinutes(course)}M`, inLanguage: 'fr-FR' } } : {}),
+      ...(course && prix ? { offers: { '@type': 'Offer', category: 'Paid', price: prix, priceCurrency: 'EUR', url } } : {}),
       syllabusSections: f.programme.map((s) => ({ '@type': 'Syllabus', name: s.t, description: s.x })),
     },
+    ...(reponse ? [{ '@type': 'FAQPage', '@id': `${url}#questions`, mainEntity: [reponse, ...questions].map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : []),
     breadcrumb([['Académie', '/academie/'], [f.title, `/academie/formations/${f.slug}/`]]),
   ] });
 
@@ -77,6 +89,12 @@ export default async function FormationPage({ params }: Props) {
       <section className="wrap section-y pl-course">
         <div className="grid gap-16 lg:grid-cols-[1fr_360px]">
           <div>
+            {reponse && (
+              <div className="mb-20">
+                <h2 className="t-h2 max-w-3xl">{reponse.q}</h2>
+                <p className="t-lead measure mt-6 text-ink-2">{reponse.a}</p>
+              </div>
+            )}
             <h2 className="t-h2">Pour qui ?</h2>
             <p className="t-lead measure mt-6 text-ink-2">{f.public}</p>
             <p className="mt-4 text-[15px] text-ink-2"><span className="font-semibold text-ink">Prérequis :</span> {f.prerequis}</p>
@@ -104,6 +122,36 @@ export default async function FormationPage({ params }: Props) {
               ))}
             </ol>
             <p className="mt-6 text-sm text-muted">{course ? 'Formation en ligne, à votre rythme.' : 'Programme indicatif, susceptible d’évoluer.'} Une attestation de réussite, vérifiable en ligne, est délivrée à la fin. Cette formation n’est pas certifiante ni éligible au CPF à ce jour.</p>
+
+            {cas.length > 0 && (
+              <>
+                <h2 className="t-h2 mt-20">{cas.length > 1 ? 'Les situations de départ' : 'La situation de départ'}</h2>
+                <p className="measure mt-5 text-base text-ink-2">Un module part d’un problème de travail, puis vous fait chercher la solution. Les personnages et les données sont fictifs.</p>
+                <div className="mt-8 divide-y divide-line border-y border-line">
+                  {cas.map((x) => (
+                    <div key={x.slug} className="py-8">
+                      <h3 className="text-xl font-semibold tracking-tight">{x.module}</h3>
+                      <p className="mt-2 text-[15px] text-muted">{x.who}</p>
+                      <p className="measure mt-4 text-base leading-relaxed text-ink-2">{x.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {questions.length > 0 && (
+              <>
+                <h2 className="t-h2 mt-20">Questions fréquentes</h2>
+                <dl className="mt-8 divide-y divide-line border-y border-line">
+                  {questions.map((x) => (
+                    <div key={x.q} className="py-7">
+                      <dt className="text-xl font-semibold tracking-tight">{x.q}</dt>
+                      <dd className="measure mt-3 text-base leading-relaxed text-ink-2">{x.a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
 
             {f.pourquoi && (
               <div className="mt-20 rounded-3xl border border-line bg-ground-alt p-8">

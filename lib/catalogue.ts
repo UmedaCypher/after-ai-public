@@ -37,10 +37,6 @@ export interface Formation {
   pourquoi?: string;
   /** Fiche métier liée (/carriere/metiers/[slug]/). */
   metiers?: { slug: string; label: string }[];
-  /** Titre pour Google (44 caractères au plus), si différent du titre affiché. */
-  seoTitle?: string;
-  /** Description pour Google (120 à 160 caractères), si différente du résumé. */
-  seoDescription?: string;
   /** Guide gratuit lié, proposé sous le titre de la fiche. */
   guide?: { label: string; href: string };
   /** Lien vers le contenu, pour une formation disponible. */
@@ -167,7 +163,7 @@ const fiches: Formation[] = [
       { t: 'Le poste de demain', x: 'Coordination, contrôle qualité, relation : où prendre de la valeur.' },
     ],
     pourquoi: 'Le support administratif est la famille de métiers où l’usage professionnel de l’IA est déjà le plus répandu dans l’étude d’Anthropic : environ 42 % des tâches. La saisie de données figure parmi les métiers les plus couverts (67 %).',
-    metiers: [{ slug: 'assistant-administratif', label: 'Assistant administratif' }],
+    metiers: [{ slug: 'assistant-administratif', label: 'Assistant administratif' }, { slug: 'secretaire-medicale', label: 'Secrétaire médicale' }],
   },
   {
     slug: 'ia-relation-client', title: 'L’IA pour la relation client', famille: 'metiers', status: 'bientot', vague: 1,
@@ -201,7 +197,7 @@ const fiches: Formation[] = [
       { t: 'Vers le conseil', x: 'Expliquer les chiffres, accompagner les décisions.' },
     ],
     pourquoi: 'Gestion, finance et RH : 28 % des tâches déjà couvertes par un usage observé de l’IA, pour 94 % théoriquement concernées (Anthropic). Les analystes financiers figurent parmi les métiers les plus exposés.',
-    metiers: [{ slug: 'comptable', label: 'Comptable' }],
+    metiers: [{ slug: 'comptable', label: 'Comptable' }, { slug: 'gestionnaire-de-paie', label: 'Gestionnaire de paie' }],
   },
   {
     slug: 'ia-ressources-humaines', title: 'L’IA pour les ressources humaines', famille: 'metiers', status: 'bientot', vague: 2,
@@ -218,6 +214,7 @@ const fiches: Formation[] = [
       { t: 'Accompagner la transformation', x: 'Annoncer, former, faire évoluer les postes.' },
     ],
     pourquoi: 'Les métiers RH relèvent de la famille « gestion et finance » de l’étude d’Anthropic (28 % d’usage observé). Ils sont aussi en première ligne pour accompagner les autres métiers.',
+    metiers: [{ slug: 'charge-de-recrutement', label: 'Chargé de recrutement' }],
   },
   {
     slug: 'ia-managers', title: 'Manager une équipe qui travaille avec l’IA', famille: 'decideurs', status: 'bientot', vague: 2,
@@ -234,6 +231,7 @@ const fiches: Formation[] = [
       { t: 'Parler de l’IA à son équipe', x: 'Inquiétudes, perspectives, dialogue.' },
     ],
     pourquoi: 'Management : 25 % des tâches déjà couvertes par un usage observé de l’IA, pour 92 % théoriquement concernées (Anthropic).',
+    metiers: [{ slug: 'chef-de-projet', label: 'Chef de projet' }],
   },
   {
     slug: 'ia-communication-marketing', title: 'L’IA pour la communication et le marketing', famille: 'metiers', status: 'bientot', vague: 2,
@@ -250,7 +248,7 @@ const fiches: Formation[] = [
       { t: 'Votre chaîne de production', x: 'Qui fait quoi, où l’humain décide.' },
     ],
     pourquoi: 'Arts, communication et médias : 20 % des tâches déjà couvertes par un usage observé de l’IA, pour 85 % théoriquement concernées (Anthropic).',
-    metiers: [{ slug: 'charge-marketing', label: 'Chargé marketing' }, { slug: 'redacteur-web', label: 'Rédacteur web' }],
+    metiers: [{ slug: 'charge-de-communication', label: 'Chargé de communication' }, { slug: 'charge-marketing', label: 'Chargé marketing' }, { slug: 'redacteur-web', label: 'Rédacteur web' }, { slug: 'social-media-manager', label: 'Social media manager' }],
   },
   {
     slug: 'ia-commerciaux', title: 'L’IA pour les commerciaux', famille: 'metiers', status: 'bientot', vague: 2,
@@ -266,6 +264,7 @@ const fiches: Formation[] = [
       { t: 'Propositions et suivi', x: 'Devis commentés, comptes rendus, relances.' },
     ],
     pourquoi: 'Vente : 18 % des tâches déjà couvertes par un usage observé de l’IA, pour 72 % théoriquement concernées (Anthropic).',
+    metiers: [{ slug: 'commercial', label: 'Commercial' }, { slug: 'agent-immobilier', label: 'Agent immobilier' }],
   },
   {
     slug: 'ia-juridique', title: 'L’IA pour les métiers du droit', famille: 'metiers', status: 'bientot', vague: 3,
@@ -282,6 +281,7 @@ const fiches: Formation[] = [
       { t: 'Confidentialité et déontologie', x: 'Ce qu’on peut confier, à quel outil.' },
     ],
     pourquoi: 'Juridique : 88 % des tâches théoriquement concernées, 15 % déjà couvertes en pratique (Anthropic). L’écart laisse le temps de se former, à condition de commencer.',
+    metiers: [{ slug: 'juriste', label: 'Juriste' }],
   },
   {
     slug: 'coder-avec-l-ia', title: 'Développer avec l’IA', famille: 'metiers', status: 'bientot', vague: 3,
@@ -298,6 +298,7 @@ const fiches: Formation[] = [
       { t: 'Ce qui prend de la valeur', x: 'Conception, revue, connaissance du métier client.' },
     ],
     pourquoi: 'Les programmeurs sont le métier le plus couvert par l’usage observé dans l’étude d’Anthropic : 75 % de leurs tâches.',
+    metiers: [{ slug: 'developpeur', label: 'Développeur' }],
   },
 
   // ─────────────────────────────── Automatiser
@@ -305,8 +306,6 @@ const fiches: Formation[] = [
     slug: 'automatiser-ses-taches-administratives', title: 'Automatiser ses tâches administratives', famille: 'automatiser', status: 'bientot', vague: 1,
     price: '19 € TTC', duration: '4 h', level: 'Intermédiaire',
     summary: 'Courriers, comptes rendus, relances, classement : des automatisations simples, sans développeur.',
-    seoTitle: 'Formation automatisation administrative',
-    seoDescription: 'Formation en ligne de 4 h pour automatiser courriers, relances et classement, sans développeur. Consultez le programme et soyez prévenu de l’ouverture.',
     guide: { label: 'Lire le guide gratuit', href: '/actualites/automatiser-taches-administratives-guide/' },
     public: 'Indépendants, dirigeants de TPE, assistants et gestionnaires qui répètent les mêmes tâches chaque semaine.',
     prerequis: 'Utiliser un assistant IA régulièrement.',
@@ -481,4 +480,6 @@ export const formations: Formation[] = fiches.map((f) => {
 });
 
 export const getFormation = (slug: string) => formations.find((f) => f.slug === slug);
+/** Formations liées à une fiche métier (/carriere/metiers/[slug]/). */
+export const formationsDuMetier = (metier: string) => formations.filter((f) => f.metiers?.some((m) => m.slug === metier));
 export const getFamille = (slug: Famille) => familles.find((f) => f.slug === slug)!;
