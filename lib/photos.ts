@@ -45,6 +45,12 @@ export const photos: Record<string, Photo> = {
   'portland-trail-blazers-ia-avis-clients': u('portland-trail-blazers-ia-avis-clients', 'Markus Spiske', 'markusspiske', 'BfphcCvhl6E'),
   'preparer-entretien-embauche-chatgpt': u('preparer-entretien-embauche-chatgpt', 'Vitaly Gariev', 'silverkblack', 'woman-in-suit-interviews-man-across-table-Hl1HIQ0fmQk'),
   'rentabilite-ia-entreprise-calcul': u('rentabilite-ia-entreprise-calcul', 'Jakub Żerdzicki', 'jakubzerdzicki', 'a-calculator-sitting-on-top-of-a-table-next-to-a-laptop-8wLZi9OhsWU'),
+  'mairie-deliberations-ia-la-haye': u('mairie-deliberations-ia-la-haye', 'T', 'tanyabarrow', 'mairie-building-with-an-open-iron-gate-mOxJx6Juwj4'),
+  'restaurants-prix-menu-chatgpt': u('restaurants-prix-menu-chatgpt', 'Samuel Boyer', 'sam_boyer', 'person-working-in-small-restaurant-kitchen-Z4VdUlj16Qw'),
+  'chatbot-air-canada-erreur-responsabilite': u('chatbot-air-canada-erreur-responsabilite', 'Wesley Tingey', 'wesleyphotography', 'a-view-of-the-wing-of-an-airplane-through-a-window-NRwAGwJLGH4'),
+  'ia-gain-de-temps-mesurer-etude-metr': u('ia-gain-de-temps-mesurer-etude-metr', 'Maria', 'lyumotech', 'a-clock-sitting-on-top-of-a-desk-next-to-a-laptop-l0yH9VSRIs8'),
+  'cpf-formation-ia-2027': u('cpf-formation-ia-2027', 'Sébastien Bloesch', 'sbloesch', 'a-building-with-two-flags-flying-in-front-of-it-co6ez9eRf8U'),
+  'chatgpt-mairie-usages-caches-agents': u('chatgpt-mairie-usages-caches-agents', 'Vitaly Gariev', 'silverkblack', 'colleagues-collaborating-around-a-table-in-an-office-yM3blOV977Q'),
 };
 
 export const getPhoto = (slug: string): Photo | undefined => photos[slug];
