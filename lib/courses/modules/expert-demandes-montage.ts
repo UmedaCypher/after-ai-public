@@ -25,7 +25,7 @@ export const expertDemandesMontage: Module = {
       t: 'image',
       src: '/academie/expert/n8n-traiter-une-demande.webp', width: 2590, height: 740, minWidth: 900,
       alt: 'Le workflow « Traiter une demande » sur le canevas de n8n : seize nœuds, une branche d’urgence en haut, une branche d’avis humain en bas, et le chemin principal qui mène au ticket Jira.',
-      caption: 'Le workflow 2 juste après le collage, dans n8n 3.7.9. Les triangles rouges indiquent les nœuds qui attendent vos identifiants. Ils disparaissent un à un pendant le montage.',
+      caption: 'Le workflow 2 juste après le collage, dans n8n 3.7.9. Les triangles rouges indiquent les nœuds qui attendent vos identifiants. Ils disparaissent un à un pendant le montage. Faites glisser l’image pour voir la fin du circuit.',
     },
     { t: 'h', text: 'Étape 1 : le registre' },
     { t: 'p', text: 'Dans n8n, ouvrez **Data tables**, puis **Create data table**. Nommez la table **demandes** et ajoutez six colonnes de type texte : message_id, expediteur, objet, statut, ticket, motif. n8n ajoute seul la date de création, dont l’alerte du matin a besoin.' },
