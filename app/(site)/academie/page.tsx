@@ -7,7 +7,7 @@ import { ProduitList } from '@/components/offres';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { Atelier } from './Atelier';
 import './academie.css';
-import { FormationCard } from '@/components/catalogue';
+import { FormationList, FormationVedette } from '@/components/catalogue';
 import { exposition, familles, formations, sourceEtude } from '@/lib/catalogue';
 
 function Pictogram({index}:{index:number}) {
@@ -34,6 +34,9 @@ const atouts = [
   ['À votre rythme', 'En ligne, sur ordinateur ou téléphone, avec une attestation de réussite vérifiable.'],
 ];
 
+/** Porte d'entrée du catalogue, présentée à part au-dessus de la liste. */
+const gratuite = formations.find((f) => f.status === 'disponible' && f.price === 'Gratuit');
+
 export default function Academie() {
   return (
     <div className="ac-spectre">
@@ -47,7 +50,7 @@ export default function Academie() {
       </div>
 
       <section className="wrap section-y ac-perks">
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-10 sm:grid-cols-3 lg:gap-16">
           {atouts.map(([t, x], i) => (
             <div key={t} className="ac-perk">
               <Pictogram index={i} />
@@ -60,21 +63,18 @@ export default function Academie() {
 
       <section id="formations" className="wrap scroll-mt-24">
         <SectionHead label={`Catalogue · ${formations.length} formations`} title={<>Comprendre, maîtriser, <span className="text-steel-500">préparer la suite.</span></>}
-          aside={<p className="max-w-xs text-sm text-ink-2">Le parcours d’initiation est gratuit et en accès libre. Pour les autres formations, laissez votre e-mail sur la fiche : nous vous écrivons à l’ouverture des inscriptions.</p>} />
-        <nav aria-label="Familles de formations" className="mt-10 flex flex-wrap gap-2">
-          {familles.map((f) => (
-            <a key={f.slug} href={`#${f.slug}`} className="chip transition-colors hover:border-ink hover:text-ink">{f.label} · {formations.filter((x) => x.famille === f.slug).length}</a>
-          ))}
+          aside={<p className="max-w-xs text-[15px] text-ink-2">Le premier module de chaque formation est en accès libre.</p>} />
+        {gratuite && <div className="mt-12"><FormationVedette f={gratuite} /></div>}
+        <nav aria-label="Familles de formations" className="mt-12 flex flex-wrap gap-2">
+          {familles.map((f) => <a key={f.slug} href={`#${f.slug}`} className="ac-famille">{f.label}</a>)}
         </nav>
         {familles.map((f) => (
-          <div key={f.slug} id={f.slug} className="scroll-mt-24 border-t border-line pt-10 mt-14">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-              <h3 className="text-2xl font-semibold tracking-tight">{f.title}</h3>
-              <p className="text-[15px] text-ink-2">{f.text}</p>
+          <div key={f.slug} id={f.slug} className="mt-16 grid scroll-mt-24 gap-4 lg:mt-24 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-14">
+            <div className="lg:sticky lg:top-28 lg:self-start lg:pt-6">
+              <h3>{f.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{f.text}</p>
             </div>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {formations.filter((x) => x.famille === f.slug).map((x) => <FormationCard key={x.slug} f={x} />)}
-            </div>
+            <FormationList items={formations.filter((x) => x.famille === f.slug && x !== gratuite)} />
           </div>
         ))}
       </section>
