@@ -30,9 +30,27 @@ export const combinerOutils: Module = {
     ] },
     { t: 'callout', tone: 'tip', title: 'Une étape, une sortie vérifiable', text: 'Chaque étape doit produire quelque chose que vous pouvez contrôler d’un coup d’œil : une liste de courriels retenus, un tableau de chiffres, un brouillon. Si une étape se trompe, vous la corrigez avant que l’erreur ne se propage dans toute la chaîne.' },
     { t: 'h', text: 'Quatre exemples à adapter' },
+    {
+      t: 'flow',
+      title: 'Décliner une campagne, du brief à la maquette',
+      nodes: [
+        { label: 'Drive', icon: 'dossier' },
+        { label: 'Rédaction', icon: 'ia' },
+        { label: 'Vous', icon: 'humain', kind: 'humain' },
+        { label: 'Adobe Express', icon: 'image' },
+        { label: 'Figma', icon: 'skill' },
+      ],
+      steps: [
+        { at: 0, text: 'L’assistant lit le brief et la charte dans le Drive.', sample: 'brief-festival.pdf, charte-2027.pdf' },
+        { at: 1, text: 'Il propose trois accroches dans le ton de la charte.', sample: '« Trois soirs, une ville. »\n« Le centre-ville monte le son. »\n« Sortez, c’est ici. »' },
+        { at: 2, text: 'Premier contrôle : les textes sont validés avant la mise en forme. Une faute ici se retrouverait sur tous les formats.', gate: 'Je valide la première accroche' },
+        { at: 3, text: 'Le visuel est décliné aux formats réseaux sociaux, affiche et bannière.', sample: 'carré, affiche A3, bannière web' },
+        { at: 4, text: 'Les versions sont placées dans la maquette de l’équipe. Second contrôle : vous validez les visuels avant diffusion.', sample: 'Maquette « Festival 2027 », page Déclinaisons' },
+      ],
+      caption: 'Chaque outil fait ce qu’il sait faire, et transmet une sortie que vous pouvez vérifier. Campagne fictive.',
+    },
     { t: 'cards', items: [
       { title: 'Préparer une réunion', text: 'Agenda (trouver la réunion et les participants) → Messagerie (rassembler les échanges récents avec eux) → Drive (lire le dernier tableau de suivi) → Notion (créer la page d’ordre du jour, avec les questions ouvertes). Contrôle : vous relisez l’ordre du jour avant de le partager.' },
-      { title: 'Décliner une campagne', text: 'Drive (lire le brief et la charte) → Rédaction (trois accroches dans le ton de la charte) → Adobe Express (décliner le visuel aux formats réseaux sociaux, affiche et bannière) → Figma (placer les versions dans la maquette de l’équipe). Contrôle : validation des textes avant la mise en forme, puis des visuels avant diffusion.' },
       { title: 'Suivre les décisions', text: 'Compte rendu de réunion (transcription ou notes) → Notion (ajouter chaque décision dans la base de suivi, avec responsable et échéance) → Messagerie (préparer un brouillon de relance pour chaque responsable). Contrôle : les brouillons restent des brouillons, c’est vous qui envoyez.' },
       { title: 'Présenter un projet en 3D', text: 'Drive (lire le plan et les dimensions d’un aménagement) → Blender (créer une scène simple aux bonnes dimensions et produire trois vues) → Présentation (insérer les vues avec une légende). Contrôle : vérifier les dimensions avant le rendu, et indiquer qu’il s’agit d’une vue indicative.' },
     ] },

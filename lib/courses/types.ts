@@ -15,11 +15,82 @@ export type ReadBlock =
   | { t: 'callout'; tone: 'info' | 'tip' | 'warn'; title: string; text: string }
   | { t: 'prompt'; title: string; text: string }
   | { t: 'compare'; bad: { label: string; text: string }; good: { label: string; text: string } }
-  | { t: 'cards'; items: { title: string; text: string }[] }
-  | { t: 'chat'; messages: { role: 'user' | 'ai'; text: string }[] }
+  | { t: 'cards'; items: { title: string; text: string; /** Vignette animée au-dessus du titre (components/course/visuels/Vignette.tsx). */ illus?: VignetteName }[] }
+  /** `mark` : passage du message à surligner, ce que la relance a changé. Doit figurer tel quel dans `text`. */
+  | { t: 'chat'; messages: { role: 'user' | 'ai'; text: string; mark?: string[] }[] }
   | { t: 'keypoints'; items: string[] }
   /** Situation réelle qui ouvre un module : qui, quoi, l'enjeu. */
-  | { t: 'situation'; who: string; text: string };
+  | { t: 'situation'; who: string; text: string; /** Scène animée au-dessus du texte (components/course/visuels/Scene.tsx). */ scene?: SceneName };
+
+export type VignetteName =
+  | 'modele' | 'assistant' | 'prompt' | 'invente' | 'contexte' // vocabulaire et limites
+  | 'date' | 'jugement'
+  | 'rediger' | 'resumer' | 'reformuler' | 'traduire' | 'idees' | 'expliquer'; // usages
+
+export type SceneName = 'formulaires' | 'agent-paiement' | 'source-introuvable' | 'erreur-multipliee';
+
+export type FlowIcon =
+  | 'formulaire' | 'tableur' | 'ia' | 'humain' | 'envoi' | 'objectif' | 'plan' | 'action' | 'oeil' | 'document'
+  | 'horloge' | 'agenda' | 'connecteur' | 'boucle' | 'skill' | 'image' | 'cube' | 'dossier' | 'message' | 'valide';
+
+/**
+ * Visuels qui expliquent : chacun montre un mécanisme et se manipule. Mode d'emploi : docs/visuels-formations.md.
+ * `caption` dit en une phrase ce qu'il faut en retenir ; il est lu par « Écouter ce module ».
+ */
+export type VisualBlock =
+  | {
+      /** Circuit d'étapes parcouru pas à pas : automatisation, agent, méthode, boucle d'amélioration. 3 à 6 nœuds. */
+      t: 'flow';
+      title: string;
+      caption?: string;
+      /** `label` : deux mots au plus. `kind: 'humain'` distingue les étapes où une personne intervient. */
+      nodes: { label: string; icon: FlowIcon; kind?: 'humain' }[];
+      /**
+       * Le parcours, dans l'ordre. `at` : indice du nœud ; on peut repasser par un nœud pour montrer une boucle.
+       * `sample` : ce qui circule à ce moment. `gate` : le circuit s'arrête et attend que le lecteur clique.
+       */
+      steps: { at: number; text: string; sample?: string; gate?: string }[];
+      /** Retour en arrière dessiné sous le circuit (from > to). */
+      loop?: { from: number; to: number; label: string };
+    }
+  | {
+      /** Une phrase se construit mot après mot ; le lecteur peut choisir une autre suite. Poids illustratifs. */
+      t: 'predict';
+      title: string;
+      caption: string;
+      start: string;
+      /** Graphe des suites ; on part de 'debut'. Sans `next`, la phrase est finie. */
+      tree: Record<string, { w: string; p: number; next?: string }[]>;
+      end: string;
+    }
+  | {
+      /** Une demande s'enrichit, le résultat change en face. */
+      t: 'build';
+      title: string;
+      caption: string;
+      base: string;
+      parts: { label: string; text: string }[];
+      resultLabel: string;
+      /** `part` : indice de la partie qui transforme la ligne. */
+      result: { part: number; before: string; after: string }[];
+    }
+  | {
+      /** Un même document vu de deux façons (personne / agent, original / anonymisé). */
+      t: 'views';
+      title: string;
+      caption: string;
+      labels: [string, string];
+      notes: [string, string];
+      /** Un segment { a, b } change d'une vue à l'autre ; `a` vide = visible seulement dans la seconde. */
+      lines: (string | { a: string; b: string })[][];
+    }
+  | {
+      /** Un texte annoté, passage par passage. */
+      t: 'anatomy';
+      title: string;
+      caption: string;
+      segments: { text: string; label?: string; note?: string }[];
+    };
 
 /** Médias. Fichiers dans public/academie/ ou sur R2 ; vidéos longues sur Cloudflare Stream (embed). */
 export type MediaBlock =
@@ -96,7 +167,7 @@ export type ExerciseBlock =
       items: string[];
     };
 
-export type Block = ReadBlock | MediaBlock | ExerciseBlock;
+export type Block = ReadBlock | VisualBlock | MediaBlock | ExerciseBlock;
 
 export interface QuizQuestion {
   q: string;

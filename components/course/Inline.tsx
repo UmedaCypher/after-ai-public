@@ -1,8 +1,9 @@
 import { Fragment } from 'react';
+import { nb } from './typo';
 
 /** Rend **gras** et *italique* dans une chaîne. */
 export function Inline({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  const parts = nb(text).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return (
     <>
       {parts.map((p, i) => {

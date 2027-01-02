@@ -17,17 +17,24 @@ export const verifier: Module = {
   blocks: [
     {
       t: 'situation',
+      scene: 'source-introuvable',
       who: 'Nadia, chargée de mission dans une intercommunalité',
       text: 'Nadia prépare une note pour les élus sur la protection des données. Elle demande à un assistant IA un paragraphe de synthèse. La réponse est claire, bien écrite, chiffrée et sourcée. Elle la colle dans sa note. Le lendemain, un élu lui demande la référence de l’étude citée : elle n’existe pas.',
     },
     { t: 'p', text: 'Un assistant IA ne cherche pas la vérité : il produit la suite de mots la plus **plausible**. La plupart du temps, plausible et vrai se recouvrent. Quand ce n’est pas le cas, l’erreur est écrite avec la même assurance que le reste. On parle d’**hallucination**.' },
     { t: 'h', text: 'Les quatre erreurs à connaître' },
-    { t: 'cards', items: [
-      { title: 'Le fait inventé', text: 'Une date, un nom, une règle qui n’existe pas. Souvent mêlé à des faits justes, ce qui le rend crédible.' },
-      { title: 'La source inventée', text: 'Une étude, un article de loi, un lien qui ont l’air réels. Le titre est vraisemblable, l’auteur aussi ; le document n’existe pas.' },
-      { title: 'Le chiffre faux ou périmé', text: 'Un pourcentage précis sans origine, ou un chiffre juste il y a trois ans. Les modèles ont une date limite de connaissance.' },
-      { title: 'Le raisonnement bancal', text: 'Un calcul faux, une conclusion qui ne découle pas des prémisses, une règle générale tirée d’un cas particulier.' },
-    ] },
+    {
+      t: 'anatomy',
+      title: 'Une réponse impeccable, quatre erreurs',
+      segments: [
+        { text: 'Le télétravail s’est installé dans les mairies.' },
+        { text: 'Selon le baromètre 2024 de l’Institut national du travail à distance,', label: 'La source inventée', note: 'Une étude, un article de loi, un lien qui ont l’air réels. Le titre est vraisemblable, l’organisme aussi ; le document n’existe pas.' },
+        { text: '73,4 % des agents territoriaux y ont recours chaque semaine.', label: 'Le fait inventé', note: 'Un chiffre, une date, un nom ou une règle sans origine. Mêlé à des faits justes, il devient crédible, et la décimale le fait paraître encore plus sérieux.' },
+        { text: 'Cette hausse prouve que le télétravail améliore le service rendu.', label: 'Le raisonnement bancal', note: 'Une conclusion qui ne découle pas de ce qui précède : une pratique répandue n’est pas forcément une pratique efficace. Même vigilance avec les calculs.' },
+        { text: 'La règle reste de trois jours par semaine au maximum.', label: 'Le chiffre faux ou périmé', note: 'Une règle a pu être juste à une date et changer depuis. Les modèles ont une date limite de connaissance : on date l’information et on la contrôle sur Légifrance.' },
+      ],
+      caption: 'Rien dans le style ne distingue le vrai du faux. Texte fictif, écrit pour l’exercice.',
+    },
     { t: 'callout', tone: 'warn', title: 'Le piège', text: 'Plus une réponse est précise (un chiffre au dixième, une référence complète), plus elle **paraît** fiable. Pour une IA, la précision n’est pas un gage de vérité : c’est un style.' },
     {
       t: 'sort',
