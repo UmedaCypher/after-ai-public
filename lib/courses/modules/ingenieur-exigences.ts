@@ -44,6 +44,23 @@ export const ingenieurExigences: Module = {
     { t: 'p', text: 'Trois lignes de calcul, et l’offre change. Soit la vitesse baisse près des personnes, soit la zone de détection s’allonge, soit la charge est retenue. C’est la question la plus importante à poser au client, et aucune des trois exigences n’était fausse prise isolément.' },
     { t: 'prompt', title: 'Demande · Couples d’exigences en tension', text: 'Voici 212 exigences numérotées.\nCherche les couples ou triplets qui pourraient être incompatibles, selon ces axes : vitesse et distance d’arrêt ; masse et autonomie ; température et batterie ; précision et cadence ; sécurité et accès de maintenance.\nPour chaque cas : numéros, grandeurs en jeu, relation physique utilisée, calcul posé ligne par ligne avec les unités, hypothèses que tu ajoutes.\nClasse en « incompatible », « serré » ou « à préciser ».\nNe propose pas de solution.' },
     { t: 'callout', tone: 'tip', title: 'Refaites le calcul à la main', text: 'Demandez les calculs posés pour pouvoir les vérifier, pas pour les croire. Contrôlez d’abord l’unité du résultat, ensuite l’ordre de grandeur, enfin les hypothèses ajoutées. Ici, tout dépend des 0,2 s de réaction : c’est cette valeur qu’il faut mesurer.' },
+    { t: 'flow', title: 'Des 74 pages aux cinq questions', nodes: [
+      { label: 'Cahier', icon: 'document' },
+      { label: 'Extraction', icon: 'ia' },
+      { label: 'Échantillon', icon: 'oeil', kind: 'humain' },
+      { label: 'Réécriture', icon: 'action' },
+      { label: 'Calcul', icon: 'tableur' },
+      { label: 'Questions', icon: 'message', kind: 'humain' },
+    ], steps: [
+      { at: 0, text: 'Le document est découpé en lots de quelques pages.', sample: 'pages 45 à 52' },
+      { at: 1, text: 'Copie mot à mot, avec la page et l’emplacement.', sample: '« page 51 : rien »' },
+      { at: 2, text: 'Huit pages relues à la main révèlent trois oublis sur 31.', sample: 'p. 51, légende de la figure 12' },
+      { at: 1, text: 'L’extraction est relancée, figures et légendes traitées à part.' },
+      { at: 2, text: 'Nouveau test, sur huit autres pages.', gate: 'L’extraction est assez complète' },
+      { at: 3, text: 'Chaque exigence prend une forme vérifiable. Une valeur absente reste entre crochets.', sample: '[valeur à demander au client]' },
+      { at: 4, text: 'Les couples serrés passent par un calcul posé.', sample: 'arrêt en 0,5 m : 5,6 m/s²' },
+      { at: 5, text: 'Les vraies contradictions deviennent des questions.', gate: 'J’envoie cinq questions au client' },
+    ], loop: { from: 2, to: 1, label: 'Relancer' }, caption: 'Le contrôle par échantillon est la seule étape qui révèle un oubli. Projet fictif.' },
     { t: 'h', text: 'La matrice qui survit au projet' },
     { t: 'table', title: 'Extrait de la matrice de traçabilité', head: ['ID', 'Source', 'Exigence (résumé)', 'Vérification', 'Statut'], rows: [
       ['EXG-031', 'p. 23, tab. 7', 'Arrêt en 0,5 m à 1,5 m/s', 'Essai', 'En tension avec 088'],

@@ -37,6 +37,15 @@ print(f"A, 15 contre 15 cellules : p = {a.pvalue:.4f}")
 print(f"B, 3 contre 3 souris     : p = {b.pvalue:.2f}")` },
     { t: 'code', title: 'Résultat', text: 'A, 15 contre 15 cellules : p = 0.0001\nB, 3 contre 3 souris     : p = 0.16' },
     { t: 'p', text: 'Mêmes mesures, même écart entre les moyennes (11,0 contre 12,4). Seule change la réponse à « qu’est-ce qu’une observation ? ». Regardez les souris : S2, témoin, est à 12,0 ; S5, traitée, à 11,3. La variation entre animaux est du même ordre que l’effet cherché. L’analyse A ne la voit pas.' },
+    { t: 'views', title: 'Le même tableau, compté de deux façons', labels: ['Par cellule', 'Par souris'], notes: [
+      'Quinze observations par groupe : l’écart paraît indiscutable, p = 0,0001.',
+      'Trois observations par groupe. S2, témoin, dépasse S5, traitée : p = 0,16, on ne peut pas conclure.',
+    ], lines: [
+      ['Témoins : ', { a: '15 valeurs, de 9,8 à 12,3', b: 'S1 10,1 ; S2 12,0 ; S3 11,0' }],
+      ['Traitées : ', { a: '15 valeurs, de 11,1 à 13,4', b: 'S4 12,7 ; S5 11,3 ; S6 13,2' }],
+      ['Moyennes : 11,0 contre 12,4'],
+      ['Ce que l’on annonce : ', { a: 'n = 15 par groupe', b: 'n = 3 par groupe, 5 cellules par souris' }],
+    ], caption: 'Aucune mesure n’a changé d’une vue à l’autre. Données fictives.' },
     { t: 'p', text: 'L’analyse B n’est pas la seule possible. Un **modèle mixte**, avec la souris en effet aléatoire, utilise toutes les mesures sans tricher sur leur indépendance. Avec trois souris par groupe, il ne fera pas de miracle : la vraie solution est d’ajouter des animaux, pas des cellules. Et p = 0,16 ne démontre pas l’absence d’effet. Cela dit que cette expérience ne permet pas de conclure.' },
     { t: 'h', text: 'Décrire l’expérience avant les données' },
     { t: 'p', text: 'L’assistant n’a pas commis de faute de calcul. Il a reçu un tableau sans histoire. Dites-lui comment les données sont nées, et demandez-lui de **contester** votre analyse avant de la lancer.' },
