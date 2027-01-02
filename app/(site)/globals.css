@@ -4,6 +4,7 @@
 @import "./spectre-site.css";
 @import "./planches.css";
 @import "./visuels.css";
+@import "./catalogue.css";
 
 /* Institut 1801, charte « Spectre » : encre marine, gris bleutés, dégradé bleu vers violet. */
 @theme {

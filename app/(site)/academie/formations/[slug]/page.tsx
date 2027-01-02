@@ -8,7 +8,7 @@ import { formations, getFamille, getFormation, sourceEtude } from '@/lib/catalog
 import { getCourse } from '@/lib/courses';
 import { AccessRequest } from '@/components/academie/AccessRequest';
 import { Glow } from '@/components/Glow';
-import { FormationCard, FormationStatus } from '@/components/catalogue';
+import { FormationList, FormationStatus } from '@/components/catalogue';
 import { NewsletterForm } from '@/components/NewsletterForm';
 
 export const dynamicParams = false;
@@ -150,9 +150,7 @@ export default async function FormationPage({ params }: Props) {
       {voisines.length > 0 && (
         <section className="wrap pb-24">
           <h2 className="text-2xl font-semibold tracking-tight">Dans la même famille</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {voisines.map((x) => <FormationCard key={x.slug} f={x} />)}
-          </div>
+          <div className="mt-4"><FormationList items={voisines} headingLevel="h3" /></div>
         </section>
       )}
     </>
