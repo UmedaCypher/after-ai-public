@@ -21,7 +21,7 @@ export function CopyPrompt({ title, text, code }: { title: string; text: string;
           {copied ? 'Copié' : 'Copier'}
         </button>
       </figcaption>
-      <pre className={`${code ? 'overflow-x-auto whitespace-pre' : 'whitespace-pre-wrap'} px-5 py-5 font-mono text-[14px] leading-relaxed text-steel-100`} tabIndex={code ? 0 : undefined}>{text}</pre>
+      <pre className={`${code ? 'max-h-[30rem] overflow-auto whitespace-pre' : 'whitespace-pre-wrap'} px-5 py-5 font-mono text-[14px] leading-relaxed text-steel-100`} tabIndex={code ? 0 : undefined}>{text}</pre>
     </figure>
   );
 }

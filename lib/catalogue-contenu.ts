@@ -410,4 +410,37 @@ export const contenus: Record<string, ContenuFiche> = {
     ],
     cas: ['formateur-concevoir-a-partir-du-geste', 'formateur-corriger-avec-une-ia'],
   },
+  'automatiser-demandes-gmail-jira-n8n': {
+    seoTitle: 'Formation n8n, Gmail et Jira : niveau expert',
+    seoDescription: 'Trois workflows n8n à coller : lire une boîte Gmail, classer avec une IA, créer le ticket Jira, demander un avis en cas de doute. 2 h 25, en ligne.',
+    questions: [
+      { q: 'Comment créer un ticket Jira à partir d’un e-mail Gmail avec n8n ?', a: 'Un déclencheur Gmail relève les messages portant un libellé, un registre écarte ceux déjà vus, un modèle d’IA les classe et n8n crée le ticket. Avant la création, on cherche dans Jira une étiquette tirée de l’identifiant du message : une étape rejouée ne crée alors pas de doublon. Les trois workflows à coller sont fournis.' },
+      { q: 'Combien coûte une automatisation n8n avec une IA ?', a: 'En janvier 2027, n8n Cloud commence à 20 € par mois en facturation annuelle, pour 2 500 exécutions. Pour 1 000 e-mails courts, l’analyse revient à environ 12 $ avec Claude Opus 5.6 et 0,30 $ avec Haiku 5.5. Le premier poste de dépense reste le temps de validation et d’entretien.' },
+      { q: 'L’IA répond-elle seule aux clients ?', a: 'Non. Le circuit dépose un brouillon dans Gmail, une personne l’envoie. Les messages douteux sont soumis à une validation, et une absence de réponse n’est jamais prise pour un accord.' },
+      { q: 'Le montage a-t-il été testé ?', a: 'Oui, dans n8n 3.7.9, avec des serveurs factices à la place de Gmail, de Jira et du modèle. La logique, les reprises et les validations ont été vérifiées. La qualité du classement se mesure avec vos propres messages : la grille est fournie.' },
+    ],
+    cas: ['expert-demandes-architecture', 'expert-demandes-fiabilite'],
+  },
+  'automatiser-rapport-excel-powerpoint': {
+    seoTitle: 'Automatiser un rapport Excel en PowerPoint',
+    seoDescription: 'D’Excel à PowerPoint en une commande : contrôle des fichiers, calcul, commentaire par IA vérifié, graphique modifiable, dépôt dans Drive. 2 h 15, en ligne.',
+    questions: [
+      { q: 'Peut-on générer un PowerPoint automatiquement à partir d’Excel ?', a: 'Oui. Un script lit les classeurs, calcule les indicateurs et remplit un modèle PowerPoint dont chaque zone porte un nom. Les textes restent modifiables et le graphique reste un graphique PowerPoint. Tous les scripts sont fournis et expliqués.' },
+      { q: 'Comment éviter que l’IA invente des chiffres dans un rapport ?', a: 'En lui interdisant d’en écrire. Le modèle rédige avec des noms entre accolades, un script met les valeurs calculées à leur place et vérifie le sens de chaque évolution. Une personne relit ensuite les affirmations, que le script ne sait pas juger.' },
+      { q: 'Faut-il savoir programmer ?', a: 'Non, mais il faut accepter d’ouvrir un terminal et de relire des scripts d’une page. Claude Code ou Codex se charge de les adapter à vos colonnes, à partir de demandes fournies dans la formation.' },
+      { q: 'Claude Code ou Codex : lequel choisir ?', a: 'La chaîne fonctionne avec l’un ou l’autre : même consigne, même format de réponse, un seul réglage à changer. La formation propose de comparer les deux sur trois mois passés avant de choisir.' },
+    ],
+    cas: ['expert-rapport-donnees', 'expert-rapport-commentaire'],
+  },
+  'automatiser-production-visuels-adobe': {
+    seoTitle: 'Automatiser la production InDesign avec l’IA',
+    seoDescription: 'Du ticket Jira aux visuels livrés : tableau de production, fusion de données InDesign, contrôle de chaque page, planche de validation. 2 h 05, en ligne.',
+    questions: [
+      { q: 'Comment automatiser la création de visuels dans InDesign ?', a: 'Avec la fusion de données : un gabarit par format, un tableau avec une ligne par visuel. La formation y ajoute ce qui manque au panneau d’InDesign : un contrôle du tableau avant la fusion et une relecture automatique de chaque page après l’export.' },
+      { q: 'Claude peut-il piloter InDesign ?', a: 'Le connecteur Adobe for creativity permet à Claude de lancer une fusion de données à partir d’un gabarit et d’un tableau, avec un abonnement comprenant InDesign. Les fichiers passent alors par les serveurs d’Adobe. La formation détaille les réglages à surveiller, comme la résolution de 72 points par pouce par défaut.' },
+      { q: 'L’IA crée-t-elle les visuels ?', a: 'Non. Une personne dessine le gabarit et valide le lot. L’IA lit le ticket et signale les informations manquantes, des scripts contrôlent les textes et les prix.' },
+      { q: 'Qu’est-ce qui n’a pas été essayé ?', a: 'Les scripts ont été exécutés, mais sur des exports simulés : InDesign, le connecteur Adobe et l’API n’ont pas été lancés. Leurs étapes viennent des documentations et sont signalées comme telles. Un lot d’essai est prévu avant votre première campagne.' },
+    ],
+    cas: ['expert-visuels-brief', 'expert-visuels-controle'],
+  },
 };

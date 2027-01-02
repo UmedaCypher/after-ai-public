@@ -114,5 +114,14 @@ export const paidCourses: Record<string, string[]> = {
   ],
   "ia-formateurs": [
     "formateur-concevoir-a-partir-du-geste"
+  ],
+  "automatiser-demandes-gmail-jira-n8n": [
+    "expert-demandes-architecture"
+  ],
+  "automatiser-rapport-excel-powerpoint": [
+    "expert-rapport-donnees"
+  ],
+  "automatiser-production-visuels-adobe": [
+    "expert-visuels-brief"
   ]
 };

@@ -65,6 +65,16 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             return <CopyPrompt key={i} title={b.title} text={b.text} />;
           case 'code':
             return <CopyPrompt key={i} title={b.title} text={b.text} code />;
+          case 'image':
+            return (
+              <figure key={i} className="my-8 overflow-hidden rounded-2xl border border-line bg-white">
+                <div className="overflow-x-auto" tabIndex={b.minWidth ? 0 : undefined} role={b.minWidth ? 'region' : undefined} aria-label={b.minWidth ? b.alt : undefined}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" className="block h-auto w-full max-w-none" style={{ minWidth: b.minWidth }} />
+                </div>
+                <figcaption className="border-t border-line px-5 py-4 text-[15px] text-ink-2"><Inline text={b.caption} /></figcaption>
+              </figure>
+            );
           case 'table':
             return (
               <figure key={i} className="my-8 overflow-hidden rounded-2xl border border-line bg-white">

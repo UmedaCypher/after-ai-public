@@ -8,7 +8,7 @@ import { Frame } from './Frame';
 type Props = Extract<ExerciseBlock, { t: 'spot' }>;
 
 /** Repérer les passages faux d'un texte. */
-export function Spot({ title, instructions, segments, lesson }: Props) {
+export function Spot({ title, label, instructions, segments, lesson }: Props) {
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [checked, setChecked] = useState(false);
   const errors = segments.filter((s) => s.wrong).length;
@@ -19,7 +19,7 @@ export function Spot({ title, instructions, segments, lesson }: Props) {
   return (
     <Frame kind="Exercice · repérer l’erreur" title={title} instructions={instructions}>
       <div className="rounded-2xl border border-line bg-steel-50 p-5 sm:p-6">
-        <p className="label-mono">Réponse de l’assistant</p>
+        <p className="label-mono">{label ?? 'Réponse de l’assistant'}</p>
         <p className="mt-3 text-[16px] leading-[1.9] text-ink">
           {segments.map((s, i) => {
             const on = picked.has(i);

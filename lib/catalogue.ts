@@ -14,9 +14,10 @@
  */
 
 import { getCourse } from './courses';
+import { fichesExpertes } from './catalogue-expertes';
 import { fichesMetiers } from './catalogue-metiers';
 
-export type Famille = 'fondamentaux' | 'taches' | 'metiers' | 'creation' | 'ingenierie' | 'transmission' | 'automatiser' | 'decideurs' | 'carriere';
+export type Famille = 'fondamentaux' | 'taches' | 'metiers' | 'creation' | 'ingenierie' | 'transmission' | 'automatiser' | 'expert' | 'decideurs' | 'carriere';
 
 export interface Formation {
   slug: string;
@@ -27,7 +28,7 @@ export interface Formation {
   vague: 1 | 2 | 3;
   price: string;
   duration: string;
-  level: 'Débutant' | 'Intermédiaire' | 'Avancé' | 'Tous niveaux';
+  level: 'Débutant' | 'Intermédiaire' | 'Avancé' | 'Expert' | 'Tous niveaux';
   summary: string;
   public: string;
   prerequis: string;
@@ -53,6 +54,7 @@ export const familles: { slug: Famille; label: string; title: string; text: stri
   { slug: 'ingenierie', label: 'Ingénierie et sciences', title: 'Ingénierie, données, recherche, bâtiment', text: 'Des cas complets, calculs et code vérifiés, pour des métiers techniques et scientifiques.' },
   { slug: 'transmission', label: 'Information et langues', title: 'Journalisme, traduction, formation', text: 'Vérifier, traduire, transmettre : des cas où une phrase fausse a des conséquences.' },
   { slug: 'automatiser', label: 'Automatiser', title: 'Gagner du temps sur les tâches répétitives', text: 'Des automatisations simples, sans développeur.' },
+  { slug: 'expert', label: 'Expert', title: 'Construire une automatisation de bout en bout', text: 'Un seul grand circuit par formation : l’architecture, les accès, les scripts, les pannes, l’entretien.' },
   { slug: 'decideurs', label: 'Décideurs', title: 'Piloter, encadrer, accompagner', text: 'Pour les dirigeants, les élus, les managers et les professionnels qui accompagnent les autres.' },
   { slug: 'carriere', label: 'Carrière', title: 'Préparer la suite', text: 'Évoluer dans son poste, en changer, ou y entrer.' },
 ];
@@ -459,6 +461,7 @@ const fiches: Formation[] = [
     programme: [],
   },
   ...fichesMetiers,
+  ...fichesExpertes,
 ];
 
 /**
