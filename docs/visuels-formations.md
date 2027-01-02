@@ -60,4 +60,4 @@ Options de blocs existants :
 - Données, personnes et entreprises fictives signalées dans `caption`. Aucun chiffre présenté comme une mesure s'il est illustratif. `share` et `bars` portent une source ou la mention « exemple » dans `caption`.
 - Les textes des visuels sont lus par « Écouter ce module » (`components/course/plain.ts`).
 - Les figures démarrent à l'écran, s'arrêtent à la fin, ont pause et pas à pas. En mouvement réduit, rien ne démarre seul et les dessins affichent leur état final.
-- Couleurs et styles : `app/(site)/visuels.css`.
+- Couleurs et styles : `app/(site)/visuels.css`. Fond des encarts : dégradé bleu vers blanc et petits points, accents bleu, marine et bleu gris. Pas de violet.

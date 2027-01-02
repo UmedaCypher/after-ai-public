@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { SceneName } from '@/lib/courses';
 import { useArm } from './useArm';
 
-const B = '#2154d5', V = '#6528cd', L = '#b9c9ec', F = '#eef4ff';
+const B = '#2154d5', V = '#12388f', L = '#b9c9ec', F = '#eef4ff';
 const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties;
 const Cursor = () => <path d="M0 0l20 11.500-8.500 2.600L7.600 22z" fill="#091734" stroke="#fff" strokeWidth="1.6" />;
 

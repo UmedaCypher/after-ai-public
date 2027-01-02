@@ -46,7 +46,7 @@ export const tableurs: Module = {
         { label: 'La variation', formula: '=(C3-B3)/B3', cells: ['B3', 'C3'], at: 'D3', result: '−5,5 %', text: '**La variation** des fournitures, au format pourcentage. On divise toujours par la valeur **de départ** (le T1), jamais par celle d’arrivée.' },
         { label: 'La part', formula: '=C6/C$7', cells: ['C6', 'C7'], at: 'E6', result: '15,6 %', text: '**La part** des logiciels dans le total du T2. Le symbole $ fige la ligne 7 quand on recopie la formule vers le bas.' },
       ],
-      caption: 'En bleu, les cellules que la formule utilise ; en violet, celle où le résultat s’affiche. Une formule juste sur les mauvaises cellules donne un résultat faux en toute discrétion.',
+      caption: 'En bleu, les cellules que la formule utilise ; encadrée, celle où le résultat s’affiche. Une formule juste sur les mauvaises cellules donne un résultat faux en toute discrétion.',
     },
     { t: 'h', text: 'Voir faire : demander la formule, pas le résultat' },
     { t: 'chat', messages: [
