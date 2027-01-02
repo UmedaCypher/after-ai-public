@@ -25,6 +25,14 @@ export const uxEntretiens: Module = {
       '**Garder l’hésitation** : « oui, enfin… si on veut » n’est pas un oui. Refusez les transcriptions « nettoyées ».',
     ] },
     { t: 'code', title: 'Extrait de transcription préparée', text: 'P3-040 | SM : Vous avez su que la demande était partie ?\nP3-041 | P3 : Ben… j’ai eu un écran vert. Après, est-ce que c’est parti, je sais pas.\nP3-042 | SM : Qu’est-ce que vous avez fait ?\nP3-043 | P3 : J’ai fait une capture. Au cas où.\nP6-018 | P6 : Moi je renvoie toujours par courrier aussi. Les deux.\nP7-029 | P7 : C’est clair, j’ai reçu le mail dans la minute, nickel.' },
+    { t: 'views', title: 'Ce qu’une transcription « nettoyée » fait disparaître', labels: ['Parole d’origine', 'Version nettoyée'], notes: [
+      'On entend le doute, la capture d’écran « au cas où » et le double envoi. Trois pistes de conception.',
+      'Tout est clair, poli, et faux : la personne semble rassurée. L’irritant a disparu avant l’analyse.',
+    ], lines: [
+      ['P3 : ', { a: 'Ben… j’ai eu un écran vert. Après, est-ce que c’est parti, je sais pas.', b: 'J’ai vu un écran de confirmation.' }],
+      ['P3 : ', { a: 'J’ai fait une capture. Au cas où.', b: 'J’ai conservé la confirmation.' }],
+      ['P6 : ', { a: 'Moi je renvoie toujours par courrier aussi. Les deux.', b: 'J’utilise l’application et le courrier.' }],
+    ], caption: 'Demandez une transcription littérale, hésitations comprises. Entretiens fictifs.' },
     { t: 'h', text: 'Coder avec une grille fermée' },
     { t: 'p', text: 'Ne demandez pas des thèmes : demandez un **codage**. Lisez vous-même deux entretiens, écrivez une grille de huit à douze codes avec leur définition, puis faites-la appliquer aux huit. L’assistant devient un codeur rapide que vous pouvez contredire, ligne par ligne.' },
     { t: 'table', title: 'Trois codes de la grille de Sofia', head: ['Code', 'Définition', 'Compte', 'Ne compte pas'], rows: [

@@ -78,5 +78,26 @@ export const paidCourses: Record<string, string[]> = {
   ],
   "debuter-sa-carriere": [
     "bien-formuler"
+  ],
+  "ia-graphistes": [
+    "graphiste-decliner-une-campagne"
+  ],
+  "ia-photographes": [
+    "photographe-trier-un-reportage"
+  ],
+  "ia-designers-ux": [
+    "ux-analyser-des-entretiens"
+  ],
+  "ia-monteurs-video": [
+    "monteur-derusher-par-la-transcription"
+  ],
+  "ia-developpeurs-cas-avances": [
+    "dev-reprendre-un-code-herite"
+  ],
+  "ia-ingenieurs": [
+    "ingenieur-du-cahier-des-charges-aux-exigences"
+  ],
+  "ia-chercheurs": [
+    "chercheur-revue-de-litterature"
   ]
 };

@@ -17,6 +17,20 @@ export const graphisteDeclinaisons: Module = {
   blocks: [
     { t: 'situation', who: 'Nadia, graphiste indépendante, festival de jazz d’une ville moyenne', text: 'L’affiche 40 × 60 cm est validée : une trompette photographiée, un aplat rouge, un titre en capitales étroites. Le client envoie la suite : 24 formats, trois dates, deux langues, livraison jeudi. En 2023, Nadia aurait passé deux jours à déplacer des blocs. Elle a ouvert l’extension générative sur un bandeau de 728 × 90 pixels : la trompette a maintenant cinq pistons.' },
     { t: 'p', text: 'Le piège de la déclinaison assistée est de traiter 24 fichiers comme 24 demandes. L’outil réinterprète la création à chaque fois, et la campagne se met à flotter : rouge un peu différent, marge variable, titre recomposé. La méthode de ce module fait l’inverse. **Vous prenez les décisions de composition une seule fois**, puis l’IA et l’automatisation les répètent.' },
+    { t: 'flow', title: 'Décider une fois, répéter ensuite', nodes: [
+      { label: 'Formats', icon: 'document' },
+      { label: 'Gabarits', icon: 'humain', kind: 'humain' },
+      { label: 'Tableau', icon: 'tableur' },
+      { label: 'Série', icon: 'image' },
+      { label: 'Contrôle', icon: 'oeil', kind: 'humain' },
+    ], steps: [
+      { at: 0, text: 'L’assistant calcule les proportions et regroupe la liste du client.', sample: '24 formats → 5 familles' },
+      { at: 1, text: 'Vous composez un gabarit par famille, et le client valide.', sample: 'panoramique : détail du pavillon, texte sur aplat', gate: 'Les cinq gabarits sont validés' },
+      { at: 2, text: 'Les textes vont dans un tableau, relu contre le programme.', sample: 'j1-en ; Brass Night ; 8.30 pm' },
+      { at: 3, text: 'La fusion de données remplit les gabarits, sans rien inventer.', sample: '30 combinaisons' },
+      { at: 4, text: 'Chaque texte est comparé à la source. Une date fausse se corrige dans le tableau.', sample: 'page 14 : « 21 h » au lieu de « 20 h 30 »' },
+      { at: 2, text: 'Une seule cellule à corriger, et tous les formats concernés suivent.' },
+    ], loop: { from: 4, to: 2, label: 'Corriger' }, caption: 'On corrige le tableau ou le gabarit, jamais un fichier isolé. Campagne fictive.' },
     { t: 'h', text: 'De 24 formats à cinq gabarits' },
     { t: 'p', text: 'Divisez la largeur par la hauteur. Deux formats dont le rapport est proche partagent la même composition, quelle que soit leur taille. C’est un calcul qu’un assistant fait très bien à partir de la liste du client, et que vous vérifiez en deux minutes.' },
     { t: 'table', title: 'La liste de Nadia, regroupée par proportions', head: ['Gabarit', 'Rapport L/H', 'Formats concernés', 'Décision de composition'], rows: [

@@ -36,6 +36,17 @@ export const uxPrototype: Module = {
       ['Contenu long', '« Abonnement mensuel intermodal −26 ans »', 'Deux lignes, prix toujours visible', 'Idem'],
     ], note: 'L’état « paiement incertain » évite un double débit. Aucun générateur ne le proposera de lui-même.' },
     { t: 'prompt', title: 'Demande · Générer l’écran et ses états', text: 'Construis un prototype de l’écran « Acheter un titre » pour mobile (390 px de large).\nComposants : utilise uniquement ceux de la bibliothèque « Réseau DS ». Cherche le composant avant de créer quoi que ce soit. Si un besoin n’est pas couvert, arrête-toi et liste ce qui manque.\nCouleurs, espacements, rayons : uniquement les variables de la bibliothèque, aucune valeur en dur.\nÉtats à produire, avec un sélecteur visible pour passer de l’un à l’autre : [coller l’inventaire].\nTextes : reprends ceux de l’inventaire, n’ajoute aucun slogan.\nÀ la fin : la liste des composants utilisés, celle des valeurs qui ne viennent pas d’une variable, et les choix que tu as faits sans consigne.' },
+    { t: 'build', title: 'Chaque consigne change l’écran livré', base: 'Fais-moi un écran d’achat de titre de transport', parts: [
+      { label: 'Bibliothèque', text: 'avec les composants de « Réseau DS » uniquement' },
+      { label: 'Variables', text: 'sans aucune valeur en dur' },
+      { label: 'États', text: 'dans les six états de l’inventaire' },
+      { label: 'Compte rendu', text: 'et la liste des choix faits sans consigne' },
+    ], resultLabel: 'Ce que contient le prototype', result: [
+      { part: 0, before: 'Boutons dessinés, rayon de 12 px', after: 'Composant Bouton/Primaire, rayon de 8 px' },
+      { part: 1, before: 'Gris #8A94A6, contraste de 3,06:1', after: 'color/text/secondary, contraste de 5,89:1' },
+      { part: 2, before: 'Un écran, réseau parfait', after: 'Six états, dont hors ligne et paiement incertain' },
+      { part: 3, before: 'Abonnement mensuel présélectionné, sans le dire', after: '« J’ai présélectionné le mensuel : à confirmer »' },
+    ], caption: 'Activez les consignes une par une. Exemple illustratif.' },
     { t: 'callout', tone: 'tip', title: 'La dernière ligne de la demande', text: '« Les choix que tu as faits sans consigne » est souvent la partie la plus utile de la réponse. Vous y découvrez les décisions de conception prises à votre place : ordre des titres, titre présélectionné, moment où le prix apparaît.' },
     { t: 'h', text: 'Relire comme en revue de conception' },
     { t: 'p', text: 'Commencez par les mesures, car elles ne se discutent pas. Le niveau AA des **WCAG 2.2** demande un contraste d’au moins **4,5:1** pour le texte courant et **3:1** pour le grand texte et les composants d’interface, et une cible d’au moins **24 × 24 pixels CSS**, sauf exceptions. Un gris #8A94A6 sur blanc, très courant dans les interfaces générées, atteint **3,06:1** : insuffisant pour un texte de 14 pixels. #5B6576 donne 5,89:1.' },

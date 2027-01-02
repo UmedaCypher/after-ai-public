@@ -1,11 +1,12 @@
 import { premiersPas } from './premiers-pas';
 import { accompagnerPublics, agentsPublics, catalogueComplet, chercherUnEmploi, comptesRendus, utiliserAuTravail } from './formations';
+import { formationsMetiers } from './formations-metiers';
 import type { Course } from './types';
 
 export * from './types';
 export { library } from './library';
 
-export const courses: Course[] = [premiersPas, utiliserAuTravail, agentsPublics, accompagnerPublics, chercherUnEmploi, comptesRendus, ...catalogueComplet];
+export const courses: Course[] = [premiersPas, utiliserAuTravail, agentsPublics, accompagnerPublics, chercherUnEmploi, comptesRendus, ...catalogueComplet, ...formationsMetiers];
 
 /** Formations publiées (hors brouillons), pour le catalogue et le plan du site. */
 export const publishedCourses = courses.filter((c) => !c.draft);

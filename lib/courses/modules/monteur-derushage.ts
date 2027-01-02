@@ -28,6 +28,14 @@ export const monteurDerushage: Module = {
     { t: 'h', text: 'Demander un plan, pas un film' },
     { t: 'prompt', title: 'Demande · Trois structures, avec références', text: 'Voici les transcriptions de 7 interviews, avec timecodes et noms. Le film dure 6 minutes et répond à la question : « Qu’est-ce qui a changé au service des urgences en trois ans ? »\nPropose 3 structures différentes, chacune en 5 à 7 séquences.\nPour chaque séquence : l’idée en une ligne, puis 2 ou 3 extraits possibles avec nom, timecode d’entrée, timecode de sortie, texte exact.\nRecopie aussi la phrase qui précède et celle qui suit chaque extrait.\nN’assemble jamais deux morceaux de phrases différentes. Ne corrige pas la syntaxe orale.\nSignale les sujets importants qui n’apparaissent que chez une seule personne.' },
     { t: 'p', text: 'La phrase d’avant et la phrase d’après : voilà ce qui aurait protégé l’infirmière. Un extrait sorti du texte paraît toujours complet. Le contexte, lui, doit être demandé.' },
+    { t: 'views', title: 'La même phrase, avec et sans son contexte', labels: ['Extrait proposé', 'Rushes'], notes: [
+      'L’extrait est exact, mot pour mot. Il est fort, court, et il accuse l’hôpital.',
+      'Dix secondes de plus, et le sens s’inverse : elle raconte un progrès.',
+    ], lines: [
+      ['INFIRMIÈRE ', { a: '', b: '(sourire) Il y avait une phrase qui revenait tout le temps :' }],
+      ['« On n’a plus le temps de parler aux patients', { a: '. »', b: ', c’est ce qu’on disait il y a trois ans. »' }],
+      [{ a: '', b: '« Maintenant, j’ai dix minutes par chambre. Ça change tout. »' }],
+    ], caption: 'Une citation exacte peut mentir. Passez d’une vue à l’autre. Interview fictive.' },
     { t: 'table', title: 'Le tableau de dérushage de Lucas', head: ['Extrait', 'Texte retenu', 'Contexte immédiat', 'Écoute', 'Décision'], rows: [
       ['Infirmière, 00:14:22', '« On n’a plus le temps de parler aux patients »', '« …c’est ce qu’on disait il y a trois ans »', 'Sourire en fin de phrase', 'Garder la phrase entière'],
       ['Cadre, 00:31:05', '« Le tri, maintenant, c’est quatre minutes »', 'Cite une moyenne de service', 'Ton assuré', 'Garder, chiffre à vérifier'],

@@ -14,8 +14,9 @@
  */
 
 import { getCourse } from './courses';
+import { fichesMetiers } from './catalogue-metiers';
 
-export type Famille = 'fondamentaux' | 'taches' | 'metiers' | 'automatiser' | 'decideurs' | 'carriere';
+export type Famille = 'fondamentaux' | 'taches' | 'metiers' | 'creation' | 'ingenierie' | 'automatiser' | 'decideurs' | 'carriere';
 
 export interface Formation {
   slug: string;
@@ -26,7 +27,7 @@ export interface Formation {
   vague: 1 | 2 | 3;
   price: string;
   duration: string;
-  level: 'Débutant' | 'Intermédiaire' | 'Tous niveaux';
+  level: 'Débutant' | 'Intermédiaire' | 'Avancé' | 'Tous niveaux';
   summary: string;
   public: string;
   prerequis: string;
@@ -52,6 +53,8 @@ export const familles: { slug: Famille; label: string; title: string; text: stri
   { slug: 'fondamentaux', label: 'Fondamentaux', title: 'Comprendre et utiliser l’IA', text: 'Le socle commun, quel que soit le métier.' },
   { slug: 'taches', label: 'Par tâche', title: 'Une tâche, une formation courte', text: 'Des formats de moins d’une heure pour progresser sur une tâche précise.' },
   { slug: 'metiers', label: 'Par métier', title: 'L’IA dans votre métier', text: 'Les tâches de votre poste, une par une, avec les bons outils.' },
+  { slug: 'creation', label: 'Création', title: 'Métiers de la création', text: 'Graphisme, photo, design, vidéo : des cas de production réels, pour des professionnels en activité.' },
+  { slug: 'ingenierie', label: 'Ingénierie et recherche', title: 'Développement, ingénierie, recherche', text: 'Des cas complets, calculs et code vérifiés, pour des métiers techniques et scientifiques.' },
   { slug: 'automatiser', label: 'Automatiser', title: 'Gagner du temps sur les tâches répétitives', text: 'Des automatisations simples, sans développeur.' },
   { slug: 'decideurs', label: 'Décideurs', title: 'Piloter, encadrer, accompagner', text: 'Pour les dirigeants, les élus, les managers et les professionnels qui accompagnent les autres.' },
   { slug: 'carriere', label: 'Carrière', title: 'Préparer la suite', text: 'Évoluer dans son poste, en changer, ou y entrer.' },
@@ -455,6 +458,7 @@ const fiches: Formation[] = [
     objectifs: ['Décoder une offre d’emploi', 'Adapter son CV avec des faits vrais', 'S’entraîner à l’entretien', 'Protéger ses données personnelles'],
     programme: [],
   },
+  ...fichesMetiers,
 ];
 
 /**

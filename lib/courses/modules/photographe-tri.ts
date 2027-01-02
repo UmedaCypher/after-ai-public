@@ -39,6 +39,20 @@ export const photographeTri: Module = {
       '**Écarter le certain.** L’outil propose les floues, les déclenchements accidentels et les yeux mi-clos **des photos posées seulement**. Les moments non posés (rires, danse, larmes, enfants) sortent du filtre.',
       '**Choisir.** Vous parcourez les piles et gardez une image par pile, ou aucune. Ensuite, et seulement ensuite, vous balayez les écartées en vignettes, à vitesse rapide : dix minutes qui auraient sauvé la grand-mère.',
     ] },
+    { t: 'flow', title: 'De 1 800 à 250 photos', nodes: [
+      { label: 'Rafales', icon: 'image' },
+      { label: 'Filtre', icon: 'ia' },
+      { label: 'Sélection', icon: 'humain', kind: 'humain' },
+      { label: 'Écartées', icon: 'oeil', kind: 'humain' },
+      { label: 'Retouche', icon: 'valide' },
+    ], steps: [
+      { at: 0, text: 'Les vues proches sont empilées, rien n’est écarté.', sample: '1 800 photos → 420 piles' },
+      { at: 1, text: 'Le filtre ne juge que les photos posées et les ratés évidents.', sample: 'yeux mi-clos, sol, flou de bougé' },
+      { at: 2, text: 'Vous gardez une image par pile, ou aucune.', sample: '241 retenues' },
+      { at: 3, text: 'Vous balayez les écartées en vignettes.', sample: 'la grand-mère qui rit, yeux fermés', gate: 'Je la récupère' },
+      { at: 2, text: 'Neuf images reviennent dans la sélection.', sample: '250 retenues' },
+      { at: 4, text: 'La retouche commence, une scène de lumière à la fois.' },
+    ], loop: { from: 3, to: 2, label: 'Récupérer' }, caption: 'Le passage dans les écartées dure dix minutes. C’est lui qui sauve la photo que l’on vous réclamera. Chiffres d’exemple.' },
     { t: 'sort', title: 'Exercice 1 · Filtre automatique ou regard ?', instructions: 'Classez ces situations selon votre protocole.', columns: ['Le filtre suffit', 'Je regarde moi-même'], items: [
       { text: 'Portraits corporate posés, 12 vues par personne, fond uni', col: 0, why: 'Critères techniques, sujets comparables : les scores des visages départagent bien. Vous validez le choix final.' },
       { text: 'L’ouverture du bal, au 1/15 s', col: 1, why: 'Le flou est voulu. Un score de netteté éliminerait la série entière.' },
