@@ -1,0 +1,91 @@
+import type { Module } from '../types';
+
+/** A23 · Traducteur : post-édition et évaluation. État de la norme ISO 18587 vérifié en janvier 2027 : revue trimestrielle. */
+export const traducteurPostEdition: Module = {
+  slug: 'traducteur-post-editer-sans-rater-l-erreur',
+  code: 'A23',
+  title: 'Traducteur : post-éditer un texte fluide sans rater l’erreur grave',
+  minutes: 35,
+  updated: '2027-01-02',
+  summary: 'La machine écrit bien, même quand elle se trompe. Chercher les erreurs dans le bon ordre, les classer par gravité, et décider quand refuser la post-édition.',
+  objectives: [
+    'Repérer les erreurs que la fluidité dissimule',
+    'Classer les erreurs par type et par gravité',
+    'Calculer un score de qualité et s’en servir face à un client',
+    'Évaluer si un texte se prête à la post-édition',
+  ],
+  blocks: [
+    { t: 'situation', who: 'Anaïs, traductrice technique de l’anglais vers le français', text: 'Notice d’un dispositif médical, 6 000 mots, prétraduite par un modèle de langue. Le client propose un tarif réduit : « Il n’y a presque rien à corriger. » C’est presque vrai. Page 9, « Do not use if the seal is not intact » est devenu « Ne pas utiliser si l’opercule est intact ». La phrase est élégante, grammaticale, et dit l’inverse.' },
+    { t: 'p', text: 'Les anciens systèmes produisaient des phrases bancales, et l’œil s’arrêtait de lui-même. Les modèles actuels écrivent un français lisse. Le lecteur glisse, et l’erreur de **sens** passe. La difficulté s’est déplacée : il y a moins à corriger, mais ce qui reste est plus difficile à voir.' },
+    { t: 'views', title: 'Lire la cible seule, puis avec la source', labels: ['Français seul', 'Face à l’anglais'], notes: [
+      'Quatre phrases impeccables. Rien n’arrête la lecture.',
+      'Négation perdue, unité convertie à tort, portée déplacée, obligation affaiblie. Quatre erreurs, aucune faute de français.',
+    ], lines: [
+      ['Ne pas utiliser si l’opercule est intact.', { a: '', b: ' (if the seal is NOT intact)' }],
+      ['Administrer 0,5 mg par dose.', { a: '', b: ' (0.5 mL per dose)' }],
+      ['Nettoyer uniquement la sonde avec de l’alcool.', { a: '', b: ' (clean the probe with alcohol ONLY)' }],
+      ['L’opérateur peut porter des gants.', { a: '', b: ' (the operator SHALL wear gloves)' }],
+    ], caption: 'Passez d’une vue à l’autre. Phrases d’exemple, rédigées pour l’exercice.' },
+    { t: 'h', text: 'Quatre passages, du plus grave au plus visible' },
+    { t: 'list', items: [
+      '**Les éléments fermés** : nombres, unités, négations, dates, références, noms. Comparez-les un par un avec la source, sans lire le reste.',
+      '**Le sens** : source d’abord, puis cible. Lire la cible en premier vous fait adopter l’interprétation de la machine.',
+      '**La terminologie et la cohérence** : un terme, un équivalent, sur tout le document.',
+      '**La langue** : seulement à la fin, et seulement ce qui gêne. Une préférence personnelle n’est pas une erreur.',
+    ] },
+    { t: 'prompt', title: 'Demande · Contrôle des éléments fermés', text: 'Voici un tableau : numéro de segment, source anglaise, cible française.\nNe juge pas le style.\nPour chaque segment, compare uniquement : nombres, unités, négations, modalités (shall, should, may, must not), portée de « only », références croisées, noms de pièces.\nRends seulement les segments qui présentent un écart : numéro, élément source, élément cible, citation des deux.\nSi tu hésites, signale le segment avec la mention « à vérifier ».\nNe propose pas de nouvelle traduction.' },
+    { t: 'callout', tone: 'warn', title: 'Un second modèle ne remplace pas le second lecteur', text: 'Il attrape des chiffres et des négations, et c’est précieux. Il partage aussi certains angles morts du premier, et approuve facilement une phrase fluide. Essayez-le d’abord sur un texte où vous avez glissé dix erreurs connues. Vous saurez ce qu’il laisse passer.' },
+    { t: 'h', text: 'Nommer et peser les erreurs' },
+    { t: 'p', text: 'La typologie **MQM** (*Multidimensional Quality Metrics*) donne un vocabulaire commun : exactitude, terminologie, langue, style, conventions locales. Chaque erreur reçoit une gravité. Une pondération courante compte 1 point pour une erreur mineure, 5 pour une majeure, 25 pour une critique.' },
+    { t: 'table', title: 'Échantillon de 1 000 mots, relu par Anaïs', head: ['Erreur', 'Type', 'Gravité', 'Points'], rows: [
+      ['Négation perdue, page 9', 'Exactitude', 'Critique', '25'],
+      ['mL traduit par mg', 'Exactitude', 'Critique', '25'],
+      ['« shall » rendu par « peut »', 'Exactitude', 'Majeure', '5'],
+      ['Deux noms pour la même pièce', 'Terminologie', 'Majeure', '5'],
+      ['Quatre espaces insécables oubliées', 'Conventions locales', 'Mineure', '4'],
+      ['Total', '', '', '64'],
+    ], note: 'Exemple fictif. Les gravités et le seuil d’acceptation se fixent avec le client avant de commencer.' },
+    { t: 'p', text: 'Huit erreurs sur mille mots, cela paraît peu. Mais 50 points sur 64 viennent de deux segments. Et une seule erreur critique suffit, en général, à faire échouer un texte de ce type, quel que soit le total. C’est l’argument à présenter au client : on ne paie pas le nombre de corrections, on paie le fait de les **trouver toutes**.' },
+    { t: 'h', text: 'Accepter, adapter ou refuser' },
+    { t: 'table', title: 'Le texte se prête-t-il à la post-édition ?', head: ['Texte', 'Décision prudente', 'Pourquoi'], rows: [
+      ['Fiches produit répétitives', 'Post-édition', 'Phrases courtes, erreurs peu coûteuses'],
+      ['Notice de sécurité ou médicale', 'Post-édition complète et révision par une seconde personne', 'Une erreur peut blesser'],
+      ['Contrat', 'Selon l’échantillon, avec un relecteur juriste', 'La portée d’un mot change une obligation'],
+      ['Slogan, roman, discours', 'Traduction humaine', 'Le rythme et l’intention se recréent, ils ne se corrigent pas'],
+    ] },
+    { t: 'callout', tone: 'tip', title: 'Où en est la norme ?', text: 'L’**ISO 18587:2017** fixe les exigences de la post-édition humaine complète d’un texte issu de la traduction automatique. Sa révision élargit le champ à toute traduction « non humaine », modèles de langue compris. Début janvier 2027, l’ISO présentait encore ce texte comme un projet. Citez la version en vigueur, avec son année, dans vos devis.' },
+    { t: 'rewrite', title: 'Exercice 1 · Répondre au client', instructions: 'Il demande une remise de 60 % parce que « la machine a tout fait ». Vous avez relu 1 000 mots.', start: 'Je refuse, la machine fait des erreurs.', criteria: [
+      { label: 'Cite l’échantillon analysé', keywords: ['1 000', 'échantillon', 'mille'] },
+      { label: 'Donne un exemple d’erreur grave', keywords: ['intact', 'négation', 'mg', 'ml', 'inverse'] },
+      { label: 'Explique ce qui prend du temps', keywords: ['comparer', 'chaque segment', 'relire', 'vérifier'] },
+      { label: 'Propose une solution', keywords: ['propose', 'tarif', 'heure', 'révision', 'formule'] },
+    ], model: 'Bonjour, j’ai analysé un échantillon de 1 000 mots. Le texte se lit bien, mais deux segments disent l’inverse ou autre chose que la source : « ne pas utiliser si l’opercule est intact » et une dose en mg au lieu de mL. Pour les trouver, il faut comparer chaque segment avec l’anglais, y compris ceux qui n’ont rien. Je vous propose une post-édition complète facturée à l’heure, avec un rapport d’erreurs, suivie d’une révision par une seconde personne sur les chapitres de sécurité.' },
+    { t: 'sort', title: 'Exercice 2 · Quelle gravité ?', instructions: 'Notice d’une scie électrique. Classez ces erreurs.', columns: ['Critique', 'Majeure', 'Mineure ou préférence'], items: [
+      { text: '« Débrancher après avoir changé la lame » au lieu de « avant »', col: 0, why: 'Suivre la notice provoque l’accident.' },
+      { text: 'La même vis appelée « vis » puis « boulon »', col: 1, why: 'Le lecteur cherche deux pièces. Gênant, sans danger immédiat.' },
+      { text: '« Effectuer » que vous auriez remplacé par « faire »', col: 2, why: 'Une préférence. Ne la corrigez pas en post-édition.' },
+      { text: '45 mm devenu 54 mm pour la profondeur maximale', col: 0, why: 'Une valeur de sécurité inversée, invisible à la lecture.' },
+      { text: 'Espace manquante avant les deux-points', col: 2, why: 'Convention typographique, à corriger en lot.' },
+    ] },
+    { t: 'checklist', title: 'Exercice 3 · Calibrer votre relecture', instructions: 'Sur un texte que vous avez le droit d’utiliser. Un document client sous accord de confidentialité ne va que dans un outil prévu au contrat.', items: [
+      'Prétraduire 1 000 mots et y glisser dix erreurs de sens, avec l’aide d’un collègue.',
+      'Relire le lendemain, en quatre passages, et se chronométrer.',
+      'Compter les erreurs trouvées à chaque passage.',
+      'Faire passer le contrôle des éléments fermés, et comparer.',
+      'En déduire un nombre de mots par heure réaliste pour vos devis.',
+    ] },
+    { t: 'keypoints', items: [
+      'Une phrase fluide ne prouve pas que le sens est juste.',
+      'Nombres, unités et négations passent en premier.',
+      'Lisez la source avant la cible.',
+      'Une seule erreur critique peut suffire à refuser un texte.',
+      'Le temps va à la recherche des erreurs, pas à leur correction.',
+    ] },
+  ],
+  quiz: [
+    { q: 'Échantillon : trois erreurs mineures, deux majeures, aucune critique. Quel score avec les poids 1, 5 et 25 ?', options: ['13 points', '5 points', '28 points'], answer: 0, explain: '3 × 1 + 2 × 5 = 13.' },
+    { q: 'Pourquoi lire la source avant la cible ?', options: ['Pour aller plus vite', 'Pour former votre propre compréhension avant de voir celle de la machine', 'Parce que la norme l’impose'], answer: 1, explain: 'Après avoir lu une traduction plausible, on la retrouve volontiers dans la source.' },
+    { q: 'Le client vous demande une post-édition « légère » d’un mode d’emploi de perceuse. Que répondez-vous ?', options: ['D’accord, pour tout le document', 'Vous refusez toute post-édition', 'Une relecture complète au moins pour les consignes de sécurité'], answer: 2, explain: 'Le niveau de contrôle suit le risque du passage, pas le budget global.' },
+    { q: 'Vous remplacez quarante tournures correctes par vos préférées. Quel est le problème ?', options: ['Aucun, le texte est meilleur', 'Du temps non justifié, et l’attention détournée des erreurs de sens', 'La machine n’apprendra pas'], answer: 1, explain: 'La post-édition corrige ce qui est faux ou ne convient pas à l’usage prévu.' },
+  ],
+};

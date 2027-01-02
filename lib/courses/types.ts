@@ -19,6 +19,10 @@ export type ReadBlock =
   /** `mark` : passage du message à surligner, ce que la relance a changé. Doit figurer tel quel dans `text`. */
   | { t: 'chat'; messages: { role: 'user' | 'ai'; text: string; mark?: string[] }[] }
   | { t: 'keypoints'; items: string[] }
+  /** Tableau de travail (grille, matrice, relevé). La première colonne sert d'en-tête de ligne. */
+  | { t: 'table'; title: string; head: string[]; rows: string[][]; note?: string }
+  /** Code ou données à copier : les retours à la ligne et l'indentation sont conservés. */
+  | { t: 'code'; title: string; text: string }
   /** Situation réelle qui ouvre un module : qui, quoi, l'enjeu. */
   | { t: 'situation'; who: string; text: string; /** Scène animée au-dessus du texte (components/course/visuels/Scene.tsx). */ scene?: SceneName };
 

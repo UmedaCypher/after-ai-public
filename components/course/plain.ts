@@ -22,6 +22,7 @@ export function plainText(m: Module): string {
       case 'bars': out.push(b.title, ...b.items.map((x) => `${x.label}, ${x.display}. ${x.text}`), b.caption); break;
       case 'sheet': out.push(b.title, ...b.formulas.map((x) => `${x.label}. ${x.text}`), b.caption); break;
       case 'cards': out.push(...b.items.map((c) => `${c.title}. ${c.text}`)); break;
+      case 'table': out.push(`${b.title}.`, ...b.rows.map((r) => r.map((c, i) => (i ? `${b.head[i]} : ${c}` : c)).join(', '))); break;
     }
   }
   return out.map((s) => strip(s).trim()).filter(Boolean).map((s) => (/[.!?:]$/.test(s) ? s : s + '.')).join(' ');

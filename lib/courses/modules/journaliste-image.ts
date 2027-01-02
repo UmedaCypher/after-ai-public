@@ -1,0 +1,85 @@
+import type { Module } from '../types';
+
+/** A22 · Journaliste : vérifier une image. Outils vérifiés en janvier 2027 : revue trimestrielle. Calcul d'ombre exécuté. */
+export const journalisteImage: Module = {
+  slug: 'journaliste-verifier-une-image',
+  code: 'A22',
+  title: 'Journaliste : vérifier une image en vingt minutes, quand elle peut être générée',
+  minutes: 30,
+  updated: '2027-01-02',
+  summary: 'Origine, lieu, date, intégrité : une méthode qui tient même quand les détecteurs se contredisent, avec le calcul d’une ombre et la formulation du doute.',
+  objectives: [
+    'Conduire une vérification dans le bon ordre',
+    'Interpréter correctement les signatures et les filigranes',
+    'Tester une date par l’ombre et les détails du lieu',
+    'Formuler un résultat incertain sans tromper le lecteur',
+  ],
+  blocks: [
+    { t: 'situation', who: 'Yanis, desk numérique d’une chaîne d’information', text: '18 h 40. Une photo de place inondée circule : « Paris, cet après-midi 14 juin. » Trois confrères l’ont reprise. Yanis la passe dans deux détecteurs d’images générées : le premier dit « 91 % synthétique », le second « probablement authentique ». La rédaction en chef attend une réponse pour 19 h.' },
+    { t: 'p', text: 'Aucun des deux pourcentages ne peut passer à l’antenne. Un détecteur donne un indice, pas une preuve, et une image **authentique** peut mentir autant qu’une image générée : vieille photo, autre ville, recadrage. Yanis ne cherche donc pas d’abord « est-ce une IA ? », mais « **cette image montre-t-elle ce que dit sa légende ?** ».' },
+    { t: 'h', text: 'Quatre questions, dans l’ordre' },
+    { t: 'table', title: 'La vérification en vingt minutes', head: ['Question', 'Geste', 'Ce qui conclut'], rows: [
+      ['D’où vient-elle ? (5 min)', 'Recherche inversée sur plusieurs moteurs, première publication, contact avec l’auteur', 'Une version antérieure à l’événement'],
+      ['Où est-ce ? (6 min)', 'Enseignes, mobilier urbain, relief ; comparaison avec des vues de rue', 'Trois repères indépendants qui concordent'],
+      ['Quand ? (5 min)', 'Ombres, végétation, météo, travaux, affiches', 'Un détail incompatible avec la date'],
+      ['Est-elle intacte ? (4 min)', 'Signature C2PA, filigrane, zones incohérentes, fichier d’origine', 'Rarement décisif à lui seul'],
+    ] },
+    { t: 'p', text: 'L’ordre compte. Une recherche inversée règle une grande partie des cas en une minute, sans aucune question technique. L’extension **InVID-WeVerify** rassemble plusieurs de ces gestes : recherche inversée sur plusieurs moteurs, loupe, images clés d’une vidéo, métadonnées, filtres d’analyse. Son détecteur d’images synthétiques est une version bêta, réservée aux utilisateurs inscrits.' },
+    { t: 'h', text: 'L’ombre, un témoin difficile à corrompre' },
+    { t: 'p', text: 'Sur la photo, une borne de 2 m de haut projette une ombre de 3,40 m sur un trottoir plat. La hauteur du soleil se calcule : arctangente de 2 ÷ 3,40 = **30°**. Or à Paris, à la mi-juin, le soleil monte à environ **64°** au milieu de la journée. Il ne redescend à 30° qu’en fin d’après-midi, ou tôt le matin.' },
+    { t: 'p', text: 'Cela ne prouve pas encore que la date est fausse : la photo peut avoir été prise vers 18 h 30. Yanis regarde alors l’horloge de la pharmacie, visible au fond : 13 h 10. À cette heure, un soleil à 30° correspond à la fin de l’hiver ou à l’automne, pas à juin. **Deux indices indépendants** se contredisent avec la légende. Les platanes sans feuilles en ajoutent un troisième.' },
+    { t: 'callout', tone: 'tip', title: 'Refaire le calcul en ligne', text: 'Des outils comme SunCalc affichent la position du soleil pour un lieu, une date et une heure. Mesurez l’objet et son ombre sur un sol plat, dans le même plan, et gardez une marge : la perspective fausse vite un angle de plusieurs degrés.' },
+    { t: 'views', title: 'La même photo, avant et après vérification', labels: ['Légende reçue', 'Éléments vérifiés'], notes: [
+      'Une légende courte, un lieu célèbre, une date du jour. Tout invite au partage.',
+      'Rien ne dit que l’image est générée. Mais elle ne montre pas ce que dit la légende, et cela suffit pour ne pas la diffuser.',
+    ], lines: [
+      ['Lieu : ', { a: 'Paris', b: 'place identifiée par trois enseignes : Paris, confirmé' }],
+      ['Date : ', { a: 'cet après-midi, 14 juin', b: 'incompatible : soleil à 30° à 13 h 10, arbres sans feuilles' }],
+      ['Auteur : ', { a: 'non précisé', b: 'inconnu, message sans réponse' }],
+      ['Première publication : ', { a: 'non précisée', b: 'aucune antérieure trouvée, ce qui ne prouve rien' }],
+    ], caption: 'Passez d’une vue à l’autre. Cas fictif.' },
+    { t: 'h', text: 'Ce que disent les signatures, et ce qu’elles taisent' },
+    { t: 'list', items: [
+      '**C2PA** (*Content Credentials*) : des métadonnées signées qui décrivent l’origine et les modifications. Utiles quand elles sont là. Beaucoup de plateformes les effacent à l’envoi.',
+      '**SynthID** : un filigrane invisible de Google DeepMind. OpenAI l’ajoute aussi à ses images depuis mai 2026. Il résiste mieux à une capture d’écran que des métadonnées.',
+      '**Les outils de vérification** ne reconnaissent que les systèmes qu’ils couvrent. OpenAI précise que l’absence de signal ne permet pas de conclure qu’une image n’a pas été créée avec ses outils.',
+    ] },
+    { t: 'callout', tone: 'warn', title: 'Asymétrie à retenir', text: 'Un signal **présent** renseigne : cette image a sans doute été produite ou modifiée par tel outil. Un signal **absent** ne dit rien. Et un signal présent n’indique pas forcément une tromperie : une vraie photo nettoyée avec un outil génératif peut en porter un.' },
+    { t: 'sort', title: 'Exercice 1 · Que vaut cet indice ?', instructions: 'L’image montre une manifestation, « hier à Lyon ».', columns: ['Décisif', 'Utile, à recouper', 'Ne prouve rien'], items: [
+      { text: 'La même image figure dans un article de 2023.', col: 0, why: 'Elle ne peut pas dater d’hier.' },
+      { text: 'Un détecteur affiche 88 % synthétique.', col: 1, why: 'Un indice, sans seuil fiable. Cherchez des preuves indépendantes.' },
+      { text: 'Aucune signature C2PA.', col: 2, why: 'C’est encore le cas de très nombreuses images, y compris authentiques.' },
+      { text: 'L’auteur envoie le fichier d’origine et quatre vues voisines de la scène.', col: 1, why: 'Très favorable. Vérifiez encore le lieu, l’heure et l’identité.' },
+      { text: 'L’image a été partagée 40 000 fois.', col: 2, why: 'La circulation ne dit rien de la vérité.' },
+    ] },
+    { t: 'h', text: 'L’assistant, enquêteur ou témoin ?' },
+    { t: 'p', text: 'Un assistant qui voit les images aide à **formuler des pistes** : lire une enseigne floue, traduire une affiche, reconnaître un type de bus, proposer des villes possibles. Il affirme aussi des lieux avec aplomb. Demandez-lui les indices visibles et la manière de les contrôler, jamais un verdict.' },
+    { t: 'prompt', title: 'Demande · Pistes de localisation', text: 'Décris uniquement ce qui est visible : textes, panneaux, marquages au sol, architecture, végétation, ombres, vêtements.\nPropose trois lieux possibles au plus. Pour chacun : indices favorables, indices contraires, et une vérification que je peux faire sur une vue de rue.\nSépare ce que tu lis de ce que tu supposes.\nNe dis pas si l’image est authentique. N’identifie aucune personne.' },
+    { t: 'rewrite', title: 'Exercice 2 · Répondre à 19 h', instructions: 'Yanis doit envoyer trois phrases à la rédaction en chef.', start: 'Photo fake, c’est de l’IA à 91 %.', criteria: [
+      { label: 'Donne une consigne claire', keywords: ['ne pas diffuser', 'pas diffuser', 'ne diffusons pas', 'écarter'] },
+      { label: 'Cite les indices vérifiés', keywords: ['ombre', 'soleil', 'horloge', 'feuilles', '13 h'] },
+      { label: 'Dit ce qui reste inconnu', keywords: ['inconnu', 'ne savons pas', 'pas établi', 'ignorons', 'sans réponse'] },
+      { label: 'N’utilise pas le score comme preuve', keywords: ['détecteur', 'contradict', 'ne permet'] },
+    ], model: 'Ne pas diffuser. Le lieu est bien Paris, mais la date est incompatible : l’horloge indique 13 h 10 avec un soleil à 30° et des arbres sans feuilles, ce qui exclut la mi-juin. Nous ne savons pas si l’image est ancienne ou générée : les détecteurs se contredisent, et l’auteur est sans réponse.' },
+    { t: 'checklist', title: 'Exercice 3 · À tester aujourd’hui', instructions: 'Entraînez-vous sur une image déjà vérifiée par un service spécialisé, sans lire sa conclusion.', items: [
+      'Chronométrer les quatre étapes.',
+      'Noter chaque indice avec son contrôle.',
+      'Calculer une hauteur de soleil à partir d’une ombre.',
+      'Comparer votre raisonnement à l’article publié.',
+      'Conserver l’image, l’adresse et l’heure de consultation dans un dossier de preuves.',
+    ] },
+    { t: 'keypoints', items: [
+      'Demandez-vous d’abord si l’image montre ce que dit la légende.',
+      'Origine, lieu, date, intégrité : dans cet ordre.',
+      'Deux indices indépendants valent mieux qu’un score.',
+      'L’absence de signature ne prouve rien.',
+      '« Nous ne savons pas » est une réponse publiable.',
+    ] },
+  ],
+  quiz: [
+    { q: 'Un poteau de 3 m projette une ombre de 3 m. Quelle est la hauteur du soleil ?', options: ['30°', '45°', '60°'], answer: 1, explain: 'Arctangente de 3 ÷ 3 = 45°.' },
+    { q: 'L’outil de vérification d’un éditeur ne trouve aucun filigrane. Que concluez-vous ?', options: ['L’image est authentique', 'L’image a été trafiquée', 'Rien : elle peut venir d’un autre outil ou avoir perdu sa trace'], answer: 2, explain: 'L’absence de signal n’est pas une information.' },
+    { q: 'Une vraie photo de 2019 est diffusée comme datant d’hier. Comment la qualifier ?', options: ['Trompeuse : sortie de son contexte', 'Authentique, donc diffusable', 'Générée par IA'], answer: 0, explain: 'Le fichier est vrai, l’information est fausse.' },
+    { q: 'Quel est le meilleur usage d’un assistant ici ?', options: ['Trancher entre vrai et faux', 'Lister des indices visibles et des contrôles à faire', 'Identifier les personnes photographiées'], answer: 1, explain: 'Il élargit vos pistes. Les contrôles et la décision restent à la rédaction.' },
+  ],
+};

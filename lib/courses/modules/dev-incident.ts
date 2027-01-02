@@ -1,0 +1,108 @@
+import type { Module } from '../types';
+
+/** A10 · Développeur : enquêter sur un incident de production avec un assistant. */
+export const devIncident: Module = {
+  slug: 'dev-enqueter-sur-un-incident',
+  code: 'A10',
+  title: 'Développeur : mener l’enquête sur un incident, l’IA comme seconde paire d’yeux',
+  minutes: 30,
+  updated: '2027-01-02',
+  summary: 'Une erreur 500 à 9 h 12, six hypothèses, une seule cause : utiliser un assistant pour lire les journaux et discuter les hypothèses, sans lui laisser la main sur la production.',
+  objectives: [
+    'Rassembler un dossier d’incident lisible et débarrassé des données sensibles',
+    'Exiger des hypothèses concurrentes, chacune avec le test qui l’éliminerait',
+    'Distinguer corrélation, cause et facteur aggravant dans une chronologie',
+    'Rédiger un compte rendu d’incident utile, sans coupable ni invention',
+  ],
+  blocks: [
+    { t: 'situation', who: 'Maud, développeuse d’astreinte dans une plateforme de réservation de salles', text: 'Lundi, 9 h 12. Une requête de réservation sur cinq renvoie une erreur 500. Maud colle une trace dans son assistant, qui répond avec assurance : « Fuite de connexions à la base de données. Redémarrez le service et augmentez la taille du pool à 100. » Elle le fait. L’erreur disparaît… pendant onze minutes. Puis c’est la base entière qui refuse les connexions, et les trois autres services tombent avec elle.' },
+    { t: 'p', text: 'L’assistant a donné la cause la plus **fréquente** de ce message d’erreur, pas celle de cet incident. Sous pression, une réponse claire et rapide est irrésistible. Cette méthode tient en une règle : pendant une enquête, on ne demande pas une solution. On demande **ce qui permettrait d’écarter une hypothèse**.' },
+    { t: 'h', text: 'Stabiliser, puis enquêter' },
+    { t: 'p', text: 'Si un retour arrière est possible et sans risque, faites-le d’abord : les utilisateurs attendent un service, pas une explication. Mais gardez les preuves. Un redémarrage efface la mémoire, les connexions ouvertes et parfois les journaux.' },
+    { t: 'list', ordered: true, items: [
+      '**Figer** : exportez journaux, métriques et liste des connexions ouvertes avant toute action.',
+      '**Dater** : première erreur, et derniers changements (déploiement, configuration, volume, tâche planifiée, fournisseur).',
+      '**Mesurer l’étendue** : toutes les requêtes ? une route, un serveur, un client ?',
+      '**Revenir en arrière** si un changement récent est suspect et réversible.',
+    ] },
+    { t: 'table', title: 'Le dossier de Maud à 9 h 30', head: ['Heure', 'Fait observé', 'Source'], rows: [
+      ['08:40', 'Déploiement 412 : nouveau calcul des disponibilités', 'Journal de déploiement'],
+      ['09:00', 'Trafic multiplié par trois, comme chaque lundi', 'Métriques'],
+      ['09:12', 'Premières erreurs 500 : « timeout acquiring connection »', 'Journaux applicatifs'],
+      ['09:14', 'Pool saturé : 20 connexions sur 20, processeur de la base à 15 %', 'Métriques'],
+      ['09:15', '18 connexions dans l’état « idle in transaction »', 'pg_stat_activity'],
+      ['09:20', 'Erreurs seulement sur /reservations, aucune sur /salles', 'Journaux applicatifs'],
+    ], note: 'Uniquement des faits datés et sourcés. « La base est lente » n’y figure pas : elle est à 15 %.' },
+    { t: 'callout', tone: 'warn', title: 'Avant de coller des journaux', text: 'Ils contiennent des jetons de session, des adresses, des courriels, parfois des corps de requêtes. Passez-les dans un script de masquage et gardez des identifiants stables (client_1, client_2), car la corrélation a besoin d’eux. Et méfiez-vous du contenu : un journal enregistre ce que des inconnus ont envoyé, y compris des instructions destinées à un assistant.' },
+    { t: 'flow', title: 'L’enquête par élimination', nodes: [
+      { label: 'Faits', icon: 'horloge' },
+      { label: 'Hypothèses', icon: 'ia' },
+      { label: 'Test', icon: 'oeil', kind: 'humain' },
+      { label: 'Cause', icon: 'objectif' },
+      { label: 'Correction', icon: 'valide' },
+    ], steps: [
+      { at: 0, text: 'Une chronologie de faits datés et sourcés.', sample: '09:15 · 18 connexions « idle in transaction »' },
+      { at: 1, text: 'L’assistant propose des causes concurrentes, avec un test pour chacune.', sample: 'pool trop petit ? appel externe dans la transaction ?' },
+      { at: 2, text: 'Vous lancez le test le plus rapide, en lecture seule.', sample: 'même trafic lundi dernier, aucun problème' },
+      { at: 1, text: 'Une hypothèse tombe. On passe à la suivante.' },
+      { at: 2, text: 'Le nouveau test confirme le mécanisme.', gate: 'Cela explique pourquoi aujourd’hui' },
+      { at: 3, text: 'La cause tient avec tous les faits du dossier.' },
+      { at: 4, text: 'La correction vise la cause, et un test la vérifie.' },
+    ], loop: { from: 2, to: 1, label: 'Éliminer' }, caption: 'On n’avance vers la cause que par des tests qui auraient pu la démentir.' },
+    { t: 'h', text: 'Faire travailler les hypothèses' },
+    { t: 'prompt', title: 'Demande · Hypothèses et tests d’élimination', text: 'Voici un dossier d’incident : chronologie, extrait de journaux masqués, diff du déploiement 412.\nNe propose aucune correction.\n1. Donne 4 à 6 hypothèses de cause, de natures différentes (code, données, charge, configuration, dépendance externe).\n2. Pour chacune : les faits du dossier qui la soutiennent, ceux qui la contredisent, et UN test en lecture seule qui l’éliminerait si elle est fausse.\n3. Classe les tests par rapidité, pas les hypothèses par probabilité.\n4. Dis quels faits manquent au dossier.\nCite les lignes du dossier. Si tu t’appuies sur une connaissance générale, écris « général ».' },
+    { t: 'table', title: 'Ce que l’enquête élimine', head: ['Hypothèse', 'Pour', 'Contre', 'Test rapide'], rows: [
+      ['Base surchargée', 'Trafic du lundi', 'Processeur à 15 %', 'Déjà éliminée par les métriques'],
+      ['Pool trop petit', '20 sur 20', 'Les 20 suffisaient lundi dernier', 'Comparer avec le lundi précédent'],
+      ['Transaction jamais refermée', '18 « idle in transaction »', 'Aucun', 'Regarder la dernière requête de ces connexions'],
+      ['Appel externe lent dans une transaction', 'Un seul chemin touché', 'Aucun', 'Chercher un appel réseau dans le diff 412'],
+    ] },
+    { t: 'p', text: 'Les deux dernières hypothèses n’en font qu’une. Le diff montre que le nouveau calcul interroge un service de calendrier **à l’intérieur** de la transaction. Le service répond en deux secondes au lieu de 80 millisecondes quand il est sollicité. Chaque requête garde donc sa connexion deux secondes sans rien faire, et le pool se vide.' },
+    { t: 'code', title: 'Le changement du déploiement 412', text: 'with db.transaction():                              # une connexion est prise ici\n    salle = db.get_salle(id, lock=True)\n    conflits = calendrier.verifier(salle, creneau)  # appel réseau : 2 s sous charge\n    if not conflits:\n        db.creer_reservation(salle, creneau)\n                                                    # la connexion est rendue ici' },
+    { t: 'p', text: 'La base n’était pas lente : elle attendait. Facteur aggravant, l’appel n’a **aucun délai maximal** : une panne complète du calendrier aurait bloqué toutes les réservations. Agrandir le pool permettait seulement à davantage de requêtes d’attendre ensemble.' },
+    { t: 'h', text: 'Pourquoi le pool à 100 a tout fait tomber' },
+    { t: 'p', text: 'PostgreSQL accepte un nombre limité de connexions au total, 100 par défaut. En donnant 100 connexions à un seul service, Maud a laissé ce service occuper toute la base. Le symptôme a disparu onze minutes, puis la panne s’est étendue aux voisins. Une correction qui n’explique pas **pourquoi** le problème apparaissait à 9 h 12 et pas avant reste un pari.' },
+    { t: 'callout', tone: 'tip', title: 'La question qui teste une cause', text: '« Si cette cause est la bonne, pourquoi n’avons-nous pas eu le problème la semaine dernière ? » Une fuite de connexions n’y répond pas. Le déploiement 412 associé au trafic du lundi, si.' },
+    { t: 'scenario', title: 'Exercice 1 · À votre tour, 14 h 03', start: 'a', steps: {
+      a: { text: 'Les exports PDF échouent depuis 14 h 03. Aucun déploiement aujourd’hui. Journaux : « No space left on device ». L’assistant propose : « Supprimez le contenu de /tmp. »', choices: [
+        { label: 'Lancer la suppression, le message est explicite', next: 'z', feedback: 'Vous effacez la preuve, et peut-être les exports en cours.' },
+        { label: 'Regarder ce qui occupe le disque, en lecture seule', next: 'b', feedback: 'Une commande, aucun risque.', good: true },
+      ] },
+      b: { text: 'Le disque est à 62 %. Pourtant l’erreur persiste. Que demandez-vous à l’assistant ?', choices: [
+        { label: '« Quelles autres limites produisent ce message quand il reste de la place ? »', next: 'c', feedback: 'Vous lui donnez le fait qui contredit sa première réponse.', good: true },
+        { label: '« Es-tu sûr de toi ? »', next: 'b2', feedback: 'Il changera d’avis ou s’excusera, sans rien apprendre de nouveau.' },
+      ] },
+      b2: { text: 'Il s’excuse et propose d’agrandir le disque. Vous n’avez pas avancé.', choices: [
+        { label: 'Lui donner la mesure : disque à 62 %', next: 'c', feedback: 'Un fait vaut mieux qu’un doute.', good: true },
+      ] },
+      c: { text: 'Il évoque l’épuisement des inodes : trop de petits fichiers. Test proposé : df -i. Résultat : 100 %.', choices: [
+        { label: 'Chercher quel programme crée ces fichiers et depuis quand', next: 'd', feedback: 'Vous tenez le mécanisme, il manque l’origine.', good: true },
+        { label: 'Supprimer les fichiers et clore l’incident', next: 'z', feedback: 'Ils reviendront, au même rythme.' },
+      ] },
+      d: { text: 'La tâche d’export crée un fichier temporaire par page et ne les efface plus depuis une mise à jour de bibliothèque, il y a neuf jours. Vous nettoyez, corrigez et ajoutez une alerte sur les inodes.' },
+      z: { text: 'L’erreur revient dans la nuit, et les traces ont disparu. Recommencez en cherchant le test sans risque.' },
+    } },
+    { t: 'h', text: 'Écrire le compte rendu' },
+    { t: 'p', text: 'Un assistant rédige très bien un compte rendu d’incident à partir de votre chronologie, et comble volontiers les trous. Interdisez-le-lui. Le document sert à apprendre : il décrit des mécanismes, pas des fautes.' },
+    { t: 'prompt', title: 'Demande · Compte rendu sans invention', text: 'À partir de la chronologie et de mes notes, rédige un compte rendu d’incident d’une page.\nParties : effet pour les utilisateurs (durée, part des requêtes), chronologie, cause, facteurs aggravants, ce qui a bien fonctionné, actions.\nChaque action : un responsable, une date, et la façon de vérifier qu’elle est faite.\nNe nomme personne dans la cause. Décris ce que le système a rendu possible.\nToute information absente de mes notes devient « [à compléter] ». N’estime aucun chiffre.' },
+    { t: 'rewrite', title: 'Exercice 2 · L’action qui n’arrivera jamais', instructions: 'Réécrivez cette action du compte rendu de Maud.', start: 'Faire plus attention aux appels externes et améliorer la surveillance.', criteria: [
+      { label: 'Nomme un changement précis', keywords: ['transaction', 'délai', 'timeout', 'alerte', 'sortir'] },
+      { label: 'Donne un responsable', keywords: ['responsable', 'équipe', 'Maud', 'par '] },
+      { label: 'Fixe une date', keywords: ['avant', 'janvier', 'vendredi', 'd’ici', 'semaine'] },
+      { label: 'Indique comment vérifier', keywords: ['vérif', 'test', 'mesure', 'simul'] },
+    ], model: 'Sortir l’appel au calendrier de la transaction et lui fixer un délai maximal de 500 ms. Responsable : équipe réservations, avant vendredi. Vérification : un test simule un calendrier qui répond en cinq secondes et contrôle qu’aucune connexion ne reste « idle in transaction ».' },
+    { t: 'keypoints', items: [
+      'Figez les preuves avant de redémarrer quoi que ce soit.',
+      'Demandez des hypothèses avec le test qui les élimine, jamais une solution.',
+      'Une cause doit expliquer pourquoi maintenant, et pas la semaine dernière.',
+      'L’assistant lit et propose ; les commandes qui modifient la production restent à vous.',
+      'Une action de compte rendu a un responsable, une date et une vérification.',
+    ] },
+  ],
+  quiz: [
+    { q: 'L’assistant propose une cause très plausible dès le premier message. Quelle est la bonne suite ?', options: ['Appliquer sa correction', 'Chercher le test en lecture seule qui la démentirait', 'Lui demander son degré de certitude'], answer: 1, explain: 'Sa réponse reflète la cause la plus courante du message. Seul un fait de votre système peut la confirmer ou l’écarter.' },
+    { q: 'Dix-huit connexions sont « idle in transaction » et le processeur de la base est à 15 %. Qu’est-ce que cela suggère ?', options: ['La base manque de puissance', 'Le réseau est saturé', 'L’application garde des transactions ouvertes sans les utiliser'], answer: 2, explain: 'La base attend l’application. Il faut chercher ce que fait le code entre le début et la fin de la transaction.' },
+    { q: 'Pourquoi agrandir le pool a-t-il aggravé la panne ?', options: ['Un seul service a pu occuper toutes les connexions de la base', 'Le redémarrage a effacé le cache', 'Les connexions supplémentaires étaient chiffrées'], answer: 0, explain: 'La limite totale est partagée. En la saturant, un service prive tous les autres.' },
+    { q: 'Que masquer dans des journaux avant de les analyser avec un assistant ?', options: ['Les horodatages', 'Les jetons, adresses et courriels, remplacés par des identifiants stables', 'Les messages d’erreur'], answer: 1, explain: 'Les identifiants stables conservent la possibilité de relier les événements. Les horodatages et les messages sont la matière de l’enquête.' },
+  ],
+};

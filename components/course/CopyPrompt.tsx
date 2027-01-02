@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-export function CopyPrompt({ title, text }: { title: string; text: string }) {
+export function CopyPrompt({ title, text, code }: { title: string; text: string; code?: boolean }) {
   const [copied, setCopied] = useState(false);
   async function copy() {
     try {
@@ -21,7 +21,7 @@ export function CopyPrompt({ title, text }: { title: string; text: string }) {
           {copied ? 'Copié' : 'Copier'}
         </button>
       </figcaption>
-      <pre className="whitespace-pre-wrap px-5 py-5 font-mono text-[14px] leading-relaxed text-steel-100">{text}</pre>
+      <pre className={`${code ? 'overflow-x-auto whitespace-pre' : 'whitespace-pre-wrap'} px-5 py-5 font-mono text-[14px] leading-relaxed text-steel-100`} tabIndex={code ? 0 : undefined}>{text}</pre>
     </figure>
   );
 }

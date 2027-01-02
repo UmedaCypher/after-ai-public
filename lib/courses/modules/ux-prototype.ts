@@ -1,0 +1,101 @@
+import type { Module } from '../types';
+
+/** A6 · Designer UX : prototyper avec son design system. Outils (Figma Make, MCP) : revue trimestrielle. */
+export const uxPrototype: Module = {
+  slug: 'ux-prototyper-avec-son-design-system',
+  code: 'A6',
+  title: 'Designer UX : un prototype qui utilise vraiment votre design system',
+  minutes: 30,
+  updated: '2027-01-02',
+  summary: 'Faire produire un écran par une IA reliée à votre bibliothèque, exiger tous ses états, et relire le résultat comme une revue de conception.',
+  objectives: [
+    'Préparer une bibliothèque pour qu’un assistant réutilise les composants au lieu de les imiter',
+    'Décrire un écran par ses états, et pas seulement par son apparence',
+    'Contrôler contrastes, cibles et parcours au clavier sur un prototype généré',
+    'Rendre au développement un prototype dont le statut est clair',
+  ],
+  blocks: [
+    { t: 'situation', who: 'Karim, product designer pour un opérateur de bus', text: 'Karim doit montrer jeudi un écran d’achat de titre de transport. Il décrit l’écran à un outil de génération : deux minutes plus tard, c’est cliquable et élégant. Trop : les boutons ont un rayon de 12 pixels au lieu de 8, le bleu n’est pas le bon, et quand on coupe le réseau dans le bus, l’écran reste blanc. L’équipe de développement demande : « On garde quoi ? »' },
+    { t: 'p', text: 'Un générateur d’interface produit la moyenne de ce qu’il a vu. Il dessine très bien l’écran que tout le monde a déjà, dans son état idéal : des données présentes, courtes, un réseau parfait. Votre métier se trouve dans tout le reste.' },
+    { t: 'h', text: 'Brancher la bibliothèque, pas une capture' },
+    { t: 'p', text: 'À partir d’une capture d’écran, un assistant **imite** des composants. Relié à votre fichier, il peut les **réutiliser**. Le serveur MCP de Figma expose pour cela des outils précis : contexte de conception d’un cadre, variables et styles utilisés, recherche de composants dans les bibliothèques, et correspondances Code Connect entre un composant Figma et son équivalent dans le code. Le même serveur peut écrire dans un fichier Figma. Le principe des connecteurs est traité dans le module « Brancher l’IA sur ses outils ».' },
+    { t: 'table', title: 'Avant de brancher : ce qui change le résultat', head: ['Dans votre fichier', 'Si c’est absent', 'Le minimum à faire'], rows: [
+      ['Variables nommées par rôle', 'L’assistant recopie #1F5FE0', 'color/action/primary plutôt que blue-600'],
+      ['Mise en page automatique', 'Positions absolues, rien ne s’adapte', 'Auto layout sur les cadres de référence'],
+      ['Variantes d’état', 'Un seul état dessiné', 'Repos, survol, focus, désactivé, chargement, erreur'],
+      ['Descriptions de composants', 'Mauvais composant choisi', 'Une phrase : quand l’utiliser, quand ne pas l’utiliser'],
+    ], note: 'Ce rangement profite d’abord aux humains de l’équipe. L’assistant le rend simplement visible.' },
+    { t: 'h', text: 'Décrire les états avant l’écran' },
+    { t: 'p', text: 'Avant toute génération, Karim remplit un inventaire. C’est lui qui fait la différence entre une image cliquable et un prototype qui aide à décider.' },
+    { t: 'table', title: 'Inventaire des états · achat d’un titre', head: ['État', 'Déclencheur', 'Ce que voit la personne', 'Ce qu’elle peut faire'], rows: [
+      ['Vide', 'Aucun titre acheté', 'Les trois titres les plus vendus', 'Choisir, ou voir tous les titres'],
+      ['Chargement', 'Plus de 400 ms', 'Structure de la liste, sans prix', 'Revenir en arrière'],
+      ['Hors ligne', 'Réseau coupé dans le bus', 'Les titres déjà achetés, utilisables', 'Valider un titre existant'],
+      ['Paiement refusé', 'Réponse de la banque', 'La raison connue, le panier conservé', 'Changer de carte, réessayer'],
+      ['Paiement incertain', 'Coupure pendant le paiement', '« Nous vérifions », sans bouton payer', 'Attendre, recevoir une confirmation'],
+      ['Contenu long', '« Abonnement mensuel intermodal −26 ans »', 'Deux lignes, prix toujours visible', 'Idem'],
+    ], note: 'L’état « paiement incertain » évite un double débit. Aucun générateur ne le proposera de lui-même.' },
+    { t: 'prompt', title: 'Demande · Générer l’écran et ses états', text: 'Construis un prototype de l’écran « Acheter un titre » pour mobile (390 px de large).\nComposants : utilise uniquement ceux de la bibliothèque « Réseau DS ». Cherche le composant avant de créer quoi que ce soit. Si un besoin n’est pas couvert, arrête-toi et liste ce qui manque.\nCouleurs, espacements, rayons : uniquement les variables de la bibliothèque, aucune valeur en dur.\nÉtats à produire, avec un sélecteur visible pour passer de l’un à l’autre : [coller l’inventaire].\nTextes : reprends ceux de l’inventaire, n’ajoute aucun slogan.\nÀ la fin : la liste des composants utilisés, celle des valeurs qui ne viennent pas d’une variable, et les choix que tu as faits sans consigne.' },
+    { t: 'build', title: 'Chaque consigne change l’écran livré', base: 'Fais-moi un écran d’achat de titre de transport', parts: [
+      { label: 'Bibliothèque', text: 'avec les composants de « Réseau DS » uniquement' },
+      { label: 'Variables', text: 'sans aucune valeur en dur' },
+      { label: 'États', text: 'dans les six états de l’inventaire' },
+      { label: 'Compte rendu', text: 'et la liste des choix faits sans consigne' },
+    ], resultLabel: 'Ce que contient le prototype', result: [
+      { part: 0, before: 'Boutons dessinés, rayon de 12 px', after: 'Composant Bouton/Primaire, rayon de 8 px' },
+      { part: 1, before: 'Gris #8A94A6, contraste de 3,06:1', after: 'color/text/secondary, contraste de 5,89:1' },
+      { part: 2, before: 'Un écran, réseau parfait', after: 'Six états, dont hors ligne et paiement incertain' },
+      { part: 3, before: 'Abonnement mensuel présélectionné, sans le dire', after: '« J’ai présélectionné le mensuel : à confirmer »' },
+    ], caption: 'Activez les consignes une par une. Exemple illustratif.' },
+    { t: 'callout', tone: 'tip', title: 'La dernière ligne de la demande', text: '« Les choix que tu as faits sans consigne » est souvent la partie la plus utile de la réponse. Vous y découvrez les décisions de conception prises à votre place : ordre des titres, titre présélectionné, moment où le prix apparaît.' },
+    { t: 'h', text: 'Relire comme en revue de conception' },
+    { t: 'p', text: 'Commencez par les mesures, car elles ne se discutent pas. Le niveau AA des **WCAG 2.2** demande un contraste d’au moins **4,5:1** pour le texte courant et **3:1** pour le grand texte et les composants d’interface, et une cible d’au moins **24 × 24 pixels CSS**, sauf exceptions. Un gris #8A94A6 sur blanc, très courant dans les interfaces générées, atteint **3,06:1** : insuffisant pour un texte de 14 pixels. #5B6576 donne 5,89:1.' },
+    { t: 'spot', title: 'Exercice 1 · Revue du prototype', instructions: 'L’outil décrit ce qu’il a produit. Touchez les points à reprendre.', segments: [
+      { text: 'Le bouton principal utilise le composant Bouton/Primaire de la bibliothèque.' },
+      { text: 'Les mentions sous les prix sont en #8A94A6, 13 px, sur fond blanc.', wrong: 'Contraste de 3,06:1, sous le minimum de 4,5:1 pour du texte courant. Et c’est une valeur en dur, pas une variable.' },
+      { text: 'L’erreur de paiement s’affiche sous le champ concerné, avec un texte.' },
+      { text: 'Le titre sélectionné est signalé par un contour bleu.', wrong: 'Information portée par la seule couleur si le contour existe aussi, en gris, sur les autres cartes. Ajoutez une coche ou un libellé, et l’état sélectionné pour les lecteurs d’écran.' },
+      { text: 'La liste se parcourt avec la touche Tab, dans l’ordre de lecture.' },
+      { text: 'J’ai retiré le contour de focus, qui alourdissait les cartes.', wrong: 'Sans focus visible, on ne peut plus naviguer au clavier. C’est une exigence des WCAG, pas une option graphique.' },
+      { text: 'En cas de coupure pendant le paiement, le bouton Payer redevient actif.', wrong: 'Risque de double débit : l’inventaire prévoyait un état « nous vérifions » sans bouton payer.' },
+    ], lesson: 'Trois familles de défauts reviennent : accessibilité, valeurs hors système, états dangereux. Les deux premières se mesurent ; la troisième se voit seulement si vous l’avez écrite avant.' },
+    { t: 'h', text: 'Tester, puis transmettre sans malentendu' },
+    { t: 'p', text: 'Un prototype généré paraît fini, et c’est son danger. En test, les participants n’osent plus critiquer. En réunion, quelqu’un demande pourquoi « il reste trois semaines de développement ». Dites ce que c’est, et écrivez ce que l’on garde.' },
+    { t: 'table', title: 'La fiche de transmission de Karim', head: ['Élément', 'Statut'], rows: [
+      ['Parcours et états', 'Décidés, testés avec six voyageurs'],
+      ['Composants', 'Ceux du système, sauf « carte de titre » à créer'],
+      ['Code généré', 'À ne pas reprendre : il illustre, il n’a été ni relu ni testé'],
+      ['Textes', 'Validés, sauf les messages de la banque'],
+      ['Question ouverte', 'Durée d’affichage d’un titre hors ligne'],
+    ] },
+    { t: 'scenario', title: 'Exercice 2 · « Mettons-le en ligne »', start: 'a', steps: {
+      a: { text: 'La directrice adore le prototype : « Il marche. On le met en ligne lundi pour 5 % des voyageurs ? » Que répondez-vous ?', choices: [
+        { label: '« Techniquement oui, il fonctionne. »', next: 'b', feedback: 'Il fonctionne avec de fausses données, sur votre téléphone, avec du réseau.' },
+        { label: '« Le parcours est prêt, pas le code. Voici ce qu’il faut pour un test réel. »', next: 'c', feedback: 'Vous séparez la décision de conception de la qualité du logiciel.', good: true },
+      ] },
+      b: { text: 'Les développeurs ouvrent le code : paiement simulé, aucune gestion d’erreur, clé de test visible.', choices: [
+        { label: 'Reconnaître l’erreur et présenter la fiche de transmission', next: 'c', feedback: 'Mieux vaut lundi matin que lundi soir.', good: true },
+        { label: 'Demander à l’outil de « sécuriser » le tout', next: 'z', feedback: 'Personne dans l’équipe ne pourrait répondre de ce code de paiement.' },
+      ] },
+      c: { text: 'Elle insiste : elle veut apprendre vite. Que proposez-vous ?', choices: [
+        { label: 'Six tests modérés cette semaine avec le prototype, puis le développement du parcours retenu', next: 'd', feedback: 'Elle a sa réponse en cinq jours, sans risque pour un paiement réel.', good: true },
+        { label: 'Un questionnaire envoyé à tous les voyageurs', next: 'z', feedback: 'Des opinions sur une image ne disent pas si l’on sait acheter un titre dans un bus sans réseau.' },
+      ] },
+      d: { text: 'Quatre voyageurs sur six cherchent leur titre hors ligne dans « Acheter ». Vous déplacez l’entrée avant une seule ligne de code définitif. C’est exactement à cela que sert un prototype rapide.' },
+      z: { text: 'L’équipe perd deux semaines. Reprenez la situation en cherchant ce que la directrice voulait réellement savoir.' },
+    } },
+    { t: 'keypoints', items: [
+      'Relié à la bibliothèque, l’assistant réutilise ; devant une capture, il imite.',
+      'L’inventaire des états s’écrit avant la demande.',
+      'Exigez la liste des valeurs hors variables et des choix faits sans consigne.',
+      'Mesurez contraste, cibles et focus : ce sont les défauts les plus fréquents.',
+      'Un prototype généré valide un parcours, jamais un code.',
+    ] },
+  ],
+  quiz: [
+    { q: 'L’assistant a créé un bouton presque identique à celui de la bibliothèque. Quelle est la cause la plus probable ?', options: ['Il a travaillé à partir d’une image, ou la recherche de composants n’était pas exigée', 'La bibliothèque contient trop de variables', 'Le prototype est trop petit'], answer: 0, explain: 'Sans accès à la bibliothèque, ou sans consigne de chercher avant de créer, il redessine ce qu’il voit.' },
+    { q: 'Quel état manque presque toujours dans un écran généré ?', options: ['L’état avec des données', 'L’état de repos du bouton', 'L’état incertain, quand on ignore si l’action a abouti'], answer: 2, explain: 'Il dépend de votre métier (paiement, envoi, réservation). Il faut l’écrire dans l’inventaire.' },
+    { q: 'Un texte de 13 px affiche un contraste de 3,06:1. Est-ce conforme au niveau AA ?', options: ['Oui, le seuil est de 3:1', 'Non, il faut 4,5:1 pour du texte courant', 'Oui, si le texte est secondaire'], answer: 1, explain: 'Le seuil de 3:1 concerne le grand texte et les composants d’interface. L’importance du texte ne change rien.' },
+    { q: 'Que transmettre au développement ?', options: ['Le code généré, à nettoyer', 'Le lien du prototype, sans commentaire', 'Le parcours et les états décidés, avec le statut de chaque élément'], answer: 2, explain: 'L’équipe doit savoir ce qui est décidé, ce qui illustre et ce qui reste ouvert.' },
+  ],
+};

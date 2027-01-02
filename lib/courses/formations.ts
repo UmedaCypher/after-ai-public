@@ -103,7 +103,7 @@ function dur(slugs: string[]): string {
   return h ? `${h} h${r ? ` ${String(r).padStart(2, '0')}` : ''}` : `${m} min`;
 }
 
-function course(c: Omit<Course, 'modules' | 'duration' | 'free'> & { slugs: string[] }): Course {
+export function course(c: Omit<Course, 'modules' | 'duration' | 'free'> & { slugs: string[] }): Course {
   const { slugs, ...rest } = c;
   return { ...rest, free: false, duration: dur(slugs), modules: pick(...slugs) };
 }
