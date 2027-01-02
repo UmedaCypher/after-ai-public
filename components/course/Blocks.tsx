@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Block } from '@/lib/courses';
 import { Inline } from './Inline';
 import { CopyPrompt } from './CopyPrompt';
@@ -58,6 +59,11 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
               <aside key={i} className={`my-8 rounded-2xl border p-6 ${t.box}`}>
                 <p className="flex items-center gap-2.5 text-[15px] font-semibold text-ink"><span className={`h-2 w-2 rounded-full ${t.dot}`} />{b.title}</p>
                 <p className="mt-2 text-base"><Inline text={b.text} /></p>
+                {b.liens && (
+                  <ul className="mt-3 space-y-1.5 text-base">
+                    {b.liens.map((l) => <li key={l.href}><Link href={l.href} className="font-medium text-ink underline underline-offset-4">{l.label}</Link></li>)}
+                  </ul>
+                )}
               </aside>
             );
           }

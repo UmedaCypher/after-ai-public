@@ -12,7 +12,7 @@ export type ReadBlock =
   | { t: 'p'; text: string }
   | { t: 'h'; text: string }
   | { t: 'list'; items: string[]; ordered?: boolean }
-  | { t: 'callout'; tone: 'info' | 'tip' | 'warn'; title: string; text: string }
+  | { t: 'callout'; tone: 'info' | 'tip' | 'warn'; title: string; text: string; /** Liens sous le texte, vers d'autres pages du site. */ liens?: { label: string; href: string }[] }
   | { t: 'prompt'; title: string; text: string }
   | { t: 'compare'; bad: { label: string; text: string }; good: { label: string; text: string } }
   | { t: 'cards'; items: { title: string; text: string; /** Vignette animée au-dessus du titre (components/course/visuels/Vignette.tsx). */ illus?: VignetteName }[] }

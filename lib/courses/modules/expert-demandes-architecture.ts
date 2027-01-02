@@ -1,4 +1,5 @@
 import type { Module } from '../types';
+import { tutoPath } from '@/lib/tutoriels';
 
 /** E1 · De l'e-mail au ticket : l'architecture. Outils vérifiés le 2 janvier 2027 : revue trimestrielle. */
 export const expertDemandesArchitecture: Module = {
@@ -21,6 +22,7 @@ export const expertDemandesArchitecture: Module = {
       text: 'Une adresse partagée reçoit une quarantaine d’e-mails par jour : factures contestées, machines en panne, livraisons à décaler. Deux personnes les lisent, recopient l’essentiel dans Jira, puis répondent qu’elles s’en occupent. En novembre, un message signalant une nacelle bloquée en hauteur a attendu onze heures entre deux demandes d’avoir. Nadia veut que chaque message devienne un ticket en quelques minutes, sans qu’une machine réponde n’importe quoi à un client.',
     },
     { t: 'p', text: 'Cette formation construit ce circuit en entier : Gmail, n8n, un modèle d’IA et Jira. Ce premier module ne contient aucun clic. Il fixe les décisions que l’on regrette de ne pas avoir prises quand le circuit tourne depuis un mois. Le module 2 donne le montage nœud par nœud, avec les workflows à coller. Le module 3 le met à l’épreuve.' },
+    { t: 'callout', tone: 'info', title: 'Si vous débutez avec l’outil', text: 'Le module suivant suppose que vous savez ouvrir n8n et lancer un workflow. Ce tutoriel gratuit vous y amène.', liens: [{ label: 'Trier des demandes avec n8n et valider avant d’enregistrer', href: tutoPath('n8n') }] },
     {
       t: 'flow',
       title: 'Ce que vous allez construire',

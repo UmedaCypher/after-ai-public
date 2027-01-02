@@ -1,4 +1,5 @@
 import type { Module } from '../types';
+import { tutoPath } from '@/lib/tutoriels';
 import { contratJson, controlerPy, historiqueJson } from './expert-code/rapport';
 
 /** E4 · Le rapport mensuel : des fichiers sûrs. Scripts exécutés le 2 janvier 2027. */
@@ -22,6 +23,7 @@ export const expertRapportDonnees: Module = {
       text: 'Le 3 de chaque mois, Inès reçoit trois classeurs Excel. Elle les assemble, refait les totaux, copie douze chiffres dans un PowerPoint, rédige trois commentaires et corrige le graphique. Une journée entière. En septembre, un montant saisi sous forme de texte a disparu d’une somme sans le moindre avertissement. Le comité a discuté vingt minutes d’une baisse qui n’existait pas.',
     },
     { t: 'p', text: 'La tentation serait de donner les trois fichiers à un assistant en lui demandant un PowerPoint. Le résultat serait beau. Personne ne saurait dire d’où vient chaque chiffre, et le mois suivant donnerait une autre mise en page. Nous allons construire l’inverse : une chaîne ennuyeuse, identique chaque mois, où l’IA occupe une seule place, la rédaction du commentaire.' },
+    { t: 'callout', tone: 'info', title: 'Si vous débutez avec l’outil', text: 'Cette formation se joue dans un terminal, avec Claude Code ou Codex. Ces tutoriels gratuits couvrent l’installation et les autorisations.', liens: [{ label: 'Transformer un dossier de factures en tableau avec Claude Code', href: tutoPath('claude-code') }, { label: 'Faire construire un calculateur de devis par Codex', href: tutoPath('codex') }] },
     {
       t: 'flow',
       title: 'Une commande, cinq étapes, deux arrêts',

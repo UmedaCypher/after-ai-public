@@ -1,4 +1,5 @@
 import type { Module } from '../types';
+import { tutoPath } from '@/lib/tutoriels';
 import { formatsJson, preparerPy, productionCsv } from './expert-code/visuels';
 
 /** E7 · La production de visuels : du ticket Jira au tableau. Script exécuté le 2 janvier 2027. */
@@ -22,6 +23,7 @@ export const expertVisuelsBrief: Module = {
       text: 'Chaque quinzaine, le marketing ouvre un ticket : deux machines en promotion, une affiche A4 pour les agences, un carré pour les réseaux. Le ticket dit « comme la dernière fois, mais avec la nacelle ». Yanis cherche le prix dans un e-mail, la photo dans le Drive, puis décline à la main. Le mois dernier, le carré affichait encore le prix de la promotion précédente. Personne ne l’a vu avant un client.',
     },
     { t: 'p', text: 'Cette formation construit la chaîne complète : Jira pour la demande, Drive pour les fichiers, InDesign pour la mise en page, des scripts pour les contrôles, Claude pour préparer et vérifier. **La création reste à Yanis.** Le gabarit, la hiérarchie, le cadrage sont dessinés une fois, par une personne. La chaîne se charge du reste : reporter, exporter, nommer, comparer.' },
+    { t: 'callout', tone: 'info', title: 'Si vous débutez avec l’outil', text: 'La suite suppose un usage courant de Claude. Ce tutoriel gratuit en reprend les bases.', liens: [{ label: 'Créer un projet Claude qui rédige vos comptes rendus', href: tutoPath('claude') }] },
     {
       t: 'flow',
       title: 'Du ticket à la livraison',
