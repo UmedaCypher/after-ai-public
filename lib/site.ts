@@ -60,6 +60,7 @@ export const nav: NavItem[] = [
     match: ['/carriere/'],
     links: [
       { href: '/academie/#formations', label: 'Les formations', text: 'Fondamentaux, formations par métier, automatisation, carrière' },
+      { href: '/academie/tutoriels/', label: 'Tutoriels gratuits', text: 'Claude, ChatGPT, n8n, agents : un outil, un résultat' },
       { href: '/carriere/diagnostic/', label: 'Diagnostic métier', text: 'Ce que l’IA change dans votre métier, en 3 minutes' },
       { href: '/carriere/reconversion/', label: 'Se reconvertir', text: 'Métiers moins exposés, passerelles et financements' },
     ],
@@ -124,6 +125,7 @@ export const footerNav = [
       { href: '/carriere/diagnostic/#fiches', label: 'Fiches métier' },
       { href: '/carriere/reconversion/', label: 'Se reconvertir' },
       { href: '/academie/l-ia-par-ou-commencer/', label: 'Parcours gratuit' },
+      { href: '/academie/tutoriels/', label: 'Tutoriels gratuits' },
       { href: '/outils/', label: 'Outils gratuits' },
     ],
   },
