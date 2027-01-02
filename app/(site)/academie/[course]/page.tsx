@@ -10,6 +10,7 @@ import { ModuleNav } from '@/components/course/ModuleNav';
 import { StartButton } from '@/components/course/StartButton';
 import { AccessNotice, AccessRequest } from '@/components/academie/AccessRequest';
 import { formations } from '@/lib/catalogue';
+import { coursePath } from '@/lib/academie/canonique';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -21,7 +22,7 @@ type Props = { params: Promise<{ course: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCourse((await params).course);
   if (!c) return {};
-  const meta = pageMeta({ title: `${c.title} · ${c.free ? 'Formation gratuite' : 'Formation'}`, description: c.summary, path: `/academie/${c.slug}/` });
+  const meta = pageMeta({ title: `${c.title} · ${c.free ? 'Formation gratuite' : 'Formation'}`, description: c.summary, path: coursePath(c) });
   return c.draft ? { ...meta, robots: { index: false, follow: false } } : meta;
 }
 
@@ -48,7 +49,8 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
-      {!c.draft && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
+      {/* Données structurées sur la page de référence seulement : la fiche porte celles des formations payantes. */}
+      {!c.draft && coursePath(c) === `/academie/${c.slug}/` && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />}
       {!c.free && <AccessNotice />}
       {c.draft && (
         <p className="border-b border-line bg-blue-soft py-3 text-center text-[14px] text-blue-deep">
